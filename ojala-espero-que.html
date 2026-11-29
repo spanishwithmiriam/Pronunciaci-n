@@ -56,6 +56,20 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
 .tarjeta{background:var(--soft);border:2px dashed var(--gold);border-radius:18px;padding:18px}
 .tarjeta label{display:block;font-weight:600;color:var(--red);margin:10px 0 4px}
 textarea{width:100%;font:16px Poppins,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:54px;background:#fff;color:var(--ink);resize:vertical}
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.pilar{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pilar header{all:unset;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--pc);color:#fff}
+.pilar header b{font-size:20px}.pilar header span{font-size:14px;opacity:.9}
+.pilar .in{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.voc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.voc div{background:var(--soft);border-radius:8px;padding:6px 9px;line-height:1.25}
+.voc b{display:block;color:var(--red);font-size:15px}.voc small{color:#6b5a3a;font-size:13px}
+.frases{margin:0;padding:0;list-style:none}
+.frases li{padding:5px 0 5px 12px;border-left:3px solid var(--pc);margin-bottom:5px;font-style:italic}
+.pilar label{font-weight:600;color:var(--red);font-size:15px}
+.mini{font-size:13px;font-weight:600;color:#6b5a3a;margin:0}
+.extra{margin-top:16px;background:var(--soft);border:2px dashed var(--gold);border-radius:14px;padding:14px}
+.extra label{display:block;font-weight:600;color:var(--red);margin-bottom:6px}
 .res{background:#fff;border-left:5px solid var(--red);border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin-top:12px;display:none}
 @media(max-width:600px){header{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.carta{transition:none}}
@@ -69,7 +83,7 @@ textarea{width:100%;font:16px Poppins,sans-serif;border:1px solid var(--line);bo
 <button data-t="que" aria-selected="false">2. ¡Que…!</button>
 <button data-t="elige" aria-selected="false">3. Elige la forma</button>
 <button data-t="cartas" aria-selected="false">4. Cartas de deseos</button>
-<button data-t="mia" aria-selected="false">5. Mis deseos para 2027</button>
+<button data-t="mia" aria-selected="false">5. Mis deseos · 4 pilares</button>
 </nav>
 <main>
 <section id="como" class="on">
@@ -118,17 +132,12 @@ textarea{width:100%;font:16px Poppins,sans-serif;border:1px solid var(--line);bo
 </section>
 
 <section id="mia">
-<h2>Mis deseos para 2027</h2>
-<p class="lead">Escribe tus deseos para el año que viene. Al final, pulsa «Ver mi tarjeta» y léela en voz alta.</p>
-<div class="tarjeta">
-<label for="d1">Para mí… (Espero + infinitivo)</label><textarea id="d1" placeholder="Espero viajar más y…"></textarea>
-<label for="d2">Para mi familia… (Espero que + subjuntivo)</label><textarea id="d2" placeholder="Espero que mi familia…"></textarea>
-<label for="d3">Para mis amigos… (Ojalá + subjuntivo)</label><textarea id="d3" placeholder="Ojalá mis amigos…"></textarea>
-<label for="d4">Para el mundo… (Ojalá + subjuntivo)</label><textarea id="d4" placeholder="Ojalá haya…"></textarea>
-<label for="d5">Para mi profe de español 😉 (¡Que…!)</label><textarea id="d5" placeholder="¡Que tengas…!"></textarea>
-<div class="row" style="margin-top:12px"><button class="btn" id="ver">Ver mi tarjeta</button><button class="btn sec" id="copiar">Copiar</button><span class="fb" id="cfb"></span></div>
+<h2>Mis deseos para 2027 · Los 4 pilares de la vida</h2>
+<p class="lead">Cada tarjeta es un pilar de la vida. Lee el vocabulario y las frases modelo y después escribe tu deseo con <b>ojalá</b>, <b>espero que</b> o <b>espero + infinitivo</b>. Al final, pulsa «Ver mi tarjeta» y léela en voz alta.</p>
+<div class="pilares" id="pilares"></div>
+<div class="extra"><label for="d5">Un deseo para alguien especial (¡Que + subjuntivo!)</label><textarea id="d5" placeholder="¡Que tengas un año precioso!"></textarea></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="ver">Ver mi tarjeta</button><button class="btn sec" id="copiar">Copiar</button><span class="fb" id="cfb"></span></div>
 <div class="res" id="res"></div>
-</div>
 </section>
 </main>
 <script>
@@ -187,10 +196,19 @@ $('#otra').onclick=draw;draw();
 $('#verej').onclick=()=>{const e=$('#ej');e.classList.toggle('show');$('#verej').textContent=e.classList.contains('show')?'Ocultar ejemplo':'Ver ejemplo';};
 let tid=null;$('#tbtn').onclick=()=>{clearInterval(tid);let s=60;$('#timer').textContent='1:00';
 tid=setInterval(()=>{s--;$('#timer').textContent=s>0?'0:'+String(s).padStart(2,'0'):'¡Tiempo!';if(s<=0)clearInterval(tid);},1000);};
-const ids=['d1','d2','d3','d4','d5'];
+const P=[
+['d1','Salud','cuerpo y mente','#B00000',[['la salud','health'],['estar sano/a','to be healthy'],['hacer ejercicio','to exercise'],['comer sano','to eat healthily'],['dormir bien','to sleep well'],['cuidarse','to look after yourself'],['el estrés','stress'],['ponerse en forma','to get fit']],['Ojalá tenga mucha salud.','Espero dormir mejor y hacer más ejercicio.','Espero que mi familia esté sana.','¡Que no nos falte la salud!'],'Ojalá… / Espero…'],
+['d2','Amor','familia, pareja y amigos','#C2410C',[['la familia','family'],['la pareja','partner'],['los amigos','friends'],['pasar tiempo con','to spend time with'],['echar de menos','to miss'],['llevarse bien','to get on well'],['enamorarse','to fall in love'],['conocer gente','to meet people']],['Ojalá pase más tiempo con mi familia.','Espero que mis amigos vengan a verme.','Espero llevarme bien con mis vecinos.','¡Que nunca nos falte el amor!'],'Espero que… / Ojalá…'],
+['d3','Trabajo y dinero','proyectos y economía','#A16207',[['el trabajo','job / work'],['el sueldo','salary'],['ahorrar','to save money'],['montar un negocio','to start a business'],['los clientes','clients'],['un ascenso','a promotion'],['cambiar de trabajo','to change jobs'],['ganar dinero','to earn money']],['Espero ahorrar para un viaje.','Ojalá mi negocio tenga muchos clientes.','Espero que me suban el sueldo.','¡Que te vaya genial en el trabajo!'],'Espero + infinitivo / Ojalá…'],
+['d4','Crecimiento personal','aprender, viajar y disfrutar','#7C5A10',[['aprender','to learn'],['viajar','to travel'],['una afición','a hobby'],['el tiempo libre','free time'],['cumplir un sueño','to make a dream come true'],['leer más','to read more'],['ser feliz','to be happy'],['disfrutar','to enjoy']],['Espero hablar español con más fluidez.','Ojalá pueda viajar a un país nuevo.','Me gustaría tener más tiempo para mí.','¡Que cumplas todos tus sueños!'],'Espero… / Ojalá pueda…']];
+$('#pilares').innerHTML=P.map(p=>`<article class="pilar" style="--pc:${p[3]}"><header><b>${esc(p[1])}</b><span>${esc(p[2])}</span></header><div class="in">
+<p class="mini">Vocabulario</p><div class="voc">${p[4].map(w=>`<div><b>${esc(w[0])}</b><small>${esc(w[1])}</small></div>`).join('')}</div>
+<p class="mini">Frases modelo</p><ul class="frases">${p[5].map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+<label for="${p[0]}">Mi deseo · ${esc(p[6])}</label><textarea id="${p[0]}" placeholder="${esc(p[5][0])}"></textarea></div></article>`).join('');
+const ids=['d1','d2','d3','d4','d5'],names={d1:'Salud',d2:'Amor',d3:'Trabajo y dinero',d4:'Crecimiento personal',d5:'Para alguien especial'};
 try{ids.forEach(i=>{const v=localStorage.getItem('deseos-'+i);if(v)$('#'+i).value=v;});}catch(e){}
 ids.forEach(i=>$('#'+i).addEventListener('input',()=>{try{localStorage.setItem('deseos-'+i,$('#'+i).value)}catch(e){}}));
-const texto=()=>'Mis deseos para 2027\n\n'+ids.map(i=>$('#'+i).value.trim()).filter(Boolean).map(t=>'· '+t).join('\n');
+const texto=()=>'Mis deseos para 2027\n\n'+ids.filter(i=>$('#'+i).value.trim()).map(i=>names[i]+': '+$('#'+i).value.trim()).join('\n');
 $('#ver').onclick=()=>{const r=$('#res');r.textContent=texto();r.style.display='block';};
 $('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());$('#cfb').textContent='¡Copiado!';}catch(e){$('#cfb').textContent='No se pudo copiar: selecciona el texto de la tarjeta.';}};
 }
