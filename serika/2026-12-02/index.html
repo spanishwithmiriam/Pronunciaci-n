@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resumen de clase · Serika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y clara, de profesora a alumna
+   IDEA: la ficha de clase de Spanish with Miriam, como un cuaderno
+   PICTURE: cabecera roja con logo y el resumen como primera tarjeta
+   COLOUR and TYPE: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins
+   LAYOUT: una columna de lectura, índice de secciones, repaso interactivo al final */
+:root{color-scheme:light;--bg:#fff;--ink:#2b2b2b;--soft:#6b5a3a;
+--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--line:#f0dca0;--card:#fff;--ok:#1f7a3a}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Poppins,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+header{background:#fff;color:var(--ink);border-bottom:4px solid var(--gold);padding:clamp(20px,4vw,40px) max(5vw,16px)}
+.hin{max-width:900px;margin:auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.logo{width:110px;flex:none}
+.logo img{width:100%;display:block}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0;color:#B00000;text-wrap:balance}
+.meta{margin:6px 0 0;color:#9a7b2c;font-weight:500}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #eee}
+nav .scroll{max-width:900px;margin:auto;display:flex;gap:6px;padding:8px max(2vw,12px)}
+nav a{flex:none;color:var(--red);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;background:var(--cream)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:900px;margin:auto;padding:24px max(4vw,16px) 60px}
+section{margin:0 0 56px}
+h2{color:var(--red);font-size:21px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3{color:var(--red);font-size:17px;margin:18px 0 6px}
+.summary{background:var(--cream);border-radius:12px;padding:18px 22px}.summary h3{margin-top:26px}
+.summary p.lead{font-weight:500;margin:0 0 6px}
+ul{padding-left:20px;margin:8px 0 14px}li{margin:10px 0}
+.box{border-radius:8px;padding:10px 14px;margin:10px 0}
+.rec{background:var(--cream);border-left:6px solid var(--gold)}
+.ojo{background:var(--pink);border-left:6px solid var(--red)}
+.box b.t{color:var(--red)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0;background:var(--card)}
+th{background:var(--red);color:#fff;text-align:left;padding:7px 10px;font-weight:600}
+td{padding:12px 12px;line-height:1.7;border-bottom:1px solid var(--line);vertical-align:top}
+
+.verbs td,.verbs th{white-space:nowrap}
+.bad{color:var(--red);text-decoration:line-through}.good{color:var(--ok);font-weight:600}
+.steps li{list-style:none;margin:8px 0;padding-left:0}
+.who{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:1px 10px;margin-right:6px;background:var(--gold);color:#3a2700}
+.who.t{background:var(--red);color:#fff}
+.q{background:#fff;border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:14px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer}
+button.right{background:#d9f2df;border-color:#1f7a3a;color:#134d24}
+button.wrong{background:#fbd5d5;border-color:#B00000;color:#7a0000}
+input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(220px,100%)}
+input.right{border-color:#1f7a3a}input.wrong{border-color:#B00000}
+.fb{font-size:14px;font-weight:600;margin-left:6px}
+.main-btn{background:var(--red);color:#fff;border-color:var(--red);margin-top:8px}
+.sol{display:none}.sol.on{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tabs button{border:2px solid var(--gold);background:#fff;color:var(--red);font-weight:600;border-radius:99px;padding:6px 18px}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel[hidden]{display:none}
+h3{margin-top:28px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--red)}.stack td:empty{display:none}.logo{width:90px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<div><h1>Resumen de clase</h1><p class="meta">Miércoles, 2 de diciembre de 2026</p></div></div></header>
+
+
+
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="resumen" aria-selected="true">Resumen</button><button role="tab" data-t="explicaciones">Explicaciones</button><button role="tab" data-t="vocabulario">Vocabulario</button><button role="tab" data-t="correcciones">Correcciones</button><button role="tab" data-t="repaso">Repaso</button>
+</div>
+<section id="resumen" class="panel"><h2>Resumen</h2><div class="summary">
+<p class="lead">Clase de español: repaso de los fallos de la tarea (pronombres reflexivos, ir a + infinitivo) y práctica del imperfecto y el indefinido con un texto sobre la Navidad en Asturias.</p>
+<h3>Repaso de la tarea</h3><ul>
+<li>La tarea del formulario estaba muy bien en general; los fallos fueron pequeños, "tonterías".</li>
+<li>Pronombres reflexivos: yo me levanto, tú te levantas, él se levanta; en pasado, "me equivoqué" y "me levanté".</li>
+<li>Los fines de semana se usa el presente ("hacemos deporte") porque es una rutina, no "vamos a hacer".</li>
+<li>Leísmo: "le veo" / "lo veo" y "les llevo" / "los llevo" son correctos según la zona de España.</li>
+<li>Ir a + infinitivo: solo cambia el verbo ir (voy, vais, van a casa); el infinitivo no cambia.</li>
+<li>Diferencia entre "soy de Madrid" (origen), "vivo en Madrid" y "quiero ir a Madrid".</li></ul>
+<h3>Tiempos del pasado</h3><ul>
+<li>Pretérito perfecto: acciones muy cercanas (hace una hora) o con "esta semana", "este año", "todavía" y experiencias ("¿has probado esta comida alguna vez?").</li>
+<li>Imperfecto: situaciones largas y descripciones en el pasado ("cuando era pequeña", "hacía frío").</li>
+<li>Indefinido: momentos concretos del pasado ("a las 3:00 me levanté", "oyó un ruido").</li></ul>
+<h3>Lectura: Navidad en Asturias</h3><ul>
+<li>Serika leyó un texto sobre la infancia en un pueblo de Asturias eligiendo entre imperfecto e indefinido.</li>
+<li>Correcciones: "siempre íbamos" (no "fuimos"), "dejábamos", y "oyó" en vez de "oía" para un ruido puntual.</li>
+<li>Se habló del roscón y de que no existe en Japón ni en Tailandia; se planteó la pregunta de cómo eran las Navidades en Japón.</li></ul>
+</div></section>
+
+<section id="explicaciones" class="panel" hidden>
+<h2>Explicaciones</h2>
+<h3>Imperfecto o indefinido</h3>
+<table class="stack"><thead><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><b>Imperfecto</b><br>vivía, íbamos, hacía</td><td>Costumbres (siempre, cada año, de pequeña), descripciones, edad y hora en el pasado. Es la «escena de fondo».</td><td>Cuando <b>era</b> pequeña, <b>vivía</b> en un pueblo. <b>Hacía</b> mucho frío.</td></tr>
+<tr><td><b>Indefinido</b><br>me levanté, oyó, fuimos</td><td>Algo que pasó en un momento concreto, una sola vez.</td><td>A las tres de la mañana <b>me levanté</b>. Una noche <b>oyó</b> un ruido.</td></tr>
+<tr><td><b>Los dos juntos</b></td><td>Imperfecto para la situación + indefinido para lo que pasa.</td><td>Todos <b>dormían</b> cuando <b>oí</b> un ruido.</td></tr></tbody></table>
+<div class="box rec"><b class="t">Para recordar:</b> <b>siempre / cada año / todos los inviernos</b> › imperfecto: Después de la cena, siempre <b>íbamos</b> a la cabalgata. <b>Una noche / a las tres / ayer</b> › indefinido.</div>
+
+<h3>Imperfecto: las formas</h3>
+<div class="scroll"><table class="verbs"><thead><tr><th></th><th>dejar (-ar)</th><th>vivir (-ir)</th><th>ser · ir · ver</th></tr></thead><tbody>
+<tr><td><b>yo</b></td><td>dejaba</td><td>vivía</td><td>era · iba · veía</td></tr>
+<tr><td><b>él / ella</b></td><td>dejaba</td><td>vivía</td><td>era · iba · veía</td></tr>
+<tr><td><b>nosotros</b></td><td>dejábamos</td><td>vivíamos</td><td>éramos · íbamos · veíamos</td></tr>
+<tr><td><b>ellos</b></td><td>dejaban</td><td>vivían</td><td>eran · iban · veían</td></tr></tbody></table></div>
+<div class="box ojo"><b class="t">Ojo:</b> <b>era</b> (descripción) / <b>fue</b> (evento) · <b>tenía</b> (situación) / <b>tuve</b> (algo que pasó). La hora: <b>era</b> la una, <b>eran</b> las doce.</div>
+
+<h3>El pretérito perfecto</h3>
+<table class="stack"><thead><tr><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Algo muy cercano (hace una hora)</td><td>Hoy <b>he hecho</b> la tarea.</td></tr>
+<tr><td>Con esta semana, este año, todavía</td><td>Esta semana no <b>he tenido</b> tiempo.</td></tr>
+<tr><td>Experiencias (alguna vez, nunca)</td><td>¿<b>Has probado</b> el roscón alguna vez?</td></tr></tbody></table>
+
+<h3>Repaso de la tarea</h3>
+<table class="stack"><thead><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><b>me / te / se</b> + verbo</td><td>Verbos reflexivos (levantarse, equivocarse).</td><td>Yo <b>me levanto</b>, tú <b>te levantas</b>, mi hermano <b>se levanta</b>. Ayer <b>me equivoqué</b>.</td></tr>
+<tr><td><b>Presente</b></td><td>Rutinas (los fines de semana, todos los días).</td><td>Los fines de semana <b>hacemos</b> deporte.</td></tr>
+<tr><td><b>ir a</b> + infinitivo</td><td>Planes. Solo cambia <i>ir</i>; el infinitivo no cambia.</td><td>Mañana mis primos <b>van a llegar</b>. ¿<b>Vais a ir</b> a casa?</td></tr>
+<tr><td><b>lo / los</b> (o <b>le / les</b>)</td><td>Personas como objeto. En algunas zonas de España se dice <i>le</i>.</td><td>Veo a mi padre › <b>Lo</b> veo. Llevo a mis hijos › <b>Los</b> llevo.</td></tr></tbody></table>
+<div class="box rec"><b class="t">Para recordar:</b> <b>soy de</b> Madrid (origen) · <b>vivo en</b> Madrid (casa) · <b>quiero ir a</b> Madrid (destino). Nunca «soy en».</div>
+</section>
+
+<section id="vocabulario" class="panel" hidden><h2>Vocabulario</h2>
+<table class="stack"><thead><tr><th>Palabra</th><th>Significado y ejemplo</th></tr></thead><tbody>
+<tr><td><b>utilizar = usar</b></td><td>to use · ¿Cuándo se utiliza el imperfecto?</td></tr>
+<tr><td><b>equivocarse</b></td><td>to make a mistake · Ayer me equivoqué.</td></tr>
+<tr><td><b>levantarse</b></td><td>to get up · A las tres me levanté.</td></tr>
+<tr><td><b>la rutina</b></td><td>routine · Los fines de semana hacemos deporte: es una rutina.</td></tr>
+<tr><td><b>el pueblo</b></td><td>village, small town · Vivía en un pueblo pequeño y tranquilo de Asturias.</td></tr>
+<tr><td><b>la piedra</b></td><td>stone · Nuestra casa era antigua, de piedra.</td></tr>
+<tr><td><b>la nieve</b></td><td>snow · La nieve era lo mejor del invierno.</td></tr>
+<tr><td><b>poner la mesa</b></td><td>to set the table · Mi hermano preparaba las tartas y yo ponía la mesa.</td></tr>
+<tr><td><b>la chimenea</b></td><td>fireplace · Mi abuelo tocaba la guitarra junto a la chimenea.</td></tr>
+<tr><td><b>la cabalgata</b></td><td>(Three Kings) parade · Íbamos a la cabalgata del pueblo.</td></tr>
+<tr><td><b>dejar</b></td><td>to leave (something somewhere) · Dejábamos los zapatos junto a la ventana.</td></tr>
+<tr><td><b>un ruido extraño</b></td><td>a strange noise · Una noche oyó un ruido extraño en el salón.</td></tr>
+<tr><td><b>despacito</b></td><td>slowly, quietly · Fui al salón despacito, sin hacer ruido.</td></tr>
+<tr><td><b>el roscón (de Reyes)</b></td><td>Three Kings cake · En Japón no hay roscón.</td></tr>
+<tr><td><b>la inmobiliaria</b></td><td>real estate agency · Mi primer trabajo fue en una inmobiliaria.</td></tr>
+</tbody></table></section>
+
+<section id="correcciones" class="panel" hidden><h2>Correcciones</h2>
+<table class="stack"><thead><tr><th>Dijiste</th><th>Mejor así</th></tr></thead><tbody>
+<tr><td class="bad">Los fines de semana vamos a hacer deporte.</td><td class="good">Los fines de semana hacemos deporte.</td></tr>
+<tr><td class="bad">Estudio de inglés por trabajar.</td><td class="good">Estudio inglés para trabajar.</td></tr>
+<tr><td class="bad">Yo quiero a Madrid.</td><td class="good">Quiero ir a Madrid.</td></tr>
+<tr><td class="bad">Cuando era pequeña, viví con mis padres en un pueblo.</td><td class="good">Cuando era pequeña, vivía con mis padres en un pueblo.</td></tr>
+<tr><td class="bad">Después de la noche, siempre fuimos a la cabalgata.</td><td class="good">Después, siempre íbamos a la cabalgata.</td></tr>
+<tr><td class="bad">Una noche, a las tres de la mañana, oía un ruido extraño.</td><td class="good">Una noche, a las tres de la mañana, oyó un ruido extraño.</td></tr>
+<tr><td class="bad">Y miré por la puerta. Fue mi padre.</td><td class="good">Y miré por la puerta. Era mi padre.</td></tr>
+<tr><td class="bad">Pedía un pastel grande y pollo frito y sushi y comiamos.</td><td class="good">Pedía un pastel grande, pollo frito y sushi, y comíamos todos juntos.</td></tr>
+<tr><td class="bad">No voy a la montaña muchas veces.</td><td class="good">No voy mucho a la montaña.</td></tr></tbody></table>
+<div class="box rec"><b class="t">¡Muy bien!</b> «Ayer me equivoqué.» · «Ayer me levanté.» · «Hacemos deporte.» · «Soy de Madrid.» · «Mi hermano preparaba las tartas y yo ponía la mesa.» · «Después de cenar, mi abuelo tocaba la guitarra.» · «Por la noche, muy nerviosos, dejábamos los zapatos junto a la ventana.» · «¿Cómo era el tiempo en diciembre? Hacía mucho frío.» · «Cuando era pequeña, íbamos a la montaña con mis amigos.»</div>
+</section>
+
+<section id="repaso" class="panel" hidden><h2>Repaso</h2>
+<h3>Gramática</h3><p>Frases nuevas para practicar. Elige la opción correcta:</p><div id="qa"></div><h3>Vocabulario</h3><p>Elige la palabra correcta:</p><div id="qv"></div>
+</section>
+
+
+</main>
+<footer>Spanish with Miriam · Resumen de la clase del 2 de diciembre de 2026</footer>
+
+<script>{
+const qa=[["De pequeña, cada verano ___ a la playa con mis tíos.",["fui","iba"],1],["El sábado pasado ___ a cenar a un restaurante italiano.",["fuimos","íbamos"],0],["Mi abuela ___ muy simpática y siempre nos contaba historias.",["era","fue"],0],["Estaba en la cocina cuando ___ el teléfono.",["sonaba","sonó"],1],["___ las once de la noche y todos dormían.",["Era","Eran"],1],["Mi marido ___ a las seis todos los días.",["se levanta","le levanta"],0],["Los domingos ___ al parque con los niños.",["vamos a ir","vamos"],1],["Mañana mis padres ___ a visitarnos.",["van a venir","van a vienen"],0],["Llamo a mi madre todas las semanas. › ___ llamo todas las semanas.",["La","Le"],0],["Esta semana todavía no ___ el árbol.",["pusimos","hemos puesto"],1]];
+const qv=[["En el pueblo, la casa era antigua, de ___.",["piedra","nieve"],0],["Antes de cenar, yo siempre ___ la mesa.",["ponía","dejaba"],0],["En invierno nos sentábamos junto a la ___ porque hacía frío.",["cabalgata","chimenea"],1],["Entré en la habitación ___, sin hacer ruido.",["despacito","extraño"],0],["Perdón, me ___: quería decir «vivo en Madrid».",["levanté","equivoqué"],1],["Vendo y alquilo casas: trabajo en una ___.",["inmobiliaria","rutina"],0],["El 6 de enero en España comemos ___.",["roscón","sushi"],0]];
+const quiz=(id,data)=>{const el=document.getElementById(id);
+el.innerHTML=data.map(([t,o],i)=>`<div class="q">${i+1}. ${t}<div class="opts">${o.map((x,j)=>`<button data-q="${i}" data-o="${j}">${x}</button>`).join('')}</div></div>`).join('');
+el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.o===data[+b.dataset.q][2];
+b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'right':'wrong'})};
+quiz('qa',qa);quiz('qv',qv);
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=t=>{if(!document.getElementById(t))t='resumen';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t)};
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){};window.scrollTo(0,0)}));
+show(location.hash.slice(1)||'resumen');addEventListener('hashchange',()=>show(location.hash.slice(1)));
+}</script>
