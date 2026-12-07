@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preparación del examen DELE · Spanish with Miriam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Estilo Spanish with Miriam: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins; siempre fondo claro */
+:root{color-scheme:light;--bg:#fff;--ink:#2b2b2b;--soft:#6b5a3a;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--line:#f0dca0;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{border-bottom:4px solid var(--gold);padding:clamp(16px,3vw,30px) max(5vw,16px)}
+.hin{max-width:980px;margin:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.logo{width:110px;flex:none;cursor:pointer}.logo img{width:100%;display:block}
+h1{font-size:clamp(24px,4.4vw,36px);line-height:1.1;margin:0;color:var(--red);text-wrap:balance}
+.meta{margin:4px 0 0;color:#9a7b2c;font-weight:500}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:980px;margin:auto;padding:24px max(4vw,16px) 60px}
+h2{color:var(--red);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3{color:var(--red);font-size:17px;margin:22px 0 6px}
+button{font:inherit;font-size:15px;min-height:42px;padding:6px 16px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#fffaf0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}.btn-red:hover{background:#8f0000}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--cream);color:#7a5a00}
+.pill.red{background:var(--red);color:#fff}
+.en{display:none;color:#6b6b6b;font-size:.9em;font-style:italic}
+body.en-on .en{display:block}body.en-on span.en{display:inline}
+/* Portada */
+.intro{background:var(--cream);border-radius:14px;padding:18px 22px;margin-bottom:24px}
+.intro p{margin:4px 0}
+.progress{height:10px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .num{font-weight:700;color:var(--red);font-size:14px}
+.card .tt{font-weight:600;font-size:18px;line-height:1.3}
+.card .ob{font-size:14px;color:#555;line-height:1.5}
+.card.done{border-color:#9fd3ad;background:#f6fcf7}
+.card.done .num::after{content:" ✓ hecha";color:var(--ok)}
+.exam{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 28px}
+.exam div{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:10px 14px}
+.exam b{display:block;color:var(--red);line-height:1.3}
+/* Clase */
+.back{margin-bottom:14px}
+.chead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.chead .ic{font-size:44px;line-height:1}
+.chead h2{border:0;margin:0;padding:0;font-size:clamp(22px,4vw,30px)}
+.goal{background:var(--cream);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 16px}
+.goal b{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;background:#fff;z-index:4;border-bottom:1px solid #eee;margin-bottom:18px}
+.tabs button{flex:none;border-radius:99px;font-weight:600;color:var(--red);padding:4px 14px;min-height:38px;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel[hidden]{display:none}
+.list li{margin:10px 0}
+.reading{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:16.5px}
+.reading h3{margin-top:0}
+.idea{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px 14px;margin:10px 0}
+.idea textarea{margin-top:6px;min-height:70px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.steps span{font-size:12.5px;background:var(--pink);color:#7a0000;border-radius:99px;padding:2px 10px;font-weight:500}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th{background:var(--red);color:#fff;text-align:left;padding:7px 10px;font-weight:600}
+td{padding:10px;line-height:1.6;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+td input{width:100%}
+.box{border-radius:8px;padding:10px 14px;margin:14px 0}
+.ojo{background:var(--pink);border-left:6px solid var(--red)}
+.rec{background:var(--cream);border-left:6px solid var(--gold)}
+.box b.t{color:var(--red)}
+.bad{color:var(--red);text-decoration:line-through}.good{color:var(--ok);font-weight:600}
+.vtools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+table.hidecol .mcol{color:transparent;background:#f3efe4;border-radius:4px}
+table.hidecol .mcol:hover,table.hidecol .mcol.show{color:inherit;background:transparent}
+.q{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button.right{background:#d9f2df;border-color:var(--ok);color:#134d24}
+button.wrong{background:#fbd5d5;border-color:var(--red);color:#7a0000}
+input,textarea{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input{min-height:42px;width:min(260px,100%)}
+textarea{width:100%;min-height:220px;line-height:1.6}
+input.right{border-color:var(--ok)}input.wrong{border-color:var(--red)}
+.fb{font-size:14px;font-weight:600;margin-left:6px}
+.score{font-weight:600;color:var(--red);margin-top:10px}
+.convo{background:var(--cream);border-radius:14px;padding:22px;text-align:center;margin:10px 0 16px}
+.convo .big{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.4;margin:8px 0 14px}
+.convo .k{font-size:13px;color:#9a7b2c;font-weight:600}
+.task{border:2px solid var(--red);border-radius:14px;padding:16px 20px;margin:10px 0}
+.task h3{margin-top:0}
+.prop{counter-reset:p;padding:0;list-style:none}
+.prop li{counter-increment:p;background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:8px 12px 8px 44px;position:relative;margin:8px 0}
+.prop li::before{content:counter(p);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.prop li.on{background:#f1faf3;border-color:#9fd3ad}
+.scene{background:#f7f7f7;border-radius:10px;padding:12px 16px;font-style:italic;border-left:6px solid #bbb}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:14px 0}
+.timer .clock{font-size:30px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:96px}
+.timer.end .clock{animation:blink 1s 4}
+@keyframes blink{50%{opacity:.2}}
+.bars{margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:14.5px}
+.bar .tr{background:#f3efe4;border-radius:6px;height:18px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--gold)}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bars.hide .tr i,.bars.hide b{visibility:hidden}
+.wc{font-weight:600;margin:6px 0}.wc.ok{color:var(--ok)}.wc.no{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.phr span{background:var(--cream);border-radius:8px;padding:3px 10px;font-size:14.5px}
+.donebar{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:2px solid var(--gold);padding-top:16px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
+@media(max-width:600px){.tabs{flex-wrap:nowrap}.logo{width:84px}.hbtns{margin-left:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600;color:var(--red)}}
+@media print{.tabs,.hbtns,.back,.donebar,.timer,.vtools{display:none}.panel[hidden]{display:block}}
+</style></head><body>
+<header><div class="hin">
+  <div class="logo" id="home" title="Inicio"><img src="logo.jpg" alt="Spanish with Miriam"></div>
+  <div><h1>Preparación del examen DELE</h1><p class="meta">Plan de clases · una temática y un objetivo en cada clase</p></div>
+  <div class="hbtns"><button id="bEn" aria-pressed="false">Subtítulos EN</button></div>
+</div></header>
+<main id="app"></main>
+<footer>Spanish with Miriam · Material de clase</footer>
+<script src="clases.js"></script>
+<script>
+const C = window.CLASES, $ = s => document.querySelector(s), app = $('#app');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('swm-dele-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem('swm-dele-' + k, JSON.stringify(v)) } catch (e) {} }
+};
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const en = (t, tag = 'div') => t ? `<${tag} class="en">${esc(t)}</${tag}>` : '';
+const norm = s => s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!¡?¿]/g, '');
+const noAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/* Subtítulos en inglés */
+const bEn = $('#bEn');
+function setEn(on) { document.body.classList.toggle('en-on', on); bEn.setAttribute('aria-pressed', on); bEn.textContent = on ? 'Subtítulos EN ✓' : 'Subtítulos EN'; store.set('en', on) }
+bEn.onclick = () => setEn(!document.body.classList.contains('en-on'));
+setEn(store.get('en', false));
+$('#home').onclick = () => location.hash = '';
+
+/* ───── Portada ───── */
+function home() {
+  const done = store.get('done', []);
+  app.innerHTML = `
+  <div class="intro">
+    <p><b>¿Cómo funciona?</b> Cada clase tiene una <b>temática</b> (para aprender vocabulario) y un <b>objetivo</b> concreto (para aprender estructuras). Al final de cada clase practicamos una tarea real del examen.</p>
+    ${en('Each class has a theme (vocabulary) and a specific goal (structures). At the end of each class we practise a real exam task.')}
+    <p style="margin-top:10px"><b>Tu progreso:</b> ${done.length} de ${C.length} clases</p>
+    <div class="progress"><i style="width:${done.length / C.length * 100}%"></i></div>
+  </div>
+  <h2>Las clases</h2>
+  <div class="grid">${C.map(c => `
+    <button class="card ${done.includes(c.n) ? 'done' : ''}" data-n="${c.n}">
+      <span class="num">${c.icono} Clase ${c.n}</span>
+      <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
+      <span class="ob">${esc(c.objetivo)}</span>
+      <span><span class="pill">${esc(c.examen.prueba)}</span> <span class="pill">${esc(c.examen.tarea.split(' · ')[0])}</span></span>
+    </button>`).join('')}</div>
+  <h2 style="margin-top:34px">Así es el examen</h2>
+  <div class="exam">${window.EXAMEN.map(e => `<div><b>${esc(e.p)}</b>${esc(e.d)}${en(e.en)}</div>`).join('')}</div>
+  <div class="box rec"><b class="t">Prueba oral en detalle.</b> Tarea 1: valorar propuestas sobre un problema (6-7 min). Tarea 2: describir una situación a partir de una foto y conversar (5-6 min). Tarea 3: opinar sobre una encuesta (3-4 min). Tienes 20 minutos para preparar las tareas 1 y 2.
+  ${en('Task 1: evaluate proposals (6-7 min). Task 2: describe a photo situation and talk (5-6 min). Task 3: give your opinion on a survey (3-4 min). 20 minutes to prepare tasks 1 and 2.')}</div>`;
+  app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
+}
+
+/* ───── Temporizador ───── */
+function timerHTML(presets) {
+  return `<div class="timer"><span>⏱</span><span class="clock">00:00</span>
+    ${presets.map(p => `<button data-m="${p[1]}">${esc(p[0])}</button>`).join('')}
+    <button data-stop>Parar</button></div>`;
+}
+function wireTimers(root) {
+  root.querySelectorAll('.timer').forEach(t => {
+    let id = null; const clk = t.querySelector('.clock');
+    const show = s => clk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    t.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      clearInterval(id); t.classList.remove('end'); let s = +b.dataset.m * 60; show(s);
+      id = setInterval(() => { s--; show(s); if (s <= 0) { clearInterval(id); t.classList.add('end'); clk.textContent = '¡Tiempo!' } }, 1000);
+    });
+    t.querySelector('[data-stop]').onclick = () => { clearInterval(id); show(0); t.classList.remove('end') };
+  });
+}
+
+/* ───── Partes de la clase ───── */
+function pObjetivo(c) {
+  return `<h3>¿Qué vas a aprender hoy?</h3>
+  <ul class="list"><li><b>Temática:</b> ${esc(c.tema)} ${en(c.temaEn, 'span')}</li>
+  <li><b>Objetivo:</b> ${esc(c.objetivo)} ${en(c.objetivoEn)}</li>
+  <li><b>Examen:</b> ${esc(c.examen.prueba)} · ${esc(c.examen.tarea)}</li></ul>
+  <h3>Para empezar</h3>
+  ${c.calentamiento.map(q => `<div class="q"><div class="qt">${esc(q[0])}</div>${en(q[1])}</div>`).join('')}`;
+}
+function pLectura(c) {
+  const L = c.lectura, saved = store.get('ideas-' + c.n, {});
+  return `<div class="reading"><h3>${esc(L.titulo)}</h3><p>${esc(L.texto)}</p>${en(L.en)}</div>
+  <h3>Desarrollo de ideas</h3>
+  <p>Elige una idea del texto y desarróllala en voz alta o por escrito.</p>
+  <div class="steps"><span>1. Tu postura</span><span>2. Un matiz</span><span>3. Un ejemplo</span><span>4. Una consecuencia</span></div>
+  ${L.ideas.map((i, k) => `<div class="idea"><b>${k + 1}.</b> ${esc(i)}<textarea data-idea="${k}" placeholder="Escribe aquí tus ideas (se guardan en este navegador)…">${esc(saved[k] || '')}</textarea></div>`).join('')}`;
+}
+function pEstructuras(c) {
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+  ${c.estructuras.map(e => `<tr><td><b>${esc(e.e)}</b></td><td>${esc(e.uso)}</td><td>${esc(e.ej)}${en(e.en)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="box ojo"><b class="t">Ojo:</b> ${c.ojo}${en(c.ojoEn)}</div>
+  <h3>Tu ejemplo</h3><p>Escribe una frase con cada estructura sobre <b>${esc(c.tema.toLowerCase())}</b>.</p>
+  ${c.estructuras.map((e, k) => `<div class="q"><div class="qt">${esc(e.e)}</div><input style="width:100%" data-mine="${k}" value="${esc((store.get('mine-' + c.n, {}))[k] || '')}" placeholder="Tu frase…"></div>`).join('')}`;
+}
+function pVocab(c) {
+  return `<div class="vtools"><button data-hide>Ocultar significados</button><span class="en" style="align-self:center">Hide the meanings and test yourself.</span></div>
+  <div class="scroll"><table class="stack" id="vt"><thead><tr><th>Palabra</th><th>Significado</th><th>Ejemplo</th></tr></thead><tbody>
+  ${c.vocab.map(v => `<tr><td><b>${esc(v[0])}</b></td><td class="mcol">${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="box rec"><b class="t">Mini reto:</b> usa cinco palabras nuevas en una pequeña historia de tres o cuatro frases.</div>`;
+}
+function pPractica(c) {
+  return c.practica.map((p, i) => `<div class="q" data-i="${i}"><div class="qt">${i + 1}. ${esc(p.q)}</div>${en(p.en)}
+    ${p.t === 'choice' ? `<div class="opts">${p.o.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+      : `<div style="margin-top:6px"><input aria-label="Respuesta"> <button data-check>Comprobar</button><span class="fb"></span></div>`}
+  </div>`).join('') + `<div class="score" id="score"></div>`;
+}
+function pConversa(c) {
+  return `<div class="convo"><div class="k" id="ck">Pregunta 1 de ${c.conversacion.length}</div><div class="big" id="cq"></div><div id="cqe"></div>
+  <button class="btn-red" id="cnext">Otra pregunta</button></div>
+  ${timerHTML([['1 min', 1], ['2 min', 2]])}
+  <div class="box rec"><b class="t">Reto:</b> en cada respuesta usa al menos una estructura de la clase y una palabra nueva.</div>
+  <h3>Todas las preguntas</h3><ol class="list">${c.conversacion.map(q => `<li>${esc(q[0])}${en(q[1])}</li>`).join('')}</ol>`;
+}
+function pExamen(c) {
+  const t = c.examenTarea; let h = `<p><span class="pill red">${esc(c.examen.prueba)}</span> <span class="pill">${esc(c.examen.tarea)}</span></p><div class="task"><h3>${esc(t.titulo)}</h3>`;
+  if (t.tipo === 'oral') {
+    h += `<p>${esc(t.situacion)}</p><ul class="prop">${t.propuestas.map(p => `<li tabindex="0">${esc(p)}</li>`).join('')}</ul>
+    <p class="en">Tap a proposal to mark it as discussed.</p>`;
+  } else if (t.tipo === 'foto') {
+    h += `<p>Tu profesora te enseñará una foto. Si no, imagina esta escena:</p><div class="scene">${esc(t.escena)}</div>`;
+  } else if (t.tipo === 'encuesta') {
+    h += `<p>${esc(t.situacion)}</p><div class="bars hide" id="bars">${t.opciones.map(o => `<div class="bar"><label><input type="checkbox" style="width:auto;min-height:0"> ${esc(o[0])}</label><span class="tr"><i style="width:${o[1]}%"></i></span><b>${o[1]} %</b></div>`).join('')}</div>
+    <button data-reveal>Ver resultados</button> <small>${esc(t.nota)}</small>`;
+  } else if (t.tipo === 'escrita') {
+    h += `<p>${esc(t.situacion)}</p>`;
+    if (t.grafico) h += `<div class="bars">${t.grafico.map(o => `<div class="bar"><span>${esc(o[0])}</span><span class="tr"><i style="width:${o[1]}%"></i></span><b>${o[1]} %</b></div>`).join('')}</div><small>${esc(t.nota)}</small>`;
+  } else if (t.tipo === 'simulacro') {
+    h += t.partes.map(p => `<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>`).join('');
+  }
+  h += `<h3>Instrucciones</h3><ul class="list">${t.instrucciones.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
+  if (t.frases) h += `<h3>Frases útiles</h3><div class="phr">${t.frases.map(f => `<span>${esc(f)}</span>`).join('')}</div>`;
+  if (t.tipo === 'escrita') {
+    h += timerHTML([['Escribir ' + t.tiempo + ' min', t.tiempo]]) +
+      `<textarea id="wr" placeholder="Escribe aquí tu texto (se guarda en este navegador)…">${esc(store.get('wr-' + c.n, ''))}</textarea>
+      <div class="wc" id="wc"></div>
+      <button id="wcopy">Copiar texto para enviárselo a tu profesora</button>`;
+  } else if (t.tipo === 'simulacro') {
+    h += timerHTML([['Preparar 20 min', 20], ['Tarea 1 · 7 min', 7], ['Tarea 2 · 6 min', 6], ['Tarea 3 · 4 min', 4]]);
+  } else {
+    h += timerHTML((t.prep ? [['Preparar ' + t.prep + ' min', t.prep]] : []).concat([['Hablar ' + t.habla + ' min', t.habla]]));
+  }
+  if (t.preguntas) h += `<h3>Preguntas de la profesora</h3><ol class="list">${t.preguntas.map(q => `<li>${esc(q)}</li>`).join('')}</ol>`;
+  return h;
+}
+function pTarea(c) {
+  return `<div class="box rec"><b class="t">Para la próxima clase:</b> ${esc(c.tareaFinal)}${en(c.tareaFinalEn)}</div>
+  <h3>Antes de terminar, comprueba</h3>
+  <ul class="list"><li>☐ Puedo usar las ${c.estructuras.length} estructuras de hoy sin mirar.</li><li>☐ Recuerdo al menos 8 palabras nuevas.</li><li>☐ He hecho la tarea del examen con el tiempo real.</li></ul>`;
+}
+
+const PARTES = [['objetivo', 'Objetivo', pObjetivo], ['lectura', 'Lectura', pLectura], ['estructuras', 'Estructuras', pEstructuras], ['vocab', 'Vocabulario', pVocab],
+  ['practica', 'Práctica', pPractica], ['conversa', 'Conversación', pConversa], ['examen', 'Examen', pExamen], ['tarea', 'Tarea', pTarea]];
+
+/* ───── Vista de una clase ───── */
+function clase(n) {
+  const c = C.find(x => x.n === n); if (!c) return home();
+  const done = store.get('done', []);
+  app.innerHTML = `<button class="back" id="bk">← Todas las clases</button>
+  <div class="chead"><div class="ic">${c.icono}</div><div><span class="pill red">Clase ${c.n}</span><h2>${esc(c.tema)}</h2>${en(c.temaEn)}</div></div>
+  <div class="goal"><b>🎯 Objetivo:</b> ${esc(c.objetivo)}${en(c.objetivoEn)}</div>
+  <div class="tabs" role="tablist">${PARTES.map((p, i) => `<button role="tab" data-t="${p[0]}" aria-selected="${i === 0}">${i + 1}. ${p[1]}</button>`).join('')}</div>
+  ${PARTES.map((p, i) => `<section class="panel" id="p-${p[0]}" ${i ? 'hidden' : ''}>${p[2](c)}</section>`).join('')}
+  <div class="donebar"><button id="prev">← Anterior</button>
+    <button class="btn-red" id="mark">${done.includes(n) ? '✓ Clase hecha' : 'Marcar clase como hecha'}</button>
+    <button id="next">Siguiente →</button></div>`;
+  window.scrollTo(0, 0);
+  $('#bk').onclick = () => location.hash = '';
+  const tabs = [...app.querySelectorAll('[role=tab]')];
+  const go = id => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); app.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + id) };
+  tabs.forEach(b => b.onclick = () => go(b.dataset.t));
+  let cur = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  $('#prev').onclick = () => { const i = cur(); if (i > 0) { go(tabs[i - 1].dataset.t); window.scrollTo(0, 0) } else if (n > 1) location.hash = 'clase-' + (n - 1) };
+  $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length) location.hash = 'clase-' + (n + 1) };
+  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); $('#mark').textContent = d.includes(n) ? '✓ Clase hecha' : 'Marcar clase como hecha' };
+
+  /* Guardar notas */
+  app.querySelectorAll('[data-idea]').forEach(t => t.oninput = () => { const s = store.get('ideas-' + n, {}); s[t.dataset.idea] = t.value; store.set('ideas-' + n, s) });
+  app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + n, {}); s[t.dataset.mine] = t.value; store.set('mine-' + n, s) });
+
+  /* Vocabulario: ocultar significados */
+  const hb = app.querySelector('[data-hide]');
+  hb.onclick = () => { const t = $('#vt'); t.classList.toggle('hidecol'); hb.textContent = t.classList.contains('hidecol') ? 'Mostrar significados' : 'Ocultar significados' };
+  app.querySelectorAll('.mcol').forEach(td => td.onclick = () => td.classList.toggle('show'));
+
+  /* Práctica */
+  let ok = 0, answered = new Set();
+  const score = () => $('#score').textContent = answered.size === c.practica.length ? `Resultado: ${ok} de ${c.practica.length} ${ok === c.practica.length ? '¡Perfecto! 🎉' : '· Repasa las que has fallado.'}` : '';
+  app.querySelectorAll('#p-practica .q').forEach(q => {
+    const p = c.practica[q.dataset.i];
+    q.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const right = b.dataset.o === p.a; b.classList.add(right ? 'right' : 'wrong');
+      if (!answered.has(q.dataset.i)) { answered.add(q.dataset.i); if (right) ok++; score() }
+      if (!right) q.querySelectorAll('[data-o]').forEach(x => { if (x.dataset.o === p.a) x.classList.add('right') });
+    });
+    const chk = q.querySelector('[data-check]');
+    if (chk) {
+      const inp = q.querySelector('input'), fb = q.querySelector('.fb');
+      const check = () => {
+        const v = norm(inp.value); if (!v) return;
+        const exact = p.a.some(a => norm(a) === v), near = p.a.some(a => noAcc(norm(a)) === noAcc(v));
+        inp.className = exact || near ? 'right' : 'wrong';
+        fb.textContent = exact ? '✓ ¡Bien!' : near ? '✓ Casi: ojo con la tilde → ' + p.a[0] : '✗ Solución: ' + p.a.join(' / ');
+        fb.style.color = exact || near ? 'var(--ok)' : 'var(--red)';
+        if (!answered.has(q.dataset.i)) { answered.add(q.dataset.i); if (exact || near) ok++; score() }
+      };
+      chk.onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check() };
+    }
+  });
+
+  /* Conversación */
+  let ci = 0; const showQ = () => { $('#cq').textContent = c.conversacion[ci][0]; $('#cqe').innerHTML = en(c.conversacion[ci][1]); $('#ck').textContent = `Pregunta ${ci + 1} de ${c.conversacion.length}` };
+  showQ(); $('#cnext').onclick = () => { ci = (ci + 1) % c.conversacion.length; showQ() };
+
+  /* Examen */
+  app.querySelectorAll('.prop li').forEach(li => { li.onclick = () => li.classList.toggle('on'); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.classList.toggle('on') } } });
+  const rv = app.querySelector('[data-reveal]'); if (rv) rv.onclick = () => $('#bars').classList.remove('hide');
+  const wr = $('#wr');
+  if (wr) {
+    const t = c.examenTarea, upd = () => { const w = wr.value.trim() ? wr.value.trim().split(/\s+/).length : 0, wc = $('#wc'); wc.textContent = `${w} palabras (objetivo: ${t.min}-${t.max})`; wc.className = 'wc ' + (w >= t.min && w <= t.max ? 'ok' : w ? 'no' : ''); store.set('wr-' + n, wr.value) };
+    wr.oninput = upd; upd();
+    $('#wcopy').onclick = async () => { try { await navigator.clipboard.writeText(wr.value); $('#wcopy').textContent = '✓ Copiado' } catch (e) { wr.select(); $('#wcopy').textContent = 'Selecciona y copia con Ctrl/Cmd + C' } };
+  }
+  wireTimers(app);
+}
+
+function route() { const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
+window.addEventListener('hashchange', route); route();
+</script>
+</body></html>
