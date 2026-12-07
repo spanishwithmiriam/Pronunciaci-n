@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Los tres pasados cotidianos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a class worksheet used live
+   IDEA a day planner: antes / un momento / hoy, each tense a colour you can see in every story
+   PICTURE the three-field timeline band at the top, then stories where every chosen verb lights up in its tense colour
+   COLOUR white ground, ink #1d2430, imperfecto orange #d9681a, indefinido blue #2b5fd9, perfecto green #1f8a57
+   TYPE Fraunces 700 + Nunito
+   LAYOUT laptop: title row, three timeline fields across, stories in two columns; phone: everything stacked */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d2430;--soft:#5b6472;--line:#e3e6ec;--card:#f7f8fa;--imp:#d9681a;--ind:#2b5fd9;--per:#1f8a57;--impbg:#fdf0e6;--indbg:#eaf0fd;--perbg:#e7f5ee}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:24px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:15px;color:var(--soft)}
+.brand b{color:var(--imp)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:6px 0 4px}
+.lead{color:var(--soft);margin:0 0 4px;max-width:62ch}
+.toggle{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.toggle[aria-pressed=true]{background:var(--ink);color:#fff}
+.en{display:none;color:var(--soft);font-style:italic;font-size:15px}
+body.subs .en{display:block}
+.time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:18px 0 8px;border-radius:18px;overflow:hidden}
+.t{padding:20px 20px 22px;color:#fff;position:relative}
+.t.imp{background:var(--imp)}.t.ind{background:var(--ind)}.t.per{background:var(--per)}
+.t h2{font:700 26px/1.1 Fraunces,Georgia,serif;margin:0 0 2px}
+.t .q{font-weight:800;font-size:15px;opacity:.95;margin:0 0 10px}
+.t ul{margin:0 0 10px;padding-left:18px;font-size:15px}
+.t .ex{background:rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font-weight:600;font-size:16px}
+.t .en{color:rgba(255,255,255,.9)}
+.t .form{font-size:14px;margin-top:8px;opacity:.95}
+.arrow{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:var(--soft);margin-bottom:24px}
+.together{background:var(--card);border-radius:14px;padding:14px 18px;margin:0 0 28px;border:1px solid var(--line)}
+.together b.i{color:var(--imp)}.together b.d{color:var(--ind)}.together b.p{color:var(--per)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar h2{font:700 30px/1.1 Fraunces,Georgia,serif;margin:0}
+.score{font-weight:800;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:36px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.card h3{font:700 22px/1.2 Fraunces,Georgia,serif;margin:0 0 2px}
+.tag{font-size:13px;font-weight:800;color:var(--soft);margin:0 0 10px}
+.story{margin:0 0 6px}
+.ch{display:inline-flex;gap:4px;vertical-align:baseline;flex-wrap:wrap}
+.ch button{font:700 16px Nunito,sans-serif;border:1.5px dashed #aab1bd;background:var(--card);color:var(--ink);border-radius:8px;padding:2px 9px;cursor:pointer;min-height:34px}
+.ch button:hover{border-color:var(--ink)}
+.ch.done button{display:none}
+.ch .ok{display:none;font-weight:800;border-radius:6px;padding:0 6px}
+.ch.done .ok{display:inline}
+.ok.imp{background:var(--impbg);color:var(--imp)}.ok.ind{background:var(--indbg);color:var(--ind)}.ok.per{background:var(--perbg);color:var(--per)}
+.ch button.bad{border-color:#c0392b;color:#c0392b;border-style:solid;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.ch button.bad{animation:none}}
+.why{font-size:14px;color:var(--soft);min-height:1.4em;margin:4px 0 8px}
+.talk{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.talk p{margin:0 0 2px;font-weight:800;font-size:14px;color:var(--soft)}
+.talk ol{margin:0;padding-left:20px}
+.talk li{margin-bottom:6px}
+.reset{font:700 14px Nunito,sans-serif;background:none;border:none;color:var(--soft);text-decoration:underline;cursor:pointer;padding:6px 0}
+.deck{background:var(--ink);color:#fff;border-radius:18px;padding:24px;margin-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.deck h2{font:700 26px/1.1 Fraunces,Georgia,serif;margin:0 0 8px}
+.deck .big{font:700 clamp(22px,3vw,30px)/1.25 Fraunces,Georgia,serif;margin:0}
+.deck .hint{font-size:15px;font-weight:800;margin-top:8px}
+.deck .en{color:#c9cfda}
+.deck button{font:800 16px Nunito,sans-serif;background:#fff;color:var(--ink);border:none;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px;white-space:nowrap}
+footer{color:var(--soft);font-size:14px;padding-bottom:32px}
+@media(max-width:820px){.time{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.deck{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+
+
+<div class="wrap">
+<header>
+  <div>
+    <div class="brand"><b>Spanish</b> with Miriam</div>
+    <h1>Los tres pasados en el día a día</h1>
+    <p class="lead">Historias cortas de cada día. Elige el verbo correcto y después habla de tu vida.</p>
+    <p class="lead en">Short everyday stories. Choose the right verb, then talk about your own life.</p>
+  </div>
+  <button class="toggle" id="subs" aria-pressed="false">English subtitles</button>
+</header>
+
+<div class="time">
+  <div class="t imp">
+    <h2>Imperfecto</h2>
+    <p class="q">Antes · cómo era · qué pasaba</p>
+    <ul><li>costumbres: siempre, cada día, de pequeña</li><li>descripciones: era, hacía frío, tenía…</li><li>la escena de fondo</li></ul>
+    <div class="ex">De pequeña <b>iba</b> al colegio andando.</div>
+    <div class="en">Habits, descriptions, the background scene.</div>
+    <div class="form">-aba · -ía · irregulares: era, iba, veía</div>
+  </div>
+  <div class="t ind">
+    <h2>Indefinido</h2>
+    <p class="q">Un momento terminado</p>
+    <ul><li>ayer, anoche, el sábado, el año pasado</li><li>en 2020, una vez, de repente</li><li>acciones en orden: primero… después…</li></ul>
+    <div class="ex">Ayer <b>fui</b> al médico.</div>
+    <div class="en">One finished action at a specific time.</div>
+    <div class="form">-é, -aste, -ó · fui, hice, tuve, estuve</div>
+  </div>
+  <div class="t per">
+    <h2>Pretérito perfecto</h2>
+    <p class="q">Hoy · todavía no terminado</p>
+    <ul><li>hoy, esta mañana, esta semana, este año</li><li>ya, todavía no, alguna vez, nunca</li><li>experiencias sin fecha</li></ul>
+    <div class="ex">Esta semana <b>he trabajado</b> mucho.</div>
+    <div class="en">Today, this week, life experiences with no date.</div>
+    <div class="form">he, has, ha, hemos, habéis, han + -ado / -ido</div>
+  </div>
+</div>
+<div class="arrow"><span>← más lejos</span><span>más cerca de hoy →</span></div>
+
+<div class="together">
+  <b>Juntos en una frase:</b> <b class="i">Llovía</b> y yo <b class="i">esperaba</b> el autobús cuando <b class="d">pasó</b> un coche y me <b class="d">mojó</b>. Hoy <b class="p">he cogido</b> el paraguas.
+  <div class="en">Imperfect = the scene. Preterite = what happened. Present perfect = today.</div>
+</div>
+
+<div class="bar"><h2>Situaciones</h2><span class="score" id="score"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="deck">
+  <div>
+    <h2>Pregunta para hablar</h2>
+    <p class="big" id="qq"></p>
+    <p class="en" id="qe"></p>
+    <div class="hint" id="qh"></div>
+  </div>
+  <button id="next">Otra pregunta</button>
+</div>
+
+<footer>Spanish with Miriam · material de clase</footer>
+</div>
+
+<script>
+{
+const R={imp:'imperfecto',ind:'indefinido',per:'pretérito perfecto'};
+// [text before, right answer, wrong answer, tense, reason]
+const S=[
+{t:'Esta mañana',k:'Hoy: pretérito perfecto',
+ s:[['Esta mañana ','me he levantado','me levanté','per','«esta mañana» es hoy'],[' muy pronto. Todavía no ','he desayunado','desayuné','per','«todavía no»'],[', pero ya ','he contestado','contesté','per','«ya»'],[' diez correos y ','he llevado','llevé','per','sigue siendo hoy'],[' la ropa a la lavandería.','','','','']],
+ en:'This morning I got up very early. I haven\'t had breakfast yet, but I have already answered ten emails and taken the clothes to the laundry.',
+ q:[['¿Qué has hecho hoy antes de la clase?','What have you done today before class?'],['¿Has desayunado bien esta mañana? ¿Qué?','Did you have a good breakfast this morning? What?'],['¿Qué no has hecho todavía esta semana?','What haven\'t you done yet this week?']]},
+{t:'El sábado pasado',k:'Acciones terminadas: indefinido',
+ s:[['El sábado pasado ','fui','he ido','ind','«el sábado pasado»'],[' al supermercado con mi pareja. ','Compramos','Hemos comprado','ind','acción terminada'],[' fruta y pescado. Después ','comimos','comíamos','ind','una vez, en orden'],[' en un restaurante y ','volvimos','volvíamos','ind','primero… después…'],[' a casa a las diez.','','','','']],
+ en:'Last Saturday I went to the supermarket with my partner. We bought fruit and fish. Then we ate at a restaurant and came back home at ten.',
+ q:[['¿Qué hiciste el fin de semana pasado?','What did you do last weekend?'],['¿Cuándo fue la última vez que comiste fuera? ¿Dónde?','When was the last time you ate out? Where?'],['¿A qué hora te acostaste ayer?','What time did you go to bed yesterday?']]},
+{t:'Un día de lluvia',k:'Escena (imperfecto) + lo que pasó (indefinido)',
+ s:[['Esa mañana ','llovía','ha llovido','imp','escena: el tiempo'],[' y ','hacía','ha hecho','imp','descripción'],[' mucho frío. Yo ','esperaba','he esperado','imp','acción de fondo'],[' el autobús cuando un coche ','pasó','pasaba','ind','algo que pasa de repente'],[' por un charco y me ','mojó','mojaba','ind','acción terminada'],[' entera.','','','','']],
+ en:'That morning it was raining and it was very cold. I was waiting for the bus when a car drove through a puddle and soaked me.',
+ q:[['¿Qué tiempo hacía ayer en tu ciudad?','What was the weather like yesterday in your city?'],['¿Qué hacías cuando empezó a llover la última vez?','What were you doing when it last started to rain?'],['Cuenta un día en que todo salió mal.','Tell me about a day when everything went wrong.']]},
+{t:'Cuando era pequeña',k:'Costumbres: imperfecto',
+ s:[['Cuando ','era','fui','imp','descripción: edad'],[' pequeña, ','vivía','viví','imp','situación larga'],[' en una casa con jardín. Todos los días ','iba','fui','imp','«todos los días»'],[' al colegio andando y por la tarde ','jugaba','jugué','imp','costumbre'],[' con mis amigos en el parque. Los domingos mi abuela ','hacía','hizo','imp','«los domingos»'],[' una comida enorme.','','','','']],
+ en:'When I was little, I lived in a house with a garden. Every day I walked to school and in the afternoon I played with my friends in the park. On Sundays my grandmother made a huge meal.',
+ q:[['¿Dónde vivías cuando eras pequeña? ¿Cómo era tu casa?','Where did you live as a child? What was your house like?'],['¿Cómo ibas al colegio?','How did you get to school?'],['¿Qué comida hacía tu familia los fines de semana?','What food did your family make at weekends?']]},
+{t:'En el tren',k:'Los tres juntos',
+ s:[['La semana pasada ','perdí','perdía','ind','pasó una vez'],[' el móvil en el tren. ','Estaba','Estuve','imp','cómo estaba: descripción'],[' muy cansada y ','miraba','miré','imp','acción de fondo'],[' por la ventana. Cuando ','llegué','llegaba','ind','momento concreto'],[' a casa, ¡no lo tenía! Por suerte, hoy me ','ha llamado','llamó','per','«hoy»'],[' la estación: lo tienen ellos.','','','','']],
+ en:'Last week I lost my phone on the train. I was very tired and I was looking out of the window. When I got home, I didn\'t have it! Luckily, the station called me today: they have it.',
+ q:[['¿Alguna vez has perdido algo importante? ¿Qué pasó?','Have you ever lost something important? What happened?'],['¿Qué hacías en el tren o en el autobús cuando eras estudiante?','What did you do on the train or bus when you were a student?'],['¿Cómo llegaste a casa ayer?','How did you get home yesterday?']]},
+{t:'Una cena especial',k:'Los tres juntos',
+ s:[['Este año ','hemos celebrado','celebramos','per','«este año»'],[' nuestro aniversario en un restaurante. El sitio ','era','fue','imp','descripción del lugar'],[' muy bonito y ','había','hubo','imp','descripción: había gente'],[' mucha gente. Al final, el camarero nos ','trajo','traía','ind','acción concreta'],[' un postre gratis. ¡Nunca ','he comido','comí','per','«nunca»: experiencia'],[' un pastel tan bueno!','','','','']],
+ en:'This year we celebrated our anniversary at a restaurant. The place was very nice and there were a lot of people. At the end, the waiter brought us a free dessert. I have never eaten such a good cake!',
+ q:[['¿Cuál es el mejor restaurante en el que has comido?','What is the best restaurant you have ever eaten at?'],['¿Cómo celebraste tu último cumpleaños?','How did you celebrate your last birthday?'],['¿Cómo era el restaurante: grande, tranquilo, caro?','What was the restaurant like: big, quiet, expensive?']]},
+{t:'En el médico',k:'Los tres juntos',
+ s:[['Ayer ','fui','iba','ind','«ayer», una vez'],[' al médico porque me ','dolía','dolió','imp','situación que duraba'],[' la cabeza. Mientras ','esperaba','esperé','imp','«mientras»: fondo'],[', ','leí','he leído','ind','acción terminada ayer'],[' una revista. El médico me ','dijo','decía','ind','momento concreto'],[' que tenía que descansar. Esta noche ','he dormido','dormía','per','«esta noche» = hoy'],[' ocho horas y estoy mejor.','','','','']],
+ en:'Yesterday I went to the doctor because I had a headache. While I was waiting, I read a magazine. The doctor told me I had to rest. Last night I slept eight hours and I feel better.',
+ q:[['¿Cuándo fue la última vez que fuiste al médico?','When was the last time you went to the doctor?'],['¿Qué haces mientras esperas en un sitio?','What do you do while you wait somewhere?'],['¿Has dormido bien esta semana?','Have you slept well this week?']]},
+{t:'Antes y ahora',k:'Imperfecto (antes) + presente (ahora)',
+ s:[['Antes ','trabajaba','trabajé','imp','«antes»: costumbre'],[' en una oficina y ','tenía','tuve','imp','situación larga'],[' muchas reuniones. Cada mañana ','cogía','cogí','imp','«cada mañana»'],[' el metro a las siete. En 2023 ','cambié','cambiaba','ind','fecha concreta'],[' de trabajo y ahora trabajo desde casa.','','','','']],
+ en:'Before, I worked in an office and had a lot of meetings. Every morning I took the metro at seven. In 2023 I changed jobs and now I work from home.',
+ q:[['¿Cómo era tu vida hace cinco años? ¿Y ahora?','What was your life like five years ago? And now?'],['¿Qué hacías antes que ya no haces?','What did you use to do that you don\'t do anymore?'],['¿Cuándo empezaste a estudiar español?','When did you start studying Spanish?']]}
+];
+const Q=[
+['¿Qué has hecho hoy?','What have you done today?','pretérito perfecto'],
+['¿Qué hiciste ayer por la tarde?','What did you do yesterday afternoon?','indefinido'],
+['¿Cómo eran tus vacaciones de verano cuando eras pequeña?','What were your summer holidays like as a child?','imperfecto'],
+['¿Alguna vez has viajado sola?','Have you ever travelled alone?','pretérito perfecto'],
+['¿Dónde estabas y qué hacías el 1 de enero de este año?','Where were you and what were you doing on 1 January this year?','imperfecto + indefinido'],
+['¿Qué cenaste anoche?','What did you have for dinner last night?','indefinido'],
+['¿Qué programa de tele veías de pequeña?','What TV show did you watch as a child?','imperfecto'],
+['¿Qué es lo más interesante que has hecho este mes?','What is the most interesting thing you have done this month?','pretérito perfecto'],
+['¿Cómo conociste a tu mejor amiga?','How did you meet your best friend?','indefinido + imperfecto'],
+['¿Qué querías ser de mayor cuando eras niña?','What did you want to be when you grew up?','imperfecto'],
+['¿Cuál fue tu primer trabajo? ¿Cómo era?','What was your first job? What was it like?','indefinido + imperfecto'],
+['¿Has probado alguna vez comida española? ¿Cuál?','Have you ever tried Spanish food? Which?','pretérito perfecto'],
+['¿Qué hacías los domingos con tu familia?','What did you do on Sundays with your family?','imperfecto'],
+['Cuenta algo divertido que te pasó esta semana.','Tell me something funny that happened to you this week.','perfecto o indefinido'],
+['¿Dónde pasaste la última Navidad o el último Año Nuevo?','Where did you spend last Christmas or New Year?','indefinido']
+];
+const grid=document.getElementById('grid');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let total=0;
+grid.innerHTML=S.map((c,ci)=>{
+  const story=c.s.map((p,pi)=>{
+    let h=esc(p[0]);
+    if(p[1]){total++;const opts=(ci+pi)%2?[p[2],p[1]]:[p[1],p[2]];
+      h+=`<span class="ch" data-c="${ci}" data-p="${pi}">${opts.map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<span class="ok ${p[3]}">${esc(p[1])}</span></span>`;}
+    return h;}).join('');
+  return `<article class="card" id="c${ci}"><h3>${esc(c.t)}</h3><p class="tag">${esc(c.k)}</p><p class="story">${story}</p><p class="en">${esc(c.en)}</p><div class="why" id="w${ci}"></div><div class="talk"><p>Ahora tú</p><ol>${c.q.map(q=>`<li>${esc(q[0])}<span class="en">${esc(q[1])}</span></li>`).join('')}</ol></div><button class="reset" type="button" data-r="${ci}">Empezar otra vez</button></article>`;
+}).join('');
+let good=0;
+const score=document.getElementById('score');
+const upd=()=>{score.textContent=`${good} de ${total} verbos`;};
+upd();
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.ch button');
+  if(b){const ch=b.parentElement,c=+ch.dataset.c,p=S[c].s[+ch.dataset.p];
+    const w=document.getElementById('w'+c);
+    if(b.dataset.v===p[1]){ch.classList.add('done');good++;upd();w.innerHTML=`<b>${esc(p[1])}</b> · ${R[p[3]]}: ${esc(p[4])}`;}
+    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');w.innerHTML=`<b>${esc(p[2])}</b> no. Pista: ${esc(p[4])}`;}
+    return;}
+  const r=e.target.closest('[data-r]');
+  if(r){const card=document.getElementById('c'+r.dataset.r);
+    card.querySelectorAll('.ch.done').forEach(x=>{x.classList.remove('done');good--;});
+    card.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+    document.getElementById('w'+r.dataset.r).textContent='';upd();}
+});
+let qi=-1;
+const qq=document.getElementById('qq'),qe=document.getElementById('qe'),qh=document.getElementById('qh');
+const nextQ=()=>{let n;do{n=Math.floor(Math.random()*Q.length)}while(n===qi&&Q.length>1);qi=n;qq.textContent=Q[n][0];qe.textContent=Q[n][1];qh.textContent='Tiempo: '+Q[n][2];};
+document.getElementById('next').addEventListener('click',nextQ);nextQ();
+const sb=document.getElementById('subs');
+sb.addEventListener('click',()=>{const on=document.body.classList.toggle('subs');sb.setAttribute('aria-pressed',on);try{localStorage.setItem('subs',on?'1':'0')}catch(_){}});
+try{if(localStorage.getItem('subs')==='1'){document.body.classList.add('subs');sb.setAttribute('aria-pressed','true')}}catch(_){}
+}
+</script>
+
+</body></html>
