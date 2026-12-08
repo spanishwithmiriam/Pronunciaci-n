@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hablar del pasado · Spanish with Miriam</title>
+<meta name="claude:search" content="Interactive Spanish platform to talk about the past. Home screen with themes (childhood, school, first job, how we met, a trip, holidays then and now, a bad day, how life has changed) and a grammar section that explains the imperfect, preterite and present perfect with conjugation tables and a verb trainer. Each theme has grammar, vocabulary with English on hover, a reading with choices, a gap-fill, a quiz, conversation cards and homework. Light red, gold and cream design with an English subtitles switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Estilo Spanish with Miriam: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins; siempre fondo claro
+   IDEA: la misma plataforma que la de preparación del DELE, con temáticas para elegir desde la portada
+   PICTURE: tarjetas de temática en la portada; dentro, los ejercicios son la imagen
+   TYPE: Poppins · LAYOUT: cabecera, portada en rejilla, clase con pestañas */
+:root{color-scheme:light;--bg:#fff;--ink:#2b2b2b;--soft:#6b5a3a;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--line:#f0dca0;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:4px solid var(--gold);padding:clamp(16px,3vw,30px) max(5vw,16px)}
+.hin{max-width:980px;margin:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.logo{width:110px;flex:none;cursor:pointer}.logo img{width:100%;display:block}
+h1{font-size:clamp(24px,4.4vw,36px);line-height:1.1;margin:0;color:var(--red);text-wrap:balance}
+.meta{margin:4px 0 0;color:#9a7b2c;font-weight:500}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:980px;margin:auto;padding:24px max(4vw,16px) 60px}
+h2{color:var(--red);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3{color:var(--red);font-size:17px;margin:22px 0 6px}
+button{font:inherit;font-size:15px;min-height:42px;padding:6px 16px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#fffaf0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.w:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}.btn-red:hover{background:#8f0000}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--cream);color:#7a5a00}
+.pill.red{background:var(--red);color:#fff}
+.en{display:none;color:#6b6b6b;font-size:.9em;font-style:italic}
+body.en-on .en{display:block}body.en-on span.en{display:inline}
+.intro{background:var(--cream);border-radius:14px;padding:18px 22px;margin-bottom:24px}
+.intro p{margin:4px 0}
+.progress{height:10px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .num{font-weight:700;color:var(--red);font-size:14px}
+.card .tt{font-weight:600;font-size:18px;line-height:1.3}
+.card .ob{font-size:14px;color:#555;line-height:1.5}
+.card.done{border-color:#9fd3ad;background:#f6fcf7}
+.card.done .num::after{content:" ✓ hecha";color:var(--ok)}
+.back{margin-bottom:14px}
+.chead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.chead .ic{font-size:44px;line-height:1}
+.chead h2{border:0;margin:0;padding:0;font-size:clamp(22px,4vw,30px)}
+.goal{background:var(--cream);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 16px}
+.goal b{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;background:#fff;z-index:4;border-bottom:1px solid #eee;margin-bottom:18px}
+.tabs button{flex:none;border-radius:99px;font-weight:600;color:var(--red);padding:4px 14px;min-height:38px;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel[hidden]{display:none}
+.list li{margin:10px 0}
+.reading{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:17px;line-height:2}
+.reading h3{margin-top:0}
+.reading p{margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th{background:var(--red);color:#fff;text-align:left;padding:7px 10px;font-weight:600}
+td{padding:10px;line-height:1.6;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+.box{border-radius:8px;padding:10px 14px;margin:14px 0}
+.ojo{background:var(--pink);border-left:6px solid var(--red)}
+.rec{background:var(--cream);border-left:6px solid var(--gold)}
+.box b.t{color:var(--red)}
+.q{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button.right{background:#d9f2df;border-color:var(--ok);color:#134d24}
+button.wrong{background:#fbd5d5;border-color:var(--red);color:#7a0000}
+input,textarea{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input{min-height:42px;width:min(260px,100%)}
+textarea{width:100%;min-height:200px;line-height:1.6}
+input.right{border-color:var(--ok);background:#f1faf3}input.wrong{border-color:var(--red);background:#fff5f5}
+.fb{font-size:14px;font-weight:600;margin-left:6px}
+.score{font-weight:600;color:var(--red);margin-top:10px}
+/* Vocabulario con traducción al pasar el cursor */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vset{border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.vset h4{margin:0 0 6px;color:var(--red);font-size:15px}
+.w{position:relative;display:inline-block;background:var(--cream);border-radius:99px;padding:2px 11px;margin:3px 2px;border-bottom:2px dotted var(--gold);cursor:help;font-size:15px;line-height:1.6}
+.w:hover,.w.show{background:var(--gold);color:#3a2600}
+.w::after{content:attr(data-en);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#2b2b2b;color:#fff;font-size:13px;font-style:normal;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.w::before{content:"";position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#2b2b2b;opacity:0;transition:opacity .12s}
+.w:hover::after,.w:hover::before,.w:focus-visible::after,.w:focus-visible::before,.w.show::after,.w.show::before{opacity:1}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 10px}
+/* Texto con opciones */
+.ch{display:inline;color:var(--red);font-weight:600}
+.ch .par{color:var(--red)}
+.ch button{display:inline;min-height:0;padding:0 2px;font-size:inherit;line-height:inherit;border:0;border-radius:4px;background:none;color:var(--red);font-weight:600;border-bottom:2px dotted var(--gold)}
+.ch button:hover{background:var(--cream)}
+.ch button.wrong{background:none;color:#b9a7a7;text-decoration:line-through;border-bottom-color:transparent}
+.ch button.right{background:#d9f2df;color:#134d24;border-bottom-color:var(--ok)}
+.ch.done .par,.ch.done button:not(.right){display:none}
+/* Completa */
+.gap{width:auto;min-height:34px;padding:2px 8px;margin:0 2px;font-size:16px;border-width:0 0 2px;border-radius:4px;border-color:var(--gold);background:#fffaf0}
+.gap.right{border-color:var(--ok);background:#f1faf3}.gap.wrong{border-color:var(--red);background:#fff5f5}
+.hintv{color:#9a7b2c;font-size:14px}
+.cgap{color:var(--red);font-weight:600;letter-spacing:1px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.bank span{background:var(--cream);border-radius:8px;padding:2px 12px;font-weight:500}
+/* Cartas */
+.convo{background:var(--cream);border-radius:14px;padding:22px;text-align:center;margin:10px 0 16px}
+.convo .big{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.4;margin:8px 0 6px}
+.convo .k{font-size:13px;color:#9a7b2c;font-weight:600}
+.convo .st{color:var(--red);font-weight:500;margin:4px 0 8px}
+.convo .w{background:#fff}.convo .ex{font-style:italic;color:#8a6a10;font-size:14.5px;margin:8px 0 12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ccard{border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:#fff}
+.ccard .ct{background:var(--red);color:#fff;font-weight:600;padding:5px 12px;font-size:14.5px}
+.ccard .cb{padding:8px 12px;font-size:15px}
+.ccard .st{color:var(--red);margin:2px 0 4px}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:14px 0}
+.timer .clock{font-size:30px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:96px}
+.timer.end .clock{animation:blink 1s 4}
+@keyframes blink{50%{opacity:.2}}
+.task{border:2px solid var(--red);border-radius:14px;padding:16px 20px;margin:10px 0}
+.donebar{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:2px solid var(--gold);padding-top:16px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
+/* Notas de clase */
+.nbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--red);color:#fff;border-color:var(--red);border-radius:99px;font-weight:600;padding:10px 20px;box-shadow:0 6px 18px rgba(176,0,0,.25)}
+.nbtn:hover{background:#8f0000}
+.notes{position:fixed;right:18px;bottom:76px;z-index:20;width:min(400px,calc(100vw - 36px));background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.notes[hidden]{display:none}
+.notes .nh{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cream);border-radius:12px 12px 0 0;padding:8px 12px}
+.notes .nh b{color:var(--red);font-size:15px;line-height:1.3}
+.notes .nh button{min-height:34px;padding:2px 10px}
+.notes textarea{border:0;border-radius:0;min-height:min(46vh,360px);resize:vertical;padding:12px 14px;font-size:15.5px}
+.notes textarea:focus-visible{outline:none}
+.notes .nf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 12px}
+.notes .nf span{font-size:13px;color:var(--soft);margin-right:auto}
+.notes .nf button{min-height:36px;padding:2px 12px;font-size:14px}
+footer{padding-bottom:80px}
+.gcard{width:100%;display:flex;gap:16px;align-items:center;text-align:left;border:2px solid var(--red);border-radius:14px;padding:16px 20px;background:#fff;margin:0 0 8px;cursor:pointer}
+.gcard:hover{background:#fff7f7}.gcard .gi{font-size:44px;line-height:1}.gcard .tt{display:block;font-weight:700;font-size:19px;color:var(--red)}.gcard .ob{display:block;font-size:14.5px;color:#555;line-height:1.5}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 18px}
+.film>div{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.film b{font-size:17px}.film span{font-size:14px;color:#555}.film i{font-size:15px;margin-top:4px}
+.fb1{background:var(--cream);border-left:6px solid var(--gold)}.fb2{background:var(--pink);border-left:6px solid var(--red)}.fb3{background:#eef6f0;border-left:6px solid var(--ok)}
+.trainer{background:var(--cream);border-radius:14px;padding:18px 22px;margin:12px 0}
+.trainer .big{font-size:clamp(20px,3.4vw,26px);margin:8px 0 4px}.tfb{font-weight:600;min-height:28px}
+
+
+@media(max-width:600px){.tabs{flex-wrap:nowrap}.logo{width:84px}.hbtns{margin-left:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0}.stack td{border:0;padding:2px 0}.stack td:first-child{font-size:15.5px}.w::after{white-space:normal;width:max-content;max-width:200px}}
+</style></head><body>
+<header><div class="hin">
+  <div class="logo" id="home" title="Inicio"><img src="../../temas/logo.jpg" alt="Spanish with Miriam"></div>
+  <div><h1>Hablar del pasado</h1><p class="meta">Elige un tema · gramática, vocabulario, textos y conversación</p></div>
+  <div class="hbtns"><button id="bEn" aria-pressed="false">Subtítulos EN</button></div>
+</div></header>
+<main id="app"></main>
+<button class="nbtn" id="nbtn" aria-expanded="false" aria-controls="notes">📝 Notas</button>
+<aside class="notes" id="notes" hidden aria-label="Notas de clase">
+  <div class="nh"><b id="ntitle">Notas</b><button id="nclose" aria-label="Cerrar notas">✕</button></div>
+  <textarea id="ntext" placeholder="Escribe aquí durante la clase: palabras nuevas, correcciones, ideas… (se guarda en este navegador)"></textarea>
+  <div class="nf"><span id="nsaved"></span><button id="ncopy">Copiar</button><button id="nclear">Borrar</button></div>
+</aside>
+<footer>Spanish with Miriam · Hablar del pasado</footer>
+<script src="temas-pasado.js"></script>
+<script>
+{
+const C = (window.TEMAS_PASADO || []).map((t, i) => Object.assign(t, {n: i + 1}));
+const GRUPOS = [['historia', 'Mi historia', 'My story'], ['momentos', 'Momentos y cambios', 'Moments and changes']];
+const $ = s => document.querySelector(s), app = $('#app');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('swm-pasado-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem('swm-pasado-' + k, JSON.stringify(v)) } catch (e) {} }
+};
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const en = (t, tag = 'div') => t ? `<${tag} class="en">${esc(t)}</${tag}>` : '';
+const norm = s => s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!¡?¿]/g, '');
+const noAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const bold = s => s.replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const W = ([es, e]) => `<span class="w" tabindex="0" data-en="${esc(e)}">${esc(es)}</span>`;
+
+const bEn = $('#bEn');
+function setEn(on) { document.body.classList.toggle('en-on', on); bEn.setAttribute('aria-pressed', on); bEn.textContent = on ? 'Subtítulos EN ✓' : 'Subtítulos EN'; store.set('en', on) }
+bEn.onclick = () => setEn(!document.body.classList.contains('en-on'));
+setEn(store.get('en', false));
+$('#home').onclick = () => location.hash = '';
+
+
+/* Notas de clase: una por tema y otras para la portada */
+const nb = $('#nbtn'), np = $('#notes'), nt = $('#ntext'), ns = $('#nsaved'), nclr = $('#nclear');
+let nKey = 'inicio', nTimer = null, clearArm = false;
+function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); if (on) nt.focus() }
+function setNotes(key, title) { nKey = key; $('#ntitle').textContent = title; nt.value = store.get('notas-' + key, ''); ns.textContent = nt.value ? 'Guardado' : ''; clearArm = false; nclr.textContent = 'Borrar' }
+nb.onclick = () => openNotes(np.hidden);
+$('#nclose').onclick = () => openNotes(false);
+nt.oninput = () => { ns.textContent = 'Guardando…'; clearTimeout(nTimer); nTimer = setTimeout(() => { store.set('notas-' + nKey, nt.value); ns.textContent = 'Guardado' }, 400) };
+$('#ncopy').onclick = async () => { try { await navigator.clipboard.writeText(nt.value); ns.textContent = '✓ Copiado' } catch (e) { nt.select(); ns.textContent = 'Copia con Ctrl/Cmd + C' } };
+nclr.onclick = () => { if (!clearArm) { clearArm = true; nclr.textContent = '¿Seguro? Pulsa otra vez'; return } nt.value = ''; store.set('notas-' + nKey, ''); ns.textContent = 'Borrado'; clearArm = false; nclr.textContent = 'Borrar' };
+openNotes(store.get('notas-abiertas', false));
+
+function home() {
+  setNotes('inicio', 'Notas generales');
+  const done = store.get('done', []);
+  app.innerHTML = `
+  <div class="intro">
+    <p><b>¿Cómo funciona?</b> Empieza por la <b>gramática</b> si quieres repasar cómo se forman los verbos. Después elige un <b>tema</b> de tu vida. En cada uno estudias la <b>gramática</b>, aprendes <b>vocabulario</b>, lees un <b>texto</b> y después <b>completas</b> otro texto del mismo tema. Al final, hablas con las <b>cartas de conversación</b>.</p>
+    ${en('Choose a topic. In each one you study grammar, learn vocabulary, read a text and then complete another text on the same theme. At the end you talk with the conversation cards.')}
+    <p style="margin-top:10px"><b>Tu progreso:</b> ${done.length} de ${C.length} temas</p>
+    <div class="progress"><i style="width:${done.length / C.length * 100}%"></i></div>
+  </div>
+  <button class="gcard" id="ggo"><span class="gi">📘</span><span><span class="tt">Gramática: los tres pasados</span>${en('Grammar: the three past tenses', 'span')}<span class="ob">Cuándo usar el imperfecto, el indefinido y el pretérito perfecto, cómo se forman los verbos y un entrenador para practicar.</span></span></button>
+  ${GRUPOS.map(g => `<h2 style="margin-top:26px">${g[1]}${en(g[2], 'span')}</h2>
+  <div class="grid">${C.filter(c => c.grupo === g[0]).map(c => `
+    <button class="card ${done.includes(c.n) ? 'done' : ''}" data-n="${c.n}">
+      <span class="num">${c.icono} Tema ${c.n}</span>
+      <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
+      <span class="ob">${esc(c.objetivo)}</span>
+    </button>`).join('')}</div>`).join('')}`;
+  app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
+  $('#ggo').onclick = () => location.hash = 'gramatica';
+}
+
+function timerHTML(presets) {
+  return `<div class="timer"><span>⏱</span><span class="clock">00:00</span>${presets.map(p => `<button data-m="${p[1]}">${esc(p[0])}</button>`).join('')}<button data-stop>Parar</button></div>`;
+}
+function wireTimers(root) {
+  root.querySelectorAll('.timer').forEach(t => {
+    let id = null; const clk = t.querySelector('.clock');
+    const show = s => clk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    t.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      clearInterval(id); t.classList.remove('end'); let s = +b.dataset.m * 60; show(s);
+      id = setInterval(() => { s--; show(s); if (s <= 0) { clearInterval(id); t.classList.add('end'); clk.textContent = '¡Tiempo!' } }, 1000);
+    });
+    t.querySelector('[data-stop]').onclick = () => { clearInterval(id); show(0); t.classList.remove('end') };
+  });
+}
+
+function pInicio(c) {
+  return `<h3>¿Qué vas a aprender hoy?</h3>
+  <ul class="list"><li><b>Temática:</b> ${esc(c.tema)} ${en(c.temaEn, 'span')}</li><li><b>Objetivo:</b> ${esc(c.objetivo)} ${en(c.objetivoEn)}</li></ul>
+  <h3>Para empezar</h3>${c.calentamiento.map(q => `<div class="q"><div class="qt">${esc(q[0])}</div>${en(q[1])}</div>`).join('')}`;
+}
+function pGramatica(c) {
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+  ${c.estructuras.map(e => `<tr><td><b>${esc(e.e)}</b></td><td>${esc(e.uso)}</td><td>${esc(e.ej)}${en(e.en)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="box rec"><b class="t">Para recordar:</b> ${esc(c.rec)}${en(c.recEn)}</div>
+  <div class="box ojo"><b class="t">Ojo:</b> ${esc(c.ojo)}${en(c.ojoEn)}</div>
+  <h3>Tu ejemplo</h3><p>Escribe una frase con cada estructura sobre ti.</p>
+  ${c.estructuras.map((e, k) => `<div class="q"><div class="qt">${esc(e.e)}</div><input style="width:100%" data-mine="${k}" value="${esc((store.get('mine-' + c.n, {}))[k] || '')}" placeholder="Tu frase…"></div>`).join('')}`;
+}
+function pVocab(c) {
+  return `<p class="hint">Pasa el cursor por encima de una palabra (o tócala en el móvil) para ver la traducción en inglés.</p>
+  <div class="vgrid">${c.vocab.map(v => `<div class="vset"><h4>${esc(v[0])}</h4>${v[1].map(W).join(' ')}</div>`).join('')}</div>
+  <div class="box rec"><b class="t">Mini reto:</b> elige cinco palabras y escribe o di una pequeña historia de tres o cuatro frases.</div>`;
+}
+function pTexto(c) {
+  const L = c.lectura; let n = 0;
+  const para = p => bold(esc(p)).replace(/\{([^}]+)\}/g, (m, o) => { const parts = o.split('|'); const order = (n++ % 2) ? [1, 0] : [0, 1]; return `<span class="ch"><span class="par">(</span>${order.map(k => `<button data-r="${k === 0 ? 1 : 0}">${parts[k]}</button>`).join('<span class="par"> / </span>')}<span class="par">)</span></span>` });
+  return `<p class="hint">Lee el texto y elige la opción correcta. <span class="score" id="tscore"></span></p>
+  <div class="reading"><h3>${esc(L.titulo)}</h3>${L.p.map(p => `<p>${para(p[0])}${en(p[1])}</p>`).join('')}</div>
+  <h3>Detective</h3>${L.det.map(d => `<div class="q"><div class="qt">${esc(d[0])}</div>${en(d[1])}<button data-see style="margin-top:6px">Ver respuesta</button><div class="ans" hidden style="color:var(--ok);font-weight:600;margin-top:6px">${esc(d[2])}</div></div>`).join('')}`;
+}
+function pCompleta(c) {
+  const K = c.completa; let i = 0;
+  const body = esc(K.t).replace(/\[([^\]|]+)\|([^\]]+)\]/g, (m, a, h) => `<input class="gap" data-a="${a}" data-i="${i++}" size="${Math.max(8, a.split('/')[0].length + 2)}" aria-label="Hueco"> <span class="hintv">(${h})</span>`);
+  return `<p>${esc(K.intro)}</p>${en(K.introEn)}
+  ${K.bank ? `<div class="bank">${K.bank.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
+  <div class="reading"><h3>${esc(K.titulo)}</h3><p>${body}</p>${en(K.en)}</div>
+  <p><button class="btn-red" data-cc>Comprobar</button> <button data-sol>Ver soluciones</button> <span class="score" id="cscore"></span></p>`;
+}
+function pPractica(c) {
+  return c.practica.map((p, i) => `<div class="q" data-i="${i}"><div class="qt">${i + 1}. ${esc(p.q)}</div><div class="opts">${mix(p.o).map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('') + `<div class="score" id="score"></div>`;
+}
+function pCartas(c) {
+  return `<div class="convo" id="convo"></div>
+  ${timerHTML([['1 min', 1], ['2 min', 2]])}
+  <div class="box rec"><b class="t">Reto:</b> en cada respuesta usa la estructura de la carta y al menos dos palabras del vocabulario.</div>
+  <h3>Todas las cartas</h3>
+  <div class="cgrid">${c.cartas.map((k, i) => `<div class="ccard"><div class="ct">Carta ${i + 1} · ${esc(k[0])}</div><div class="cb"><div class="qt">${esc(k[1])}</div>${en(k[2])}<div class="st">› ${esc(k[3])}</div><div>${c.vocab[k[4]][1].map(W).join(' ')}</div></div></div>`).join('')}</div>
+  ${c.extra ? `<div class="box rec"><b class="t">Brindis:</b> ${esc(c.extra)}${en(c.extraEn)}</div>` : ''}`;
+}
+function pTarea(c) {
+  return `<div class="task"><h3 style="margin-top:0">Para la próxima clase</h3>${esc(c.tarea)}${en(c.tareaEn)}</div>
+  <textarea id="wr" placeholder="Escribe aquí tu texto (se guarda en este navegador)…">${esc(store.get('wr-' + c.n, ''))}</textarea>
+  <p><button id="wcopy">Copiar texto para enviárselo a tu profesora</button></p>
+  <h3>Antes de terminar, comprueba</h3>
+  <ul class="list"><li>☐ Puedo usar las ${c.estructuras.length} estructuras de hoy sin mirar.</li><li>☐ Recuerdo al menos 8 palabras nuevas.</li><li>☐ He hablado con al menos tres cartas.</li></ul>`;
+}
+
+function canvaTexto(c, conSol) {
+  const T = (window.TEXTOS_CANVA || {})[c.tema]; if (!T) return '';
+  let t = `${c.tema.toUpperCase()} · COMPLETA EL TEXTO\n\nEscribe la forma correcta de la palabra que va entre paréntesis.\n\nBanco de palabras: ${T.banco.join(' · ')}\n\n${T.titulo}\n\n${T.p.join('\n\n')}\n\nPreguntas\n${T.preguntas.map((q, i) => (i + 1) + '. ' + q).join('\n')}`;
+  if (conSol) t += `\n\nSoluciones\nTexto: ${T.sol}\nPreguntas: ${T.solP.map((q, i) => (i + 1) + '. ' + q).join(' ')}`;
+  return t;
+}
+function pCanva(c) {
+  const T = (window.TEXTOS_CANVA || {})[c.tema];
+  if (!T) return '<p>Este tema todavía no tiene texto para el Canva.</p>';
+  const hl = p => esc(p).replace(/________ \(([^)]*)\)/g, '<span class="cgap">________</span> <span class="hintv">($1)</span>');
+  return `<p class="hint">Texto para completar, listo para copiar y pegar en el Canva.</p>
+  <p><button class="btn-red" data-copy="0">Copiar texto para el Canva</button> <button data-copy="1">Copiar con soluciones</button> <span class="score" id="cvmsg"></span></p>
+  <div class="box rec"><b class="t">Banco de palabras:</b> ${T.banco.map(esc).join(' · ')}</div>
+  <div class="reading"><h3>${esc(T.titulo)}</h3>${T.p.map(p => `<p>${hl(p)}</p>`).join('')}</div>
+  <h3>Preguntas</h3><ol class="list">${T.preguntas.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+  <button data-cvsol>Ver soluciones</button>
+  <div id="cvsol" hidden class="box rec"><b class="t">Texto:</b> ${esc(T.sol)}<br><b class="t">Preguntas:</b> ${T.solP.map((q, i) => (i + 1) + '. ' + esc(q)).join(' ')}</div>`;
+}
+
+const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática', pGramatica], ['vocab', 'Vocabulario', pVocab], ['texto', 'Texto', pTexto],
+  ['completa', 'Completa el texto', pCompleta], ['practica', 'Práctica', pPractica], ['cartas', 'Conversación', pCartas], ['tarea', 'Tarea', pTarea]];
+
+function clase(n) {
+  const c = C.find(x => x.n === n); if (!c) return home();
+  setNotes('tema-' + n, 'Notas · Tema ' + n + ': ' + c.tema);
+  const done = store.get('done', []);
+  app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
+  <div class="chead"><div class="ic">${c.icono}</div><div><span class="pill red">Tema ${c.n}</span><h2>${esc(c.tema)}</h2>${en(c.temaEn)}</div></div>
+  <div class="goal"><b>🎯 Objetivo:</b> ${esc(c.objetivo)}${en(c.objetivoEn)}</div>
+  <div class="tabs" role="tablist">${PARTES.map((p, i) => `<button role="tab" data-t="${p[0]}" aria-selected="${i === 0}">${i + 1}. ${p[1]}</button>`).join('')}</div>
+  ${PARTES.map((p, i) => `<section class="panel" id="p-${p[0]}" ${i ? 'hidden' : ''}>${p[2](c)}</section>`).join('')}
+  <div class="donebar"><button id="prev">← Anterior</button>
+    <button class="btn-red" id="mark">${done.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho'}</button>
+    <button id="next">Siguiente →</button></div>`;
+  window.scrollTo(0, 0);
+  $('#bk').onclick = () => location.hash = '';
+  const tabs = [...app.querySelectorAll('[role=tab]')];
+  const go = id => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); app.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + id) };
+  tabs.forEach(b => b.onclick = () => go(b.dataset.t));
+  const cur = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+  $('#prev').onclick = () => { const i = cur(); if (i > 0) { go(tabs[i - 1].dataset.t); window.scrollTo(0, 0) } else if (n > 1) location.hash = 'clase-' + (n - 1) };
+  $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length) location.hash = 'clase-' + (n + 1) };
+  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); $('#mark').textContent = d.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho' };
+  app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + n, {}); s[t.dataset.mine] = t.value; store.set('mine-' + n, s) });
+
+  /* Vocabulario: tocar en el móvil */
+  app.querySelectorAll('.w').forEach(w => w.onclick = () => { app.querySelectorAll('.w.show').forEach(x => x !== w && x.classList.remove('show')); w.classList.toggle('show') });
+
+  /* Texto con opciones */
+  const chs = [...app.querySelectorAll('.ch')];
+  const tsc = () => { const d = chs.filter(x => x.classList.contains('done')).length; $('#tscore').textContent = d ? `${d} / ${chs.length}${d === chs.length ? ' · ¡Muy bien! 🎉' : ''}` : '' };
+  chs.forEach(box => box.querySelectorAll('button').forEach(b => b.onclick = () => { if (box.classList.contains('done')) return; if (b.dataset.r === '1') { b.classList.add('right'); box.classList.add('done'); tsc() } else b.classList.add('wrong') }));
+  app.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const a = b.nextElementSibling; a.hidden = !a.hidden; b.textContent = a.hidden ? 'Ver respuesta' : 'Ocultar' });
+
+  /* Completa */
+  const gaps = [...app.querySelectorAll('.gap')];
+  const ok = g => { const v = norm(g.value), A = g.dataset.a.split('/'); if (!v) return null; if (A.some(a => norm(a) === v)) return 'exact'; if (A.some(a => noAcc(norm(a)) === noAcc(v))) return 'near'; return false };
+  app.querySelector('[data-cc]').onclick = () => { let r = 0; gaps.forEach(g => { const k = ok(g); g.className = 'gap' + (k ? ' right' : k === false ? ' wrong' : ''); if (k) r++; g.title = k === 'near' ? 'Ojo con la tilde: ' + g.dataset.a.split('/')[0] : '' }); $('#cscore').textContent = `${r} de ${gaps.length}${r === gaps.length ? ' · ¡Perfecto! 🎉' : ''}` };
+  app.querySelector('[data-sol]').onclick = () => gaps.forEach(g => { if (!ok(g)) { g.value = g.dataset.a.split('/')[0]; g.className = 'gap right' } });
+  gaps.forEach(g => g.onkeydown = e => { if (e.key === 'Enter') app.querySelector('[data-cc]').click() });
+
+  /* Práctica */
+  let okc = 0; const answered = new Set();
+  const score = () => $('#score').textContent = answered.size === c.practica.length ? `Resultado: ${okc} de ${c.practica.length} ${okc === c.practica.length ? '¡Perfecto! 🎉' : '· Repasa las que has fallado.'}` : '';
+  app.querySelectorAll('#p-practica .q').forEach(q => {
+    const p = c.practica[q.dataset.i];
+    q.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const right = b.dataset.o === p.a; b.classList.add(right ? 'right' : 'wrong');
+      if (!answered.has(q.dataset.i)) { answered.add(q.dataset.i); if (right) okc++; score() }
+      if (!right) q.querySelectorAll('[data-o]').forEach(x => { if (x.dataset.o === p.a) x.classList.add('right') });
+    });
+  });
+
+  /* Cartas */
+  let ci = Math.floor(Math.random() * c.cartas.length);
+  const showC = () => { const k = c.cartas[ci]; $('#convo').innerHTML = `<div class="k">Carta ${ci + 1} de ${c.cartas.length} · ${esc(k[0])}</div><div class="big">${esc(k[1])}</div>${en(k[2])}<div class="st">› ${esc(k[3])}</div><div>${c.vocab[k[4]][1].map(W).join(' ')}</div><div class="ex">Pregunta extra: ${esc(k[5])}</div><button class="btn-red" id="cnext">Sacar otra carta</button>`;
+    $('#convo').querySelectorAll('.w').forEach(w => w.onclick = () => w.classList.toggle('show'));
+    $('#cnext').onclick = () => { let x; do { x = Math.floor(Math.random() * c.cartas.length) } while (x === ci && c.cartas.length > 1); ci = x; showC() } };
+  showC();
+
+  /* Tarea */
+  const wr = $('#wr'); wr.oninput = () => store.set('wr-' + n, wr.value);
+  $('#wcopy').onclick = async () => { try { await navigator.clipboard.writeText(wr.value); $('#wcopy').textContent = '✓ Copiado' } catch (e) { wr.select(); $('#wcopy').textContent = 'Selecciona y copia con Ctrl/Cmd + C' } };
+
+  /* Texto para el Canva */
+  app.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const t = canvaTexto(c, b.dataset.copy === '1'); try { await navigator.clipboard.writeText(t); $('#cvmsg').textContent = '✓ Copiado' } catch (e) { $('#cvmsg').textContent = 'No se pudo copiar: selecciona el texto y copia con Ctrl/Cmd + C' } });
+  const cvs = app.querySelector('[data-cvsol]'); if (cvs) cvs.onclick = () => { const d = $('#cvsol'); d.hidden = !d.hidden; cvs.textContent = d.hidden ? 'Ver soluciones' : 'Ocultar soluciones' };
+  wireTimers(app);
+}
+
+function gramatica() {
+  setNotes('gramatica', 'Notas · Gramática del pasado');
+  const V = window.VERBOS_PASADO, P = V.personas;
+  const conj = (tiempo, verbos) => `<div class="scroll"><table><thead><tr><th></th>${verbos.map(v => `<th>${v}</th>`).join('')}</tr></thead><tbody>
+    ${P.map((p, i) => `<tr><td><b>${p}</b></td>${verbos.map(v => `<td>${V.verbos[v][tiempo][i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
+  <div class="chead"><div class="ic">📘</div><div><span class="pill red">Gramática</span><h2>Los tres pasados: cuándo y cómo</h2>${en('The three past tenses: when to use them and how to form them')}</div></div>
+  <div class="tabs" role="tablist">${[['g-cuando','¿Cuál uso?'],['g-imp','Imperfecto'],['g-ind','Indefinido'],['g-per','Pretérito perfecto'],['g-juntos','Contar una historia'],['g-entrena','Entrena los verbos']].map((t, i) => `<button role="tab" data-t="${t[0]}" aria-selected="${i === 0}">${i + 1}. ${t[1]}</button>`).join('')}</div>
+
+  <section class="panel" id="p-g-cuando">
+    <p>En español hay tres pasados principales. Piensa en una <b>película</b>:</p>${en('Spanish has three main past tenses. Think of a film:')}
+    <div class="film">
+      <div class="fb1"><b>Imperfecto</b><span>el decorado · la escena</span><i>Hacía frío. Todos dormían.</i></div>
+      <div class="fb2"><b>Indefinido</b><span>la acción · lo que pasa</span><i>De repente sonó el teléfono.</i></div>
+      <div class="fb3"><b>Pretérito perfecto</b><span>conectado con hoy</span><i>Hoy he hablado con mi madre.</i></div>
+    </div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>¿Para qué?</th><th>Palabras que ayudan</th><th>Ejemplo</th></tr></thead><tbody>
+      <tr><td><b>Imperfecto</b><br>hablaba, comía</td><td>Costumbres del pasado y descripciones (personas, lugares, tiempo, edad, hora)${en('Habits and descriptions: used to / was …ing')}</td><td>antes, siempre, cada año, de pequeña, todos los días, a menudo, mientras</td><td>De pequeña iba al colegio a pie.${en('As a child I used to walk to school.')}</td></tr>
+      <tr><td><b>Indefinido</b><br>hablé, comí</td><td>Algo que pasó una vez y terminó, en un momento concreto${en('A finished action at a specific time')}</td><td>ayer, anoche, el año pasado, en 2019, hace dos años, un día, de repente</td><td>El año pasado fui a Corea.${en('Last year I went to Korea.')}</td></tr>
+      <tr><td><b>Pretérito perfecto</b><br>he hablado</td><td>Algo que pasó en un tiempo que no ha terminado, o experiencias sin fecha${en('A past action connected to now, or experiences without a date')}</td><td>hoy, esta semana, este año, ya, todavía no, alguna vez, nunca</td><td>Este año he empezado a estudiar español.${en('This year I have started studying Spanish.')}</td></tr>
+    </tbody></table></div>
+    <div class="box rec"><b class="t">Truco:</b> pregúntate «¿Cuándo?». Si hay una fecha que ya terminó (ayer, en 2019) › indefinido. Si es hoy, este año o «alguna vez» › perfecto. Si describes o hablas de costumbres › imperfecto.${en('Ask yourself "when?". Finished date › preterite. Today / this year / ever › present perfect. Description or habit › imperfect.')}</div>
+    <h3>¿Qué pasado es?</h3><p class="hint">Elige la forma correcta.</p>
+    <div id="gq"></div><div class="score" id="gqs"></div>
+  </section>
+
+  <section class="panel" id="p-g-imp" hidden>
+    <p><b>El imperfecto es el pasado más fácil:</b> solo dos terminaciones y tres verbos irregulares.</p>${en('The imperfect is the easiest past tense: only two sets of endings and three irregular verbs.')}
+    <div class="box rec"><b class="t">Cómo se forma:</b> quita -ar / -er / -ir y añade: <b>-ar › -aba</b> (hablaba) · <b>-er / -ir › -ía</b> (comía, vivía).${en('Remove the ending and add -aba or -ía.')}</div>
+    ${conj('imp', ['hablar', 'comer', 'vivir'])}
+    <h3>Los tres irregulares</h3>${conj('imp', ['ser', 'ir', 'ver'])}
+    <div class="box ojo"><b class="t">Ojo:</b> yo y él / ella tienen la misma forma (yo hablaba, ella hablaba). Nosotros lleva tilde: hablábamos, íbamos, éramos.${en('"Yo" and "él/ella" are the same. "Nosotros" has an accent.')}</div>
+    <h3>Para qué lo usamos</h3>
+    <ul class="list"><li><b>Costumbres:</b> Todos los domingos comíamos en casa de mi abuela.</li><li><b>Descripciones:</b> La casa era grande y tenía un jardín.</li><li><b>El tiempo:</b> Hacía frío y llovía.</li><li><b>La edad y la hora:</b> Tenía diez años. Eran las tres.</li><li><b>Acciones en curso:</b> Mientras cocinaba, escuchaba la radio.</li></ul>
+  </section>
+
+  <section class="panel" id="p-g-ind" hidden>
+    <p>El indefinido cuenta <b>lo que pasó</b>: acciones terminadas, una detrás de otra.</p>${en('The preterite tells what happened: finished actions, one after another.')}
+    <div class="box rec"><b class="t">Cómo se forma:</b> <b>-ar › -é, -aste, -ó, -amos, -asteis, -aron</b> · <b>-er / -ir › -í, -iste, -ió, -imos, -isteis, -ieron</b>.${en('Regular endings.')}</div>
+    ${conj('ind', ['hablar', 'comer', 'vivir'])}
+    <div class="box ojo"><b class="t">Ojo con la tilde:</b> hablo (presente, yo) ≠ habló (pasado, él). Y nosotros es igual que en presente: Ayer cenamos fuera / Siempre cenamos en casa.${en('The accent changes the meaning. "Nosotros" is the same as in the present.')}</div>
+    <h3>Irregulares muy frecuentes</h3>
+    ${conj('ind', ['ser', 'tener', 'estar', 'hacer'])}
+    ${conj('ind', ['poder', 'decir', 'ver', 'volver'])}
+    <div class="box rec"><b class="t">Para recordar:</b> ser e ir son iguales en indefinido (fui, fue). Los irregulares no llevan tilde: tuve, estuve, hice, pude.${en('"Ser" and "ir" share the same preterite. Irregular forms have no accent.')}</div>
+    <h3>Cambios de letra (solo en «yo»)</h3>
+    <ul class="list"><li>-car › -qué: buscar › busqué, sacar › saqué</li><li>-gar › -gué: llegar › llegué, pagar › pagué</li><li>-zar › -cé: empezar › empecé, almorzar › almorcé</li></ul>
+    <h3>Cambio de vocal (solo él / ellos)</h3>
+    <ul class="list"><li>pedir › pidió, pidieron</li><li>dormir › durmió, durmieron</li><li>preferir › prefirió, prefirieron</li></ul>
+  </section>
+
+  <section class="panel" id="p-g-per" hidden>
+    <p>El pretérito perfecto conecta el pasado con <b>ahora</b>: hoy, esta semana, este año, alguna vez, nunca.</p>${en('The present perfect connects the past with now.')}
+    <div class="box rec"><b class="t">Cómo se forma:</b> <b>he, has, ha, hemos, habéis, han</b> + participio. Participio: <b>-ar › -ado</b> (hablado) · <b>-er / -ir › -ido</b> (comido, vivido).${en('Haber + past participle.')}</div>
+    ${conj('per', ['hablar', 'comer', 'vivir'])}
+    <h3>Participios irregulares</h3>
+    <div class="scroll"><table><thead><tr><th>Infinitivo</th><th>Participio</th><th>Ejemplo</th></tr></thead><tbody>
+    ${[['hacer','hecho','Ya he hecho los deberes.'],['ver','visto','¿Has visto la película?'],['volver','vuelto','Todavía no ha vuelto.'],['decir','dicho','¿Qué te ha dicho?'],['escribir','escrito','He escrito a mi madre.'],['poner','puesto','Hemos puesto el árbol.'],['abrir','abierto','Han abierto un bar nuevo.'],['romper','roto','Se me ha roto el móvil.']].map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="box ojo"><b class="t">Ojo:</b> con fecha terminada no usamos el perfecto: <s>Ayer he ido</s> › Ayer fui. Pero: Hoy he ido.${en('With a finished time (yesterday, last year) use the preterite.')}</div>
+  </section>
+
+  <section class="panel" id="p-g-juntos" hidden>
+    <p>Para contar una historia usamos <b>imperfecto + indefinido juntos</b>.</p>${en('To tell a story we combine the imperfect and the preterite.')}
+    <div class="scroll"><table class="stack"><thead><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+      <tr><td><b>Estaba… cuando + indefinido</b></td><td>La escena y algo que la interrumpe</td><td>Estaba en la ducha cuando sonó el móvil.${en('I was in the shower when the phone rang.')}</td></tr>
+      <tr><td><b>Mientras + imperfecto, + indefinido</b></td><td>Algo que pasa durante otra acción</td><td>Mientras cenábamos, empezaron los fuegos artificiales.${en('While we were having dinner, the fireworks started.')}</td></tr>
+      <tr><td><b>Era / Hacía / Había…</b></td><td>Abrir la historia: hora, tiempo, lugar</td><td>Eran las once y hacía mucho frío.${en('It was eleven and it was very cold.')}</td></tr>
+      <tr><td><b>De repente / Un día + indefinido</b></td><td>El momento importante</td><td>De repente vi a una amiga del colegio.${en('Suddenly I saw a school friend.')}</td></tr>
+      <tr><td><b>Al final + indefinido</b></td><td>Cerrar la historia</td><td>Al final perdí el autobús.${en('In the end I missed the bus.')}</td></tr>
+    </tbody></table></div>
+    <div class="box rec"><b class="t">Modelo:</b> <i>Era</i> sábado y <i>llovía</i>. Yo <i>esperaba</i> el autobús cuando <b>vi</b> a Marta. Nos <b>abrazamos</b> y <b>fuimos</b> a tomar un café. Al final <b>llegué</b> tarde a casa.${en('Imperfect in italics (the scene), preterite in bold (the events).')}</div>
+    <h3>Tu historia</h3><p>Escribe 4 frases: una escena, algo que pasó, un «mientras» y un final.</p>
+    <textarea id="gwr" placeholder="Era… / Estaba… cuando… / Mientras… / Al final…">${esc(store.get('gwr', ''))}</textarea>
+  </section>
+
+  <section class="panel" id="p-g-entrena" hidden>
+    <p>Elige un tiempo y escribe la forma del verbo. Pulsa <b>Intro</b> para comprobar.</p>${en('Choose a tense and type the verb form. Press Enter to check.')}
+    <div class="opts" id="tsel"><button data-ts="imp" class="right">Imperfecto</button><button data-ts="ind">Indefinido</button><button data-ts="per">Pretérito perfecto</button><button data-ts="mix">Mezcla</button></div>
+    <div class="trainer"><div class="tq" id="tq"></div>
+      <p><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí…" aria-label="Tu respuesta"> <button class="btn-red" id="tok">Comprobar</button> <button id="tnext">Otro verbo</button></p>
+      <div id="tfb" class="tfb"></div><div class="score" id="tsc"></div></div>
+    <div class="box rec"><b class="t">Acentos:</b> si no tienes tildes en el teclado, escríbelo sin tilde: te avisamos si falta.${en('No accents on your keyboard? Type without them: we will tell you if one is missing.')}</div>
+  </section>`;
+  window.scrollTo(0, 0);
+  $('#bk').onclick = () => location.hash = '';
+  const tabs = [...app.querySelectorAll('[role=tab]')];
+  tabs.forEach(b => b.onclick = () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); app.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.t) });
+  const gw = $('#gwr'); gw.oninput = () => store.set('gwr', gw.value);
+
+  /* ¿Qué pasado es? */
+  const GQ = [{q:'Cuando era pequeña, ___ en un pueblo.',o:['vivía','viví','he vivido'],a:'vivía'},{q:'Ayer ___ al médico.',o:['fui','iba','he ido'],a:'fui'},{q:'Hoy ___ mucho.',o:['he trabajado','trabajé','trabajaba'],a:'he trabajado'},{q:'¿___ alguna vez en México?',o:['Has estado','Estuviste','Estabas'],a:'Has estado'},{q:'___ las diez cuando llegó.',o:['Eran','Fueron','Han sido'],a:'Eran'},{q:'En 2015 ___ a mi marido.',o:['conocí','conocía','he conocido'],a:'conocí'},{q:'Mientras ___, sonó el teléfono.',o:['cenábamos','cenamos','hemos cenado'],a:'cenábamos'},{q:'Este año todavía no ___ de vacaciones.',o:['he ido','fui','iba'],a:'he ido'}];
+  let gok = 0; const gdone = new Set();
+  $('#gq').innerHTML = GQ.map((p, i) => `<div class="q" data-i="${i}"><div class="qt">${i + 1}. ${esc(p.q)}</div><div class="opts">${mix(p.o).map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('');
+  app.querySelectorAll('#gq .q').forEach(q => { const p = GQ[q.dataset.i]; q.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+    const r = b.dataset.o === p.a; b.classList.add(r ? 'right' : 'wrong');
+    if (!gdone.has(q.dataset.i)) { gdone.add(q.dataset.i); if (r) gok++; if (gdone.size === GQ.length) $('#gqs').textContent = `Resultado: ${gok} de ${GQ.length}${gok === GQ.length ? ' · ¡Perfecto! 🎉' : ''}` }
+    if (!r) q.querySelectorAll('[data-o]').forEach(x => { if (x.dataset.o === p.a) x.classList.add('right') }) }) });
+
+  /* Entrenador */
+  const NOM = {imp:'imperfecto', ind:'indefinido', per:'pretérito perfecto'};
+  let ts = 'imp', cur = null, hits = 0, tries = 0;
+  const pick = () => { const vs = Object.keys(V.verbos), v = vs[Math.floor(Math.random() * vs.length)], t = ts === 'mix' ? ['imp','ind','per'][Math.floor(Math.random() * 3)] : ts, p = Math.floor(Math.random() * 6);
+    cur = {v, t, p, a: V.verbos[v][t][p]}; $('#tq').innerHTML = `<span class="pill">${NOM[t]}</span><div class="big"><b>${v}</b> · ${P[p]}</div>`; $('#tin').value = ''; $('#tin').className = ''; $('#tfb').textContent = ''; $('#tin').focus() };
+  const check = () => { const v = norm($('#tin').value); if (!v) return; tries++;
+    if (v === norm(cur.a)) { hits++; $('#tin').className = 'right'; $('#tfb').innerHTML = '✓ ¡Muy bien!' }
+    else if (noAcc(v) === noAcc(norm(cur.a))) { hits++; $('#tin').className = 'right'; $('#tfb').innerHTML = `✓ Casi perfecto: ojo con la tilde › <b>${cur.a}</b>` }
+    else { $('#tin').className = 'wrong'; $('#tfb').innerHTML = `✗ Es <b>${cur.a}</b>` }
+    $('#tsc').textContent = `${hits} de ${tries}` };
+  $('#tok').onclick = check; $('#tnext').onclick = pick;
+  $('#tin').onkeydown = e => { if (e.key === 'Enter') { if ($('#tin').className) pick(); else check() } };
+  app.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { ts = b.dataset.ts; app.querySelectorAll('[data-ts]').forEach(x => x.classList.toggle('right', x === b)); pick() });
+  pick();
+}
+
+function route() { if (location.hash === '#gramatica') return gramatica(); const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
+window.addEventListener('hashchange', route); route();
+}
+</script>
+</body></html>
