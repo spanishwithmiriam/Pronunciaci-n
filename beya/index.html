@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 </style></head><body>
 <header><div class="hin">
   <div class="logo" id="home" title="Inicio"><img src="logo.jpg" alt="Spanish with Miriam"></div>
-  <div><h1>Preparación del examen DELE</h1><p class="meta">Plan de clases · una temática y un objetivo en cada clase</p></div>
+  <div><h1>Preparación del examen DELE</h1><p class="meta">Prueba oral · una temática y un objetivo en cada clase</p></div>
   <div class="hbtns"><button id="bEn" aria-pressed="false">Subtítulos EN</button></div>
 </div></header>
 <main id="app"></main>
@@ -142,8 +142,8 @@ function home() {
   const done = store.get('done', []);
   app.innerHTML = `
   <div class="intro">
-    <p><b>¿Cómo funciona?</b> Cada clase tiene una <b>temática</b> (para aprender vocabulario) y un <b>objetivo</b> concreto (para aprender estructuras). Al final de cada clase practicamos una tarea real del examen.</p>
-    ${en('Each class has a theme (vocabulary) and a specific goal (structures). At the end of each class we practise a real exam task.')}
+    <p><b>¿Cómo funciona?</b> Cada clase tiene una <b>temática</b> (para aprender vocabulario) y un <b>objetivo</b> concreto (para aprender estructuras). Al final de cada clase practicamos una tarea real de la prueba oral.</p>
+    ${en('Each class has a theme (vocabulary) and a specific goal (structures). At the end of each class we practise a real speaking-test task.')}
     <p style="margin-top:10px"><b>Tu progreso:</b> ${done.length} de ${C.length} clases</p>
     <div class="progress"><i style="width:${done.length / C.length * 100}%"></i></div>
   </div>
@@ -153,12 +153,13 @@ function home() {
       <span class="num">${c.icono} Clase ${c.n}</span>
       <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
       <span class="ob">${esc(c.objetivo)}</span>
-      <span><span class="pill">${esc(c.examen.prueba)}</span> <span class="pill">${esc(c.examen.tarea.split(' · ')[0])}</span></span>
+      <span><span class="pill">${esc(c.examen.tarea)}</span></span>
     </button>`).join('')}</div>
-  <h2 style="margin-top:34px">Así es el examen</h2>
-  <div class="exam">${window.EXAMEN.map(e => `<div><b>${esc(e.p)}</b>${esc(e.d)}${en(e.en)}</div>`).join('')}</div>
-  <div class="box rec"><b class="t">Prueba oral en detalle.</b> Tarea 1: valorar propuestas sobre un problema (6-7 min). Tarea 2: describir una situación a partir de una foto y conversar (5-6 min). Tarea 3: opinar sobre una encuesta (3-4 min). Tienes 20 minutos para preparar las tareas 1 y 2.
-  ${en('Task 1: evaluate proposals (6-7 min). Task 2: describe a photo situation and talk (5-6 min). Task 3: give your opinion on a survey (3-4 min). 20 minutes to prepare tasks 1 and 2.')}</div>`;
+  <h2 style="margin-top:34px">Así es la prueba oral</h2>
+    <div class="box rec"><b class="t">Prueba oral en detalle.</b> Tarea 1: valorar propuestas sobre un problema (6-7 min). Tarea 2: describir una situación a partir de una foto y conversar (5-6 min). Tarea 3: opinar sobre una encuesta (3-4 min). Tienes 20 minutos para preparar las tareas 1 y 2.
+  ${en('Task 1: evaluate proposals (6-7 min). Task 2: describe a photo situation and talk (5-6 min). Task 3: give your opinion on a survey (3-4 min). 20 minutes to prepare tasks 1 and 2.')}</div>
+  <h3>El examen completo</h3>
+  <div class="exam">${window.EXAMEN.map(e => `<div><b>${esc(e.p)}</b>${esc(e.d)}${en(e.en)}</div>`).join('')}</div>`;
   app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
 }
 
