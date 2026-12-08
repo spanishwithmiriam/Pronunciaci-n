@@ -97,6 +97,7 @@ input.right{border-color:var(--ok);background:#f1faf3}input.wrong{border-color:v
 .gap{width:auto;min-height:34px;padding:2px 8px;margin:0 2px;font-size:16px;border-width:0 0 2px;border-radius:4px;border-color:var(--gold);background:#fffaf0}
 .gap.right{border-color:var(--ok);background:#f1faf3}.gap.wrong{border-color:var(--red);background:#fff5f5}
 .hintv{color:#9a7b2c;font-size:14px}
+.cgap{color:var(--red);font-weight:600;letter-spacing:1px}
 .bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.bank span{background:var(--cream);border-radius:8px;padding:2px 12px;font-weight:500}
 /* Cartas */
 .convo{background:var(--cream);border-radius:14px;padding:22px;text-align:center;margin:10px 0 16px}
@@ -147,6 +148,7 @@ footer{padding-bottom:80px}
 </aside>
 <footer>Spanish with Miriam · Material de clase</footer>
 <script src="temas-nuevos.js"></script>
+<script src="textos-canva.js"></script>
 <script>
 {
 const FIN = [
@@ -392,8 +394,27 @@ function pTarea(c) {
   <ul class="list"><li>☐ Puedo usar las ${c.estructuras.length} estructuras de hoy sin mirar.</li><li>☐ Recuerdo al menos 8 palabras nuevas.</li><li>☐ He hablado con al menos tres cartas.</li></ul>`;
 }
 
+function canvaTexto(c, conSol) {
+  const T = (window.TEXTOS_CANVA || {})[c.tema]; if (!T) return '';
+  let t = `${c.tema.toUpperCase()} · COMPLETA EL TEXTO\n\nEscribe la forma correcta de la palabra que va entre paréntesis.\n\nBanco de palabras: ${T.banco.join(' · ')}\n\n${T.titulo}\n\n${T.p.join('\n\n')}\n\nPreguntas\n${T.preguntas.map((q, i) => (i + 1) + '. ' + q).join('\n')}`;
+  if (conSol) t += `\n\nSoluciones\nTexto: ${T.sol}\nPreguntas: ${T.solP.map((q, i) => (i + 1) + '. ' + q).join(' ')}`;
+  return t;
+}
+function pCanva(c) {
+  const T = (window.TEXTOS_CANVA || {})[c.tema];
+  if (!T) return '<p>Este tema todavía no tiene texto para el Canva.</p>';
+  const hl = p => esc(p).replace(/________ \(([^)]*)\)/g, '<span class="cgap">________</span> <span class="hintv">($1)</span>');
+  return `<p class="hint">Texto para completar, listo para copiar y pegar en el Canva.</p>
+  <p><button class="btn-red" data-copy="0">Copiar texto para el Canva</button> <button data-copy="1">Copiar con soluciones</button> <span class="score" id="cvmsg"></span></p>
+  <div class="box rec"><b class="t">Banco de palabras:</b> ${T.banco.map(esc).join(' · ')}</div>
+  <div class="reading"><h3>${esc(T.titulo)}</h3>${T.p.map(p => `<p>${hl(p)}</p>`).join('')}</div>
+  <h3>Preguntas</h3><ol class="list">${T.preguntas.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+  <button data-cvsol>Ver soluciones</button>
+  <div id="cvsol" hidden class="box rec"><b class="t">Texto:</b> ${esc(T.sol)}<br><b class="t">Preguntas:</b> ${T.solP.map((q, i) => (i + 1) + '. ' + esc(q)).join(' ')}</div>`;
+}
+
 const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática', pGramatica], ['vocab', 'Vocabulario', pVocab], ['texto', 'Texto', pTexto],
-  ['completa', 'Completa el texto', pCompleta], ['practica', 'Práctica', pPractica], ['cartas', 'Conversación', pCartas], ['tarea', 'Tarea', pTarea]];
+  ['completa', 'Completa el texto', pCompleta], ['practica', 'Práctica', pPractica], ['cartas', 'Conversación', pCartas], ['tarea', 'Tarea', pTarea], ['canva', 'Texto para el Canva', pCanva]];
 
 function clase(n) {
   const c = C.find(x => x.n === n); if (!c) return home();
@@ -456,6 +477,10 @@ function clase(n) {
   /* Tarea */
   const wr = $('#wr'); wr.oninput = () => store.set('wr-' + n, wr.value);
   $('#wcopy').onclick = async () => { try { await navigator.clipboard.writeText(wr.value); $('#wcopy').textContent = '✓ Copiado' } catch (e) { wr.select(); $('#wcopy').textContent = 'Selecciona y copia con Ctrl/Cmd + C' } };
+
+  /* Texto para el Canva */
+  app.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const t = canvaTexto(c, b.dataset.copy === '1'); try { await navigator.clipboard.writeText(t); $('#cvmsg').textContent = '✓ Copiado' } catch (e) { $('#cvmsg').textContent = 'No se pudo copiar: selecciona el texto y copia con Ctrl/Cmd + C' } });
+  const cvs = app.querySelector('[data-cvsol]'); if (cvs) cvs.onclick = () => { const d = $('#cvsol'); d.hidden = !d.hidden; cvs.textContent = d.hidden ? 'Ver soluciones' : 'Ocultar soluciones' };
   wireTimers(app);
 }
 
