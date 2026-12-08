@@ -1,4 +1,7 @@
 /* Plan de clases · Preparación de la prueba oral del examen DELE · Spanish with Miriam */
+/* CLASES ABIERTAS: cambia este número cuando des una clase nueva (1 = solo la clase 1). */
+window.ABIERTAS = 1;
+
 window.CLASES = [
  {
   "n": 1,
