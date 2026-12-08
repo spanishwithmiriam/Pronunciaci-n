@@ -394,27 +394,28 @@ function pTarea(c) {
   <ul class="list"><li>☐ Puedo usar las ${c.estructuras.length} estructuras de hoy sin mirar.</li><li>☐ Recuerdo al menos 8 palabras nuevas.</li><li>☐ He hablado con al menos tres cartas.</li></ul>`;
 }
 
-function canvaTexto(c, conSol) {
-  const T = (window.TEXTOS_CANVA || {})[c.tema]; if (!T) return '';
-  let t = `${c.tema.toUpperCase()} · COMPLETA EL TEXTO\n\nEscribe la forma correcta de la palabra que va entre paréntesis.\n\nBanco de palabras: ${T.banco.join(' · ')}\n\n${T.titulo}\n\n${T.p.join('\n\n')}\n\nPreguntas\n${T.preguntas.map((q, i) => (i + 1) + '. ' + q).join('\n')}`;
-  if (conSol) t += `\n\nSoluciones\nTexto: ${T.sol}\nPreguntas: ${T.solP.map((q, i) => (i + 1) + '. ' + q).join(' ')}`;
+const CV = {conj: ['A', 'Conjuga los verbos', 'Escribe el verbo entre paréntesis en la forma correcta.'], elegir: ['B', 'Elige la opción correcta', 'Elige la opción correcta de cada paréntesis.']};
+function canvaTexto(c, k, conSol) {
+  const T = ((window.TEXTOS_CANVA || {})[c.tema] || {})[k]; if (!T) return '';
+  let t = `${c.tema.toUpperCase()} · ${CV[k][1].toUpperCase()}\n\n${CV[k][2]}\n\n${T.titulo}\n\n${T.p.join('\n\n')}`;
+  if (conSol) t += `\n\nSoluciones: ${T.sol}`;
   return t;
 }
 function pCanva(c) {
-  const T = (window.TEXTOS_CANVA || {})[c.tema];
-  if (!T) return '<p>Este tema todavía no tiene texto para el Canva.</p>';
-  const hl = p => esc(p).replace(/________ \(([^)]*)\)/g, '<span class="cgap">________</span> <span class="hintv">($1)</span>');
-  return `<p class="hint">Texto para completar, listo para copiar y pegar en el Canva.</p>
-  <p><button class="btn-red" data-copy="0">Copiar texto para el Canva</button> <button data-copy="1">Copiar con soluciones</button> <span class="score" id="cvmsg"></span></p>
-  <div class="box rec"><b class="t">Banco de palabras:</b> ${T.banco.map(esc).join(' · ')}</div>
-  <div class="reading"><h3>${esc(T.titulo)}</h3>${T.p.map(p => `<p>${hl(p)}</p>`).join('')}</div>
-  <h3>Preguntas</h3><ol class="list">${T.preguntas.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
-  <button data-cvsol>Ver soluciones</button>
-  <div id="cvsol" hidden class="box rec"><b class="t">Texto:</b> ${esc(T.sol)}<br><b class="t">Preguntas:</b> ${T.solP.map((q, i) => (i + 1) + '. ' + esc(q)).join(' ')}</div>`;
+  const X = (window.TEXTOS_CANVA || {})[c.tema];
+  if (!X) return '<p>Este tema todavía no tiene textos para el Canva.</p>';
+  const hl = (p, k) => k === 'conj'
+    ? esc(p).replace(/________ \(([^)]*)\)/g, '<span class="cgap">________</span> <span class="hintv">($1)</span>')
+    : esc(p).replace(/\(([^()]+ \/ [^()]+)\)/g, '<b style="color:var(--red)">($1)</b>');
+  return `<p class="hint">Dos textos para completar, listos para copiar y pegar en el Canva.</p>
+  ${['conj', 'elegir'].map(k => { const T = X[k]; if (!T) return ''; return `
+  <h3>${CV[k][0]} · ${CV[k][1]}</h3><p>${CV[k][2]}</p>
+  <div class="reading"><h3>${esc(T.titulo)}</h3>${T.p.map(p => `<p>${hl(p, k)}</p>`).join('')}</div>
+  <p><button class="btn-red" data-copy="${k}|0">Copiar para el Canva</button> <button data-copy="${k}|1">Copiar con soluciones</button> <button data-cvsol="${k}">Ver soluciones</button> <span class="score" data-msg="${k}"></span></p>
+  <div data-sol="${k}" hidden class="box rec"><b class="t">Soluciones:</b> ${esc(T.sol)}</div>`}).join('')}`;
 }
-
 const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática', pGramatica], ['vocab', 'Vocabulario', pVocab], ['texto', 'Texto', pTexto],
-  ['completa', 'Completa el texto', pCompleta], ['practica', 'Práctica', pPractica], ['cartas', 'Conversación', pCartas], ['tarea', 'Tarea', pTarea], ['canva', 'Texto para el Canva', pCanva]];
+  ['completa', 'Completa el texto', pCompleta], ['practica', 'Práctica', pPractica], ['cartas', 'Conversación', pCartas], ['tarea', 'Tarea', pTarea], ['canva', 'Textos para el Canva', pCanva]];
 
 function clase(n) {
   const c = C.find(x => x.n === n); if (!c) return home();
@@ -479,8 +480,8 @@ function clase(n) {
   $('#wcopy').onclick = async () => { try { await navigator.clipboard.writeText(wr.value); $('#wcopy').textContent = '✓ Copiado' } catch (e) { wr.select(); $('#wcopy').textContent = 'Selecciona y copia con Ctrl/Cmd + C' } };
 
   /* Texto para el Canva */
-  app.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const t = canvaTexto(c, b.dataset.copy === '1'); try { await navigator.clipboard.writeText(t); $('#cvmsg').textContent = '✓ Copiado' } catch (e) { $('#cvmsg').textContent = 'No se pudo copiar: selecciona el texto y copia con Ctrl/Cmd + C' } });
-  const cvs = app.querySelector('[data-cvsol]'); if (cvs) cvs.onclick = () => { const d = $('#cvsol'); d.hidden = !d.hidden; cvs.textContent = d.hidden ? 'Ver soluciones' : 'Ocultar soluciones' };
+  app.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const [k, w] = b.dataset.copy.split('|'); const m = app.querySelector(`[data-msg="${k}"]`); try { await navigator.clipboard.writeText(canvaTexto(c, k, w === '1')); m.textContent = '✓ Copiado' } catch (e) { m.textContent = 'Selecciona el texto y copia con Ctrl/Cmd + C' } });
+  app.querySelectorAll('[data-cvsol]').forEach(b => b.onclick = () => { const d = app.querySelector(`[data-sol="${b.dataset.cvsol}"]`); d.hidden = !d.hidden; b.textContent = d.hidden ? 'Ver soluciones' : 'Ocultar soluciones' });
   wireTimers(app);
 }
 
