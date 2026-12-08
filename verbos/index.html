@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juego de verbos · Spanish with Miriam</title>
+<meta name="description" content="Practica los verbos en español: pasado, presente y futuro. Spanish with Miriam.">
+<meta name="theme-color" content="#FFF9EF">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#B3121C; --rojo-osc:#8E0E16; --oro:#E9A81B; --oro-claro:#FBE6B0; --oro-suave:#FFF3D6;
+  --crema:#FFF9EF; --papel:#FFFFFF; --tinta:#2B1A14; --suave:#7A6458; --linea:#F0E2CC;
+  --ok:#1F7A4A; --okbg:#E3F4EA; --bad:#B3261E; --badbg:#FBE5E3;
+  --pasado:#9C4A1A; --pasado-bg:#F8E9DF; --presente:#B57A00; --presente-bg:#FFF1CC; --futuro:#12756A; --futuro-bg:#DDF1EE;
+  --r:16px; --sombra:0 2px 0 rgba(43,26,20,.06), 0 8px 24px rgba(43,26,20,.06);
+  --serif:'Fraunces', Georgia, serif; --sans:'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.5;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+.en{display:none;color:var(--suave);font-size:.86em;font-style:italic;line-height:1.35}
+body.show-en .en{display:block;margin-top:2px}
+body.show-en :is(.btn,.opt,.phase-tag,.stat,.pill,.chip,.tl,.k,.link,.badge) .en{display:none}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:1.9rem} h2{font-size:1.45rem} h3{font-size:1.12rem}
+.muted{color:var(--suave)}
+.small{font-size:.86rem}
+
+/* ---------- Cabecera ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,249,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand img{height:42px;width:auto}
+.brand b{font-family:var(--serif);font-size:1.08rem;line-height:1.05;display:block;white-space:nowrap}
+.brand span{font-size:.75rem;color:var(--suave)}
+.top .sp{flex:1}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);background:var(--papel);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem}
+.iconbtn{border:1px solid var(--linea);background:var(--papel);border-radius:999px;min-width:40px;height:40px;padding:0 12px;font-weight:800;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.iconbtn[aria-pressed="true"]{background:var(--oro-claro);border-color:var(--oro)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:1rem;background:var(--rojo);color:#fff;box-shadow:0 3px 0 var(--rojo-osc);transition:transform .08s}
+.btn:hover{background:#c3161f}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--rojo-osc)}
+.btn.sec{background:var(--papel);color:var(--tinta);border:2px solid var(--linea);box-shadow:0 3px 0 var(--linea)}
+.btn.sec:hover{background:var(--oro-suave)}
+.btn.gold{background:var(--oro);color:var(--tinta);box-shadow:0 3px 0 #b9850f}
+.btn.big{padding:16px 30px;font-size:1.08rem}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--rojo);font-weight:800;padding:4px;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px}
+main{padding:20px 0 60px}
+
+/* ---------- Login ---------- */
+.login{max-width:480px;margin:24px auto;text-align:center}
+.login img{width:200px;max-width:60%;height:auto;margin:0 auto 6px;display:block}
+.login h1{margin:4px 0 4px}
+.login .tag{margin:0 0 18px;color:var(--suave)}
+.field{text-align:left;margin:14px 0}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field input[type=text],.field input[type=email]{width:100%;padding:13px 14px;border:2px solid var(--linea);border-radius:12px;background:var(--papel);font-size:1.05rem}
+.field input:focus{border-color:var(--oro);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.92rem;margin:14px 0}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--rojo);flex:none}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.toggle-row:last-child{border-bottom:0}
+.switch{position:relative;width:52px;height:30px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#E4D6C3;border-radius:99px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span:before{transform:translateX(22px)}
+.switch input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+.err{color:var(--bad);font-weight:700;font-size:.9rem;min-height:1.2em;margin:6px 0 0}
+
+/* ---------- Inicio ---------- */
+.hello{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--crema);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;min-width:96px}
+.stat b{display:block;font-family:var(--serif);font-size:1.4rem;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--suave);font-weight:700}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#EADFCF 0);display:grid;place-items:center;flex:none}
+.ring i{width:44px;height:44px;border-radius:50%;background:var(--papel);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,var(--oro-suave),#fff);border:2px solid var(--oro-claro)}
+.next .k{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo)}
+
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}
+.timeline:before{content:"";position:absolute;left:8%;right:8%;top:50%;height:4px;background:linear-gradient(90deg,var(--pasado),var(--presente),var(--futuro));border-radius:4px;transform:translateY(-50%);opacity:.35}
+.tl{position:relative;z-index:1;border:2px solid var(--linea);background:var(--papel);border-radius:999px;padding:10px 8px;font-weight:800;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.tl small{font-weight:600;font-size:.72rem;color:var(--suave)}
+.tl[data-tf=pasado]{color:var(--pasado)} .tl[data-tf=presente]{color:var(--presente)} .tl[data-tf=futuro]{color:var(--futuro)}
+.tl[aria-selected=true][data-tf=pasado]{background:var(--pasado-bg);border-color:var(--pasado)}
+.tl[aria-selected=true][data-tf=presente]{background:var(--presente-bg);border-color:var(--presente)}
+.tl[aria-selected=true][data-tf=futuro]{background:var(--futuro-bg);border-color:var(--futuro)}
+.cols{display:grid;gap:16px}
+.col{display:none;flex-direction:column;gap:12px}
+.col.on{display:flex}
+@media(min-width:900px){
+  .cols{grid-template-columns:repeat(3,1fr)}
+  .col{display:flex}
+  .tl{pointer-events:none}
+  .tl[aria-selected]{background:var(--papel)}
+}
+.col h3{display:flex;align-items:center;gap:8px}
+.stage{position:relative;text-align:left;background:var(--papel);border:1px solid var(--linea);border-left:6px solid var(--tfc,var(--oro));border-radius:14px;padding:14px 14px 12px;box-shadow:var(--sombra);transition:transform .12s, box-shadow .12s;width:100%}
+.stage:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(43,26,20,.1)}
+.stage .n{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tfc)}
+.stage h4{font-family:var(--serif);font-size:1.05rem;margin:2px 0 2px}
+.stage .cues{font-size:.82rem;color:var(--suave);margin-top:6px}
+.stage .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
+.stars{letter-spacing:2px;font-size:1rem;color:#E4D6C3;white-space:nowrap}
+.stars .on{color:var(--oro)}
+.bar{height:8px;background:#F1E6D6;border-radius:8px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--tfc,var(--ok));border-radius:8px;transition:width .5s}
+.tf-pasado{--tfc:var(--pasado);--tfbg:var(--pasado-bg)} .tf-presente{--tfc:var(--presente);--tfbg:var(--presente-bg)} .tf-futuro{--tfc:var(--futuro);--tfbg:var(--futuro-bg)}
+.tool{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.tool .ic{font-size:2rem;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--oro-suave);flex:none}
+
+/* ---------- Sesión ---------- */
+.sess{max-width:760px;margin:0 auto}
+.sess-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.timer{flex:1;display:flex;align-items:center;gap:10px}
+.timer .bar{height:12px}
+.timer b{font-variant-numeric:tabular-nums;min-width:54px;text-align:right}
+.phase-tag{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:5px 10px;border-radius:99px;background:var(--tfbg,var(--oro-suave));color:var(--tfc,var(--tinta));white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.dots i{flex:1;min-width:8px;height:10px;border-radius:6px;background:#EADFCF}
+.dots i.ok{background:var(--ok)} .dots i.ko{background:var(--bad)} .dots i.now{background:var(--oro)}
+.qcard{padding:24px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.88rem;background:var(--crema);border:1px solid var(--linea)}
+.pill.tf{background:var(--tfbg);border-color:transparent;color:var(--tfc)}
+.prompt{font-family:var(--serif);font-size:1.5rem;line-height:1.45;margin:6px 0 4px}
+.prompt .subj{font-style:italic;color:var(--suave)}
+.cue{text-decoration:underline;text-decoration-color:var(--oro);text-decoration-thickness:4px;text-underline-offset:5px;background:var(--oro-suave);border-radius:4px;padding:0 3px;font-weight:700}
+.gap{display:inline-block;min-width:3.5em;border-bottom:3px dashed var(--suave);text-align:center;color:var(--rojo)}
+.verbline{margin:10px 0 0;font-weight:700}
+.verbline .inf{font-family:var(--serif);font-size:1.15rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;border:2px solid var(--linea);background:var(--papel);border-radius:14px;padding:15px 14px 15px 44px;font-size:1.18rem;font-weight:700;text-align:left;box-shadow:0 3px 0 var(--linea);transition:transform .08s}
+.opt:hover:not([disabled]){border-color:var(--oro);background:var(--oro-suave)}
+.opt:active:not([disabled]){transform:translateY(2px)}
+.opt .k{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;background:var(--crema);border:1px solid var(--linea);font-size:.75rem;display:grid;place-items:center;color:var(--suave)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 3px 0 #b6dcc6}
+.opt.ko{border-color:var(--bad);background:var(--badbg);box-shadow:0 3px 0 #f0c0bb;animation:shake .35s}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.5}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;display:none}
+.fb.show{display:block;animation:pop .2s}
+.fb.ok{background:var(--okbg);border:1px solid #bfe2cd}
+.fb.ko{background:var(--badbg);border:1px solid #f2c6c1}
+.fb.almost{background:var(--oro-suave);border:1px solid var(--oro-claro)}
+.fb h4{margin:0 0 4px;font-size:1.05rem}
+.fb p{margin:4px 0}
+.fb .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.form{font-family:var(--serif);font-size:1.3rem;font-weight:700}
+.st{color:var(--tinta)} .st.irr,.irr.whole{background:var(--oro-claro);border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--oro)}
+.end{color:var(--rojo)} .aux{color:var(--suave)} .inf{color:var(--tinta)}
+.say{border:1px solid var(--linea);background:var(--papel);border-radius:99px;width:38px;height:38px;display:inline-grid;place-items:center;font-size:1rem;flex:none}
+.say:hover{background:var(--oro-suave)}
+.streak{font-weight:800;color:var(--rojo)}
+
+.wprompt{font-family:var(--serif);font-size:1.35rem;line-height:2.1}
+.wprompt input{font-family:var(--sans);font-size:1.1rem;font-weight:700;border:0;border-bottom:3px solid var(--rojo);background:var(--oro-suave);border-radius:8px 8px 0 0;padding:4px 8px;margin:0 2px;min-width:6ch;text-align:center;color:var(--tinta)}
+.wprompt input:focus{outline:none;background:var(--oro-claro)}
+.wprompt input.ok{border-color:var(--ok);background:var(--okbg)}
+.wprompt input.ko{border-color:var(--bad);background:var(--badbg)}
+.wprompt input.almost{border-color:var(--oro);background:var(--oro-suave)}
+.hint{font-family:var(--sans);font-size:.88rem;font-weight:700;color:var(--suave);white-space:nowrap}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.keys button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--linea);background:var(--papel);font-size:1.1rem;font-weight:700}
+.keys button:hover{background:var(--oro-suave)}
+.trans{margin-top:10px}
+
+/* Tablas de conjugación */
+.ctable{width:100%;border-collapse:collapse;font-size:1.02rem}
+.ctable th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--suave);text-align:left;padding:6px 8px;border-bottom:2px solid var(--linea)}
+.ctable td{padding:7px 8px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.ctable td.p{color:var(--suave);font-weight:700;width:30%;white-space:nowrap}
+.ctable td .f{font-weight:700;font-size:1.08rem;white-space:nowrap}
+.ctable button.sayrow{background:none;border:0;padding:2px 4px;font-size:.9rem;opacity:.55}
+.ctable button.sayrow:hover{opacity:1}
+.vcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.vcard h4{font-family:var(--serif);font-size:1.15rem;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--suave);margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:12px;border-radius:3px}
+
+.intro-hero{border-top:6px solid var(--tfc)}
+.howbox{background:var(--crema);border-radius:12px;padding:12px 14px;margin:14px 0}
+.howbox b{color:var(--rojo)}
+.cuechips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cuechips span{background:var(--oro-suave);border-bottom:3px solid var(--oro);border-radius:6px;padding:3px 8px;font-weight:700;font-size:.92rem}
+.plan{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.plan div{flex:1;min-width:150px;border:1px dashed var(--linea);border-radius:12px;padding:10px 12px;background:var(--papel)}
+.plan b{font-family:var(--serif);font-size:1.4rem;display:block}
+
+/* Resumen */
+.sum-head{text-align:center}
+.big-num{font-family:var(--serif);font-size:3rem;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.kpis .stat{text-align:center}
+.review li{margin:6px 0}
+.badge-list{display:flex;flex-wrap:wrap;gap:10px}
+.badge{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);background:var(--papel);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.9rem}
+.badge.off{opacity:.38;filter:grayscale(1)}
+.badge .i{font-size:1.3rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:330px}
+.cal i{aspect-ratio:1;border-radius:6px;background:#F1E6D6;display:block}
+.cal i.l1{background:#F6D98C}.cal i.l2{background:#EDB441}.cal i.l3{background:#C98A06}.cal i.today{outline:2px solid var(--rojo)}
+.cal b{font-size:.7rem;color:var(--suave);text-align:center}
+.tfbars .r{display:flex;align-items:center;gap:10px;margin:10px 0}
+.tfbars .r b{width:86px}
+
+/* Patrón */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:2px solid var(--linea);background:var(--papel);border-radius:99px;padding:8px 14px;font-weight:800;font-size:.92rem}
+.tabs button[aria-selected=true]{background:var(--tfbg);border-color:var(--tfc);color:var(--tfc)}
+.ptable{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.ptable{grid-template-columns:1fr}}
+.ptable select{width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--linea);background:var(--papel);font-weight:800;font-family:var(--serif);font-size:1.05rem}
+
+/* Modal y avisos */
+.modal-bg{position:fixed;inset:0;background:rgba(43,26,20,.45);display:grid;place-items:center;z-index:100;padding:16px;animation:pop .15s}
+.modal{background:var(--papel);border-radius:20px;max-width:460px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;z-index:120;animation:pop .2s}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:130;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--suave);font-size:.8rem;padding:20px 0 30px}
+
+@media(max-width:480px){
+  .brand img{height:36px} .brand > span > span{display:none} .top .wrap{gap:6px}
+  .iconbtn{min-width:38px;height:38px;padding:0 10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .stat{min-width:0;padding:8px 10px}
+  .stat b{font-size:1.15rem}
+  .hello .stat .ring{display:none}
+  h1{font-size:1.6rem}
+  .prompt{font-size:1.3rem}
+  .wprompt{font-size:1.18rem}
+  .card{padding:16px}
+}
+
+/* Mapa de los tiempos */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 6px}
+@media(max-width:640px){.path{grid-template-columns:repeat(2,1fr)}}
+.step{display:block;text-decoration:none;color:inherit;background:var(--papel);border:2px solid var(--linea);border-radius:14px;padding:10px 12px}
+.step:hover{background:var(--oro-suave)}
+.step.cur{border-color:var(--rojo);background:var(--oro-suave)}
+.step.done{border-color:var(--ok)}
+.step .k{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo)}
+.step b{display:block;font-family:var(--serif);font-size:1rem;line-height:1.2;margin:2px 0}
+.step .st{font-size:.8rem;font-weight:700;color:var(--suave)}
+.step .bar{margin-top:8px}
+.lvl{margin-top:34px;scroll-margin-top:76px}
+.lvl-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--linea)}
+.lvl-head .k{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo)}
+.lvl-head p{margin:4px 0 0}
+.lvl-stat{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip.cur{background:var(--oro-claro);border-color:var(--oro)}
+.chip.done{background:var(--okbg);border-color:#bfe2cd;color:var(--ok)}
+.mapgrid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}
+.tblock{display:flex;flex-direction:column;gap:8px;background:var(--papel);border:1px solid var(--linea);border-top:6px solid var(--tfc);border-radius:14px;padding:16px;box-shadow:var(--sombra)}
+.tblock .pill{align-self:flex-start}
+.tblock h3{font-size:1.2rem}
+.tblock .sub{margin:0;color:var(--suave);font-size:.88rem;font-weight:700}
+.lbl{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tfc);margin-top:4px}
+.uses{margin:0;padding-left:18px;font-size:.94rem}
+.uses li{margin:3px 0}
+.exb{background:var(--tfbg);border-radius:10px;padding:9px 11px;font-size:.96rem}
+b.vb{color:var(--tfc)}
+.mini-cues{display:flex;flex-wrap:wrap;gap:6px}
+.mini-cues span{background:var(--oro-suave);border-bottom:2px solid var(--oro);border-radius:6px;padding:1px 7px;font-weight:700;font-size:.8rem}
+.tblock .foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.tblock .acts2{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:9px 16px;font-size:.92rem}
+.guide{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.guide{grid-template-columns:1fr}}
+.gcol{border-top:6px solid var(--tfc)}
+.gcol h3{color:var(--tfc);margin-bottom:6px}
+.grow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:10px 4px;border-radius:8px}
+.grow:last-child{border-bottom:0}
+.grow:hover{background:var(--oro-suave)}
+.grow .q{font-weight:700;font-size:.94rem}
+.grow .ans{font-family:var(--serif);font-weight:700;font-size:1.08rem;white-space:nowrap}
+.grow .lv{grid-column:1/-1;font-size:.74rem;color:var(--suave);font-weight:800}
+.modal.wide{max-width:820px}
+.modal h3{margin:18px 0 8px}
+.use{margin:10px 0;padding:10px 12px;border-left:4px solid var(--tfc);background:var(--crema);border-radius:0 10px 10px 0}
+.use .ex{margin:6px 0 0;font-size:1.05rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+body.show-en .fb h4 .en{display:none}
+
+</style>
+</head>
+<body class="show-en">
+<header class="top hidden" id="top">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" aria-label="Inicio"><img id="topLogo" alt=""><span><b>Juego de verbos</b><span>Spanish with Miriam</span></span></button>
+    <div class="sp"></div>
+    <span class="chip" id="streakChip" title="Días seguidos">🔥 0</span>
+    <button class="iconbtn" id="enBtn" aria-pressed="true" title="Subtítulos en inglés / English subtitles">EN</button>
+    <button class="iconbtn" id="setBtn" aria-label="Ajustes" title="Ajustes">⚙️</button>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>© Spanish with Miriam · <span lang="en">Practise a little every day</span></footer>
+<script>const LOGO = 'logo.png';</script>
+<script>
+window.ENGINE = (function () {
+/* ============================================================
+   Motor de conjugación · Spanish with Miriam
+   Personas: 0 yo · 1 tú · 2 él/ella/usted · 3 nosotros · 4 vosotros · 5 ellos/ellas/ustedes
+   ============================================================ */
+const PERS = ['yo', 'tú', 'él', 'nosotros', 'vosotros', 'ellos'];
+
+const END = {
+  pres:   { ar: ['o','as','a','amos','áis','an'], er: ['o','es','e','emos','éis','en'], ir: ['o','es','e','imos','ís','en'] },
+  indef:  { ar: ['é','aste','ó','amos','asteis','aron'], er: ['í','iste','ió','imos','isteis','ieron'], ir: ['í','iste','ió','imos','isteis','ieron'] },
+  imperf: { ar: ['aba','abas','aba','ábamos','abais','aban'], er: ['ía','ías','ía','íamos','íais','ían'], ir: ['ía','ías','ía','íamos','íais','ían'] },
+  subj:   { ar: ['e','es','e','emos','éis','en'], er: ['a','as','a','amos','áis','an'], ir: ['a','as','a','amos','áis','an'] },
+  fut:    ['é','ás','á','emos','éis','án'],
+  cond:   ['ía','ías','ía','íamos','íais','ían'],
+  strong: ['e','iste','o','imos','isteis','ieron'],
+};
+const AUX = {
+  haber:  ['he','has','ha','hemos','habéis','han'],
+  habia:  ['había','habías','había','habíamos','habíais','habían'],
+  estar:  ['estoy','estás','está','estamos','estáis','están'],
+  ir:     ['voy','vas','va','vamos','vais','van'],
+};
+
+const V = {};
+function def(inf, en, o) { V[inf] = Object.assign({ inf: inf, en: en }, o || {}); }
+
+/* ---- Regulares ---- */
+def('hablar','to speak'); def('trabajar','to work'); def('estudiar','to study'); def('llamar','to call');
+def('comprar','to buy'); def('escuchar','to listen'); def('llegar','to arrive'); def('viajar','to travel');
+def('cocinar','to cook'); def('bailar','to dance'); def('tomar','to take / to have (a drink)'); def('necesitar','to need');
+def('buscar','to look for'); def('pagar','to pay'); def('terminar','to finish'); def('ayudar','to help');
+def('visitar','to visit'); def('cenar','to have dinner'); def('desayunar','to have breakfast'); def('mirar','to look at');
+def('esperar','to wait / to hope'); def('olvidar','to forget'); def('ganar','to win / to earn'); def('preparar','to prepare');
+def('caminar','to walk'); def('descansar','to rest'); def('limpiar','to clean'); def('nadar','to swim'); def('tocar','to touch / to play (an instrument)');
+def('comer','to eat'); def('beber','to drink'); def('aprender','to learn'); def('leer','to read'); def('creer','to believe');
+def('correr','to run'); def('vender','to sell'); def('deber','must / should'); def('comprender','to understand');
+def('romper','to break', { part: 'roto' });
+def('vivir','to live'); def('escribir','to write', { part: 'escrito' }); def('abrir','to open', { part: 'abierto' });
+def('compartir','to share'); def('decidir','to decide'); def('recibir','to receive'); def('subir','to go up');
+def('descubrir','to discover', { part: 'descubierto' });
+
+/* ---- Cambio de raíz ---- */
+def('pensar','to think', { sc: 'ie' }); def('cerrar','to close', { sc: 'ie' }); def('empezar','to start', { sc: 'ie' });
+def('entender','to understand', { sc: 'ie' }); def('perder','to lose', { sc: 'ie' });
+def('preferir','to prefer', { sc: 'ie' }); def('sentir','to feel', { sc: 'ie' });
+def('volver','to come back', { sc: 'ue', part: 'vuelto' }); def('devolver','to give back', { sc: 'ue', part: 'devuelto' });
+def('resolver','to solve', { sc: 'ue', part: 'resuelto' }); def('llover','to rain', { sc: 'ue', only3: true });
+def('encontrar','to find', { sc: 'ue' }); def('contar','to count / to tell', { sc: 'ue' }); def('recordar','to remember', { sc: 'ue' });
+def('costar','to cost', { sc: 'ue' }); def('sonar','to ring / to sound', { sc: 'ue' });
+def('dormir','to sleep', { sc: 'ue' }); def('morir','to die', { sc: 'ue', part: 'muerto' });
+def('jugar','to play', { sc: 'uej' });
+def('pedir','to ask for / to order', { sc: 'i' }); def('repetir','to repeat', { sc: 'i' });
+def('servir','to serve', { sc: 'i' }); def('seguir','to follow / to continue', { sc: 'i' });
+
+/* ---- -zco ---- */
+def('conocer','to know (people, places)', { zc: true }); def('parecer','to seem', { zc: true });
+def('ofrecer','to offer', { zc: true });
+def('conducir','to drive', { zc: true, strong: 'conduj' }); def('traducir','to translate', { zc: true, strong: 'traduj' });
+
+/* ---- Irregulares ---- */
+def('ser','to be (who / what)', {
+  pres: ['soy','eres','es','somos','sois','son'], indef: ['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+  imperf: ['era','eras','era','éramos','erais','eran'], subj: ['sea','seas','sea','seamos','seáis','sean'], impTu: 'sé' });
+def('estar','to be (where / how)', {
+  pres: ['estoy','estás','está','estamos','estáis','están'], strong: 'estuv',
+  subj: ['esté','estés','esté','estemos','estéis','estén'] });
+def('ir','to go', {
+  pres: ['voy','vas','va','vamos','vais','van'], indef: ['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+  imperf: ['iba','ibas','iba','íbamos','ibais','iban'], subj: ['vaya','vayas','vaya','vayamos','vayáis','vayan'],
+  ger: 'yendo', impTu: 've' });
+def('tener','to have', { sc: 'ie', yo: 'tengo', strong: 'tuv', fut: 'tendr', impTu: 'ten' });
+def('venir','to come', { sc: 'ie', yo: 'vengo', strong: 'vin', fut: 'vendr', impTu: 'ven' });
+def('hacer','to do / to make', { yo: 'hago', strong: 'hic', fut: 'har', part: 'hecho', impTu: 'haz' });
+def('poner','to put', { yo: 'pongo', strong: 'pus', fut: 'pondr', part: 'puesto', impTu: 'pon' });
+def('salir','to go out / to leave', { yo: 'salgo', fut: 'saldr', impTu: 'sal' });
+def('decir','to say / to tell', { sc: 'i', yo: 'digo', strong: 'dij', fut: 'dir', part: 'dicho', impTu: 'di' });
+def('traer','to bring', { yo: 'traigo', strong: 'traj' });
+def('poder','can / to be able to', { sc: 'ue', strong: 'pud', fut: 'podr', ger: 'pudiendo' });
+def('querer','to want / to love', { sc: 'ie', strong: 'quis', fut: 'querr' });
+def('saber','to know (facts)', { yo: 'sé', strong: 'sup', fut: 'sabr', subjStem: 'sep' });
+def('dar','to give', {
+  pres: ['doy','das','da','damos','dais','dan'], indef: ['di','diste','dio','dimos','disteis','dieron'],
+  subj: ['dé','des','dé','demos','deis','den'] });
+def('ver','to see / to watch', {
+  pres: ['veo','ves','ve','vemos','veis','ven'], indef: ['vi','viste','vio','vimos','visteis','vieron'],
+  imperf: ['veía','veías','veía','veíamos','veíais','veían'], part: 'visto' });
+
+/* ---- Utilidades ---- */
+const grp = v => v.inf.slice(-2);
+const stemOf = v => v.inf.slice(0, -2);
+function changeLast(st, from, to) { const i = st.lastIndexOf(from); return i < 0 ? st : st.slice(0, i) + to + st.slice(i + from.length); }
+function scStrong(v, st) {
+  switch (v.sc) {
+    case 'ie': return changeLast(st, 'e', 'ie');
+    case 'ue': return changeLast(st, 'o', 'ue');
+    case 'i': return changeLast(st, 'e', 'i');
+    case 'uej': return changeLast(st, 'u', 'ue');
+  }
+  return st;
+}
+function scWeak(v, st) {
+  if (grp(v) !== 'ir' || !v.sc) return st;
+  if (v.sc === 'ue') return changeLast(st, 'o', 'u');
+  return changeLast(st, 'e', 'i');
+}
+function join(st, end, v) {
+  const g = grp(v), e0 = end[0];
+  if (g === 'ar' && 'eé'.includes(e0)) {
+    if (st.endsWith('c')) st = st.slice(0, -1) + 'qu';
+    else if (st.endsWith('g')) st = st + 'u';
+    else if (st.endsWith('z')) st = st.slice(0, -1) + 'c';
+  }
+  if (g !== 'ar' && 'aáoó'.includes(e0)) {
+    if (st.endsWith('gu')) st = st.slice(0, -1);
+    else if (v.zc && st.endsWith('c')) st = st.slice(0, -1) + 'zc';
+  }
+  return st + end;
+}
+const BOOT = [0, 1, 2, 5];
+const vowelStem = v => grp(v) !== 'ar' && /[aeo]$/.test(stemOf(v));
+
+/* ---- Tiempos simples ---- */
+function pres(v, p) {
+  if (v.pres) return v.pres[p];
+  if (p === 0 && v.yo) return v.yo;
+  let st = stemOf(v);
+  if (BOOT.includes(p)) st = scStrong(v, st);
+  return join(st, END.pres[grp(v)][p], v);
+}
+function indef(v, p) {
+  if (v.indef) return v.indef[p];
+  if (v.strong) {
+    if (v.strong === 'hic' && p === 2) return 'hizo';
+    let e = END.strong[p];
+    if (p === 5 && v.strong.endsWith('j')) e = 'eron';
+    return v.strong + e;
+  }
+  let st = stemOf(v);
+  if (vowelStem(v)) return st + ['í','íste','yó','ímos','ísteis','yeron'][p];
+  if (p === 2 || p === 5) st = scWeak(v, st);
+  return join(st, END.indef[grp(v)][p], v);
+}
+function imperf(v, p) { return v.imperf ? v.imperf[p] : stemOf(v) + END.imperf[grp(v)][p]; }
+function fut(v, p) { return (v.fut || v.inf) + END.fut[p]; }
+function cond(v, p) { return (v.fut || v.inf) + END.cond[p]; }
+function subj(v, p) {
+  if (v.subj) return v.subj[p];
+  const g = grp(v);
+  if (v.subjStem) return v.subjStem + END.subj[g][p];
+  if (v.yo || v.zc || v.pres || v.inf.endsWith('guir')) {
+    const yo = pres(v, 0);
+    return yo.slice(0, -1) + END.subj[g][p];
+  }
+  let st = stemOf(v);
+  st = BOOT.includes(p) ? scStrong(v, st) : scWeak(v, st);
+  return join(st, END.subj[g][p], v);
+}
+function part(v) {
+  if (v.part) return v.part;
+  const st = stemOf(v), g = grp(v);
+  if (g === 'ar') return st + 'ado';
+  if (/[aeo]$/.test(st)) return st + 'ído';
+  return st + 'ido';
+}
+function ger(v) {
+  if (v.ger) return v.ger;
+  let st = stemOf(v); const g = grp(v);
+  if (g === 'ar') return st + 'ando';
+  if (/[aeo]$/.test(st)) return st + 'yendo';
+  if (g === 'ir') st = scWeak(v, st);
+  return st + 'iendo';
+}
+function imp(v, p) {
+  if (p === 1) return v.impTu || pres(v, 2);
+  if (p === 4) return v.inf.slice(0, -1) + 'd';
+  if (p === 2 || p === 5 || p === 3) return subj(v, p);
+  return null;
+}
+
+/* ---- API ---- */
+const TENSES = ['pres','prog','imp','subj','perf','indef','imperf','plus','irA','fut','cond'];
+function conj(inf, p, t) {
+  const v = V[inf]; if (!v) throw new Error('Verbo desconocido: ' + inf);
+  return conjDef(v, p, t);
+}
+/* Forma «regularizada» (como si el verbo fuera regular): sirve de distractor en el gimnasio */
+function regConj(inf, p, t) { return conjDef({ inf: inf }, p, t); }
+function conjDef(v, p, t) {
+  switch (t) {
+    case 'pres': return pres(v, p);
+    case 'indef': return indef(v, p);
+    case 'imperf': return imperf(v, p);
+    case 'fut': return fut(v, p);
+    case 'cond': return cond(v, p);
+    case 'subj': return subj(v, p);
+    case 'imp': return imp(v, p);
+    case 'perf': return AUX.haber[p] + ' ' + part(v);
+    case 'plus': return AUX.habia[p] + ' ' + part(v);
+    case 'prog': return AUX.estar[p] + ' ' + ger(v);
+    case 'irA': return AUX.ir[p] + ' a ' + v.inf;
+  }
+  throw new Error('Tiempo desconocido: ' + t);
+}
+/* Personas válidas para un tiempo */
+function personsFor(t, inf) {
+  if (V[inf] && V[inf].only3) return [2];
+  if (t === 'imp') return [1, 2, 4, 5];
+  return [0, 1, 2, 3, 4, 5];
+}
+
+/* ---- Separar raíz y terminación (para colorear) ---- */
+function regularStemFor(v, t) { return (t === 'fut' || t === 'cond') ? v.inf : stemOf(v); }
+function splitSimple(form, v, t, p) {
+  const g = grp(v);
+  let cands = [];
+  if (t === 'fut') cands = [END.fut[p]];
+  else if (t === 'cond') cands = [END.cond[p]];
+  else if (t === 'imp') cands = p === 4 ? ['d'] : p === 1 ? [END.pres[g][2]] : [END.subj[g][p]];
+  else if (END[t]) cands = [END[t][g][p]];
+  if (t === 'indef') cands.push(END.strong[p], 'eron', ['í','íste','yó','ímos','ísteis','yeron'][p]);
+  if (t === 'subj') cands.push(END.subj[g === 'ar' ? 'er' : 'ar'][p]);
+  if (t === 'pres' && p === 0) cands.push('o');
+  for (const e of cands) {
+    if (e && form.length > e.length && form.endsWith(e)) {
+      const st = form.slice(0, -e.length);
+      return [{ x: st, c: st === regularStemFor(v, t) ? 'st' : 'st irr' }, { x: e, c: 'end' }];
+    }
+  }
+  return [{ x: form, c: 'irr whole' }];
+}
+function split(inf, p, t) {
+  const v = V[inf], form = conj(inf, p, t);
+  if (['perf','plus','prog','irA'].includes(t)) {
+    const i = form.indexOf(' ');
+    const aux = form.slice(0, i), rest = form.slice(i + 1);
+    const out = [{ x: aux, c: 'aux' }, { x: ' ', c: '' }];
+    if (t === 'irA') { out.push({ x: rest, c: 'inf' }); return out; }
+    const reg = t === 'prog' ? (grp(v) === 'ar' ? 'ando' : 'iendo') : (grp(v) === 'ar' ? 'ado' : 'ido');
+    const alts = t === 'prog' ? [reg, 'yendo'] : [reg, 'ído'];
+    for (const e of alts) {
+      if (rest.endsWith(e) && rest.length > e.length) {
+        const st = rest.slice(0, -e.length);
+        out.push({ x: st, c: st === stemOf(v) ? 'st' : 'st irr' }, { x: e, c: 'end' });
+        return out;
+      }
+    }
+    out.push({ x: rest, c: 'irr whole' });
+    return out;
+  }
+  return splitSimple(form, v, t, p);
+}
+function isIrregular(inf, p, t) { return split(inf, p, t).some(s => s.c.includes('irr')); }
+
+const ENGINE = { PERS, END, AUX, V, TENSES, conj, regConj, split, isIrregular, personsFor, grp, stemOf };
+if (typeof module !== 'undefined') module.exports = ENGINE;
+
+return ENGINE;
+})();
+</script>
+<script>
+window.CONTENT = (function () {
+/* ============================================================
+   Contenido · Spanish with Miriam · Juego de verbos
+   [[texto]] = pista de tiempo (se subraya)   {S} = sujeto   ___ = hueco
+   En las frases: {0}, {1} = huecos; g = [[verbo, persona, tiempo], ...]
+   Personas: 0 yo · 1 tú · 2 él/ella/usted · 3 nosotros · 4 vosotros · 5 ellos
+   Niveles MCER (solo uso interno): etapa 1≈A1 · 2≈A2 · 3≈B1 · 4≈B2
+   ============================================================ */
+
+const TF = {
+  pasado:   { es: 'Pasado',   en: 'Past',    icon: '◀', desc: 'Lo que ya pasó', descEn: 'What already happened' },
+  presente: { es: 'Presente', en: 'Present', icon: '●', desc: 'Lo que pasa ahora o siempre', descEn: 'What happens now or always' },
+  futuro:   { es: 'Futuro',   en: 'Future',  icon: '▶', desc: 'Lo que va a pasar o imaginas', descEn: 'What will happen or what you imagine' },
+};
+
+const TENSE = {
+  pres:   { tf: 'presente', label: 'Lo que haces normalmente', en: 'What you usually do / what is true', tech: 'Presente' },
+  prog:   { tf: 'presente', label: 'Lo que está pasando ahora mismo', en: 'What is happening right now', tech: 'Estar + gerundio' },
+  imp:    { tf: 'presente', label: 'Pedir y dar instrucciones', en: 'Asking and telling people to do things', tech: 'Imperativo' },
+  subj:   { tf: 'presente', label: 'Deseos, consejos y emociones', en: 'Wishes, advice and feelings', tech: 'Presente de subjuntivo' },
+  perf:   { tf: 'pasado', label: 'Lo que has hecho (hoy, esta semana, alguna vez)', en: 'What you have done (today, this week, ever)', tech: 'Pretérito perfecto' },
+  indef:  { tf: 'pasado', label: 'Lo que pasó y terminó', en: 'What happened and finished', tech: 'Pretérito indefinido' },
+  imperf: { tf: 'pasado', label: 'Cómo era y lo que hacías siempre', en: 'How things were and what you used to do', tech: 'Pretérito imperfecto' },
+  plus:   { tf: 'pasado', label: 'Lo que ya había pasado antes', en: 'What had already happened before', tech: 'Pluscuamperfecto' },
+  irA:    { tf: 'futuro', label: 'Tus planes', en: 'Your plans', tech: 'Ir a + infinitivo' },
+  fut:    { tf: 'futuro', label: 'Predicciones y promesas', en: 'Predictions and promises', tech: 'Futuro' },
+  cond:   { tf: 'futuro', label: 'Lo que harías (imaginar)', en: 'What you would do (imagining)', tech: 'Condicional' },
+};
+
+/* Cómo se forma (pantalla «El patrón» e introducción de cada etapa) */
+const HOW = {
+  pres:   { es: 'Quita -ar, -er, -ir y añade la terminación.', en: 'Remove -ar, -er, -ir and add the ending.',
+            tip: '-er e -ir solo son diferentes en nosotros y vosotros.', tipEn: '-er and -ir are only different for nosotros and vosotros.' },
+  prog:   { es: 'estar (estoy, estás, está…) + gerundio: -ar → -ando · -er/-ir → -iendo.', en: 'estar + gerund: -ar → -ando · -er/-ir → -iendo.',
+            tip: 'El gerundio no cambia nunca: solo cambia «estar».', tipEn: 'The gerund never changes: only «estar» changes.' },
+  imp:    { es: 'tú: como el presente de él (habla, come). usted/ustedes: cambia la vocal (hable, coma). vosotros: la -r pasa a -d (hablad).', en: 'tú: like the present for él (habla). usted/ustedes: swap the vowel (hable, coma). vosotros: -r becomes -d (hablad).',
+            tip: 'Ocho órdenes cortas para tú: ten, ven, pon, sal, haz, di, sé, ve.', tipEn: 'Eight short tú commands: ten, ven, pon, sal, haz, di, sé, ve.' },
+  subj:   { es: 'Toma el «yo» del presente, quita la -o y cambia la vocal: -ar → e · -er/-ir → a.', en: 'Take the «yo» present form, drop the -o and swap the vowel: -ar → e · -er/-ir → a.',
+            tip: 'tengo → tenga · hago → haga · digo → diga. ¡El «yo» te da la pista!', tipEn: 'tengo → tenga · hago → haga · digo → diga. The «yo» form gives you the clue!' },
+  perf:   { es: 'haber (he, has, ha, hemos, habéis, han) + participio: -ar → -ado · -er/-ir → -ido.', en: 'haber + past participle: -ar → -ado · -er/-ir → -ido.',
+            tip: 'El participio no cambia nunca: solo cambia «haber».', tipEn: 'The participle never changes: only «haber» changes.' },
+  indef:  { es: 'Quita -ar, -er, -ir y añade la terminación.', en: 'Remove -ar, -er, -ir and add the ending.',
+            tip: '-er e -ir tienen exactamente las mismas terminaciones.', tipEn: '-er and -ir have exactly the same endings.' },
+  imperf: { es: 'Quita -ar, -er, -ir y añade la terminación.', en: 'Remove -ar, -er, -ir and add the ending.',
+            tip: 'Solo hay 3 verbos irregulares: ser (era), ir (iba) y ver (veía).', tipEn: 'Only 3 irregular verbs: ser (era), ir (iba) and ver (veía).' },
+  plus:   { es: 'había, habías, había, habíamos, habíais, habían + participio.', en: 'había… + past participle.',
+            tip: 'Es «el pasado del pasado»: pasó antes que otra cosa.', tipEn: 'It is «the past of the past»: it happened before something else.' },
+  irA:    { es: 'ir (voy, vas, va, vamos, vais, van) + a + infinitivo.', en: 'ir + a + infinitive.',
+            tip: 'El infinitivo no cambia: solo cambia «ir».', tipEn: 'The infinitive does not change: only «ir» changes.' },
+  fut:    { es: 'Infinitivo completo + é, ás, á, emos, éis, án.', en: 'Whole infinitive + é, ás, á, emos, éis, án.',
+            tip: '¡Las mismas terminaciones para -ar, -er e -ir!', tipEn: 'The same endings for -ar, -er and -ir!' },
+  cond:   { es: 'Infinitivo completo + ía, ías, ía, íamos, íais, ían.', en: 'Whole infinitive + ía, ías, ía, íamos, íais, ían.',
+            tip: 'Los irregulares usan la misma raíz que el futuro: tendr-, har-, podr-…', tipEn: 'Irregulars use the same stem as the future: tendr-, har-, podr-…' },
+};
+
+/* Plantillas con pistas (fase «Elige» y gimnasio). p = personas permitidas; notYo = no con «yo» */
+const CUES = {
+  pres:   ['[[Todos los días]] {S} ___', '[[Normalmente]] {S} ___', '[[Siempre]] {S} ___', '[[Los lunes]] {S} ___', '[[A menudo]] {S} ___'],
+  prog:   ['[[Ahora mismo]] {S} ___', '[[En este momento]] {S} ___', '[[¡Mira!]] {S} ___', '[[Estos días]] {S} ___'],
+  imp:    ['[[Por favor]], ({S}) ¡___!', '[[¡Venga!]] ({S}) ¡___!', '[[Oye]], ({S}) ¡___!'],
+  subj:   ['[[Ojalá]] {S} ___', '[[Es importante que]] {S} ___', '[[Es posible que]] {S} ___', '[[Es mejor que]] {S} ___',
+           { t: '[[Espero que]] {S} ___', notYo: true }, { t: '[[Quiero que]] {S} ___', notYo: true }],
+  perf:   ['[[Hoy ya]] {S} ___', '[[Esta semana ya]] {S} ___', '[[Hace un rato]] {S} ___', '[[Esta mañana, antes de venir,]] {S} ___', '¿{S} ___ [[alguna vez]]?'],
+  indef:  ['[[Ayer]] {S} ___', '[[Anoche]] {S} ___', '[[El año pasado]] {S} ___', '[[En 2019]] {S} ___', '[[La semana pasada]] {S} ___', '[[Hace dos días]] {S} ___', '[[El lunes pasado]] {S} ___'],
+  imperf: ['[[Antes siempre]] {S} ___', '[[En aquella época]] {S} ___', '[[Hace años, normalmente]] {S} ___', '[[Antes, todos los días]] {S} ___'],
+  plus:   ['[[Cuando llegué, ya]] {S} ___', '[[Antes de la fiesta, ya]] {S} ___', '[[Esa mañana, antes de las ocho, ya]] {S} ___'],
+  irA:    ['[[Mañana]] {S} ___', '[[Esta noche]] {S} ___', '[[El fin de semana que viene]] {S} ___', '[[La semana que viene]] {S} ___'],
+  fut:    ['[[Mañana]] {S} ___', '[[Dentro de diez años]] {S} ___', '[[El año que viene]] {S} ___', '[[Algún día]] {S} ___', '[[En el futuro]] {S} ___'],
+  cond:   ['[[Si tuviera tiempo,]] {S} ___', '[[Con más dinero,]] {S} ___', '[[En un mundo ideal,]] {S} ___', '[[Si fuera posible,]] {S} ___', { t: '[[Yo que tú,]] {S} ___', p: [0] }],
+  /* Variantes para «Cuando + futuro» */
+  subjF:  ['[[Cuando]] {S} ___ [[mañana]], …', '[[En cuanto]] {S} ___, te llamaré.', '[[Cuando]] {S} ___ [[el año que viene]], …'],
+  futF:   ['[[Cuando tenga tiempo,]] {S} ___', '[[En cuanto pueda,]] {S} ___', '[[Cuando llegue el verano,]] {S} ___'],
+};
+
+/* Por qué (explicación breve al corregir) */
+const WHY = {
+  pres:   { es: 'La pista habla de algo habitual o verdadero ahora → presente.', en: 'The clue talks about a habit or something true now → present.' },
+  prog:   { es: 'La pista dice que pasa justo ahora → estar + gerundio.', en: 'The clue says it is happening right now → estar + gerund.' },
+  imp:    { es: 'Estás pidiendo o diciendo a alguien que haga algo → orden.', en: 'You are asking or telling someone to do something → command.' },
+  subj:   { es: 'Después de un deseo, consejo o emoción + «que» → subjuntivo.', en: 'After a wish, advice or feeling + «que» → subjunctive.' },
+  subjF:  { es: '«Cuando» + algo que todavía no ha pasado → subjuntivo (¡no futuro!).', en: '«Cuando» + something that hasn\'t happened yet → subjunctive (not future!).' },
+  perf:   { es: 'Un tiempo que todavía no ha terminado (hoy, esta semana) o «alguna vez» → he + participio.', en: 'A time period that isn\'t over yet (today, this week) or «ever» → he + participle.' },
+  indef:  { es: 'Un momento terminado del pasado (ayer, el año pasado) → acción completa.', en: 'A finished moment in the past (yesterday, last year) → completed action.' },
+  imperf: { es: 'Costumbre o descripción en el pasado (antes, siempre) → cómo era.', en: 'A habit or description in the past (before, always) → how it was.' },
+  plus:   { es: 'Pasó antes que otra acción pasada («ya») → había + participio.', en: 'It happened before another past action («already») → había + participle.' },
+  irA:    { es: 'Un plan para el futuro → ir a + infinitivo.', en: 'A plan for the future → ir a + infinitive.' },
+  fut:    { es: 'Una predicción o promesa sobre el futuro → futuro.', en: 'A prediction or promise about the future → future.' },
+  futF:   { es: 'La acción principal ocurrirá en el futuro → futuro.', en: 'The main action will happen in the future → future.' },
+  cond:   { es: 'Imaginas o das un consejo («si…», «yo que tú») → lo que harías.', en: 'You imagine or give advice («if…», «if I were you») → what you would do.' },
+};
+
+/* ============================================================
+   ETAPAS. targets: tiempos a practicar con peso (w) y distractores (d) de otros tiempos.
+   verbs: ordenados por frecuencia; se introducen poco a poco.
+   ============================================================ */
+const STAGES = [
+  /* ---------------- PRESENTE ---------------- */
+  { id: 'pr1', tf: 'presente', n: 1, level: 'A1',
+    title: 'Lo que haces normalmente', en: 'What you usually do',
+    intro: 'Para hablar de tu rutina y de lo que es verdad ahora.', introEn: 'To talk about your routine and what is true now.',
+    targets: [{ t: 'pres', w: 1, d: ['indef', 'fut', 'imperf'] }],
+    verbs: ['hablar','comer','vivir','ser','estar','tener','ir','trabajar','beber','escribir','hacer','querer','poder','estudiar','aprender','tomar'],
+    sentences: [
+      { s: '[[Todos los días]] (yo) {0} en una oficina.', g: [['trabajar',0,'pres']], en: 'Every day I work in an office.' },
+      { s: '[[Normalmente]] mi hermano {0} café por la mañana.', g: [['tomar',2,'pres']], en: 'My brother usually has coffee in the morning.' },
+      { s: '[[Desde hace dos años]] (yo) {0} en Madrid.', g: [['vivir',0,'pres']], en: 'I have been living in Madrid for two years.' },
+      { s: 'Mis amigos y yo {0} al cine [[los viernes]].', g: [['ir',3,'pres']], en: 'My friends and I go to the cinema on Fridays.' },
+      { s: 'Mi madre {0} profesora [[desde hace veinte años]].', g: [['ser',2,'pres']], en: 'My mother has been a teacher for twenty years.' },
+      { s: '¿(Tú) {0} hermanos? — Sí, (yo) {1} dos.', g: [['tener',1,'pres'],['tener',0,'pres']], en: 'Do you have siblings? — Yes, I have two.' },
+      { s: '[[Cada noche]] (nosotros) {0} la cena juntos.', g: [['hacer',3,'pres']], en: 'Every night we make dinner together.' },
+      { s: 'Mis hijos {0} español en el colegio [[todos los días]].', g: [['aprender',5,'pres']], en: 'My children learn Spanish at school every day.' },
+      { s: '[[A menudo]] (yo) {0} con mi abuela por teléfono.', g: [['hablar',0,'pres']], en: 'I often talk to my grandmother on the phone.' },
+      { s: '¿(Vosotros) {0} mucha agua [[cada día]]?', g: [['beber',4,'pres']], en: 'Do you (all) drink a lot of water every day?' },
+      { s: 'Lo siento, [[hoy]] no {0} (yo) ir a la fiesta.', g: [['poder',0,'pres']], en: 'Sorry, I can\'t go to the party today.' },
+      { s: '[[Normalmente]] Ana {0} correos por la mañana.', g: [['escribir',2,'pres']], en: 'Ana usually writes emails in the morning.' },
+      { s: '[[Los domingos]] mis padres {0} en casa.', g: [['estar',5,'pres']], en: 'On Sundays my parents are at home.' },
+      { s: '¿Qué {0} (tú) [[los fines de semana]]?', g: [['hacer',1,'pres']], en: 'What do you do at the weekend?' },
+      { s: '[[Siempre]] (yo) {0} un té antes de dormir.', g: [['tomar',0,'pres']], en: 'I always have a tea before going to sleep.' },
+      { s: 'Pablo {0} pizza [[todos los sábados]].', g: [['comer',2,'pres']], en: 'Pablo eats pizza every Saturday.' },
+      { s: '[[Ahora]] (nosotros) {0} un café, ¿y tú?', g: [['querer',3,'pres']], en: 'We want a coffee now, and you?' },
+    ] },
+
+  { id: 'pr2', tf: 'presente', n: 2, level: 'A2',
+    title: 'Ahora mismo o siempre', en: 'Right now or always',
+    intro: '¿Es tu rutina (presente) o está pasando justo ahora (estoy + -ando/-iendo)?', introEn: 'Is it your routine (present) or is it happening right now (estoy + -ando/-iendo)?',
+    targets: [{ t: 'pres', w: 0.55, d: ['prog', 'indef', 'fut'] }, { t: 'prog', w: 0.45, d: ['pres', 'perf', 'indef'] }],
+    verbs: ['hacer','decir','salir','venir','poner','pensar','volver','dormir','pedir','jugar','empezar','entender','preferir','conocer','saber','leer','escuchar','esperar'],
+    sentences: [
+      { s: '[[Ahora mismo]] (yo) {0} un libro muy interesante.', g: [['leer',0,'prog']], en: 'Right now I\'m reading a very interesting book.' },
+      { s: '[[Normalmente]] (yo) {0} ocho horas.', g: [['dormir',0,'pres']], en: 'I normally sleep eight hours.' },
+      { s: '¡Silencio! El bebé {0} [[en este momento]].', g: [['dormir',2,'prog']], en: 'Quiet! The baby is sleeping at the moment.' },
+      { s: '[[Todos los días]] mi padre {0} a casa a las seis.', g: [['volver',2,'pres']], en: 'Every day my father comes home at six.' },
+      { s: '¿Qué {0} (tú) [[ahora mismo]]? — {1} la comida.', g: [['hacer',1,'prog'],['preparar',0,'prog']], en: 'What are you doing right now? — I\'m making lunch.' },
+      { s: '[[Siempre]] (nosotros) {0} paella en el mismo restaurante.', g: [['pedir',3,'pres']], en: 'We always order paella in the same restaurant.' },
+      { s: '[[¡Mira!]] Los niños {0} en el parque.', g: [['jugar',5,'prog']], en: 'Look! The children are playing in the park.' },
+      { s: '[[Los sábados]] mis amigos {0} al fútbol.', g: [['jugar',5,'pres']], en: 'On Saturdays my friends play football.' },
+      { s: '[[Siempre]] (yo) {0} en ti.', g: [['pensar',0,'pres']], en: 'I always think about you.' },
+      { s: '[[En este momento]] Laura {0} con su jefe.', g: [['hablar',2,'prog']], en: 'At the moment Laura is talking to her boss.' },
+      { s: '[[Normalmente]] la clase {0} a las nueve.', g: [['empezar',2,'pres']], en: 'The class normally starts at nine.' },
+      { s: '[[Nunca]] (yo) {0} las películas sin subtítulos.', g: [['entender',0,'pres']], en: 'I never understand films without subtitles.' },
+      { s: '[[Estos días]] (nosotros) {0} mucho para el examen.', g: [['estudiar',3,'prog']], en: 'These days we are studying a lot for the exam.' },
+      { s: '[[Todos los días]] (yo) {0} de casa a las ocho.', g: [['salir',0,'pres']], en: 'Every day I leave home at eight.' },
+      { s: '¿(Vosotros) {0} con nosotros [[los viernes]]?', g: [['venir',4,'pres']], en: 'Do you (all) come with us on Fridays?' },
+      { s: '[[Ahora mismo]] (yo) te {0} un mensaje.', g: [['escribir',0,'prog']], en: 'I\'m writing you a message right now.' },
+      { s: '[[Normalmente]] (yo) {0} el móvil en la mesa.', g: [['poner',0,'pres']], en: 'I normally put my phone on the table.' },
+      { s: '¿(Tú) {0} a mucha gente aquí? — Sí, {1} a todos los vecinos.', g: [['conocer',1,'pres'],['conocer',0,'pres']], en: 'Do you know many people here? — Yes, I know all the neighbours.' },
+      { s: '[[Siempre]] mi abuela {0} la verdad.', g: [['decir',2,'pres']], en: 'My grandmother always tells the truth.' },
+      { s: '[[Siempre]] (yo) {0} el té al café.', g: [['preferir',0,'pres']], en: 'I always prefer tea to coffee.' },
+      { s: '[[Ahora mismo]] mi madre {0} el autobús.', g: [['esperar',2,'prog']], en: 'Right now my mother is waiting for the bus.' },
+    ] },
+
+  { id: 'pr3', tf: 'presente', n: 3, level: 'B1',
+    title: 'Pedir y dar instrucciones', en: 'Asking and telling people to do things',
+    intro: 'Para pedir algo, dar un consejo o explicar cómo se hace.', introEn: 'To ask for something, give advice or explain how to do something.',
+    targets: [{ t: 'imp', w: 1, d: ['pres', 'indef', 'fut'] }],
+    verbs: ['hablar','comer','escribir','abrir','tomar','venir','hacer','poner','salir','decir','tener','ir','ser','cerrar','pedir','volver','seguir','esperar','mirar','escuchar','leer'],
+    sentences: [
+      { s: '[[Por favor]], (tú) {0} la ventana.', g: [['abrir',1,'imp']], en: 'Please open the window.' },
+      { s: '(Tú) {0} aquí, [[¡rápido!]]', g: [['venir',1,'imp']], en: 'Come here, quick!' },
+      { s: '[[¡Venga!]] (Tú) {0} los deberes ahora.', g: [['hacer',1,'imp']], en: 'Come on! Do your homework now.' },
+      { s: 'Señora, {0} (usted) un momento, [[por favor]].', g: [['esperar',2,'imp']], en: 'Madam, wait a moment, please.' },
+      { s: '[[Oye]], (tú) {0} el abrigo en la silla.', g: [['poner',1,'imp']], en: 'Hey, put the coat on the chair.' },
+      { s: 'Chicos, {0} (vosotros) más bajo, [[por favor]].', g: [['hablar',4,'imp']], en: 'Guys, speak more quietly, please.' },
+      { s: '(Tú) {0} la verdad, [[por favor]].', g: [['decir',1,'imp']], en: 'Tell the truth, please.' },
+      { s: '[[Te doy un consejo]]: (tú) {0} paciente.', g: [['ser',1,'imp']], en: 'Here\'s some advice: be patient.' },
+      { s: 'Si estás cansado, (tú) {0} a casa [[ya]].', g: [['ir',1,'imp']], en: 'If you\'re tired, go home now.' },
+      { s: 'Señores, {0} (ustedes) la puerta al salir, [[por favor]].', g: [['cerrar',5,'imp']], en: 'Gentlemen, close the door when you leave, please.' },
+      { s: '[[¡Venga!]] (Tú) {0} de casa ya, que llegas tarde.', g: [['salir',1,'imp']], en: 'Come on! Leave the house now, you\'re going to be late.' },
+      { s: '(Tú) {0} cuidado, [[¡que quema!]]', g: [['tener',1,'imp']], en: 'Be careful, it\'s hot!' },
+      { s: 'Para llegar al museo, (usted) {0} todo recto, [[por favor]].', g: [['seguir',2,'imp']], en: 'To get to the museum, go straight on, please.' },
+      { s: 'Niños, {0} (vosotros) la fruta, [[¡venga!]]', g: [['comer',4,'imp']], en: 'Kids, eat your fruit, come on!' },
+      { s: '[[Por favor]], (tú) {0} este texto en voz alta.', g: [['leer',1,'imp']], en: 'Please read this text out loud.' },
+      { s: '[[Por favor]], (usted) {0} su nombre aquí.', g: [['escribir',2,'imp']], en: 'Please write your name here.' },
+      { s: '[[Oye]], (tú) {0} un café para mí también.', g: [['pedir',1,'imp']], en: 'Hey, order a coffee for me too.' },
+      { s: 'Si tenéis hambre, {0} (vosotros) pronto a casa, [[¿vale?]]', g: [['volver',4,'imp']], en: 'If you\'re hungry, come home soon, OK?' },
+      { s: '[[Por favor]], {0} (ustedes) con atención.', g: [['escuchar',5,'imp']], en: 'Please listen carefully.' },
+    ] },
+
+  { id: 'pr4', tf: 'presente', n: 4, level: 'B2',
+    title: 'Deseos, consejos y emociones', en: 'Wishes, advice and feelings',
+    intro: 'Después de «espero que», «quiero que», «ojalá»… el verbo cambia de vocal.', introEn: 'After «espero que», «quiero que», «ojalá»… the verb swaps its vowel.',
+    targets: [{ t: 'subj', w: 1, d: ['pres', 'fut', 'indef'] }],
+    verbs: ['ser','estar','ir','tener','hacer','poder','saber','venir','decir','salir','hablar','comer','vivir','llegar','dormir','pedir','volver','empezar','dar','ver','estudiar','trabajar'],
+    sentences: [
+      { s: '[[Espero que]] (tú) {0} un buen día.', g: [['tener',1,'subj']], en: 'I hope you have a good day.' },
+      { s: '[[Es importante que]] (nosotros) {0} todos los días.', g: [['estudiar',3,'subj']], en: 'It\'s important that we study every day.' },
+      { s: '[[Quiero que]] (vosotros) {0} a mi fiesta.', g: [['venir',4,'subj']], en: 'I want you (all) to come to my party.' },
+      { s: '[[Ojalá]] {0} buen tiempo mañana.', g: [['hacer',2,'subj']], en: 'I hope the weather is good tomorrow.' },
+      { s: '[[Es mejor que]] (tú) {0} de casa temprano.', g: [['salir',1,'subj']], en: 'It\'s better if you leave home early.' },
+      { s: '[[Me alegra que]] (tú) {0} aquí.', g: [['estar',1,'subj']], en: 'I\'m glad you\'re here.' },
+      { s: '[[Necesito que]] (usted) me {0} la verdad.', g: [['decir',2,'subj']], en: 'I need you to tell me the truth.' },
+      { s: '[[Es posible que]] mis padres {0} a Madrid.', g: [['ir',5,'subj']], en: 'My parents might go to Madrid.' },
+      { s: '[[Ojalá]] (yo) {0} la respuesta.', g: [['saber',0,'subj']], en: 'I wish I knew the answer.' },
+      { s: '[[No creo que]] Juan {0} en casa.', g: [['estar',2,'subj']], en: 'I don\'t think Juan is at home.' },
+      { s: '[[Espero que]] el examen {0} fácil.', g: [['ser',2,'subj']], en: 'I hope the exam is easy.' },
+      { s: '[[Te recomiendo que]] (tú) {0} más agua.', g: [['beber',1,'subj']], en: 'I recommend that you drink more water.' },
+      { s: '[[Es necesario que]] (nosotros) {0} a tiempo.', g: [['llegar',3,'subj']], en: 'We need to arrive on time.' },
+      { s: '[[Quiero que]] mis hijos {0} felices.', g: [['vivir',5,'subj']], en: 'I want my children to live happily.' },
+      { s: '[[Me encanta que]] (vosotros) {0} juntos.', g: [['jugar',4,'subj']], en: 'I love that you (all) play together.' },
+      { s: '[[Ojalá]] (tú) {0} venir mañana.', g: [['poder',1,'subj']], en: 'I hope you can come tomorrow.' },
+      { s: '[[Mi madre quiere que]] (yo) {0} mi habitación.', g: [['limpiar',0,'subj']], en: 'My mother wants me to clean my room.' },
+      { s: '[[Te pido que]] (tú) {0} la puerta.', g: [['cerrar',1,'subj']], en: 'I\'m asking you to close the door.' },
+      { s: '[[Es mejor que]] los niños {0} pronto.', g: [['dormir',5,'subj']], en: 'It\'s better if the children sleep early.' },
+    ] },
+
+  /* ---------------- PASADO ---------------- */
+  { id: 'pa1', tf: 'pasado', n: 1, level: 'A1',
+    title: 'Lo que has hecho hoy', en: 'What you have done today',
+    intro: 'Para hablar de hoy, esta semana, este año… o de «alguna vez».', introEn: 'To talk about today, this week, this year… or about «ever».',
+    targets: [{ t: 'perf', w: 1, d: ['pres', 'fut', 'imperf'] }],
+    verbs: ['hablar','comer','vivir','trabajar','estar','ser','tener','ir','hacer','ver','decir','escribir','abrir','poner','volver','romper','comprar','leer','terminar','llamar','viajar'],
+    sentences: [
+      { s: '[[Hoy]] (yo) {0} mucho.', g: [['trabajar',0,'perf']], en: 'Today I have worked a lot.' },
+      { s: '[[Esta mañana]] (nosotros) {0} churros.', g: [['desayunar',3,'perf']], en: 'This morning we had churros for breakfast.' },
+      { s: '¿(Tú) {0} [[alguna vez]] en Japón?', g: [['estar',1,'perf']], en: 'Have you ever been to Japan?' },
+      { s: '[[Este año]] mis padres {0} a Mallorca.', g: [['viajar',5,'perf']], en: 'This year my parents have travelled to Mallorca.' },
+      { s: '[[Todavía no]] (yo) {0} los deberes.', g: [['hacer',0,'perf']], en: 'I haven\'t done my homework yet.' },
+      { s: '¿Qué te {0} tu jefe [[hoy]]?', g: [['decir',2,'perf']], en: 'What did your boss tell you today?' },
+      { s: '[[Esta semana]] (yo) {0} dos películas.', g: [['ver',0,'perf']], en: 'This week I have watched two films.' },
+      { s: '[[Esta tarde]] (nosotros) {0} una carta a la abuela.', g: [['escribir',3,'perf']], en: 'This afternoon we have written a letter to grandma.' },
+      { s: '[[Nunca]] (yo) {0} un plato tan rico.', g: [['comer',0,'perf']], en: 'I have never eaten such a tasty dish.' },
+      { s: '¿Quién {0} la ventana [[esta mañana]]?', g: [['abrir',2,'perf']], en: 'Who opened the window this morning?' },
+      { s: '[[Hoy]] Carlos {0} a casa muy tarde.', g: [['volver',2,'perf']], en: 'Today Carlos has come home very late.' },
+      { s: '¡Oh, no! [[Hace un momento]] (yo) {0} un vaso.', g: [['romper',0,'perf']], en: 'Oh no! I\'ve just broken a glass.' },
+      { s: '¿Dónde {0} (tú) las llaves [[esta mañana]]?', g: [['poner',1,'perf']], en: 'Where did you put the keys this morning?' },
+      { s: '[[Este mes]] (vosotros) {0} mucho.', g: [['aprender',4,'perf']], en: 'This month you (all) have learnt a lot.' },
+      { s: '[[Esta semana]] el tiempo {0} horrible.', g: [['ser',2,'perf']], en: 'This week the weather has been horrible.' },
+      { s: '[[Hoy]] (yo) {0} con mi madre por teléfono.', g: [['hablar',0,'perf']], en: 'Today I have spoken to my mother on the phone.' },
+      { s: '[[Esta mañana]] mi hermana {0} al médico.', g: [['ir',2,'perf']], en: 'This morning my sister went to the doctor.' },
+    ] },
+
+  { id: 'pa2', tf: 'pasado', n: 2, level: 'A2',
+    title: 'Lo que pasó y terminó', en: 'What happened and finished',
+    intro: 'Para contar algo terminado: ayer, el año pasado, en 2019… (¡y no confundirlo con «hoy»!).', introEn: 'To talk about something finished: yesterday, last year, in 2019… (and not mix it up with «today»!).',
+    targets: [{ t: 'indef', w: 0.78, d: ['perf', 'pres', 'fut'] }, { t: 'perf', w: 0.22, d: ['indef', 'pres', 'fut'] }],
+    verbs: ['ser','ir','estar','tener','hacer','poder','decir','ver','dar','hablar','comer','vivir','trabajar','llegar','comprar','salir','venir','poner','querer','saber','escribir','empezar','jugar','pagar','buscar','leer','pedir','dormir'],
+    sentences: [
+      { s: '[[Ayer]] (yo) {0} en casa de mi abuela.', g: [['comer',0,'indef']], en: 'Yesterday I ate at my grandmother\'s house.' },
+      { s: '[[El año pasado]] (nosotros) {0} a Italia.', g: [['ir',3,'indef']], en: 'Last year we went to Italy.' },
+      { s: '[[Anoche]] (tú) {0} muy tarde, ¿no?', g: [['llegar',1,'indef']], en: 'You got home very late last night, didn\'t you?' },
+      { s: '[[En 2019]] mi hermana {0} en Londres.', g: [['vivir',2,'indef']], en: 'In 2019 my sister lived in London.' },
+      { s: '[[La semana pasada]] (yo) {0} un accidente.', g: [['tener',0,'indef']], en: 'Last week I had an accident.' },
+      { s: '[[Ayer]] mis amigos {0} una fiesta.', g: [['hacer',5,'indef']], en: 'Yesterday my friends had a party.' },
+      { s: '[[El lunes pasado]] (yo) no {0} ir a clase.', g: [['poder',0,'indef']], en: 'Last Monday I couldn\'t go to class.' },
+      { s: '[[Anoche]] Pedro me {0} la verdad.', g: [['decir',2,'indef']], en: 'Last night Pedro told me the truth.' },
+      { s: '[[Hace dos días]] (nosotros) {0} una película muy buena.', g: [['ver',3,'indef']], en: 'Two days ago we watched a very good film.' },
+      { s: '[[Ayer]] (yo) {0} 50 euros por la cena.', g: [['pagar',0,'indef']], en: 'Yesterday I paid 50 euros for dinner.' },
+      { s: '[[El verano pasado]] (vosotros) {0} mucho, ¿verdad?', g: [['viajar',4,'indef']], en: 'Last summer you (all) travelled a lot, didn\'t you?' },
+      { s: '[[Ayer]] el profesor {0} la clase a las nueve.', g: [['empezar',2,'indef']], en: 'Yesterday the teacher started the class at nine.' },
+      { s: '[[Hoy]] (yo) {0} temprano, pero [[ayer]] {1} tarde.', g: [['llegar',0,'perf'],['llegar',0,'indef']], en: 'Today I arrived early, but yesterday I arrived late.' },
+      { s: '[[Esta semana]] (yo) {0} mucho, pero [[la semana pasada]] no {1} nada.', g: [['trabajar',0,'perf'],['hacer',0,'indef']], en: 'This week I\'ve worked a lot, but last week I didn\'t do anything.' },
+      { s: '[[En 2020]] mis padres {0} una casa nueva.', g: [['comprar',5,'indef']], en: 'In 2020 my parents bought a new house.' },
+      { s: '[[Anoche]] el niño {0} muy mal.', g: [['dormir',2,'indef']], en: 'Last night the child slept very badly.' },
+      { s: '[[Ayer]] mis amigos {0} pizza.', g: [['pedir',5,'indef']], en: 'Yesterday my friends ordered pizza.' },
+      { s: '[[Ayer]] (yo) {0} mi móvil por toda la casa.', g: [['buscar',0,'indef']], en: 'Yesterday I looked for my phone all over the house.' },
+      { s: '[[El año pasado]] Marta {0} a vivir a Barcelona.', g: [['venir',2,'indef']], en: 'Last year Marta came to live in Barcelona.' },
+      { s: '[[Ayer]] (tú) {0} las llaves en la mesa.', g: [['poner',1,'indef']], en: 'Yesterday you put the keys on the table.' },
+      { s: '[[Anoche]] mi hermano {0} un libro entero.', g: [['leer',2,'indef']], en: 'Last night my brother read a whole book.' },
+      { s: '[[El sábado pasado]] (nosotros) {0} al tenis.', g: [['jugar',3,'indef']], en: 'Last Saturday we played tennis.' },
+    ] },
+
+  { id: 'pa3', tf: 'pasado', n: 3, level: 'B1',
+    title: 'Cómo era y lo que hacías siempre', en: 'How things were and what you used to do',
+    intro: 'Para describir el pasado y tus costumbres: antes, de pequeño, siempre…', introEn: 'To describe the past and your habits: before, as a child, always…',
+    targets: [{ t: 'imperf', w: 1, d: ['pres', 'fut', 'cond'] }],
+    verbs: ['ser','ir','ver','estar','tener','vivir','hablar','trabajar','jugar','hacer','querer','poder','comer','estudiar','salir','leer','saber','dormir','venir'],
+    sentences: [
+      { s: '[[Cuando era pequeña]], (yo) {0} en un pueblo.', g: [['vivir',0,'imperf']], en: 'When I was little, I lived in a village.' },
+      { s: '[[Antes]] mi abuelo {0} todos los días al campo.', g: [['ir',2,'imperf']], en: 'My grandfather used to go to the countryside every day.' },
+      { s: '[[De niños]], (nosotros) {0} en la calle.', g: [['jugar',3,'imperf']], en: 'As children, we used to play in the street.' },
+      { s: '[[Antes]] (yo) {0} muy tímido.', g: [['ser',0,'imperf']], en: 'I used to be very shy.' },
+      { s: '[[En aquella época]] no {0} (nosotros) móvil.', g: [['tener',3,'imperf']], en: 'Back then we didn\'t have mobile phones.' },
+      { s: '[[Cuando vivía en Madrid]], (yo) {0} mucho al teatro.', g: [['ir',0,'imperf']], en: 'When I lived in Madrid, I used to go to the theatre a lot.' },
+      { s: '[[De pequeños, todos los veranos]] mis primos {0} a la playa con nosotros.', g: [['venir',5,'imperf']], en: 'When we were little, my cousins came to the beach with us every summer.' },
+      { s: '[[Antes]] (tú) {0} mucha televisión, ¿verdad?', g: [['ver',1,'imperf']], en: 'You used to watch a lot of TV, right?' },
+      { s: 'La casa de mi abuela {0} muy grande [[en aquella época]].', g: [['ser',2,'imperf']], en: 'My grandmother\'s house was very big back then.' },
+      { s: '[[Cuando estaba en la cama]], (yo) {0} mucho frío.', g: [['tener',0,'imperf']], en: 'When I was in bed, I was very cold.' },
+      { s: '[[Antes]] mis padres {0} en un banco.', g: [['trabajar',5,'imperf']], en: 'My parents used to work in a bank.' },
+      { s: '[[Mientras]] (yo) {0} la cena, escuchaba la radio.', g: [['cocinar',0,'imperf']], en: 'While I was cooking dinner, I was listening to the radio.' },
+      { s: '[[De pequeño]], mi hermano no {0} verduras.', g: [['comer',2,'imperf']], en: 'As a child, my brother didn\'t eat vegetables.' },
+      { s: '[[Antes]] (vosotros) {0} en la misma escuela, ¿no?', g: [['estudiar',4,'imperf']], en: 'You (all) used to study at the same school, didn\'t you?' },
+      { s: '[[Cuando éramos jóvenes]], (nosotros) {0} bailar toda la noche.', g: [['poder',3,'imperf']], en: 'When we were young, we could dance all night.' },
+      { s: '[[De niña, siempre]] (yo) {0} ser médica.', g: [['querer',0,'imperf']], en: 'As a girl, I always wanted to be a doctor.' },
+      { s: '[[Antes]] mi madre {0} el pan en casa.', g: [['hacer',2,'imperf']], en: 'My mother used to make bread at home.' },
+    ] },
+
+  { id: 'pa4', tf: 'pasado', n: 4, level: 'B2',
+    title: 'Contar una historia', en: 'Telling a story',
+    intro: 'El fondo de la historia (cómo era) + lo que pasó + lo que ya había pasado antes.', introEn: 'The background (how it was) + what happened + what had already happened before.',
+    targets: [{ t: 'indef', w: 0.4, d: ['imperf', 'pres', 'fut'] }, { t: 'imperf', w: 0.4, d: ['indef', 'pres', 'cond'] }, { t: 'plus', w: 0.2, d: ['perf', 'indef', 'pres'] }],
+    cueOverride: {
+      indef: ['[[Ayer, de repente,]] {S} ___', '[[Un día]] {S} ___', '[[Esa noche, a las diez,]] {S} ___', '[[En ese momento]] {S} ___'],
+      imperf: ['[[Antes siempre]] {S} ___', '[[En aquella época]] {S} ___', '[[Cuando era niño,]] {S} ___'],
+    },
+    verbs: ['estar','ser','tener','ir','hacer','ver','llegar','llamar','salir','decir','dormir','poder','querer','saber','empezar','abrir','volver','comer','escribir','terminar'],
+    sentences: [
+      { s: '[[Cuando estaba en la cama]], {0} el teléfono.', g: [['sonar',2,'indef']], en: 'When I was in bed, the phone rang.' },
+      { s: '[[Mientras]] (yo) {0} la tele, [[de repente]] {1} mi hermano.', g: [['ver',0,'imperf'],['llegar',2,'indef']], en: 'While I was watching TV, suddenly my brother arrived.' },
+      { s: '[[Eran las diez de la noche]] cuando (nosotros) {0} al hotel.', g: [['llegar',3,'indef']], en: 'It was ten at night when we arrived at the hotel.' },
+      { s: '[[Como]] (yo) {0} muy cansada, me fui a dormir pronto.', g: [['estar',0,'imperf']], en: 'As I was very tired, I went to bed early.' },
+      { s: '[[Cuando llegué]] a la estación, el tren [[ya]] {0}.', g: [['salir',2,'plus']], en: 'When I got to the station, the train had already left.' },
+      { s: '[[De repente]], mi amigo {0} la puerta.', g: [['abrir',2,'indef']], en: 'Suddenly, my friend opened the door.' },
+      { s: '[[Hacía sol]] y los niños {0} en el parque [[cuando]] {1} a llover.', g: [['jugar',5,'imperf'],['empezar',2,'indef']], en: 'It was sunny and the children were playing in the park when it started to rain.' },
+      { s: '[[Cuando]] (yo) {0} joven, viví en París.', g: [['ser',0,'imperf']], en: 'When I was young, I lived in Paris.' },
+      { s: 'No comí nada en la fiesta porque [[ya]] {0} (yo) [[antes]].', g: [['cenar',0,'plus']], en: 'I didn\'t eat anything at the party because I had already had dinner.' },
+      { s: '[[Un día]], (nosotros) {0} a un chico muy simpático en el tren.', g: [['conocer',3,'indef']], en: 'One day we met a very nice guy on the train.' },
+      { s: '[[Mientras]] mis padres {0}, yo jugaba con mi hermano.', g: [['trabajar',5,'imperf']], en: 'While my parents were working, I was playing with my brother.' },
+      { s: '[[Ayer, a las ocho,]] (yo) {0} a casa y {1} la cena.', g: [['volver',0,'indef'],['hacer',0,'indef']], en: 'Yesterday at eight I came home and made dinner.' },
+      { s: 'La casa {0} vieja, pero [[ese día]] la {1} (nosotros).', g: [['ser',2,'imperf'],['comprar',3,'indef']], en: 'The house was old, but that day we bought it.' },
+      { s: '[[Cuando la policía llegó]], el ladrón [[ya]] {0} con el dinero.', g: [['salir',2,'plus']], en: 'When the police arrived, the thief had already left with the money.' },
+      { s: '[[Era tarde]] y (yo) {0} mucho sueño, así que {1} un taxi.', g: [['tener',0,'imperf'],['tomar',0,'indef']], en: 'It was late and I was very sleepy, so I took a taxi.' },
+      { s: '[[Cuando]] (tú) me {0}, yo [[estaba en la ducha]].', g: [['llamar',1,'indef']], en: 'When you called me, I was in the shower.' },
+      { s: 'Mi abuela nos {0} historias [[todas las noches]].', g: [['contar',2,'imperf']], en: 'My grandmother used to tell us stories every night.' },
+      { s: '[[Aquella noche]] (yo) no {0} nada porque estaba nervioso.', g: [['dormir',0,'indef']], en: 'That night I didn\'t sleep at all because I was nervous.' },
+    ] },
+
+  /* ---------------- FUTURO ---------------- */
+  { id: 'fu1', tf: 'futuro', n: 1, level: 'A1',
+    title: 'Tus planes', en: 'Your plans',
+    intro: 'Para hablar de lo que vas a hacer: mañana, esta noche, el fin de semana…', introEn: 'To talk about what you are going to do: tomorrow, tonight, at the weekend…',
+    targets: [{ t: 'irA', w: 1, d: ['indef', 'imperf', 'perf'] }], hintIrA: true,
+    verbs: ['ir','hacer','comer','trabajar','estudiar','viajar','ver','salir','comprar','cocinar','llamar','visitar','tener','ser','escribir','vivir','cenar','descansar'],
+    sentences: [
+      { s: '[[Mañana]] (yo) {0} a mi abuela.', g: [['visitar',0,'irA']], en: 'Tomorrow I\'m going to visit my grandmother.' },
+      { s: '[[Esta noche]] (nosotros) {0} pasta.', g: [['cenar',3,'irA']], en: 'Tonight we\'re going to have pasta for dinner.' },
+      { s: '[[El fin de semana]] mis amigos {0} a la playa.', g: [['ir',5,'irA']], en: 'At the weekend my friends are going to go to the beach.' },
+      { s: '¿Qué {0} (tú) [[este verano]]?', g: [['hacer',1,'irA']], en: 'What are you going to do this summer?' },
+      { s: '[[La semana que viene]] Lucía {0} un coche nuevo.', g: [['comprar',2,'irA']], en: 'Next week Lucía is going to buy a new car.' },
+      { s: '[[Mañana]] (yo) {0} todo el día.', g: [['descansar',0,'irA']], en: 'Tomorrow I\'m going to rest all day.' },
+      { s: '[[Este año]] (nosotros) {0} alemán.', g: [['estudiar',3,'irA']], en: 'This year we\'re going to study German.' },
+      { s: '¿(Vosotros) {0} la película [[esta noche]]?', g: [['ver',4,'irA']], en: 'Are you (all) going to watch the film tonight?' },
+      { s: '[[El lunes]] (yo) {0} a mi jefe.', g: [['llamar',0,'irA']], en: 'On Monday I\'m going to call my boss.' },
+      { s: '[[Esta tarde]] mi madre {0} una paella.', g: [['cocinar',2,'irA']], en: 'This afternoon my mother is going to cook a paella.' },
+      { s: '[[El año que viene]] mis padres {0} en el campo.', g: [['vivir',5,'irA']], en: 'Next year my parents are going to live in the countryside.' },
+      { s: '¿Cuándo {0} (tú) la carta? — [[Mañana]].', g: [['escribir',1,'irA']], en: 'When are you going to write the letter? — Tomorrow.' },
+      { s: '[[Esta noche]] (yo) {0} temprano.', g: [['salir',0,'irA']], en: 'Tonight I\'m going to go out early.' },
+      { s: '[[El verano que viene]] (nosotros) {0} por Asia.', g: [['viajar',3,'irA']], en: 'Next summer we\'re going to travel around Asia.' },
+      { s: '[[Mañana]] (vosotros) {0} mucho trabajo.', g: [['tener',4,'irA']], en: 'Tomorrow you (all) are going to have a lot of work.' },
+    ] },
+
+  { id: 'fu2', tf: 'futuro', n: 2, level: 'A2',
+    title: 'Predicciones y promesas', en: 'Predictions and promises',
+    intro: 'Para decir lo que pasará o prometer algo. ¡Las terminaciones son iguales para todos los verbos!', introEn: 'To say what will happen or to promise something. The endings are the same for all verbs!',
+    targets: [{ t: 'fut', w: 1, d: ['indef', 'imperf', 'cond'] }], alt: { fut: ['irA'] },
+    verbs: ['ser','estar','tener','hacer','poder','decir','saber','venir','poner','salir','querer','ir','hablar','comer','vivir','trabajar','viajar','estudiar','ganar'],
+    sentences: [
+      { s: '[[Mañana]] {0} sol en todo el país.', g: [['hacer',2,'fut']], en: 'Tomorrow it will be sunny all over the country.' },
+      { s: '[[Dentro de diez años]], (yo) {0} en otro país.', g: [['vivir',0,'fut']], en: 'In ten years I will live in another country.' },
+      { s: '[[El año que viene]] (nosotros) {0} más tiempo libre.', g: [['tener',3,'fut']], en: 'Next year we will have more free time.' },
+      { s: '[[Te prometo que]] (yo) {0} a tu fiesta.', g: [['ir',0,'fut']], en: 'I promise I will come to your party.' },
+      { s: '[[Algún día]] (tú) {0} hablar español perfectamente.', g: [['poder',1,'fut']], en: 'One day you will be able to speak Spanish perfectly.' },
+      { s: '[[Mañana]] (yo) te {0} la respuesta.', g: [['decir',0,'fut']], en: 'Tomorrow I will tell you the answer.' },
+      { s: '[[En el futuro]], los coches {0} sin conductor.', g: [['ir',5,'fut']], en: 'In the future, cars will go without a driver.' },
+      { s: '[[Mañana]] Juan no {0} venir, ya verás.', g: [['querer',2,'fut']], en: 'Tomorrow Juan won\'t want to come, you\'ll see.' },
+      { s: '[[Dentro de un año]] (vosotros) {0} todos los verbos.', g: [['saber',4,'fut']], en: 'In a year you (all) will know all the verbs.' },
+      { s: '[[Mañana]] (yo) {0} de casa a las siete.', g: [['salir',0,'fut']], en: 'Tomorrow I will leave home at seven.' },
+      { s: '[[Creo que mañana]] {0}.', g: [['llover',2,'fut']], en: 'I think it will rain tomorrow.' },
+      { s: '[[El domingo]] (nosotros) {0} la mesa en el jardín.', g: [['poner',3,'fut']], en: 'On Sunday we will set the table in the garden.' },
+      { s: '[[En 2030]] mi hijo {0} médico.', g: [['ser',2,'fut']], en: 'In 2030 my son will be a doctor.' },
+      { s: '[[Seguro que mañana]] (vosotros) {0} el partido.', g: [['ganar',4,'fut']], en: 'I\'m sure you (all) will win the match tomorrow.' },
+      { s: '[[Te prometo que]] (yo) {0} más.', g: [['estudiar',0,'fut']], en: 'I promise I will study more.' },
+      { s: '[[Mañana]] (nosotros) no {0} ir a clase.', g: [['poder',3,'fut']], en: 'Tomorrow we won\'t be able to go to class.' },
+      { s: '[[El mes que viene]] mis padres {0} a verme.', g: [['venir',5,'fut']], en: 'Next month my parents will come to see me.' },
+    ] },
+
+  { id: 'fu3', tf: 'futuro', n: 3, level: 'B1',
+    title: 'Lo que harías', en: 'What you would do',
+    intro: 'Para imaginar, dar consejos («yo que tú…») o pedir algo con educación.', introEn: 'To imagine, give advice («if I were you…») or ask for something politely.',
+    targets: [{ t: 'cond', w: 1, d: ['fut', 'imperf', 'indef'] }],
+    verbs: ['ser','tener','hacer','poder','decir','saber','venir','poner','salir','querer','ir','vivir','viajar','comprar','hablar','deber','comer','trabajar','estudiar'],
+    sentences: [
+      { s: '[[Yo que tú]], (yo) {0} con ella.', g: [['hablar',0,'cond']], en: 'If I were you, I would talk to her.' },
+      { s: '[[Si tuviera dinero]], (yo) {0} una casa en la playa.', g: [['comprar',0,'cond']], en: 'If I had money, I would buy a house on the beach.' },
+      { s: '¿{0} (tú) cerrar la ventana, [[por favor]]?', g: [['poder',1,'cond']], en: 'Could you close the window, please?' },
+      { s: '[[En tu lugar]], (yo) no {0} nada.', g: [['decir',0,'cond']], en: 'In your place, I wouldn\'t say anything.' },
+      { s: '[[Si fuéramos ricos]], (nosotros) {0} por todo el mundo.', g: [['viajar',3,'cond']], en: 'If we were rich, we would travel all over the world.' },
+      { s: '[[Con más tiempo]], mi hermano {0} más deporte.', g: [['hacer',2,'cond']], en: 'With more time, my brother would do more sport.' },
+      { s: '[[Yo que tú]], (yo) {0} a casa ahora.', g: [['ir',0,'cond']], en: 'If I were you, I would go home now.' },
+      { s: '[[Si pudieras]], ¿dónde {0} (tú)?', g: [['vivir',1,'cond']], en: 'If you could, where would you live?' },
+      { s: '[[En un mundo ideal]], nadie {0} que trabajar.', g: [['tener',2,'cond']], en: 'In an ideal world, nobody would have to work.' },
+      { s: '(Tú) {0} dormir más, [[te lo aconsejo]].', g: [['deber',1,'cond']], en: 'You should sleep more, I advise you.' },
+      { s: '[[Si tuvieran tiempo]], mis amigos {0} a visitarnos.', g: [['venir',5,'cond']], en: 'If they had time, my friends would come to visit us.' },
+      { s: '[[Sin el mapa]], (nosotros) no {0} llegar.', g: [['poder',3,'cond']], en: 'Without the map, we wouldn\'t be able to get there.' },
+      { s: '[[Con este tiempo]], (yo) no {0} de casa.', g: [['salir',0,'cond']], en: 'In this weather, I wouldn\'t leave the house.' },
+      { s: '¿Qué {0} (vosotros) [[en mi lugar]]?', g: [['hacer',4,'cond']], en: 'What would you (all) do in my place?' },
+      { s: '[[Si tuviera un millón]], (yo) no {0} más.', g: [['trabajar',0,'cond']], en: 'If I had a million, I wouldn\'t work any more.' },
+      { s: '[[Con más paciencia]], (tú) {0} mejor.', g: [['aprender',1,'cond']], en: 'With more patience, you would learn better.' },
+      { s: '[[Sin ti]], la vida no {0} igual.', g: [['ser',2,'cond']], en: 'Without you, life wouldn\'t be the same.' },
+    ] },
+
+  { id: 'fu4', tf: 'futuro', n: 4, level: 'B2',
+    title: 'Cuando + futuro', en: 'When + future',
+    intro: '«Cuando tenga tiempo, viajaré»: después de «cuando» va el subjuntivo; la otra parte, en futuro.', introEn: '«When I have time, I will travel»: after «cuando» use the subjunctive; the other part goes in the future.',
+    targets: [{ t: 'subj', w: 0.55, d: ['pres', 'fut', 'indef'], cues: 'subjF', why: 'subjF' }, { t: 'fut', w: 0.45, d: ['cond', 'indef', 'imperf'], cues: 'futF', why: 'futF' }],
+    verbs: ['tener','ser','estar','poder','hacer','llegar','terminar','salir','venir','ir','saber','vivir','ganar','ver','empezar','decir','volver'],
+    sentences: [
+      { s: '[[Cuando]] (yo) {0} tiempo, {1} a Japón.', g: [['tener',0,'subj'],['viajar',0,'fut']], en: 'When I have time, I will travel to Japan.' },
+      { s: '[[Cuando]] (tú) {0} a casa, llámame.', g: [['llegar',1,'subj']], en: 'When you get home, call me.' },
+      { s: '[[En cuanto]] (yo) {0} el trabajo, te {1}.', g: [['terminar',0,'subj'],['llamar',0,'fut']], en: 'As soon as I finish work, I will call you.' },
+      { s: '[[Cuando]] mis hijos {0} mayores, {1} en otra ciudad.', g: [['ser',5,'subj'],['vivir',5,'fut']], en: 'When my children are older, they will live in another city.' },
+      { s: '[[Cuando]] (nosotros) {0} dinero, {1} un coche.', g: [['tener',3,'subj'],['comprar',3,'fut']], en: 'When we have money, we will buy a car.' },
+      { s: '[[Cuando]] {0} (tú) en Madrid, ¿me {1}?', g: [['estar',1,'subj'],['visitar',1,'fut']], en: 'When you are in Madrid, will you visit me?' },
+      { s: '[[Cuando]] (yo) {0} español bien, {1} en España.', g: [['hablar',0,'subj'],['trabajar',0,'fut']], en: 'When I speak Spanish well, I will work in Spain.' },
+      { s: '[[En cuanto]] (vosotros) {0}, cenaremos.', g: [['venir',4,'subj']], en: 'As soon as you (all) come, we will have dinner.' },
+      { s: '[[Cuando]] (yo) {0} la respuesta, te lo {1}.', g: [['saber',0,'subj'],['decir',0,'fut']], en: 'When I know the answer, I will tell you.' },
+      { s: '[[Cuando]] {0} buen tiempo, (nosotros) {1} a la playa.', g: [['hacer',2,'subj'],['ir',3,'fut']], en: 'When the weather is good, we will go to the beach.' },
+      { s: '[[Cuando]] (tú) {0} cansado, descansa.', g: [['estar',1,'subj']], en: 'When you are tired, rest.' },
+      { s: '[[Cuando]] mi hermana {0} de viaje, {1} su casa.', g: [['volver',2,'subj'],['vender',2,'fut']], en: 'When my sister comes back from her trip, she will sell her house.' },
+      { s: '[[Cuando]] (yo) {0} de clase, {1} la compra.', g: [['salir',0,'subj'],['hacer',0,'fut']], en: 'When I get out of class, I will do the shopping.' },
+      { s: '[[Cuando]] (nosotros) {0} ir, te avisaremos.', g: [['poder',3,'subj']], en: 'When we can go, we will let you know.' },
+      { s: '[[Cuando]] el profesor {0} la clase, (nosotros) {1} en silencio.', g: [['empezar',2,'subj'],['estar',3,'fut']], en: 'When the teacher starts the class, we will be quiet.' },
+    ] },
+];
+
+/* ============================================================
+   GIMNASIO DE IRREGULARES (tablas por patrón)
+   persons: limitar personas (p. ej. solo «yo» en -car/-gar/-zar)
+   ============================================================ */
+const GYM = [
+  { id: 'g-pres-total', tf: 'presente', t: 'pres', title: 'Los imprescindibles', en: 'The must-knows',
+    rule: 'Seis verbos que no siguen ningún patrón. Hay que aprenderlos de memoria… ¡como las tablas!', ruleEn: 'Six verbs that follow no pattern. Learn them by heart… like times tables!',
+    verbs: ['ser','estar','ir','dar','ver','saber'] },
+  { id: 'g-pres-go', tf: 'presente', t: 'pres', title: '«Yo» termina en -go', en: '«Yo» ends in -go',
+    rule: 'Solo cambia la forma de «yo»: tengo, hago, pongo, salgo… (tener, venir y decir cambian también en otras personas).', ruleEn: 'Only the «yo» form changes: tengo, hago, pongo, salgo… (tener, venir and decir also change in other persons).',
+    verbs: ['tener','venir','hacer','poner','salir','decir','traer'] },
+  { id: 'g-pres-ie', tf: 'presente', t: 'pres', title: 'e → ie', en: 'e → ie',
+    rule: 'La «e» de la raíz se convierte en «ie»… excepto en nosotros y vosotros (forma de bota 👢).', ruleEn: 'The stem «e» becomes «ie»… except for nosotros and vosotros (boot shape 👢).',
+    verbs: ['querer','pensar','empezar','entender','preferir','cerrar','sentir'] },
+  { id: 'g-pres-ue', tf: 'presente', t: 'pres', title: 'o → ue', en: 'o → ue',
+    rule: 'La «o» se convierte en «ue» (y en jugar, la «u»)… excepto en nosotros y vosotros.', ruleEn: 'The «o» becomes «ue» (and in jugar, the «u»)… except for nosotros and vosotros.',
+    verbs: ['poder','volver','dormir','encontrar','contar','recordar','jugar'] },
+  { id: 'g-pres-i', tf: 'presente', t: 'pres', title: 'e → i', en: 'e → i',
+    rule: 'Solo verbos en -ir: la «e» se convierte en «i»… excepto en nosotros y vosotros.', ruleEn: 'Only -ir verbs: the «e» becomes «i»… except for nosotros and vosotros.',
+    verbs: ['pedir','repetir','servir','seguir','decir'] },
+  { id: 'g-pres-zc', tf: 'presente', t: 'pres', title: '«Yo» termina en -zco', en: '«Yo» ends in -zco',
+    rule: 'Verbos en -cer y -cir: solo «yo» añade una z: conozco, conduzco.', ruleEn: 'Verbs ending in -cer and -cir: only «yo» adds a z: conozco, conduzco.',
+    verbs: ['conocer','conducir','traducir','parecer','ofrecer'], persons: [0, 1, 2] },
+  { id: 'g-imp', tf: 'presente', t: 'imp', title: 'Órdenes cortas (tú)', en: 'Short commands (tú)',
+    rule: 'Ocho verbos tienen una orden muy corta: ten, ven, pon, sal, haz, di, sé, ve.', ruleEn: 'Eight verbs have a very short command: ten, ven, pon, sal, haz, di, sé, ve.',
+    verbs: ['tener','venir','poner','salir','hacer','decir','ser','ir'], persons: [1] },
+  { id: 'g-subj', tf: 'presente', t: 'subj', title: 'Deseos: los irregulares', en: 'Wishes: the irregulars',
+    rule: 'Casi todos salen del «yo»: tengo → tenga. Los rebeldes son: sea, vaya, esté, sepa, dé, haya.', ruleEn: 'Almost all come from «yo»: tengo → tenga. The rebels are: sea, vaya, esté, sepa, dé, haya.',
+    verbs: ['ser','ir','estar','saber','dar','ver','tener','hacer','decir','venir','poner','salir'] },
+  { id: 'g-perf-part', tf: 'pasado', t: 'perf', title: 'Participios irregulares', en: 'Irregular participles',
+    rule: 'En vez de -ado/-ido: hecho, dicho, visto, escrito, puesto, vuelto, abierto, roto, muerto…', ruleEn: 'Instead of -ado/-ido: hecho, dicho, visto, escrito, puesto, vuelto, abierto, roto, muerto…',
+    verbs: ['hacer','decir','ver','escribir','poner','volver','abrir','romper','morir','descubrir','resolver','devolver'] },
+  { id: 'g-indef-total', tf: 'pasado', t: 'indef', title: 'ser, ir, dar y ver', en: 'ser, ir, dar and ver',
+    rule: 'ser e ir son IGUALES en este pasado (fui, fuiste, fue…). dar y ver no llevan tilde: di, vi, dio, vio.', ruleEn: 'ser and ir are IDENTICAL in this past tense (fui, fuiste, fue…). dar and ver have no accents: di, vi, dio, vio.',
+    verbs: ['ser','ir','dar','ver'] },
+  { id: 'g-indef-u', tf: 'pasado', t: 'indef', title: 'Raíz con -u-', en: 'Stem with -u-',
+    rule: 'Nueva raíz + e, iste, o, imos, isteis, ieron (¡sin tildes!): tuve, estuve, pude, puse, supe.', ruleEn: 'New stem + e, iste, o, imos, isteis, ieron (no accents!): tuve, estuve, pude, puse, supe.',
+    verbs: ['tener','estar','poder','poner','saber'] },
+  { id: 'g-indef-ij', tf: 'pasado', t: 'indef', title: 'Raíz con -i- y -j-', en: 'Stem with -i- and -j-',
+    rule: 'hice, quise, vine · dije, traje, conduje. Con -j-: ellos dijeron (no «dijieron»). Ojo: él hizo.', ruleEn: 'hice, quise, vine · dije, traje, conduje. With -j-: ellos dijeron (not «dijieron»). Watch out: él hizo.',
+    verbs: ['hacer','querer','venir','decir','traer','conducir'] },
+  { id: 'g-indef-3', tf: 'pasado', t: 'indef', title: 'Cambian en él y ellos', en: 'They change for él and ellos',
+    rule: 'Verbos en -ir que cambian la raíz: solo él y ellos (pidió, durmió). leer y creer: leyó, leyeron.', ruleEn: 'Stem-changing -ir verbs: only él and ellos change (pidió, durmió). leer and creer: leyó, leyeron.',
+    verbs: ['pedir','dormir','sentir','preferir','seguir','repetir','servir','morir','leer','creer'], persons: [2, 5, 0, 3] },
+  { id: 'g-indef-yo', tf: 'pasado', t: 'indef', title: '-car, -gar, -zar (yo)', en: '-car, -gar, -zar (yo)',
+    rule: 'Solo cambia «yo» para conservar el sonido: busqué, llegué, empecé, jugué, pagué.', ruleEn: 'Only «yo» changes to keep the sound: busqué, llegué, empecé, jugué, pagué.',
+    verbs: ['buscar','llegar','empezar','jugar','pagar','tocar'], persons: [0] },
+  { id: 'g-imperf', tf: 'pasado', t: 'imperf', title: 'Solo tres: ser, ir, ver', en: 'Only three: ser, ir, ver',
+    rule: 'En «cómo era» solo hay tres irregulares en todo el idioma. ¡Apréndelos y ya está!', ruleEn: 'In «how it was» there are only three irregular verbs in the whole language. Learn them and you\'re done!',
+    verbs: ['ser','ir','ver'] },
+  { id: 'g-prog', tf: 'presente', t: 'prog', title: 'Gerundios especiales', en: 'Special gerunds',
+    rule: 'durmiendo, pidiendo, diciendo, viniendo, pudiendo, yendo, leyendo, trayendo…', ruleEn: 'durmiendo, pidiendo, diciendo, viniendo, pudiendo, yendo, leyendo, trayendo…',
+    verbs: ['dormir','pedir','decir','venir','poder','ir','leer','seguir','sentir','repetir','traer','creer'] },
+  { id: 'g-fut', tf: 'futuro', t: 'fut', title: 'Raíces cortas del futuro', en: 'Short future stems',
+    rule: 'La terminación es normal; cambia la raíz: tendr-, pondr-, saldr-, vendr-, podr-, sabr-, querr-, har-, dir-.', ruleEn: 'The ending is normal; the stem changes: tendr-, pondr-, saldr-, vendr-, podr-, sabr-, querr-, har-, dir-.',
+    verbs: ['tener','poner','salir','venir','poder','saber','querer','hacer','decir'] },
+  { id: 'g-cond', tf: 'futuro', t: 'cond', title: 'Lo que harías: mismas raíces', en: 'What you would do: same stems',
+    rule: 'Las mismas raíces que el futuro + ía, ías, ía, íamos, íais, ían: tendría, haría, diría…', ruleEn: 'The same stems as the future + ía, ías, ía…: tendría, haría, diría…',
+    verbs: ['tener','poner','salir','venir','poder','saber','querer','hacer','decir'] },
+];
+
+/* Verbos modelo para «El patrón» */
+const MODELS = { ar: ['hablar','trabajar','estudiar','comprar','escuchar','cocinar','bailar','viajar'],
+                 er: ['comer','beber','aprender','correr','vender','comprender'],
+                 ir: ['vivir','compartir','decidir','recibir','subir'] };
+const PATTERN_TENSES = ['pres','indef','imperf','fut','cond','subj','perf','prog','irA','plus','imp'];
+
+/* Logros */
+const BADGES = [
+  { id: 'first', icon: '🌱', es: 'Primera sesión', en: 'First session' },
+  { id: 'streak3', icon: '🔥', es: '3 días seguidos', en: '3 days in a row' },
+  { id: 'streak7', icon: '🏅', es: '7 días seguidos', en: '7 days in a row' },
+  { id: 'ok100', icon: '💯', es: '100 respuestas correctas', en: '100 correct answers' },
+  { id: 'ok500', icon: '🚀', es: '500 respuestas correctas', en: '500 correct answers' },
+  { id: 'stars3', icon: '⭐', es: 'Una etapa con 3 estrellas', en: 'A stage with 3 stars' },
+  { id: 'gym5', icon: '💪', es: '5 tablas de irregulares', en: '5 irregular tables' },
+  { id: 'allTF', icon: '🧭', es: 'Pasado, presente y futuro', en: 'Past, present and future' },
+  { id: 'hour', icon: '⏱️', es: '60 minutos de práctica', en: '60 minutes of practice' },
+];
+
+const CONTENT = { TF, TENSE, HOW, CUES, WHY, STAGES, GYM, MODELS, PATTERN_TENSES, BADGES };
+if (typeof module !== 'undefined') module.exports = CONTENT;
+
+return CONTENT;
+})();
+</script>
+<script>
+'use strict';
+/* ============================================================
+   CONFIGURACIÓN · Spanish with Miriam · Juego de verbos
+   ============================================================ */
+const API_URL = '';            // ← Pega aquí la URL de tu Apps Script (ver INSTRUCCIONES.md). Vacío = solo en el dispositivo.
+const CHOOSE_SEC = 360;        // 6 minutos eligiendo
+const WRITE_SEC = 240;         // 4 minutos escribiendo
+const WEEKLY_GOAL_MIN = 30;    // objetivo semanal de minutos
+const IDLE_SEC = 60;           // pausa automática si no hay actividad
+const GYM_CHOOSE = 12, GYM_WRITE = 8, REVIEW_CHOOSE = 10, REVIEW_WRITE = 6;
+const STORE = 'swm-verbos-v1';
+
+const { PERS, V, conj, regConj, split, isIrregular, personsFor, grp, TENSES } = ENGINE;
+const { TF, TENSE, HOW, CUES, WHY, STAGES, GYM, MODELS, PATTERN_TENSES, BADGES } = CONTENT;
+const TF_ORDER = ['pasado', 'presente', 'futuro'];
+const GYM_D = { pres: ['indef', 'fut'], indef: ['pres', 'fut', 'perf'], imperf: ['pres', 'cond'], perf: ['pres', 'indef'], fut: ['cond', 'pres'],
+  cond: ['fut', 'imperf'], subj: ['pres', 'fut'], imp: ['pres', 'indef'], prog: ['pres', 'perf'], plus: ['perf', 'indef'], irA: ['indef', 'imperf'] };
+const BAD_WORDS = new Set(['pedo', 'pedes', 'pede', 'peden', 'peda', 'pedas', 'pedan']);
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const ymd = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const key = (inf, p, t) => inf + '|' + p + '|' + t;
+const fmtMin = s => Math.round(s / 60);
+const deaccent = s => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u');
+const PRON_RE = /^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\s+/;
+function norm(s) {
+  s = String(s || '').toLowerCase().replace(/[¡!¿?.,;:"«»()]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s.replace(PRON_RE, '');
+}
+const T = (es, en) => es + (en ? '<span class="en">' + en + '</span>' : '');
+
+/* ---------- Almacenamiento seguro ---------- */
+const mem = {};
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch (e) { } return k in mem ? JSON.parse(mem[k]) : null; },
+  set(k, v) { const j = JSON.stringify(v); mem[k] = j; try { localStorage.setItem(k, j); } catch (e) { } },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) { } },
+};
+
+/* ---------- Estado ---------- */
+let P = null;       // progreso del alumno
+let S = null;       // sesión en curso
+let view = { name: 'login', tf: 'presente', pt: 'pres', models: { ar: 'hablar', er: 'comer', ir: 'vivir' } };
+
+function newProgress(user) {
+  return { v: 1, user, created: Date.now(), updated: Date.now(), items: {}, sent: {}, stages: {}, days: {},
+    tot: { sessions: 0, ok: 0, n: 0, sec: 0 }, badges: {}, gymDone: {}, settings: { en: true, vos: true, sound: true } };
+}
+function save() { if (!P) return; P.updated = Date.now(); store.set(STORE + ':p:' + P.user.id, P); }
+const vosOK = p => P.settings.vos || p !== 4;
+
+/* ---------- Repetición espaciada ---------- */
+function rec(k) { return P.items[k]; }
+function updateItem(k, ok) {
+  const r = P.items[k] || [0, 0, 0, 0];
+  if (ok) { r[0] = Math.min(5, r[0] + 1); r[1]++; } else { r[0] = Math.max(0, r[0] - 2); r[2]++; }
+  r[3] = dayNum(); P.items[k] = r;
+}
+function mastery(keys) {
+  if (!keys.length) return 0;
+  let s = 0; for (const k of keys) { const r = P.items[k]; if (r) s += Math.min(r[0], 3) / 3; }
+  return s / keys.length;
+}
+const starsOf = m => m >= 0.9 ? 3 : m >= 0.6 ? 2 : m >= 0.25 ? 1 : 0;
+const starsHtml = n => '<span class="stars" aria-label="' + n + ' de 3 estrellas">' + [0, 1, 2].map(i => '<span class="' + (i < n ? 'on' : '') + '">★</span>').join('') + '</span>';
+function stageKeys(st) {
+  const out = [];
+  for (const tg of st.targets) for (const v of st.verbs) for (const p of personsFor(tg.t, v)) if (vosOK(p)) out.push(key(v, p, tg.t));
+  return out;
+}
+function gymKeys(g) {
+  const out = [];
+  for (const v of g.verbs) for (const p of (g.persons || personsFor(g.t, v))) if (vosOK(p) && personsFor(g.t, v).includes(p)) out.push(key(v, p, g.t));
+  return out;
+}
+const stageM = st => mastery(stageKeys(st));
+const gymM = g => mastery(gymKeys(g));
+function stRec(id) { return P.stages[id] || (P.stages[id] = { pool: 4, intro: [], sessions: 0 }); }
+
+/* ---------- Días, racha, semana ---------- */
+function addDay(sec) { const d = ymd(); P.days[d] = (P.days[d] || 0) + sec; }
+function streak() {
+  let n = 0; const d = new Date();
+  if (!(P.days[ymd(d)] >= 60)) d.setDate(d.getDate() - 1);
+  while (P.days[ymd(d)] >= 60) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function weekSec() {
+  const d = new Date(); const dow = (d.getDay() + 6) % 7; let s = 0;
+  for (let i = 0; i <= dow; i++) { const x = new Date(); x.setDate(x.getDate() - i); s += P.days[ymd(x)] || 0; }
+  return s;
+}
+
+/* ---------- Pronombres y plantillas ---------- */
+const PRON_OPTS = [['yo'], ['tú'], ['él', 'ella', 'usted'], ['nosotros', 'nosotras'], ['vosotros', 'vosotras'], ['ellos', 'ellas', 'ustedes']];
+function pron(p, t) {
+  if (t === 'imp') return ['', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p];
+  return rnd(PRON_OPTS[p]);
+}
+function whyFor(t) {
+  const tg = S && S.st ? S.st.targets.find(x => x.t === t) : null;
+  return WHY[(tg && tg.why) || t] || WHY[t];
+}
+const pronLabel = p => ['yo', 'tú', 'él / ella / usted', 'nosotros', 'vosotros', 'ellos / ellas / ustedes'][p];
+function cueText(tpl) { return (tpl.match(/\[\[(.+?)\]\]/) || [, ''])[1]; }
+function renderTpl(tpl, subj, gapHtml) {
+  let s = esc(tpl);
+  const startsWithS = /^¿?\{S\}/.test(tpl);
+  s = s.replace(/\[\[(.+?)\]\]/g, '<span class="cue">$1</span>');
+  s = s.replace('{S}', '<span class="subj">' + esc(startsWithS ? cap(subj) : subj) + '</span>');
+  s = s.replace('___', gapHtml);
+  return s;
+}
+function cuesFor(t, cuesKey, st, p) {
+  const list = (st && st.cueOverride && st.cueOverride[t]) || CUES[cuesKey || t];
+  const ok = list.filter(c => typeof c === 'string' || ((!c.p || c.p.includes(p)) && !(c.notYo && p === 0)));
+  const c = rnd(ok);
+  return typeof c === 'string' ? c : c.t;
+}
+
+/* ---------- Pintar formas con raíz/terminación ---------- */
+function formHtml(inf, p, t, capitalize) {
+  return split(inf, p, t).map((s, i) => {
+    let x = s.x; if (capitalize && i === 0) x = cap(x);
+    return s.c ? '<span class="' + s.c + '">' + esc(x) + '</span>' : esc(x);
+  }).join('');
+}
+function tableHtml(inf, t, persons) {
+  const ps = (persons || personsFor(t, inf)).filter(vosOK);
+  return '<table class="ctable"><tbody>' + ps.map(p =>
+    '<tr><td class="p">' + esc(t === 'imp' ? pron(p, t) : pronLabel(p)) + '</td><td><span class="f">' + formHtml(inf, p, t) + '</span></td>' +
+    '<td style="text-align:right">' + sayBtn(conj(inf, p, t), 'sayrow') + '</td></tr>').join('') + '</tbody></table>';
+}
+const legendHtml = () => '<div class="legend"><span><i class="sw" style="background:var(--rojo)"></i>' + T('terminación', 'ending') + '</span>' +
+  '<span><i class="sw" style="background:var(--oro-claro);box-shadow:inset 0 -2px 0 var(--oro)"></i>' + T('parte irregular', 'irregular part') + '</span></div>';
+
+/* ---------- Voz y sonido ---------- */
+let esVoice = null;
+function loadVoices() { try { const vs = speechSynthesis.getVoices(); esVoice = vs.find(v => v.lang === 'es-ES') || vs.find(v => /^es/i.test(v.lang)) || null; } catch (e) { } }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(text) {
+  if (!('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'es-ES'; if (esVoice) u.voice = esVoice; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) { }
+}
+function sayBtn(text, cls) {
+  if (!('speechSynthesis' in window)) return '';
+  return '<button class="' + (cls || 'say') + '" data-say="' + esc(text) + '" aria-label="Escuchar" title="Escuchar">🔊</button>';
+}
+let actx = null;
+function beep(ok) {
+  if (!P || !P.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine';
+    if (ok) { o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(990, t + 0.09); } else { o.frequency.setValueAtTime(240, t); o.frequency.setValueAtTime(200, t + 0.1); }
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.3);
+  } catch (e) { }
+}
+function confetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#B3121C', '#E9A81B', '#FBE6B0', '#12756A', '#9C4A1A'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = rnd(cols);
+    c.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; c.style.animationDelay = Math.random() * 0.4 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+  }
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- Modal ---------- */
+function modal(html, onReady, cls) {
+  closeModal();
+  const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.id = 'modal';
+  bg.innerHTML = '<div class="modal' + (cls ? ' ' + cls : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+  bg.addEventListener('click', e => { if (e.target === bg) closeModal(); });
+  document.body.appendChild(bg);
+  const f = bg.querySelector('button, input'); if (f) f.focus();
+  if (onReady) onReady(bg);
+  if (S) S.modal = true;
+}
+function closeModal() { const m = $('#modal'); if (m) m.remove(); if (S) { S.modal = false; S.lastInput = performance.now(); } }
+
+/* ============================================================
+   SINCRONIZACIÓN CON GOOGLE SHEETS
+   ============================================================ */
+const QKEY = STORE + ':queue';
+function post(payload, beacon) {
+  if (!API_URL) return;
+  const body = JSON.stringify(payload);
+  if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(API_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) { } }
+  fetch(API_URL, { method: 'POST', mode: 'no-cors', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+    .catch(() => { const q = store.get(QKEY) || []; q.push(payload); store.set(QKEY, q.slice(-30)); });
+}
+function flushQueue() {
+  if (!API_URL) return;
+  const q = store.get(QKEY) || []; if (!q.length) return;
+  store.set(QKEY, []); q.forEach(p => post(p));
+}
+async function pullRemote(id) {
+  if (!API_URL) return null;
+  try {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(API_URL + '?action=progress&id=' + encodeURIComponent(id), { signal: ctrl.signal });
+    clearTimeout(tm);
+    const j = await r.json();
+    return j && j.ok && j.progress ? j.progress : null;
+  } catch (e) { return null; }
+}
+window.addEventListener('online', flushQueue);
+
+/* ============================================================
+   NAVEGACIÓN Y PANTALLAS
+   ============================================================ */
+function go(name, extra) {
+  if (S && S.running && name !== 'session') return;
+  view.name = name; Object.assign(view, extra || {});
+  render(); window.scrollTo(0, 0);
+}
+function render() {
+  document.body.classList.toggle('show-en', !!(P ? P.settings.en : view.enLogin !== false));
+  $('#top').classList.toggle('hidden', view.name === 'login');
+  if (P) renderTop();
+  const m = $('#main');
+  switch (view.name) {
+    case 'login': m.innerHTML = loginHtml(); break;
+    case 'home': m.innerHTML = homeHtml(); break;
+    case 'pattern': m.innerHTML = patternHtml(); break;
+    case 'gym': m.innerHTML = gymHtml(); break;
+    case 'progress': m.innerHTML = progressHtml(); break;
+    case 'map': m.innerHTML = mapHtml(); break;
+    case 'session': if (!S) { view.name = 'home'; m.innerHTML = homeHtml(); return; } renderSession(); return;
+  }
+}
+function renderTop() {
+  $('#streakChip').innerHTML = '🔥 ' + streak();
+  $('#enBtn').setAttribute('aria-pressed', P.settings.en ? 'true' : 'false');
+}
+
+/* ---------- Login ---------- */
+function loginHtml() {
+  const en = view.enLogin !== false;
+  return '<div class="login card">' +
+    '<img src="' + LOGO + '" alt="Spanish with Miriam">' +
+    '<h1>Juego de verbos</h1>' +
+    '<p class="tag">' + T('Pasado, presente y futuro: conjuga sin pensarlo.', 'Past, present and future: conjugate without thinking.') + '</p>' +
+    '<form id="loginForm" novalidate>' +
+    '<div class="field"><label for="lname">' + T('Tu nombre', 'Your name') + '</label><input id="lname" type="text" autocomplete="given-name" maxlength="60" required></div>' +
+    '<div class="field"><label for="lmail">' + T('Tu correo electrónico', 'Your email') + '</label><input id="lmail" type="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.com">' +
+    '<p class="small muted" style="margin:6px 0 0">' + T('Con tu correo, tu progreso te sigue en el móvil y en el ordenador.', 'With your email, your progress follows you on your phone and computer.') + '</p></div>' +
+    '<div class="toggle-row"><span><b>' + T('Subtítulos en inglés', 'English subtitles') + '</b></span><label class="switch"><input type="checkbox" id="lEn" ' + (en ? 'checked' : '') + '><span></span></label></div>' +
+    '<label class="check"><input type="checkbox" id="lok"><span>' + T('Acepto que Miriam vea mi nombre, mi correo y mi práctica (tiempo y aciertos) para ayudarme en clase. No se comparte con nadie más y puedo pedir que se borre.', 'I agree that Miriam can see my name, email and practice (time and scores) to help me in class. It is not shared with anyone else and I can ask for it to be deleted.') + '</span></label>' +
+    '<p class="err" id="lerr" role="alert"></p>' +
+    '<button class="btn big block" type="submit">' + T('Empezar', 'Start') + '</button>' +
+    '</form></div>';
+}
+async function doLogin() {
+  const name = $('#lname').value.trim().replace(/\s+/g, ' ');
+  const email = $('#lmail').value.trim().toLowerCase();
+  const err = m => { $('#lerr').innerHTML = m; };
+  if (name.length < 2) return err(T('Escribe tu nombre, por favor.', 'Please write your name.'));
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(T('Revisa tu correo: parece que falta algo.', 'Check your email: something seems to be missing.'));
+  if (!$('#lok').checked) return err(T('Para empezar, marca la casilla de aceptación.', 'To start, tick the consent box.'));
+  const id = email || ('n:' + deaccent(name.toLowerCase()).replace(/[^a-z0-9]+/g, '-'));
+  const user = { id, name, email };
+  let local = store.get(STORE + ':p:' + id);
+  const btn = $('#loginForm button[type=submit]'); btn.disabled = true; btn.textContent = '…';
+  const remote = await pullRemote(id);
+  if (remote && (!local || (remote.updated || 0) > (local.updated || 0))) local = remote;
+  P = local || newProgress(user);
+  P.user = user;
+  P.settings.en = $('#lEn').checked;
+  save(); store.set(STORE + ':current', id);
+  post({ action: 'login', user, consent: true, ts: new Date().toISOString(), device: deviceName() });
+  flushQueue();
+  go('home');
+}
+const deviceName = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Móvil / tablet' : 'Ordenador';
+
+/* ---------- Inicio ---------- */
+function recommend() {
+  for (let n = 1; n <= 4; n++) {
+    const cand = ['presente', 'pasado', 'futuro'].map(tf => STAGES.find(s => s.tf === tf && s.n === n));
+    const weak = cand.filter(s => stageM(s) < 0.6);
+    if (weak.length) return weak.sort((a, b) => stageM(a) - stageM(b))[0];
+  }
+  return STAGES.slice().sort((a, b) => stageM(a) - stageM(b))[0];
+}
+function stageCard(st) {
+  const m = stageM(st);
+  const cueList = [...new Set(st.targets.flatMap(tg => ((st.cueOverride && st.cueOverride[tg.t]) || CUES[tg.cues || tg.t]).slice(0, st.targets.length > 1 ? 2 : 3)
+    .map(c => cueText(typeof c === 'string' ? c : c.t).replace(/[,¡!¿?]/g, '').trim())))].join(' · ');
+  return '<button class="stage tf-' + st.tf + '" data-stage="' + st.id + '">' +
+    '<div class="n">Etapa ' + st.n + '</div><h4>' + esc(st.title) + '</h4><span class="en">' + esc(st.en) + '</span>' +
+    '<div class="cues">' + esc(cueList) + '…</div>' +
+    '<div class="row"><div class="bar"><i style="width:' + Math.round(m * 100) + '%"></i></div>' + starsHtml(starsOf(m)) + '</div></button>';
+}
+function homeHtml() {
+  const st = recommend(), wk = weekSec(), pct = Math.min(100, Math.round(wk / 60 / WEEKLY_GOAL_MIN * 100));
+  const totalStars = STAGES.reduce((a, s) => a + starsOf(stageM(s)), 0);
+  let h = '<div class="card hello"><div><h1>¡Hola, ' + esc(P.user.name.split(' ')[0]) + '!</h1>' +
+    '<p class="muted" style="margin:4px 0 0">' + T('10 minutos al día: 6 eligiendo y 4 escribiendo.', '10 minutes a day: 6 choosing and 4 writing.') + '</p></div>' +
+    '<div class="stats">' +
+    '<div class="stat"><b>🔥 ' + streak() + '</b><span>' + T('días seguidos', 'day streak') + '</span></div>' +
+    '<div class="stat" style="display:flex;gap:10px;align-items:center"><div class="ring" style="--p:' + pct + '"><i>' + pct + '%</i></div><div><b>' + fmtMin(wk) + '/' + WEEKLY_GOAL_MIN + '</b><span>' + T('min esta semana', 'min this week') + '</span></div></div>' +
+    '<div class="stat"><b>⭐ ' + totalStars + '</b><span>' + T('de ' + STAGES.length * 3 + ' estrellas', 'of ' + STAGES.length * 3 + ' stars') + '</span></div>' +
+    '</div></div>';
+  h += '<div class="card next tf-' + st.tf + '" style="margin-top:16px"><div><div class="k">' + T('Te toca hoy', 'Up next') + '</div>' +
+    '<h2>' + TF[st.tf].icon + ' ' + TF[st.tf].es + ' · ' + esc(st.title) + '</h2><span class="en">' + TF[st.tf].en + ' · ' + esc(st.en) + '</span></div>' +
+    '<button class="btn big" data-stage="' + st.id + '">▶ ' + T('Empezar (10 min)', 'Start (10 min)') + '</button></div>';
+  h += '<div class="sec-title"><h2>' + T('¿Pasado, presente o futuro?', 'Past, present or future?') + '</h2><button class="link" data-go="map">🗺️ ' + T('Ver el mapa de todos los tiempos', 'See the map of all tenses') + ' →</button></div>';
+  h += '<div class="timeline" role="tablist">' + TF_ORDER.map(tf => '<button class="tl" role="tab" data-tf="' + tf + '" aria-selected="' + (view.tf === tf) + '">' +
+    (tf === 'pasado' ? '◀ ' : tf === 'futuro' ? '' : '● ') + TF[tf].es + (tf === 'futuro' ? ' ▶' : '') + '<small>' + esc(TF[tf].desc) + '</small></button>').join('') + '</div>';
+  h += '<div class="cols">' + TF_ORDER.map(tf => '<div class="col ' + (view.tf === tf ? 'on' : '') + '">' +
+    STAGES.filter(s => s.tf === tf).map(stageCard).join('') + '</div>').join('') + '</div>';
+  h += '<div class="sec-title"><h2>' + T('Herramientas', 'Tools') + '</h2></div><div class="grid g2">' +
+    '<button class="card tool" data-go="map"><span class="ic">🗺️</span><span><h3>' + T('Mapa de los tiempos', 'Map of the tenses') + '</h3><span class="muted small">' + T('Todos los tiempos, cuándo se usa cada uno y en qué nivel estás.', 'All the tenses, when to use each one and which level you are at.') + '</span></span></button>' +
+    '<button class="card tool" data-go="gym"><span class="ic">💪</span><span><h3>' + T('Gimnasio de irregulares', 'Irregular verb gym') + '</h3><span class="muted small">' + T('Los verbos rebeldes, por grupos. Como las tablas de multiplicar.', 'The rebel verbs, in groups. Like times tables.') + '</span></span></button>' +
+    '<button class="card tool" data-go="pattern"><span class="ic">🧩</span><span><h3>' + T('El patrón de los regulares', 'The regular pattern') + '</h3><span class="muted small">' + T('Sabes la terminación = sabes miles de verbos.', 'Know the ending = know thousands of verbs.') + '</span></span></button>' +
+    '<button class="card tool" data-go="progress"><span class="ic">📈</span><span><h3>' + T('Mi progreso', 'My progress') + '</h3><span class="muted small">' + T('Tus minutos, tus estrellas y lo que te toca repasar.', 'Your minutes, your stars and what to review.') + '</span></span></button>' +
+    '</div>';
+  return h;
+}
+
+/* ---------- Mapa de los tiempos ---------- */
+const LEVELS = [
+  { n: 1, es: "Los primeros pasos", en: "First steps", can: "Hablar de tu rutina, de lo que has hecho hoy y de tus planes.", canEn: "Talk about your routine, what you have done today and your plans." },
+  { n: 2, es: "Contar y predecir", en: "Telling and predicting", can: "Contar lo que pasó, decir lo que está pasando ahora y predecir el futuro.", canEn: "Say what happened, what is happening now and predict the future." },
+  { n: 3, es: "Describir, pedir e imaginar", en: "Describing, asking and imagining", can: "Describir cómo era el pasado, dar instrucciones e imaginar situaciones.", canEn: "Describe what the past was like, give instructions and imagine situations." },
+  { n: 4, es: "Matices y conexiones", en: "Nuances and connections", can: "Expresar deseos y emociones, contar historias completas y unir ideas con «cuando».", canEn: "Express wishes and feelings, tell full stories and link ideas with «cuando»." },
+];
+const MAP = {
+  pr1: { tenses: ["pres"], name: "Presente", nameEn: "Present simple",
+    uses: [
+      { es: "Rutinas y costumbres", en: "Routines and habits", ex: "[[Todos los días]] {{trabajo}} en una oficina.", exEn: "Every day I work in an office." },
+      { es: "Cosas que son verdad ahora", en: "Things that are true now", ex: "{{Vivo}} en Madrid [[desde hace dos años]].", exEn: "I have been living in Madrid for two years." },
+      { es: "Hablar de ti: quién eres y qué haces", en: "Talking about yourself: who you are and what you do", ex: "{{Soy}} ingeniera y {{hablo}} tres idiomas.", exEn: "I am an engineer and I speak three languages." } ],
+    cues: ["todos los días", "normalmente", "siempre", "a menudo", "los lunes", "nunca"],
+    tip: { es: "En español el presente también sirve para el futuro cercano: «Mañana trabajo».", en: "In Spanish the present can also be used for the near future: «Mañana trabajo» (I am working tomorrow)." } },
+  pa1: { tenses: ["perf"], name: "Pretérito perfecto", nameEn: "Present perfect",
+    uses: [
+      { es: "Lo que has hecho en un tiempo que no ha terminado", en: "What you have done in a time that is not over yet", ex: "[[Hoy]] {{he trabajado}} mucho.", exEn: "Today I have worked a lot." },
+      { es: "Experiencias de tu vida", en: "Life experiences", ex: "¿{{Has estado}} [[alguna vez]] en Japón?", exEn: "Have you ever been to Japan?" },
+      { es: "Algo que acaba de pasar", en: "Something that has just happened", ex: "¡Oh, no! {{He roto}} un vaso.", exEn: "Oh no! I have broken a glass." } ],
+    cues: ["hoy", "esta mañana", "esta semana", "este año", "alguna vez", "nunca", "todavía no", "ya"],
+    tip: { es: "¿El tiempo ya terminó (ayer, el año pasado)? Entonces usa el otro pasado (Nivel 2).", en: "Is the time already over (yesterday, last year)? Then use the other past tense (Level 2)." } },
+  fu1: { tenses: ["irA"], name: "Ir a + infinitivo", nameEn: "Going to",
+    uses: [
+      { es: "Planes e intenciones", en: "Plans and intentions", ex: "[[Mañana]] {{voy a visitar}} a mi abuela.", exEn: "Tomorrow I am going to visit my grandmother." },
+      { es: "Algo que va a pasar porque ya lo ves", en: "Something that is about to happen because you can see it", ex: "¡Mira esas nubes! {{Va a llover}}.", exEn: "Look at those clouds! It is going to rain." } ],
+    cues: ["mañana", "esta noche", "el fin de semana", "la semana que viene", "el año que viene"],
+    tip: { es: "Es la forma más fácil y más usada para hablar del futuro.", en: "It is the easiest and most common way to talk about the future." } },
+  pr2: { tenses: ["prog"], name: "Estar + gerundio", nameEn: "Present continuous",
+    uses: [
+      { es: "Lo que está pasando ahora mismo", en: "What is happening right now", ex: "[[Ahora mismo]] {{estoy leyendo}} un libro.", exEn: "Right now I am reading a book." },
+      { es: "Algo temporal, solo estos días", en: "Something temporary, just these days", ex: "[[Estos días]] {{estamos estudiando}} mucho.", exEn: "These days we are studying a lot." } ],
+    cues: ["ahora mismo", "en este momento", "¡mira!", "estos días"],
+    contrast: { es: "Rutina → presente: «Normalmente duermo ocho horas». Ahora → «El bebé está durmiendo».", en: "Routine → present: «I normally sleep eight hours». Right now → «The baby is sleeping»." } },
+  pa2: { tenses: ["indef"], name: "Pretérito indefinido", nameEn: "Past simple",
+    uses: [
+      { es: "Acciones terminadas en un tiempo terminado", en: "Finished actions in a finished time", ex: "[[Ayer]] {{comí}} en casa de mi abuela.", exEn: "Yesterday I ate at my grandmother's house." },
+      { es: "Fechas y momentos concretos", en: "Dates and specific moments", ex: "[[En 2020]] mis padres {{compraron}} una casa.", exEn: "In 2020 my parents bought a house." },
+      { es: "Varias acciones, una detrás de otra", en: "Several actions, one after another", ex: "{{Llegué}} a casa, {{cené}} y me {{acosté}}.", exEn: "I got home, had dinner and went to bed." } ],
+    cues: ["ayer", "anoche", "el año pasado", "la semana pasada", "hace dos días", "en 2019"],
+    contrast: { es: "«Hoy he trabajado» ↔ «Ayer trabajé». La pregunta clave: ¿ese tiempo ya ha terminado?", en: "«Today I have worked» ↔ «Yesterday I worked». The key question: is that time already over?" } },
+  fu2: { tenses: ["fut"], name: "Futuro", nameEn: "Future (will)",
+    uses: [
+      { es: "Predicciones", en: "Predictions", ex: "[[Mañana]] {{hará}} sol en todo el país.", exEn: "Tomorrow it will be sunny all over the country." },
+      { es: "Promesas", en: "Promises", ex: "[[Te prometo que]] {{estudiaré}} más.", exEn: "I promise I will study more." },
+      { es: "Suposiciones sobre ahora", en: "Guesses about the present", ex: "¿Dónde está Ana? — {{Estará}} en casa.", exEn: "Where is Ana? — She must be at home." } ],
+    cues: ["mañana", "algún día", "dentro de diez años", "el año que viene", "te prometo que", "creo que"],
+    contrast: { es: "Un plan → «Voy a viajar». Una predicción o promesa → «Viajaré».", en: "A plan → «I am going to travel». A prediction or promise → «I will travel»." } },
+  pr3: { tenses: ["imp"], name: "Imperativo", nameEn: "Commands",
+    uses: [
+      { es: "Pedir algo", en: "Asking for something", ex: "[[Por favor]], {{abre}} la ventana.", exEn: "Please open the window." },
+      { es: "Dar instrucciones e indicaciones", en: "Giving instructions and directions", ex: "Para llegar al museo, {{siga}} todo recto.", exEn: "To get to the museum, go straight on." },
+      { es: "Dar consejos", en: "Giving advice", ex: "Si estás cansado, {{descansa}} un poco.", exEn: "If you are tired, rest a bit." } ],
+    cues: ["por favor", "¡venga!", "oye", "¡rápido!"],
+    tip: { es: "Con «no», la orden cambia: «No hables» (es la forma del Nivel 4).", en: "With «no», the command changes: «No hables» (that is the Level 4 form)." } },
+  pa3: { tenses: ["imperf"], name: "Pretérito imperfecto", nameEn: "Past habits and descriptions (used to / was …-ing)",
+    uses: [
+      { es: "Costumbres en el pasado", en: "Habits in the past", ex: "[[De niños]], {{jugábamos}} en la calle.", exEn: "As children, we used to play in the street." },
+      { es: "Describir personas, lugares y situaciones", en: "Describing people, places and situations", ex: "La casa {{era}} muy grande y {{tenía}} un jardín.", exEn: "The house was very big and had a garden." },
+      { es: "Algo que estaba pasando", en: "Something that was going on", ex: "[[Mientras]] {{cocinaba}}, {{escuchaba}} la radio.", exEn: "While I was cooking, I was listening to the radio." } ],
+    cues: ["antes", "de pequeño", "siempre", "en aquella época", "mientras", "todos los veranos"],
+    tip: { es: "Solo hay tres verbos irregulares: ser (era), ir (iba) y ver (veía).", en: "There are only three irregular verbs: ser (era), ir (iba) and ver (veía)." } },
+  fu3: { tenses: ["cond"], name: "Condicional", nameEn: "Would",
+    uses: [
+      { es: "Imaginar situaciones", en: "Imagining situations", ex: "[[Si tuviera dinero]], {{compraría}} una casa en la playa.", exEn: "If I had money, I would buy a house on the beach." },
+      { es: "Dar consejos", en: "Giving advice", ex: "[[Yo que tú]], {{hablaría}} con ella.", exEn: "If I were you, I would talk to her." },
+      { es: "Pedir algo con educación", en: "Asking politely", ex: "¿{{Podrías}} cerrar la ventana, [[por favor]]?", exEn: "Could you close the window, please?" } ],
+    cues: ["si tuviera…", "yo que tú", "en tu lugar", "con más tiempo", "¿podrías…?", "me gustaría"],
+    tip: { es: "Usa las mismas raíces irregulares que el futuro: tendría, haría, podría…", en: "It uses the same irregular stems as the future: tendría, haría, podría…" } },
+  pr4: { tenses: ["subj"], name: "Presente de subjuntivo", nameEn: "Present subjunctive",
+    uses: [
+      { es: "Deseos", en: "Wishes", ex: "[[Espero que]] {{tengas}} un buen día.", exEn: "I hope you have a good day." },
+      { es: "Consejos y peticiones a otra persona", en: "Advice and requests to someone else", ex: "[[Te recomiendo que]] {{bebas}} más agua.", exEn: "I recommend that you drink more water." },
+      { es: "Emociones", en: "Feelings", ex: "[[Me alegra que]] {{estés}} aquí.", exEn: "I am glad you are here." },
+      { es: "Dudas y posibilidades", en: "Doubts and possibilities", ex: "[[No creo que]] Juan {{esté}} en casa.", exEn: "I do not think Juan is at home." } ],
+    cues: ["espero que", "quiero que", "ojalá", "es importante que", "me alegra que", "no creo que"],
+    tip: { es: "La clave: dos personas diferentes unidas por «que». «Quiero ir» (yo) → «Quiero que vayas» (tú).", en: "The key: two different people linked by «que». «I want to go» → «I want you to go»." } },
+  pa4: { tenses: ["imperf", "indef", "plus"], name: "Contar una historia", nameEn: "Telling a story",
+    uses: [
+      { es: "El fondo, cómo era todo → imperfecto", en: "The background, how things were → imperfect", ex: "[[Era tarde]] y {{llovía}} mucho.", exEn: "It was late and it was raining hard." },
+      { es: "Lo que pasó, la acción → indefinido", en: "What happened, the action → preterite", ex: "[[De repente]], {{sonó}} el teléfono.", exEn: "Suddenly, the phone rang." },
+      { es: "Lo que había pasado antes → pluscuamperfecto", en: "What had happened before → past perfect", ex: "[[Cuando llegué]], el tren [[ya]] {{había salido}}.", exEn: "When I arrived, the train had already left." } ],
+    cues: ["de repente", "un día", "mientras", "cuando llegué, ya", "esa noche"],
+    tip: { es: "Piensa en una película: el imperfecto es el decorado y el indefinido es la acción.", en: "Think of a film: the imperfect is the set and the preterite is the action." } },
+  fu4: { tenses: ["subj", "fut"], name: "Cuando + futuro", nameEn: "When + future",
+    uses: [
+      { es: "«Cuando» + algo que todavía no ha pasado → subjuntivo", en: "«Cuando» + something that has not happened yet → subjunctive", ex: "[[Cuando]] {{tenga}} tiempo, {{viajaré}} a Japón.", exEn: "When I have time, I will travel to Japan." },
+      { es: "También con «en cuanto», «hasta que», «antes de que»", en: "Also with «en cuanto», «hasta que», «antes de que»", ex: "[[En cuanto]] {{termine}}, te {{llamaré}}.", exEn: "As soon as I finish, I will call you." } ],
+    cues: ["cuando", "en cuanto", "hasta que", "antes de que"],
+    contrast: { es: "Una costumbre → presente: «Cuando tengo tiempo, leo». El futuro → subjuntivo: «Cuando tenga tiempo, leeré».", en: "A habit → present: «When I have time, I read». The future → subjunctive: «When I have time, I will read»." } },
+};
+const GUIDE = {
+  pasado: [
+    { st: "pa1", t: "perf", p: 0, pre: "", q: "¿Hoy, esta semana o «alguna vez»?", qEn: "Today, this week or «ever»?" },
+    { st: "pa2", t: "indef", p: 0, pre: "", q: "¿Ayer, el año pasado, una fecha?", qEn: "Yesterday, last year, a date?" },
+    { st: "pa3", t: "imperf", p: 0, pre: "", q: "¿Una costumbre o una descripción?", qEn: "A habit or a description?" },
+    { st: "pa4", t: "plus", p: 0, pre: "", q: "¿Pasó antes que otra cosa del pasado?", qEn: "Did it happen before something else in the past?" } ],
+  presente: [
+    { st: "pr1", t: "pres", p: 0, pre: "", q: "¿Una rutina o algo que es verdad?", qEn: "A routine or something that is true?" },
+    { st: "pr2", t: "prog", p: 0, pre: "", q: "¿Está pasando ahora mismo?", qEn: "Is it happening right now?" },
+    { st: "pr3", t: "imp", p: 1, pre: "¡", post: "!", q: "¿Una orden o una instrucción?", qEn: "A command or an instruction?" },
+    { st: "pr4", t: "subj", p: 1, pre: "que ", q: "¿Deseo, consejo o emoción + «que»?", qEn: "Wish, advice or feeling + «que»?" } ],
+  futuro: [
+    { st: "fu1", t: "irA", p: 0, pre: "", q: "¿Un plan?", qEn: "A plan?" },
+    { st: "fu2", t: "fut", p: 0, pre: "", q: "¿Una predicción o una promesa?", qEn: "A prediction or a promise?" },
+    { st: "fu3", t: "cond", p: 0, pre: "", q: "¿Imaginar o pedir con educación?", qEn: "Imagining or asking politely?" },
+    { st: "fu4", t: "subj", p: 0, pre: "cuando ", q: "¿«Cuando» + algo en el futuro?", qEn: "«Cuando» + something in the future?" } ],
+};
+const exHtml = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="cue">$1</span>').replace(/\{\{(.+?)\}\}/g, '<b class="vb">$1</b>');
+const exPlain = s => s.replace(/\[\[|\]\]|\{\{|\}\}/g, '');
+function levelInfo(n) {
+  const sts = TF_ORDER.map(tf => STAGES.find(s => s.tf === tf && s.n === n)).filter(Boolean);
+  const stars = sts.reduce((a, s) => a + starsOf(stageM(s)), 0);
+  return { sts, stars, max: sts.length * 3, m: sts.reduce((a, s) => a + stageM(s), 0) / sts.length, done: sts.every(s => starsOf(stageM(s)) >= 2) };
+}
+function currentLevel() { for (const L of LEVELS) if (!levelInfo(L.n).done) return L.n; return 0; }
+function levelState(n) { const cur = currentLevel(); return levelInfo(n).done ? 'done' : n === cur ? 'cur' : 'later'; }
+function levelChip(n) {
+  const s = levelState(n);
+  if (s === 'done') return '<span class="chip done">✓ ' + T('Completado', 'Completed') + '</span>';
+  if (s === 'cur') return '<span class="chip cur">📍 ' + T('Tu nivel ahora', 'Your level now') + '</span>';
+  return '<span class="chip">' + T('Más adelante', 'Coming up') + '</span>';
+}
+function mapBlock(st) {
+  const M = MAP[st.id], m = stageM(st), ex = M.uses[0];
+  return '<div class="tblock tf-' + st.tf + '">' +
+    '<span class="pill tf">' + TF[st.tf].icon + ' ' + TF[st.tf].es + '</span>' +
+    '<h3>' + esc(M.name) + '</h3><span class="en">' + esc(M.nameEn) + '</span>' +
+    '<p class="sub">' + esc(st.title) + '</p>' +
+    '<div class="lbl">' + T('Cuándo se usa', 'When to use it') + '</div>' +
+    '<ul class="uses">' + M.uses.map(u => '<li>' + esc(u.es) + '<span class="en">' + esc(u.en) + '</span></li>').join('') + '</ul>' +
+    '<div class="exb">' + exHtml(ex.ex) + '<span class="en">' + esc(ex.exEn) + '</span></div>' +
+    '<div class="lbl">' + T('Palabras pista', 'Clue words') + '</div>' +
+    '<div class="mini-cues">' + M.cues.slice(0, 5).map(c => '<span>' + esc(c) + '</span>').join('') + '</div>' +
+    '<div class="foot"><div class="bar"><i style="width:' + Math.round(m * 100) + '%"></i></div>' + starsHtml(starsOf(m)) + '</div>' +
+    '<div class="acts2"><button class="btn sec sm" data-mapinfo="' + st.id + '">' + T('Ver más', 'More') + '</button>' +
+    '<button class="btn sm" data-stage="' + st.id + '">▶ ' + T('Practicar', 'Practise') + '</button></div></div>';
+}
+function mapHtml() {
+  let h = '<div class="sec-title" style="margin-top:0"><div><h1>🗺️ ' + T('Mapa de los tiempos', 'Map of the tenses') + '</h1>' +
+    '<p class="muted" style="margin:6px 0 0">' + T('Todos los tiempos del juego, en 4 niveles. En cada nivel aprendes un tiempo nuevo de pasado, de presente y de futuro. Consigue 2 estrellas en los tres bloques para completar el nivel.', 'All the tenses in the game, in 4 levels. In each level you learn one new past, present and future tense. Get 2 stars in all three blocks to complete the level.') + '</p></div>' +
+    '<button class="btn sec" data-go="home">← ' + T('Inicio', 'Home') + '</button></div>';
+  h += '<div class="path">' + LEVELS.map(L => {
+    const I = levelInfo(L.n), s = levelState(L.n);
+    return '<a class="step ' + s + '" href="#lvl' + L.n + '"><span class="k">' + T('Nivel ' + L.n, 'Level ' + L.n) + '</span><b>' + esc(L.es) + '</b>' +
+      '<span class="st">' + (s === 'done' ? '✓ ' + T('Completado', 'Completed') : s === 'cur' ? '📍 ' + T('Tu nivel ahora', 'Your level now') : '⭐ ' + I.stars + '/' + I.max) + '</span>' +
+      '<div class="bar"><i style="width:' + Math.round(I.m * 100) + '%"></i></div></a>';
+  }).join('') + '</div>';
+  for (const L of LEVELS) {
+    const I = levelInfo(L.n);
+    h += '<section class="lvl ' + levelState(L.n) + '" id="lvl' + L.n + '"><div class="lvl-head"><div><div class="k">' + T('Nivel ' + L.n, 'Level ' + L.n) + '</div>' +
+      '<h2>' + esc(L.es) + '</h2><span class="en">' + esc(L.en) + '</span>' +
+      '<p class="muted">' + T('Podrás: ' + L.can.charAt(0).toLowerCase() + L.can.slice(1), 'You will be able to: ' + L.canEn.charAt(0).toLowerCase() + L.canEn.slice(1)) + '</p></div>' +
+      '<div class="lvl-stat">' + levelChip(L.n) + '<span class="chip">⭐ ' + I.stars + '/' + I.max + '</span></div></div>' +
+      '<div class="mapgrid">' + I.sts.map(mapBlock).join('') + '</div></section>';
+  }
+  h += '<div class="sec-title" style="margin-top:40px"><div><h2>' + T('Resumen: ¿qué tiempo uso?', 'Summary: which tense do I use?') + '</h2>' +
+    '<p class="muted" style="margin:6px 0 0">' + T('Hazte la pregunta y mira la respuesta con el verbo «hablar». Pulsa una fila para ver más.', 'Ask yourself the question and see the answer with the verb «hablar». Tap a row to see more.') + '</p></div></div>';
+  h += '<div class="guide">' + TF_ORDER.map(tf => '<div class="card gcol tf-' + tf + '"><h3>' + TF[tf].icon + ' ' + TF[tf].es + '</h3><span class="en">' + TF[tf].en + '</span>' +
+    GUIDE[tf].map(g => { const st = STAGES.find(s => s.id === g.st);
+      return '<button class="grow" data-mapinfo="' + g.st + '"><span class="q">' + esc(g.q) + '<span class="en">' + esc(g.qEn) + '</span></span>' +
+        '<span class="ans">' + esc(g.pre) + formHtml('hablar', g.p, g.t) + esc(g.post || '') + '</span><span class="lv">' + T('Nivel ' + st.n, 'Level ' + st.n) + '</span></button>'; }).join('') +
+    '</div>').join('') + '</div>' + legendHtml();
+  return h;
+}
+function mapModal(id) {
+  const st = STAGES.find(s => s.id === id), M = MAP[id]; if (!st || !M) return;
+  let h = '<div class="tf-' + st.tf + '"><span class="pill tf">' + TF[st.tf].icon + ' ' + TF[st.tf].es + ' · ' + T('Nivel ' + st.n, 'Level ' + st.n) + '</span>' +
+    '<h2 style="margin-top:10px">' + esc(M.name) + '</h2><span class="en">' + esc(M.nameEn) + '</span>' +
+    '<p style="margin:8px 0 0">' + esc(st.intro) + '</p><span class="en">' + esc(st.introEn) + '</span>' +
+    '<h3>' + T('Cuándo se usa', 'When to use it') + '</h3>' +
+    M.uses.map((u, i) => '<div class="use"><b>' + (i + 1) + '. ' + esc(u.es) + '</b><span class="en">' + esc(u.en) + '</span>' +
+      '<p class="ex"><span>' + exHtml(u.ex) + '</span>' + sayBtn(exPlain(u.ex)) + '</p><span class="en">' + esc(u.exEn) + '</span></div>').join('') +
+    '<h3>' + T('Palabras pista', 'Clue words') + '</h3><div class="cuechips">' + M.cues.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>';
+  if (M.contrast) h += '<div class="howbox">⚖️ ' + esc(M.contrast.es) + '<span class="en">' + esc(M.contrast.en) + '</span></div>';
+  if (M.tip) h += '<div class="howbox">💡 ' + esc(M.tip.es) + '<span class="en">' + esc(M.tip.en) + '</span></div>';
+  h += '<h3>' + T('Cómo se forma', 'How to form it') + '</h3>';
+  for (const t of M.tenses) {
+    h += '<div class="howbox"><b>' + esc(TENSE[t].tech) + ':</b> ' + esc(HOW[t].es) + '<span class="en">' + esc(HOW[t].en) + '</span>' +
+      '<p style="margin:6px 0 0">💡 ' + esc(HOW[t].tip) + '</p><span class="en">' + esc(HOW[t].tipEn) + '</span>' +
+      '<div class="ptable" style="margin-top:10px">' + ['hablar', 'comer', 'vivir'].map(v => '<div><b class="small">' + v + '</b>' + tableHtml(v, t) + '</div>').join('') + '</div></div>';
+  }
+  h += legendHtml() + '<div class="acts"><button class="btn sec" data-close="1">' + T('Cerrar', 'Close') + '</button>' +
+    '<button class="btn" data-stage="' + st.id + '">▶ ' + T('Practicar (10 min)', 'Practise (10 min)') + '</button></div></div>';
+  modal(h, null, 'wide');
+}
+
+/* ---------- El patrón ---------- */
+function patternHtml() {
+  const t = view.pt, info = HOW[t], tf = TENSE[t].tf;
+  let h = '<div class="sec-title" style="margin-top:0"><div><h1>🧩 ' + T('El patrón de los regulares', 'The regular pattern') + '</h1>' +
+    '<p class="muted" style="margin:6px 0 0">' + T('La raíz no cambia. Solo cambia la terminación (en rojo). Cambia el verbo y verás que siempre funciona igual.', 'The stem stays the same. Only the ending (in red) changes. Change the verb and you will see it always works the same way.') + '</p></div>' +
+    '<button class="btn sec" data-go="home">← ' + T('Inicio', 'Home') + '</button></div>';
+  h += TF_ORDER.map(f => '<div style="margin:10px 0"><b class="small" style="color:var(--' + f + ')">' + TF[f].icon + ' ' + TF[f].es.toUpperCase() + '</b><div class="tabs" style="margin-top:6px">' +
+    PATTERN_TENSES.filter(x => TENSE[x].tf === f).map(x => '<button class="tf-' + f + '" data-pt="' + x + '" aria-selected="' + (x === t) + '">' + esc(TENSE[x].label) + '</button>').join('') + '</div></div>').join('');
+  h += '<div class="card tf-' + tf + '" style="margin-top:16px;border-top:6px solid var(--tfc)">' +
+    '<h2>' + esc(TENSE[t].label) + '</h2><span class="en">' + esc(TENSE[t].en) + '</span>' +
+    '<p class="small muted" style="margin:4px 0 0">' + esc(TENSE[t].tech) + '</p>' +
+    '<div class="howbox"><b>' + T('Cómo se forma:', 'How to form it') + '</b> ' + esc(info.es) + '<span class="en">' + esc(info.en) + '</span>' +
+    '<p style="margin:8px 0 0">💡 ' + esc(info.tip) + '</p><span class="en">' + esc(info.tipEn) + '</span></div>' +
+    '<div class="ptable">' + ['ar', 'er', 'ir'].map(g => '<div><select data-model="' + g + '" aria-label="Verbo -' + g + '">' +
+      MODELS[g].map(v => '<option value="' + v + '"' + (v === view.models[g] ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>' +
+      '<p class="small muted" style="margin:4px 0">' + esc(V[view.models[g]].en) + '</p>' + tableHtml(view.models[g], t) + '</div>').join('') + '</div>' +
+    legendHtml() +
+    '<p style="margin-top:16px">' + T('¿Y los irregulares? Tienen su propio entrenamiento:', 'And the irregular verbs? They have their own training:') + ' <button class="link" data-go="gym">💪 ' + T('Gimnasio de irregulares', 'Irregular verb gym') + '</button></p>' +
+    '</div>';
+  return h;
+}
+
+/* ---------- Gimnasio ---------- */
+function gymHtml() {
+  let h = '<div class="sec-title" style="margin-top:0"><div><h1>💪 ' + T('Gimnasio de irregulares', 'Irregular verb gym') + '</h1>' +
+    '<p class="muted" style="margin:6px 0 0">' + T('Los irregulares no son un caos: van en grupos. Mira la tabla, repite y escribe. ¡Unos 4 minutos por tabla!', 'Irregular verbs are not chaos: they come in groups. Look at the table, repeat and write. About 4 minutes per table!') + '</p></div>' +
+    '<button class="btn sec" data-go="home">← ' + T('Inicio', 'Home') + '</button></div>';
+  for (const tf of TF_ORDER) {
+    const gs = GYM.filter(g => g.tf === tf); if (!gs.length) continue;
+    h += '<h2 style="margin:22px 0 10px;color:var(--' + tf + ')">' + TF[tf].icon + ' ' + TF[tf].es + '</h2><div class="grid g2">';
+    h += gs.map(g => {
+      const m = gymM(g);
+      return '<div class="card tf-' + tf + '" style="border-left:6px solid var(--tfc)"><div class="pill tf" style="margin-bottom:8px">' + esc(TENSE[g.t].label) + '</div>' +
+        '<h3>' + esc(g.title) + '</h3><span class="en">' + esc(g.en) + '</span>' +
+        '<p class="small" style="margin:8px 0">' + esc(g.rule) + '</p><span class="en small">' + esc(g.ruleEn) + '</span>' +
+        '<p class="small muted" style="margin:8px 0">' + g.verbs.map(esc).join(' · ') + '</p>' +
+        '<div class="row" style="display:flex;align-items:center;gap:10px"><div class="bar"><i style="width:' + Math.round(m * 100) + '%"></i></div>' + starsHtml(starsOf(m)) +
+        '<button class="btn" data-gym="' + g.id + '">' + T('Entrenar', 'Train') + '</button></div></div>';
+    }).join('') + '</div>';
+  }
+  return h;
+}
+
+/* ---------- Progreso ---------- */
+function weakItems(n) {
+  return Object.entries(P.items).filter(([k, r]) => r[2] > 0 && r[0] < 3 && V[k.split('|')[0]] && vosOK(+k.split('|')[1]))
+    .sort((a, b) => (a[1][0] - b[1][0]) || (b[1][2] - a[1][2]) || (b[1][3] - a[1][3])).slice(0, n).map(([k]) => k);
+}
+function progressHtml() {
+  const acc = P.tot.n ? Math.round(P.tot.ok / P.tot.n * 100) : 0;
+  let h = '<div class="sec-title" style="margin-top:0"><h1>📈 ' + T('Mi progreso', 'My progress') + '</h1><button class="btn sec" data-go="home">← ' + T('Inicio', 'Home') + '</button></div>';
+  h += '<div class="kpis">' +
+    '<div class="stat"><b>🔥 ' + streak() + '</b><span>' + T('días seguidos', 'day streak') + '</span></div>' +
+    '<div class="stat"><b>' + fmtMin(weekSec()) + '</b><span>' + T('min esta semana', 'min this week') + '</span></div>' +
+    '<div class="stat"><b>' + fmtMin(P.tot.sec) + '</b><span>' + T('min en total', 'min in total') + '</span></div>' +
+    '<div class="stat"><b>' + P.tot.sessions + '</b><span>' + T('sesiones', 'sessions') + '</span></div>' +
+    '<div class="stat"><b>' + acc + '%</b><span>' + T('aciertos', 'correct') + '</span></div></div>';
+  // calendario 4 semanas
+  const cells = []; const start = new Date(); start.setDate(start.getDate() - ((start.getDay() + 6) % 7) - 21);
+  for (let i = 0; i < 28; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const s = P.days[ymd(d)] || 0, lv = s >= 600 ? 3 : s >= 300 ? 2 : s >= 60 ? 1 : 0;
+    cells.push('<i class="l' + lv + (ymd(d) === ymd() ? ' today' : '') + '" title="' + ymd(d) + ': ' + fmtMin(s) + ' min"></i>');
+  }
+  h += '<div class="grid g2"><div class="card"><h3>' + T('Tus últimas 4 semanas', 'Your last 4 weeks') + '</h3><div class="cal" style="margin-top:12px">' +
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(d => '<b>' + d + '</b>').join('') + cells.join('') + '</div></div>';
+  h += '<div class="card tfbars"><h3>' + T('Pasado, presente y futuro', 'Past, present and future') + '</h3>' + TF_ORDER.map(tf => {
+    const m = mastery(STAGES.filter(s => s.tf === tf).flatMap(stageKeys));
+    return '<div class="r tf-' + tf + '"><b style="color:var(--tfc)">' + TF[tf].es + '</b><div class="bar"><i style="width:' + Math.round(m * 100) + '%"></i></div><span class="small">' + Math.round(m * 100) + '%</span></div>';
+  }).join('') + '<div class="r"><b>' + T('Irregulares', 'Irregulars') + '</b><div class="bar"><i style="width:' + Math.round(mastery(GYM.flatMap(gymKeys)) * 100) + '%;background:var(--oro)"></i></div><span class="small">' + Math.round(mastery(GYM.flatMap(gymKeys)) * 100) + '%</span></div></div></div>';
+  const weak = weakItems(8);
+  h += '<div class="card" style="margin-top:16px"><div class="sec-title" style="margin:0 0 8px"><h3>' + T('Para repasar', 'To review') + '</h3>' +
+    (weak.length >= 3 ? '<button class="btn gold" data-review="1">🔁 ' + T('Repasar mis errores', 'Review my mistakes') + '</button>' : '') + '</div>';
+  h += weak.length ? '<ul class="review">' + weak.map(k => { const [inf, p, t] = k.split('|'); return '<li><b>' + esc(inf) + '</b> · ' + esc(pronLabel(+p)) + ' · <span class="muted">' + esc(TENSE[t].label.toLowerCase()) + '</span> → <span class="form">' + formHtml(inf, +p, t) + '</span></li>'; }).join('') + '</ul>'
+    : '<p class="muted">' + T('¡Nada pendiente! Cuando falles algo, aparecerá aquí.', 'Nothing pending! When you get something wrong, it will appear here.') + '</p>';
+  h += '</div>';
+  h += '<div class="card" style="margin-top:16px"><h3>' + T('Logros', 'Achievements') + '</h3><div class="badge-list" style="margin-top:12px">' +
+    BADGES.map(b => '<div class="badge ' + (P.badges[b.id] ? '' : 'off') + '"><span class="i">' + b.icon + '</span><span>' + esc(b.es) + '<span class="en">' + esc(b.en) + '</span></span></div>').join('') + '</div></div>';
+  h += '<p class="small muted" style="margin-top:16px">' + (API_URL ? T('Tu progreso se guarda en este dispositivo y se envía a Miriam.', 'Your progress is saved on this device and sent to Miriam.') : T('Modo sin conexión: tu progreso se guarda solo en este dispositivo.', 'Offline mode: your progress is only saved on this device.')) + '</p>';
+  return h;
+}
+
+/* ---------- Ajustes ---------- */
+function settingsModal() {
+  const row = (id, es, en, on) => '<div class="toggle-row"><span><b>' + es + '</b><span class="en">' + en + '</span></span><label class="switch"><input type="checkbox" data-set="' + id + '" ' + (on ? 'checked' : '') + '><span></span></label></div>';
+  modal('<h2>⚙️ ' + T('Ajustes', 'Settings') + '</h2><p class="muted small" style="margin:4px 0 8px">' + esc(P.user.name) + (P.user.email ? ' · ' + esc(P.user.email) : '') + '</p>' +
+    row('en', 'Subtítulos en inglés', 'English subtitles', P.settings.en) +
+    row('vos', 'Practicar «vosotros»', 'Practise «vosotros» (used in Spain)', P.settings.vos) +
+    row('sound', 'Sonidos', 'Sounds', P.settings.sound) +
+    '<p class="small muted" style="margin-top:14px">' + T('Tus datos (nombre, correo, tiempo y aciertos) solo los ve Miriam, para ayudarte en clase. Si quieres que se borren, escríbele.', 'Your data (name, email, time and scores) is only seen by Miriam, to help you in class. If you want it deleted, write to her.') + '</p>' +
+    '<div class="acts"><button class="btn sec" data-logout="1">' + T('Cerrar sesión', 'Log out') + '</button><button class="btn" data-close="1">' + T('Listo', 'Done') + '</button></div>');
+}
+
+/* ============================================================
+   SESIÓN (etapas, gimnasio y repaso)
+   ============================================================ */
+function startStage(id) {
+  const st = STAGES.find(s => s.id === id); if (!st) return;
+  const r = stRec(id); r.pool = Math.max(r.pool || 4, Math.min(4, st.verbs.length));
+  S = baseSession('stage'); S.st = st; S.phase = 'intro'; S.startM = stageM(st); S.timed = true;
+  go('session');
+}
+function startGym(id, review) {
+  S = baseSession(review ? 'review' : 'gym');
+  if (review) {
+    S.items = weakItems(REVIEW_CHOOSE + 6).map(k => { const [inf, p, t] = k.split('|'); return { inf, p: +p, t, key: k }; });
+    S.nChoose = REVIEW_CHOOSE; S.nWrite = REVIEW_WRITE; S.phase = 'choose'; S.running = true;
+  } else {
+    const g = GYM.find(x => x.id === id); S.g = g; S.startM = gymM(g);
+    S.items = gymKeys(g).map(k => { const [inf, p, t] = k.split('|'); return { inf, p: +p, t, key: k }; });
+    S.nChoose = GYM_CHOOSE; S.nWrite = GYM_WRITE; S.phase = 'table';
+  }
+  go('session');
+  if (review) nextQuestion();
+}
+function baseSession(kind) {
+  return { kind, id: uid(), started: new Date(), active: 0, running: false, last: performance.now(), lastInput: performance.now(), left: CHOOSE_SEC,
+    qn: 0, recent: [], queue: [], cur: null, answered: false, timeUp: false, stats: { cN: 0, cOk: 0, wN: 0, wOk: 0, run: 0, best: 0 },
+    wrong: {}, used: new Set(), sentQ: [], dots: [], sentBeacon: false };
+}
+
+/* --- temporizador --- */
+setInterval(() => {
+  const now = performance.now(), dt = now - (S ? S.last : now);
+  if (!S) return; S.last = now;
+  if (!S.running || S.modal || document.hidden) return;
+  if (now - S.lastInput > IDLE_SEC * 1000) { pauseIdle(); return; }
+  S.active += dt;
+  if (S.timed && (S.phase === 'choose' || S.phase === 'write')) {
+    S.left -= dt / 1000;
+    if (S.left <= 0 && !S.timeUp) { S.timeUp = true; S.left = 0; }
+    const b = $('#tbar'), l = $('#tleft'), tot = S.phase === 'choose' ? CHOOSE_SEC : WRITE_SEC;
+    if (b) b.style.width = Math.max(0, S.left / tot * 100) + '%';
+    if (l) l.textContent = S.timeUp ? '⏰ ¡última!' : Math.floor(S.left / 60) + ':' + String(Math.floor(S.left % 60)).padStart(2, '0');
+  }
+}, 250);
+['pointerdown', 'keydown', 'input'].forEach(ev => document.addEventListener(ev, () => { if (S) S.lastInput = performance.now(); }, true));
+document.addEventListener('visibilitychange', () => {
+  if (!S) return;
+  S.last = performance.now();
+  if (document.hidden && S.running && S.active > 30000) sendSession(false, true);
+});
+window.addEventListener('pagehide', () => { if (S && S.running && S.active > 30000) sendSession(false, true); });
+function pauseIdle() {
+  modal('<h2>⏸ ' + T('¿Sigues ahí?', 'Are you still there?') + '</h2><p>' + T('Hemos parado el reloj para que no cuente el tiempo sin practicar.', 'We stopped the clock so time without practice does not count.') + '</p>' +
+    '<div class="acts"><button class="btn" data-close="1">' + T('¡Sigo aquí!', 'I\'m here!') + '</button></div>');
+}
+function pauseModal() {
+  modal('<h2>⏸ ' + T('Pausa', 'Pause') + '</h2><p>' + T('El reloj está parado. Lo que ya has hecho está guardado.', 'The clock is stopped. What you have done is saved.') + '</p>' +
+    '<div class="acts"><button class="btn sec" data-quit="1">' + T('Terminar ahora', 'Finish now') + '</button><button class="btn" data-close="1">' + T('Seguir', 'Continue') + '</button></div>');
+}
+
+/* --- pantalla de sesión --- */
+function sessTop() {
+  const tfc = S.st ? S.st.tf : S.g ? S.g.tf : 'presente';
+  let mid = '';
+  if (S.timed && (S.phase === 'choose' || S.phase === 'write')) {
+    const tot = S.phase === 'choose' ? CHOOSE_SEC : WRITE_SEC;
+    mid = '<div class="timer"><div class="bar"><i id="tbar" style="width:' + (S.left / tot * 100) + '%"></i></div><b id="tleft">' + Math.floor(S.left / 60) + ':' + String(Math.floor(S.left % 60)).padStart(2, '0') + '</b></div>';
+  } else if (!S.timed && (S.phase === 'choose' || S.phase === 'write')) {
+    const n = S.phase === 'choose' ? S.nChoose : S.nWrite, done = S.dots.length;
+    mid = '<div class="dots">' + Array.from({ length: n }, (_, i) => '<i class="' + (i < done ? S.dots[i] : i === done ? 'now' : '') + '"></i>').join('') + '</div>';
+  } else mid = '<div style="flex:1"></div>';
+  const tag = S.phase === 'choose' ? '① Elige' : S.phase === 'write' ? '② Escribe' : '';
+  return '<div class="sess-top tf-' + tfc + '">' + (tag ? '<span class="phase-tag">' + tag + '</span>' : '') + mid +
+    (S.phase === 'choose' || S.phase === 'write' ? '<button class="iconbtn" data-pause="1" aria-label="Pausa" title="Pausa">❚❚</button>' : '<button class="iconbtn" data-exit="1" aria-label="Salir">✕</button>') + '</div>';
+}
+function renderSession() {
+  const m = $('#main');
+  if (S.phase === 'intro') m.innerHTML = '<div class="sess">' + sessTop() + stageIntroHtml() + '</div>';
+  else if (S.phase === 'table') m.innerHTML = '<div class="sess" style="max-width:1000px">' + sessTop() + gymTableHtml() + '</div>';
+  else if (S.phase === 'bridge') m.innerHTML = '<div class="sess">' + sessTop() + bridgeHtml() + '</div>';
+  else if (S.phase === 'summary') m.innerHTML = '<div class="sess">' + summaryHtml() + '</div>';
+  else m.innerHTML = '<div class="sess">' + sessTop() + '<div id="q"></div></div>';
+  if (S.phase === 'choose' || S.phase === 'write') drawQuestion();
+}
+
+function stageIntroHtml() {
+  const st = S.st, first = st.targets[0].t;
+  const allCues = st.targets.map(tg => ((st.cueOverride && st.cueOverride[tg.t]) || CUES[tg.cues || tg.t]).map(c => cueText(typeof c === 'string' ? c : c.t))).flat();
+  let h = '<div class="card intro-hero tf-' + st.tf + '"><div class="pill tf">' + TF[st.tf].icon + ' ' + TF[st.tf].es + ' · Etapa ' + st.n + '</div>' +
+    '<h1 style="margin-top:10px">' + esc(st.title) + '</h1><span class="en">' + esc(st.en) + '</span>' +
+    '<p style="font-size:1.08rem">' + esc(st.intro) + '</p><span class="en">' + esc(st.introEn) + '</span>' +
+    '<p style="margin:14px 0 4px"><b>' + T('Busca estas pistas en las frases:', 'Look for these clues in the sentences:') + '</b></p>' +
+    '<div class="cuechips">' + [...new Set(allCues)].slice(0, 8).map(c => '<span>' + esc(c) + '</span>').join('') + '</div>';
+  const multi = st.targets.length > 1;
+  for (const tg of st.targets) {
+    const t = tg.t;
+    h += '<div class="howbox"><b>' + esc(TENSE[t].label) + ':</b> ' + esc(HOW[t].es) + '<span class="en">' + esc(HOW[t].en) + '</span>' +
+      '<p style="margin:6px 0 0">💡 ' + esc(HOW[t].tip) + '</p><span class="en">' + esc(HOW[t].tipEn) + '</span>' +
+      (multi ? '' : '<div class="ptable" style="margin-top:10px">' + ['hablar', 'comer', 'vivir'].map(v => '<div><b class="small">' + v + '</b>' + tableHtml(v, t) + '</div>').join('') + '</div>') + '</div>';
+  }
+  if (multi) h += '<p style="margin:14px 0 4px"><b>' + T('Compara con «comer»:', 'Compare with «comer»:') + '</b></p><div class="ptable">' +
+    st.targets.map(tg => '<div><b class="small" style="color:var(--tfc)">' + esc(TENSE[tg.t].label) + '</b>' + tableHtml('comer', tg.t) + '</div>').join('') + '</div>';
+  h += legendHtml();
+  h += '<div class="plan"><div><b>6 min</b>' + T('① Elige la forma correcta', '① Choose the right form') + '</div><div><b>4 min</b>' + T('② Escribe en las frases', '② Write in the sentences') + '</div></div>' +
+    '<p class="small muted">' + T('Teclas: 1-4 para elegir · Enter para seguir.', 'Keys: 1-4 to choose · Enter to continue.') + ' <span class="muted">(' + esc(st.targets.map(x => TENSE[x.t].tech).join(' + ')) + ')</span></p>' +
+    '<button class="btn big block" data-begin="1">▶ ' + T('¡Vamos!', 'Let\'s go!') + '</button></div>';
+  return h;
+}
+function gymTableHtml() {
+  const g = S.g;
+  return '<div class="card tf-' + g.tf + '" style="border-top:6px solid var(--tfc)"><div class="pill tf">💪 ' + esc(TENSE[g.t].label) + '</div>' +
+    '<h1 style="margin-top:10px">' + esc(g.title) + '</h1><span class="en">' + esc(g.en) + '</span>' +
+    '<div class="howbox">💡 ' + esc(g.rule) + '<span class="en">' + esc(g.ruleEn) + '</span></div>' +
+    '<p><b>' + T('Míralas y escúchalas. Fíjate en lo amarillo: es lo que cambia.', 'Look and listen. Notice the yellow part: that is what changes.') + '</b></p>' +
+    '<div class="vcards">' + g.verbs.map(v => '<div class="card" style="padding:14px"><h4>' + esc(v) + '</h4><p class="small muted" style="margin:0 0 6px">' + esc(V[v].en) + '</p>' +
+      tableHtml(v, g.t, (g.persons || personsFor(g.t, v)).slice().sort((a, b) => a - b)) + '</div>').join('') + '</div>' + legendHtml() +
+    '<button class="btn big block" style="margin-top:18px" data-begin="1">▶ ' + T('¡A practicar!', 'Let\'s practise!') + '</button></div>';
+}
+function bridgeHtml() {
+  const s = S.stats;
+  return '<div class="card" style="text-align:center"><div style="font-size:3rem">✍️</div><h1>' + T('¡Genial! Ahora, a escribir', 'Great! Now let\'s write') + '</h1>' +
+    '<p>' + T('Has respondido ' + s.cN + ' preguntas (' + s.cOk + ' bien). Ahora usa los verbos en frases durante 4 minutos.', 'You answered ' + s.cN + ' questions (' + s.cOk + ' correct). Now use the verbs in sentences for 4 minutes.') + '</p>' +
+    '<p class="muted">' + T('Fíjate en las palabras subrayadas: te dicen si es pasado, presente o futuro.', 'Look at the underlined words: they tell you if it is past, present or future.') + '</p>' +
+    '<button class="btn big" data-write="1">▶ ' + T('Empezar a escribir', 'Start writing') + '</button></div>';
+}
+
+/* --- elegir siguiente elemento --- */
+function stagePool() {
+  const st = S.st, r = stRec(st.id), verbs = st.verbs.slice(0, r.pool), out = [];
+  for (const tg of st.targets) {
+    const its = [];
+    for (const v of verbs) for (const p of personsFor(tg.t, v)) if (vosOK(p)) its.push({ inf: v, p, t: tg.t, key: key(v, p, tg.t), tg });
+    its.forEach(i => { i.tw = tg.w / its.length; out.push(i); });
+  }
+  return out;
+}
+function growPool() {
+  const st = S.st, r = stRec(st.id);
+  if (r.pool >= st.verbs.length) return;
+  const its = stagePool();
+  const learned = its.filter(i => (P.items[i.key] || [0])[0] >= 2).length / its.length;
+  if (learned >= 0.55) r.pool = Math.min(st.verbs.length, r.pool + 2);
+}
+function weighted(list) {
+  let tot = 0; const ws = list.map(it => {
+    const r = P.items[it.key]; let w = r ? [9, 6, 3.5, 2, 1.2, 0.7][r[0]] * (1 + Math.min(14, dayNum() - r[3]) / 10) : 5;
+    if (S.recent.includes(it.key)) w *= 0.03;
+    w *= it.tw || 1; tot += w; return w;
+  });
+  let x = Math.random() * tot;
+  for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x <= 0) return list[i]; }
+  return list[list.length - 1];
+}
+function pickItem() {
+  const qi = S.queue.findIndex(q => q.due <= S.qn);
+  if (qi >= 0) return S.queue.splice(qi, 1)[0].it;
+  if (S.kind === 'stage') return weighted(stagePool());
+  return weighted(S.items.filter(i => vosOK(i.p)));
+}
+
+/* --- construir preguntas --- */
+function buildChoice(it) {
+  const { inf, p, t } = it;
+  const tg = it.tg || (S.st ? S.st.targets.find(x => x.t === t) : null);
+  const ans = conj(inf, p, t), opts = [{ f: ans, src: { t, p } }], seen = new Set([ans]);
+  const add = (f, src) => { if (f && !seen.has(f) && !BAD_WORDS.has(f)) { seen.add(f); opts.push({ f, src }); return true; } return false; };
+  const gymMode = S.kind !== 'stage';
+  const ps = shuffle(personsFor(t, inf).filter(x => x !== p && vosOK(x)));
+  for (const p2 of ps) if (add(conj(inf, p2, t), { t, p: p2 })) break;
+  if (inf.length > 3 && (gymMode || (isIrregular(inf, p, t) && Math.random() < 0.5))) add(regConj(inf, p, t), { reg: true, t, p });
+  const dl = tg ? tg.d : (GYM_D[t] || ['pres', 'indef', 'fut']);
+  for (const t2 of shuffle(dl)) { if (opts.length >= 4) break; if (personsFor(t2, inf).includes(p)) add(conj(inf, p, t2), { t: t2, p }); }
+  for (const t2 of shuffle(TENSES)) { if (opts.length >= 4) break; if (t2 !== t && TENSE[t2].tf !== TENSE[t].tf && personsFor(t2, inf).includes(p)) add(conj(inf, p, t2), { t: t2, p }); }
+  for (const p2 of ps) { if (opts.length >= 4) break; add(conj(inf, p2, t), { t, p: p2 }); }
+  const tpl = cuesFor(t, tg && tg.cues, S.st, p);
+  const subj = pron(p, t);
+  return { kind: 'choice', it, inf, p, t, ans, opts: shuffle(opts), tpl, subj, why: (tg && tg.why) || t };
+}
+function pickSentence() {
+  const st = S.st;
+  const qi = S.sentQ.findIndex(q => q.due <= S.qn);
+  if (qi >= 0) return S.sentQ.splice(qi, 1)[0].i;
+  const ok = st.sentences.map((s, i) => i).filter(i => st.sentences[i].g.every(g => vosOK(g[1])));
+  let cand = ok.filter(i => !S.used.has(i));
+  if (!cand.length) { S.used.clear(); cand = ok.filter(i => i !== S.lastSent); }
+  const score = i => { const r = P.sent[st.id + ':' + i]; return !r ? 0 : r[1] > r[0] ? 1 : 2 + (dayNum() - r[2] < 3 ? 1 : 0); };
+  const best = Math.min(...cand.map(score));
+  return rnd(cand.filter(i => score(i) === best));
+}
+function buildWrite() {
+  if (S.kind === 'stage') {
+    const i = pickSentence(), sen = S.st.sentences[i];
+    S.used.add(i); S.lastSent = i;
+    return { kind: 'write', sid: i, s: sen.s, en: sen.en, gaps: sen.g.map(([inf, p, t, alt]) => ({ inf, p, t, ans: conj(inf, p, t), key: key(inf, p, t), alt: (alt || []).concat((S.st.alt && S.st.alt[t]) || []) })) };
+  }
+  const it = pickItem();
+  const tpl = cuesFor(it.t, null, null, it.p);
+  return { kind: 'write', gen: true, tpl, subj: pron(it.p, it.t), gaps: [{ inf: it.inf, p: it.p, t: it.t, ans: conj(it.inf, it.p, it.t), key: it.key, alt: [] }] };
+}
+
+/* --- flujo --- */
+function nextQuestion() {
+  if (S.timeUp || (!S.timed && S.dots.length >= (S.phase === 'choose' ? S.nChoose : S.nWrite))) return endPhase();
+  S.answered = false; S.introCard = null;
+  if (S.phase === 'choose') {
+    if (S.kind === 'stage' && S.qn % 8 === 0) growPool();
+    const it = pickItem();
+    if (S.kind === 'stage') {
+      const r = stRec(S.st.id);
+      if (!r.intro.includes(it.inf)) {
+        r.intro.push(it.inf);
+        const seenBefore = personsFor(it.t, it.inf).some(p => P.items[key(it.inf, p, it.t)]);
+        const others = shuffle(personsFor(it.t, it.inf).filter(p => p !== it.p && vosOK(p))).slice(0, 3);
+        others.forEach((p, k) => S.queue.push({ due: S.qn + 1 + k, it: { inf: it.inf, p, t: it.t, key: key(it.inf, p, it.t), tg: it.tg } }));
+        if (!seenBefore) { S.introCard = it; S.cur = buildChoice(it); drawQuestion(); return; }
+      }
+    }
+    S.cur = buildChoice(it);
+  } else {
+    S.cur = buildWrite();
+  }
+  drawQuestion();
+}
+function endPhase() {
+  if (S.phase === 'choose') {
+    if (S.kind === 'stage') { S.phase = 'bridge'; S.running = false; renderSession(); }
+    else { S.phase = 'write'; S.dots = []; S.qn = 0; S.queue = []; renderSession(); nextQuestion(); }
+  } else if (S.phase === 'write') finish(true);
+}
+function beginWrite() {
+  S.phase = 'write'; S.left = WRITE_SEC; S.timeUp = false; S.running = true; S.qn = 0; S.queue = []; S.lastInput = performance.now(); S.last = performance.now();
+  renderSession(); nextQuestion();
+}
+
+/* --- dibujar pregunta --- */
+function drawQuestion() {
+  const q = $('#q'); if (!q || !S.cur) return;
+  const c = S.cur, tf = TENSE[c.kind === 'choice' ? c.t : c.gaps[0].t].tf;
+  if (S.introCard) {
+    const it = S.introCard;
+    q.innerHTML = '<div class="card qcard tf-' + tf + '"><div class="qmeta"><span class="pill tf">✨ ' + T('Verbo nuevo', 'New verb') + '</span><span class="pill">' + esc(TENSE[it.t].label) + '</span></div>' +
+      '<h1>' + esc(it.inf) + '</h1><p class="muted" style="margin:2px 0 12px">' + esc(V[it.inf].en) + '</p>' +
+      (personsFor(it.t, it.inf).some(p => isIrregular(it.inf, p, it.t))
+        ? '<p>⚠️ <b>' + T('Es irregular aquí.', 'It is irregular here.') + '</b> ' + T('Fíjate en la parte amarilla.', 'Notice the yellow part.') + '</p>'
+        : '<p>✅ <b>' + T('Es regular.', 'It is regular.') + '</b> ' + T('Raíz + terminación, como «' + (grp(V[it.inf]) === 'ar' ? 'hablar' : grp(V[it.inf]) === 'er' ? 'comer' : 'vivir') + '».', 'Stem + ending, like «' + (grp(V[it.inf]) === 'ar' ? 'hablar' : grp(V[it.inf]) === 'er' ? 'comer' : 'vivir') + '».') + '</p>') +
+      tableHtml(it.inf, it.t) + legendHtml() +
+      '<button class="btn big block" style="margin-top:16px" data-introok="1">' + T('¡Entendido! Vamos a repetirlo', 'Got it! Let\'s repeat it') + '</button></div>';
+    q.querySelector('[data-introok]').focus();
+    return;
+  }
+  if (c.kind === 'choice') {
+    q.innerHTML = '<div class="card qcard tf-' + tf + '">' +
+      '<div class="qmeta"><span class="pill tf">' + TF[tf].icon + ' ' + TF[tf].es + '</span>' + (S.stats.run >= 3 ? '<span class="pill streak">🔥 ' + S.stats.run + '</span>' : '') + '</div>' +
+      '<div class="prompt" id="prompt">' + renderTpl(c.tpl, c.subj, '<span class="gap" id="gap">___</span>') + '</div>' +
+      '<p class="verbline"><span class="inf">' + esc(c.inf) + '</span> <span class="muted small">· ' + esc(V[c.inf].en) + '</span></p>' +
+      '<div class="opts" role="group" aria-label="Opciones">' + c.opts.map((o, i) => '<button class="opt" data-opt="' + i + '"><span class="k">' + (i + 1) + '</span>' + esc(o.f) + '</button>').join('') + '</div>' +
+      '<div class="fb" id="fb" aria-live="polite"></div></div>';
+  } else {
+    let body;
+    if (c.gen) body = renderTpl(c.tpl, c.subj, gapInput(0, c.gaps[0]));
+    else {
+      body = esc(c.s).replace(/\[\[(.+?)\]\]/g, '<span class="cue">$1</span>');
+      c.gaps.forEach((g, k) => { body = body.replace('{' + k + '}', gapInput(k, g)); });
+    }
+    q.innerHTML = '<div class="card qcard tf-' + tf + '">' +
+      '<div class="qmeta"><span class="pill">✍️ ' + T('Escribe el verbo', 'Write the verb') + '</span>' + (S.stats.run >= 3 ? '<span class="pill streak">🔥 ' + S.stats.run + '</span>' : '') + '</div>' +
+      '<div class="wprompt" id="prompt">' + body + '</div>' +
+      (c.en ? '<p class="trans en">🇬🇧 ' + esc(c.en) + '</p>' : '') +
+      '<div class="keys" aria-label="Letras con tilde">' + ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(k => '<button data-key="' + k + '" tabindex="-1">' + k + '</button>').join('') + '</div>' +
+      '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-check="1">' + T('Comprobar', 'Check') + '</button>' +
+      '<button class="btn sec" data-giveup="1">' + T('No lo sé', 'I don\'t know') + '</button></div>' +
+      '<div class="fb" id="fb" aria-live="polite"></div></div>';
+    const first = q.querySelector('input'); if (first) setTimeout(() => first.focus(), 30);
+  }
+}
+function gapInput(k, g) {
+  const hint = S.st && S.st.hintIrA && g.t === 'irA' ? 'ir a + ' + g.inf : g.inf;
+  const w = Math.max(7, g.ans.length + 3);
+  return '<input type="text" data-gap="' + k + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:' + w + 'ch" aria-label="Verbo ' + esc(g.inf) + '"> <span class="hint">(' + esc(hint) + ')</span>';
+}
+
+/* --- diagnóstico de errores --- */
+function diagnose(g, given) {
+  const { inf, p, t } = g, ans = norm(g.ans);
+  if (given === ans) return { ok: true };
+  for (const t2 of (g.alt || [])) if (personsFor(t2, inf).includes(p) && norm(conj(inf, p, t2)) === given) return { ok: true, alt: t2 };
+  for (const t2 of TENSES) if (t2 !== t && personsFor(t2, inf).includes(p) && norm(conj(inf, p, t2)) === given) return { type: 'tense', t2, accent: deaccent(given) === deaccent(ans) };
+  for (const p2 of personsFor(t, inf)) if (p2 !== p && norm(conj(inf, p2, t)) === given) return { type: 'person', p2, accent: deaccent(given) === deaccent(ans) };
+  if (deaccent(given) === deaccent(ans)) return { ok: true, accent: true };
+  for (const t2 of TENSES) for (const p2 of personsFor(t2, inf)) if (norm(conj(inf, p2, t2)) === given) return { type: 'both', t2, p2 };
+  if (norm(regConj(inf, p, t)) === given && regConj(inf, p, t) !== g.ans) return { type: 'reg' };
+  if (!given) return { type: 'empty' };
+  return { type: 'other' };
+}
+function diagText(d, g, given) {
+  const why = whyFor(g.t);
+  const wy = '<p>' + T(why.es, why.en) + '</p>';
+  if (d.type === 'tense') {
+    const o = TENSE[d.t2];
+    return '<p>«' + esc(given) + '» ' + T('es ' + TF[o.tf].es.toLowerCase() + ': ' + o.label.toLowerCase() + '.', 'is ' + TF[o.tf].en.toLowerCase() + ': ' + o.en.toLowerCase() + '.') + '</p>' +
+      (d.accent ? '<p>⚠️ ' + T('¡Ojo! Aquí la tilde cambia el tiempo.', 'Careful! Here the accent changes the tense.') + '</p>' : '') + wy;
+  }
+  if (d.type === 'person') return '<p>«' + esc(given) + '» ' + T('es la forma de «' + pronLabel(d.p2) + '». Aquí el sujeto es «' + pronLabel(g.p) + '».', 'is the form for «' + pronLabel(d.p2) + '». Here the subject is «' + pronLabel(g.p) + '».') + '</p>';
+  if (d.type === 'both') return '<p>«' + esc(given) + '» ' + T('es de otra persona (' + pronLabel(d.p2) + ') y de otro tiempo (' + TENSE[d.t2].label.toLowerCase() + ').', 'is for another person (' + pronLabel(d.p2) + ') and another tense (' + TENSE[d.t2].en.toLowerCase() + ').') + '</p>' + wy;
+  if (d.type === 'reg') return '<p>' + T('Buena lógica, pero «' + g.inf + '» es irregular aquí: «' + given + '» no existe.', 'Good logic, but «' + g.inf + '» is irregular here: «' + given + '» does not exist.') + '</p>';
+  return wy;
+}
+
+/* --- responder: elegir --- */
+function answerChoice(i) {
+  const c = S.cur; if (S.answered || !c) return;
+  S.answered = true; const o = c.opts[i], ok = o.f === c.ans;
+  S.qn++; S.stats.cN++; S.recent = [c.it.key].concat(S.recent).slice(0, 4);
+  updateItem(c.it.key, ok); save();
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach((b, k) => { b.disabled = true; if (c.opts[k].f === c.ans) { b.classList.add('ok'); b.innerHTML = '<span class="k">' + (k + 1) + '</span>' + formHtml(c.inf, c.p, c.t); } else if (k === i) b.classList.add('ko'); else b.classList.add('dim'); });
+  const gap = $('#gap'); if (gap) gap.innerHTML = formHtml(c.inf, c.p, c.t);
+  const fb = $('#fb'), full = fullText($('#prompt'));
+  if (ok) {
+    S.stats.cOk++; S.stats.run++; S.stats.best = Math.max(S.stats.best, S.stats.run); beep(true);
+    fb.className = 'fb show ok';
+    fb.innerHTML = '<h4>✓ ' + rnd(['¡Bien!', '¡Muy bien!', '¡Perfecto!', '¡Eso es!', '¡Genial!']) + (S.stats.run >= 5 ? ' 🔥 ' + S.stats.run : '') + '</h4>' +
+      '<div class="row"><span class="muted small">' + esc(TENSE[c.t].label) + '</span>' + sayBtn(full) + '</div>';
+    S.dots.push('ok');
+    S.autoNext = setTimeout(() => { if (S && S.answered && S.cur === c) proceed(); }, 1100);
+  } else {
+    S.stats.run = 0; beep(false); S.dots.push('ko');
+    addWrong(c.inf, c.p, c.t);
+    S.queue.push({ due: S.qn + 3, it: c.it });
+    fb.className = 'fb show ko';
+    let d;
+    if (o.src.reg) d = { type: 'reg' };
+    else if (o.src.t !== c.t && o.src.p !== c.p) d = { type: 'both', t2: o.src.t, p2: o.src.p };
+    else if (o.src.t !== c.t) d = { type: 'tense', t2: o.src.t, accent: deaccent(o.f) === deaccent(c.ans) };
+    else d = { type: 'person', p2: o.src.p };
+    fb.innerHTML = '<h4>✗ ' + T('Es', 'It\'s') + ' <span class="form">' + formHtml(c.inf, c.p, c.t) + '</span></h4>' + diagText(d, { inf: c.inf, p: c.p, t: c.t }, o.f) +
+      '<div class="row">' + sayBtn(full) + '<button class="btn" data-next="1">' + T('Siguiente', 'Next') + ' →</button></div>';
+    fb.querySelector('[data-next]').focus();
+  }
+}
+function fullText(el) { return el ? el.textContent.replace(/\s+/g, ' ').replace(/\(([^)]*)\)/g, '').trim() : ''; }
+function addWrong(inf, p, t) { const k = key(inf, p, t); S.wrong[k] = (S.wrong[k] || 0) + 1; }
+function proceed() {
+  clearTimeout(S.autoNext);
+  if (S.timeUp || (!S.timed && S.dots.length >= (S.phase === 'choose' ? S.nChoose : S.nWrite))) return endPhase();
+  if (!S.timed) { const top = $('.sess-top'); if (top) top.outerHTML = sessTop(); }
+  nextQuestion();
+}
+
+/* --- responder: escribir --- */
+function checkWrite(giveUp) {
+  const c = S.cur; if (S.answered || !c) return;
+  const inputs = [...document.querySelectorAll('[data-gap]')];
+  if (!giveUp) {
+    const empty = inputs.find(x => !x.value.trim());
+    if (empty) { empty.focus(); return; }
+  }
+  S.answered = true; S.qn++; S.stats.wN++;
+  let allOk = true; const notes = [];
+  inputs.forEach((inp, k) => {
+    const g = c.gaps[k], given = norm(inp.value), d = giveUp ? { type: 'empty' } : diagnose(g, given);
+    inp.readOnly = true;
+    updateItem(g.key, !!d.ok);
+    if (d.ok) {
+      inp.classList.add(d.accent ? 'almost' : 'ok');
+      if (d.accent) notes.push('<p>✓ ' + T('¡Casi perfecto! Solo falta la tilde:', 'Almost perfect! Just the accent is missing:') + ' <span class="form">' + formHtml(g.inf, g.p, g.t) + '</span></p>');
+      if (d.alt) notes.push('<p>✓ ' + T('¡Correcto! También se dice así. Aquí practicamos:', 'Correct! You can also say it like that. Here we are practising:') + ' <span class="form">' + formHtml(g.inf, g.p, g.t) + '</span></p>');
+    } else {
+      allOk = false; inp.classList.add('ko'); addWrong(g.inf, g.p, g.t);
+      notes.push('<div style="margin:6px 0"><b>' + esc(g.inf) + ' →</b> <span class="form">' + formHtml(g.inf, g.p, g.t, atStart(inp)) + '</span>' +
+        (d.type !== 'empty' ? diagText(d, g, given) : '<p>' + T(whyFor(g.t).es, whyFor(g.t).en) + '</p>') + '</div>');
+    }
+  });
+  const fb = $('#fb');
+  if (c.kind === 'write' && S.kind === 'stage') {
+    const r = P.sent[S.st.id + ':' + c.sid] || [0, 0, 0];
+    if (allOk) r[0]++; else { r[1]++; S.sentQ.push({ due: S.qn + 3, i: c.sid }); }
+    r[2] = dayNum(); P.sent[S.st.id + ':' + c.sid] = r;
+  } else if (!allOk) S.queue.push({ due: S.qn + 3, it: { inf: c.gaps[0].inf, p: c.gaps[0].p, t: c.gaps[0].t, key: c.gaps[0].key } });
+  save();
+  if (allOk) { S.stats.wOk++; S.stats.run++; S.stats.best = Math.max(S.stats.best, S.stats.run); beep(true); S.dots.push('ok'); }
+  else { S.stats.run = 0; beep(false); S.dots.push('ko'); }
+  // completar la frase con la respuesta correcta para escucharla
+  const filled = fillSentence(c);
+  fb.className = 'fb show ' + (allOk ? (notes.length ? 'almost' : 'ok') : 'ko');
+  fb.innerHTML = '<h4>' + (allOk ? '✓ ' + rnd(['¡Bien escrito!', '¡Perfecto!', '¡Muy bien!', '¡Eso es!']) : '✗ ' + T('Casi… mira la solución', 'Almost… look at the answer')) + '</h4>' + notes.join('') +
+    '<p style="margin-top:8px">' + filled.html + '</p>' +
+    '<div class="row">' + sayBtn(filled.text) + '<button class="btn" data-next="1">' + T('Siguiente', 'Next') + ' →</button></div>';
+  fb.querySelector('[data-next]').focus();
+}
+function atStart(inp) {
+  let txt = ''; let n = inp.previousSibling;
+  const parts = []; while (n) { parts.unshift(n.textContent || ''); n = n.previousSibling; }
+  txt = parts.join('').replace(/\([^)]*\)/g, '').trim();
+  return txt === '' || /[¿¡—]$/.test(txt) || /[.!?]$/.test(txt);
+}
+function fillSentence(c) {
+  let html, text;
+  if (c.gen) {
+    html = renderTpl(c.tpl, c.subj, '<b>' + formHtml(c.gaps[0].inf, c.gaps[0].p, c.gaps[0].t) + '</b>');
+  } else {
+    html = esc(c.s).replace(/\[\[(.+?)\]\]/g, '<span class="cue">$1</span>');
+    c.gaps.forEach((g, k) => {
+      const idx = html.indexOf('{' + k + '}'), before = html.slice(0, idx).replace(/<[^>]+>/g, '').replace(/\([^)]*\)/g, '').trim();
+      const capz = before === '' || /[¿¡—]$/.test(before);
+      html = html.replace('{' + k + '}', '<b>' + formHtml(g.inf, g.p, g.t, capz) + '</b>');
+    });
+  }
+  const d = document.createElement('div'); d.innerHTML = html;
+  text = d.textContent.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  html = html.replace(/\((yo|tú|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)\)\s*/gi, '');
+  return { html, text };
+}
+
+/* --- final --- */
+function sessionPayload(completed) {
+  const label = S.kind === 'stage' ? TF[S.st.tf].es + ' · Etapa ' + S.st.n + ' · ' + S.st.title
+    : S.kind === 'gym' ? 'Irregulares · ' + S.g.title + ' (' + TENSE[S.g.t].label + ')' : 'Repaso de errores';
+  const review = Object.keys(S.wrong).slice(0, 12).map(k => { const [inf, p, t] = k.split('|'); return inf + ' (' + PERS[+p] + ', ' + TF[TENSE[t].tf].es.toLowerCase() + ') → ' + conj(inf, +p, t); }).join('; ');
+  return { action: 'session', sessionId: S.id, user: P.user, section: label, block: S.st ? S.st.tf : S.g ? S.g.tf : 'repaso', level: S.st ? S.st.level : '',
+    kind: S.kind, start: S.started.toISOString(), end: new Date().toISOString(), activeSec: Math.round(S.active / 1000),
+    cN: S.stats.cN, cOk: S.stats.cOk, wN: S.stats.wN, wOk: S.stats.wOk, review, completed, device: deviceName(), progress: P };
+}
+function sendSession(completed, beacon) {
+  if (!S || (S.sentFinal)) return;
+  const sec = Math.round(S.active / 1000);
+  if (!completed) { // guardado parcial (pestaña cerrada o en segundo plano)
+    const delta = sec - (S.savedSec || 0);
+    if (delta > 0) { addDay(delta); P.tot.sec += delta; S.savedSec = sec; save(); }
+    post(sessionPayload(false), beacon);
+    return;
+  }
+}
+function finish(completed) {
+  clearTimeout(S.autoNext);
+  S.running = false; S.phase = 'summary';
+  const sec = Math.round(S.active / 1000), delta = sec - (S.savedSec || 0);
+  if (delta > 0) addDay(delta);
+  P.tot.sec += Math.max(0, delta); S.savedSec = sec;
+  const n = S.stats.cN + S.stats.wN, ok = S.stats.cOk + S.stats.wOk;
+  if (n > 0) { P.tot.sessions++; P.tot.n += n; P.tot.ok += ok; }
+  if (S.kind === 'stage') stRec(S.st.id).sessions++;
+  if (S.kind === 'gym') P.gymDone[S.g.id] = (P.gymDone[S.g.id] || 0) + 1;
+  S.newBadges = checkBadges();
+  save();
+  if (n > 0) post(sessionPayload(completed));
+  S.sentFinal = true;
+  renderSession();
+  const acc = n ? ok / n : 0;
+  if (acc >= 0.8 && n >= 5) confetti();
+}
+function checkBadges() {
+  const got = [], give = id => { if (!P.badges[id]) { P.badges[id] = ymd(); got.push(id); } };
+  if (P.tot.sessions >= 1) give('first');
+  const s = streak(); if (s >= 3) give('streak3'); if (s >= 7) give('streak7');
+  if (P.tot.ok >= 100) give('ok100'); if (P.tot.ok >= 500) give('ok500');
+  if (STAGES.some(st => starsOf(stageM(st)) === 3)) give('stars3');
+  if (Object.keys(P.gymDone).length >= 5) give('gym5');
+  if (TF_ORDER.every(tf => STAGES.some(st => st.tf === tf && (P.stages[st.id] || {}).sessions))) give('allTF');
+  if (P.tot.sec >= 3600) give('hour');
+  return got;
+}
+function summaryHtml() {
+  const s = S.stats, n = s.cN + s.wN, ok = s.cOk + s.wOk, acc = n ? Math.round(ok / n * 100) : 0;
+  const msg = acc >= 90 ? ['¡Increíble!', 'Amazing!'] : acc >= 70 ? ['¡Muy bien!', 'Very good!'] : acc >= 50 ? ['¡Buen trabajo!', 'Good job!'] : ['¡Sigue así! Cada repetición cuenta.', 'Keep going! Every repetition counts.'];
+  let before = null, after = null, what = '';
+  if (S.kind === 'stage') { before = starsOf(S.startM); after = starsOf(stageM(S.st)); what = TF[S.st.tf].es + ' · ' + S.st.title; }
+  if (S.kind === 'gym') { before = starsOf(S.startM); after = starsOf(gymM(S.g)); what = '💪 ' + S.g.title; }
+  if (S.kind === 'review') what = '🔁 ' + T('Repaso de errores', 'Review of mistakes');
+  let h = '<div class="card"><div class="sum-head"><div style="font-size:3rem">' + (acc >= 70 ? '🎉' : '💪') + '</div><h1>' + T(msg[0], msg[1]) + '</h1><p class="muted">' + what + '</p></div>' +
+    '<div class="kpis"><div class="stat"><b>' + fmtMin(S.active / 1000) + ' min</b><span>' + T('de práctica', 'of practice') + '</span></div>' +
+    '<div class="stat"><b>' + acc + '%</b><span>' + T('aciertos', 'correct') + ' (' + ok + '/' + n + ')</span></div>' +
+    '<div class="stat"><b>' + s.cOk + '/' + s.cN + '</b><span>' + T('① elegir', '① choose') + '</span></div>' +
+    '<div class="stat"><b>' + s.wOk + '/' + s.wN + '</b><span>' + T('② escribir', '② write') + '</span></div>' +
+    '<div class="stat"><b>🔥 ' + s.best + '</b><span>' + T('mejor racha', 'best streak') + '</span></div></div>';
+  if (after !== null) h += '<p style="text-align:center;font-size:1.2rem">' + starsHtml(after) + (after > before ? ' <b style="color:var(--ok)">' + T('¡Nueva estrella!', 'New star!') + '</b>' : '') + '</p>';
+  if (S.newBadges && S.newBadges.length) h += '<div class="howbox" style="text-align:center"><b>' + T('¡Nuevo logro!', 'New achievement!') + '</b><div class="badge-list" style="justify-content:center;margin-top:8px">' +
+    S.newBadges.map(id => { const b = BADGES.find(x => x.id === id); return '<div class="badge"><span class="i">' + b.icon + '</span>' + esc(b.es) + '</div>'; }).join('') + '</div></div>';
+  const wr = Object.keys(S.wrong);
+  if (wr.length) h += '<h3 style="margin-top:18px">' + T('Para repasar', 'To review') + '</h3><ul class="review">' + wr.slice(0, 10).map(k => { const [inf, p, t] = k.split('|'); return '<li><b>' + esc(inf) + '</b> · ' + esc(pronLabel(+p)) + ' · <span class="muted">' + esc(TF[TENSE[t].tf].es.toLowerCase()) + ', ' + esc(TENSE[t].label.toLowerCase()) + '</span> → <span class="form">' + formHtml(inf, +p, t) + '</span></li>'; }).join('') + '</ul>';
+  else if (n) h += '<p style="text-align:center">' + T('¡Ningún error! 👏', 'No mistakes! 👏') + '</p>';
+  h += '<p class="small muted" style="text-align:center">' + (API_URL ? T('Guardado y enviado a Miriam ✓', 'Saved and sent to Miriam ✓') : T('Guardado en este dispositivo ✓', 'Saved on this device ✓')) + '</p>';
+  h += '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">' +
+    (S.kind === 'stage' ? '<button class="btn" data-stage="' + S.st.id + '">🔁 ' + T('Otra sesión', 'Another session') + '</button>' : '') +
+    (S.kind === 'gym' ? '<button class="btn" data-gym="' + S.g.id + '">🔁 ' + T('Otra vez', 'Again') + '</button>' : '') +
+    '<button class="btn sec" data-go="home">' + T('Inicio', 'Home') + '</button></div></div>';
+  return h;
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+let lastInput = null;
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-gap]')) lastInput = e.target; });
+document.addEventListener('submit', e => { if (e.target.id === 'loginForm') { e.preventDefault(); doLogin(); } });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'lEn') { view.enLogin = t.checked; document.body.classList.toggle('show-en', t.checked); }
+  if (t.dataset.set) { P.settings[t.dataset.set] = t.checked; save(); document.body.classList.toggle('show-en', P.settings.en); renderTop(); if (view.name !== 'session') render(); }
+  if (t.dataset.model) { view.models[t.dataset.model] = t.value; render(); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.say !== undefined) { say(d.say); return; }
+  if (d.key) { const inp = lastInput && document.body.contains(lastInput) ? lastInput : $('[data-gap]'); if (inp && !inp.readOnly) { const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s; inp.value = inp.value.slice(0, s) + d.key + inp.value.slice(en); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
+  if (d.mapinfo) { mapModal(d.mapinfo); return; }
+  if (d.stage) { closeModal(); startStage(d.stage); return; }
+  if (d.gym) { closeModal(); startGym(d.gym); return; }
+  if (d.review) { startGym(null, true); return; }
+  if (d.go) { if (S && !S.running) S = null; go(d.go); return; }
+  if (d.tf) { view.tf = d.tf; render(); return; }
+  if (d.pt) { view.pt = d.pt; render(); return; }
+  if (d.begin) { S.phase = 'choose'; S.running = true; S.left = CHOOSE_SEC; S.lastInput = S.last = performance.now(); renderSession(); nextQuestion(); return; }
+  if (d.introok) { S.introCard = null; drawQuestion(); return; }
+  if (d.opt !== undefined) { answerChoice(+d.opt); return; }
+  if (d.next) { proceed(); return; }
+  if (d.check) { checkWrite(false); return; }
+  if (d.giveup) { checkWrite(true); return; }
+  if (d.write) { beginWrite(); return; }
+  if (d.pause) { pauseModal(); return; }
+  if (d.exit) { if (S && S.stats.cN + S.stats.wN > 0 && S.phase !== 'summary') { finish(false); return; } S = null; go('home'); return; }
+  if (d.quit) { closeModal(); finish(false); return; }
+  if (d.close) { closeModal(); return; }
+  if (d.logout) { closeModal(); store.del(STORE + ':current'); P = null; S = null; view.name = 'login'; render(); return; }
+  if (b.id === 'enBtn') { P.settings.en = !P.settings.en; save(); render(); return; }
+  if (b.id === 'setBtn') { settingsModal(); return; }
+  if (b.id === 'homeBtn') { if (S && S.running) { pauseModal(); return; } S = null; go('home'); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#modal')) { closeModal(); return; }
+  if (!S || $('#modal')) return;
+  if (S.introCard && e.key === 'Enter') { e.preventDefault(); S.introCard = null; drawQuestion(); return; }
+  if (S.phase === 'choose' && S.cur && !S.introCard) {
+    if (!S.answered && /^[1-4]$/.test(e.key)) { answerChoice(+e.key - 1); return; }
+    if (S.answered && e.key === 'Enter') { e.preventDefault(); proceed(); return; }
+  }
+  if (S.phase === 'write' && e.key === 'Enter') {
+    e.preventDefault();
+    if (S.answered) { proceed(); return; }
+    const inputs = [...document.querySelectorAll('[data-gap]')], i = inputs.indexOf(document.activeElement);
+    if (i >= 0 && i < inputs.length - 1 && !inputs[i + 1].value.trim()) inputs[i + 1].focus(); else checkWrite(false);
+  }
+});
+
+/* ---------- Arranque ---------- */
+(function boot() {
+  const tl = document.getElementById('topLogo'); if (tl) tl.src = LOGO;
+  const id = store.get(STORE + ':current');
+  const p = id ? store.get(STORE + ':p:' + id) : null;
+  if (p && p.user) { P = p; view.name = 'home'; flushQueue(); }
+  render();
+})();
+
+</script>
+</body>
+</html>
