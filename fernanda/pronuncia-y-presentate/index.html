@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pronuncia y preséntate</title>
+<meta name="claude:search" content="Plataforma de clase de 50 minutos de pronunciación y shadowing en español para hablantes de portugués: pantalla de inicio para elegir tema (salud, relaciones, trabajo y dinero, propósito, preséntate), sonidos difíciles resaltados (v/b, z, r/rr, ll/y, j, ie/ue, -n final), shadowing frase a frase, trabalenguas, cartas de conversación, temporizador por fase y traducciones al inglés opcionales. Sin audios: la profesora lee en directo.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y con energía, de profesora en directo
+   IDEA: una clase como un tablero de juego: eliges tema y avanzas por 6 casillas
+   PICTURE: la frase de shadowing gigante, con el sonido difícil pintado en rojo
+   COLOUR: crema, rojo Spanish with Miriam, dorado + un color por tema · TYPE: Poppins
+   LAYOUT: inicio con tarjetas de tema → clase con barra de fases y temporizador */
+:root{color-scheme:light;--bg:#fffaf0;--card:#fff;--ink:#2b2222;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--mut:#7a6a55;--line:#f0d58a;--tc:#B00000;--tl:#FDE3E3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:500}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{display:none;color:var(--mut);font-size:.8em;font-style:italic;font-weight:400}
+body.subs .en{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* cabecera */
+header{background:#fff;border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.top img{width:70px;height:auto;border-radius:10px}
+.top h1{color:var(--red);font-size:clamp(22px,3.4vw,32px);font-weight:700}
+.top p{margin:0;color:var(--mut);font-size:14px}
+.ctr{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tog{background:#fff;color:var(--red);border:2px solid var(--red)}
+.tog[aria-pressed=true]{background:var(--red);color:#fff}
+.ghost{background:var(--cream);color:var(--ink)}
+
+/* inicio */
+.hero{padding:34px 0 10px;text-align:center}
+.hero h2{font-size:clamp(28px,5vw,46px);color:var(--red)}
+.hero p{color:var(--mut);margin:8px auto 0;max-width:620px}
+.plan{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.plan span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.plan b{color:var(--red)}
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;padding:22px 0 50px}
+.tema{background:var(--card);border-radius:24px;padding:22px 20px 20px;text-align:left;display:flex;flex-direction:column;gap:6px;border:3px solid transparent;box-shadow:0 8px 0 var(--c2);min-height:220px;transition:transform .15s,border-color .15s;color:var(--ink)}
+.tema:hover,.tema:focus-visible{transform:translateY(-4px);border-color:var(--c1)}
+.tema .ico{font-size:46px;line-height:1}
+.tema h3{font-size:24px;color:var(--c1)}
+.tema p{margin:0;font-size:14px;color:var(--mut);font-weight:400}
+.tema .snd{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap}
+.tema .snd i{font-style:normal;font-size:12px;background:var(--c2);color:var(--c1);border-radius:999px;padding:2px 8px;font-weight:600}
+
+/* clase */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.bar .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--tc);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600}
+.fases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.fases button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 4px;min-height:52px;font-size:13px;line-height:1.2;color:var(--ink)}
+.fases button small{display:block;color:var(--mut);font-weight:400}
+.fases button.done{background:var(--tl);border-color:var(--tl)}
+.fases button[aria-current=step]{background:var(--tc);border-color:var(--tc);color:#fff}
+.fases button[aria-current=step] small{color:#fff}
+@media(max-width:700px){.fases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.timer{display:flex;align-items:center;gap:8px;margin-left:auto}
+.clock{font-size:28px;font-weight:700;color:var(--tc);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+.clock.over{color:#b26a00}
+.sm{min-height:40px;padding:0 14px;background:#fff;border:2px solid var(--tc);color:var(--tc)}
+.stage{padding:26px 0 40px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font-size:clamp(26px,4vw,36px);color:var(--tc)}
+.sh .goal{color:var(--mut)}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,28px);border:2px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.main{background:var(--tc);color:#fff;font-weight:600}
+.tip{background:var(--tl);border-left:6px solid var(--tc);border-radius:12px;padding:12px 16px;margin:12px 0}
+.hl{color:var(--red);background:#ffe1e1;border-radius:3px;font-weight:700}
+body.nohl .hl{color:inherit;background:none;font-weight:inherit}
+
+/* calentamiento */
+.big-q{font-size:clamp(22px,3.4vw,32px);font-weight:600;line-height:1.3}
+.wq{display:flex;flex-direction:column;gap:12px}
+.wq .card{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font-weight:700}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 0}
+.cloud span{background:var(--tl);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:500}
+
+/* sonidos */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stabs button{background:#fff;border:2px solid var(--line);color:var(--ink);font-size:18px;font-weight:600}
+.stabs button.rec::after{content:" ★";color:var(--gold)}
+.stabs button[aria-selected=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+.mouth{display:flex;gap:16px;align-items:center}
+.mouth .m{font-size:64px;line-height:1;flex:none}
+.mouth h3{font-size:28px;color:var(--tc)}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.w{background:var(--cream);color:var(--ink);font-size:20px;padding:8px 18px;border-radius:16px;min-height:52px;text-align:center;line-height:1.2}
+.w.on{background:var(--tc);color:#fff}
+.w.on .hl{color:#fff;background:rgba(255,255,255,.25)}
+.w.on .en{color:#ffe;display:block}
+.w .en{font-size:12px}
+.lbl{font-weight:600;color:var(--tc);margin:18px 0 4px;display:block}
+.pairs{display:flex;flex-wrap:wrap;gap:10px}
+.pair{display:flex;align-items:center;gap:6px;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:6px 12px;font-size:20px;font-weight:600}
+.pair i{font-style:normal;color:var(--mut);font-weight:400;font-size:14px}
+
+/* shadowing */
+.phase{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.phase button{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.phase button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#3a2700}
+.stage-sent{background:var(--card);border:3px solid var(--tc);border-radius:28px;padding:clamp(24px,5vw,52px);text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative}
+.stage-sent .s{font-size:clamp(26px,4.4vw,44px);font-weight:600;line-height:1.3}
+.stage-sent .en{font-size:18px}
+.stage-sent .cnt{position:absolute;top:14px;left:20px;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.dots button{width:14px;height:14px;min-height:0;padding:0;background:var(--line)}
+.dots button.on{background:var(--tc);width:34px}
+.full{margin-top:14px}
+.full p{margin:6px 0;font-size:18px}
+.fij{background:var(--cream);border-radius:14px;padding:12px 16px;margin-top:14px}
+
+/* trabalenguas */
+.tw{font-size:clamp(24px,4vw,40px);font-weight:600;text-align:center;line-height:1.35}
+.speed{display:flex;justify-content:center;gap:8px;margin:16px 0 0}
+.speed button{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.speed button[aria-pressed=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+
+/* habla */
+.deck{background:var(--tc);color:#fff;border-radius:28px;padding:clamp(22px,4vw,40px);min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px}
+.deck .q{font-size:clamp(24px,3.8vw,38px);font-weight:600;line-height:1.3}
+.deck .en{color:#ffecec}
+.deck .k{opacity:.8;font-size:14px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}
+.vc{background:#fff;border:2px solid var(--line);color:var(--ink);font-size:15px;border-radius:14px;min-height:44px;padding:4px 12px;line-height:1.2}
+.vc .en{font-size:11px}
+.vc[aria-pressed=true]{background:#d9f2df;border-color:#1f7a3a}
+.vc[aria-pressed=true]::before{content:"✓ ";color:#1f7a3a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--tc);color:#fff;text-align:left;padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+textarea{width:100%;min-height:64px;font:16px Poppins,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+.guion{display:grid;gap:10px}
+.guion label{font-weight:600;color:var(--tc)}
+.mini{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mini .clock{font-size:36px}
+
+/* cierre */
+.selfs{display:grid;gap:8px}
+.self{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;flex-wrap:wrap}
+.self b{min-width:110px;font-size:18px}
+.self .opts{margin-left:auto;display:flex;gap:6px}
+.self .opts button{min-height:38px;padding:0 12px;background:var(--cream);color:var(--ink);font-size:14px}
+.self .opts button[aria-pressed=true].ok{background:#1f7a3a;color:#fff}
+.self .opts button[aria-pressed=true].mm{background:var(--gold);color:#3a2700}
+.self .opts button[aria-pressed=true].no{background:var(--red);color:#fff}
+.done-msg{text-align:center;font-size:22px;font-weight:600;color:var(--tc);margin-top:20px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
+</style></head><body>
+
+<header><div class="wrap"><div class="top">
+ <img src="data:image/jpeg;base64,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" alt="Spanish with Miriam">
+ <div><h1>Pronuncia y preséntate</h1><p>Clase de 50 minutos · shadowing y sonidos difíciles</p><span class="en">50-minute class · shadowing and tricky sounds</span></div>
+ <div class="ctr">
+  <button class="ghost" id="home" hidden>⌂ Temas</button>
+  <button class="tog" id="hlb" aria-pressed="true">🔴 Marcar sonidos</button>
+  <button class="tog" id="subs" aria-pressed="false">EN · Inglés</button>
+ </div>
+</div></div></header>
+
+<main>
+<section id="inicio" class="wrap">
+ <div class="hero">
+  <h2>¿De qué hablamos hoy?</h2>
+  <p>Elige un tema. Trabajamos la pronunciación con palabras y frases de ese tema, y al final hablas tú.</p>
+  <span class="en">Choose a topic. We will work on pronunciation with words and sentences from that topic, and at the end you will talk.</span>
+  <div class="plan" id="plan"></div>
+ </div>
+ <div class="temas" id="temas"></div>
+</section>
+
+<section id="clase" hidden>
+ <div class="bar"><div class="wrap">
+  <div class="row">
+   <span class="chip" id="tchip"></span>
+   <div class="timer"><span class="clock" id="clock">5:00</span><button class="sm" id="tgo">▶</button><button class="sm" id="trs" aria-label="Reiniciar">↺</button></div>
+  </div>
+  <div class="fases" id="fases"></div>
+ </div></div>
+ <div class="wrap"><div id="stage"></div></div>
+</section>
+</main>
+<footer>Spanish with Miriam</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get:(k,d)=>{try{const v=localStorage.getItem('pyp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('pyp_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- SONIDOS ---------- */
+const SND=[
+ {k:'vb',l:'v / b',m:'👄',t:'La v y la b suenan igual',en:'V and b sound the same',
+  tip:'Labios juntos, suave. Nunca la «v» del portugués con los dientes: noviembre = no-<b>bi</b>em-bre.',tipen:'Lips together, softly. Never the Portuguese v with your teeth.',
+  re:/[vb]/gi,base:[['vida','life'],['vivir','to live'],['nuevo','new'],['bien','well'],['verano','summer'],['Vigo','Vigo']],
+  pairs:[['vaca','baca'],['vino','bino'],['tuvo','tubo']]},
+ {k:'z',l:'ce · ci · z',m:'👅',t:'La lengua entre los dientes',en:'Tongue between your teeth',
+  tip:'En España <b>ce, ci, z</b> suenan con la lengua entre los dientes. Diciembre no es «disiembre».',tipen:'In Spain ce, ci and z are said with the tongue between the teeth.',
+  re:/z|c(?=[eiéí])/gi,base:[['diciembre','December'],['gracias','thank you'],['hacer','to do'],['cielo','sky'],['empezar','to start'],['once','eleven']],
+  pairs:[['casa','caza'],['sien','cien'],['coser','cocer']]},
+ {k:'r',l:'r / rr',m:'🐯',t:'Pero y perro',en:'Pero and perro',
+  tip:'Entre vocales, <b>r</b> es un toque suave (pero, cara). <b>rr</b> y la <b>r</b> al principio vibran: perro, Ramón, rico.',tipen:'Between vowels r is one soft tap; rr and initial r roll.',
+  re:/rr|r/gi,base:[['pero','but'],['perro','dog'],['caro','expensive'],['carro','cart'],['ritmo','rhythm'],['correr','to run']],
+  pairs:[['pero','perro'],['caro','carro'],['para','parra']]},
+ {k:'ll',l:'ll / y',m:'🐔',t:'Ll y y: el mismo sonido',en:'Ll and y: the same sound',
+  tip:'Lengua arriba, corto y suave, como al principio de <i>yes</i>. Pollo = poyo. No es la «lh» portuguesa.',tipen:'Tongue up, short and soft, like the start of "yes".',
+  re:/ll|y(?=[aeiouáéíóú])/gi,base:[['yo','I'],['ayer','yesterday'],['calle','street'],['llegar','to arrive'],['llamar','to call'],['ellos','they']],
+  pairs:[['pollo','poyo'],['valla','vaya'],['olla','hoya']]},
+ {k:'j',l:'j · ge · gi',m:'🔥',t:'J y g + e, i: sonido fuerte',en:'J and g + e, i: strong sound',
+  tip:'Sale de la garganta, como una <b>h</b> inglesa fuerte. Gente no es «yente».',tipen:'From the throat, like a strong English h.',
+  re:/j|g(?=[eiéí])/gi,base:[['gente','people'],['trabajo','work'],['viaje','trip'],['mujer','woman'],['jueves','Thursday'],['elegir','to choose']],
+  pairs:[['gota','jota'],['pago','pajo'],['gema','yema']]},
+ {k:'ie',l:'ie / ue',m:'🎈',t:'No te comas la i ni la u',en:"Don't drop the i or the u",
+  tip:'El portugués dice «tem, pode, nove»; el español abre la vocal: t<b>ie</b>nes, p<b>ue</b>do, n<b>ue</b>ve.',tipen:'Portuguese says tem, pode, nove; Spanish opens the vowel: tienes, puedo, nueve.',
+  re:/ie|ue/gi,base:[['tienes','you have'],['puedo','I can'],['nueve','nine'],['quiero','I want'],['duermo','I sleep'],['siempre','always']],
+  pairs:[['tenes','tienes'],['podo','puedo'],['nove','nueve']]},
+ {k:'n',l:'-n final',m:'🔚',t:'Vuelven, no «volvem»',en:'Vuelven, not «volvem»',
+  tip:'Al final de palabra el español dice <b>n</b>, con la lengua arriba, detrás de los dientes: viv<b>en</b>, tien<b>en</b>, tambi<b>én</b>.',tipen:'At the end of a word, Spanish says n with the tongue up behind the teeth.',
+  re:/n(?![a-záéíóúñü])/gi,base:[['también','also'],['tienen','they have'],['están','they are'],['son','they are'],['bien','well'],['razón','reason']],
+  pairs:[['bem','bien'],['também','también'],['razão','razón']]}
+];
+const sById=k=>SND.find(s=>s.k===k);
+
+/* ---------- TEMAS ---------- */
+const TEMAS=[
+ {id:'salud',n:'Salud',ico:'🌿',c1:'#2f7a3e',c2:'#dff1e2',sub:'Cuidarme por dentro y por fuera',en:'Looking after myself inside and out',rec:['z','ie','n'],
+  warm:[['¿Cómo has dormido esta semana?','How have you slept this week?'],['¿Qué haces para desconectar?','What do you do to switch off?'],['¿Cuándo fue la última vez que paraste para respirar?','When did you last stop to breathe?']],
+  cloud:['dormir','descansar','caminar','el estrés','la espalda','el móvil','respirar','la mente'],
+  s:[['Durante muchos años pensé que la salud era solo no estar enferma.','For many years I thought health was just not being ill.'],
+   ['Ahora sé que también es dormir bien, comer con calma y moverme un poco cada día.','Now I know it is also sleeping well, eating calmly and moving a little every day.'],
+   ['Cuando trabajo muchas horas delante del ordenador, me duele la espalda y me cuesta desconectar.','When I work many hours at the computer, my back hurts and I find it hard to switch off.'],
+   ['Por eso he empezado a cuidarme más: salgo a caminar y apago el móvil antes de dormir.','So I have started to look after myself more: I go for walks and switch off my phone before bed.'],
+   ['Pero la salud no es solo el cuerpo: también es la mente.','But health is not just the body: it is also the mind.'],
+   ['Hay semanas en las que estoy agotada y necesito parar para respirar.','There are weeks when I am exhausted and need to stop and breathe.'],
+   ['He aprendido a escuchar a mi cuerpo y a decir que no cuando no puedo más.','I have learned to listen to my body and say no when I cannot take any more.'],
+   ['Cuidarme no es un capricho: es la base de todo lo demás.','Taking care of myself is not a whim: it is the foundation of everything else.']],
+  fij:'<b>Fíjate:</b> <b>me cuesta</b> + infinitivo (me cuesta desconectar) · <b>no poder más</b> (cuando no puedo más).',
+  v:[['estar agotada','to be exhausted'],['me cuesta + infinitivo','I find it hard to…'],['desconectar','to switch off'],['cuidarse','to look after oneself'],['no poder más','to not be able to take any more'],['un capricho','a whim'],['la base','the foundation']],
+  tr:[['Cinco cerezas en el cesto de Celia; Celia cena cerezas a las once.','Five cherries in Celia\'s basket; Celia eats cherries for dinner at eleven.'],['Siempre que duermo bien, puedo hacer nueve cosas.','Whenever I sleep well, I can do nine things.']],
+  h:[['¿Qué haces tú para cuidarte?','What do you do to look after yourself?'],['¿Qué te cuesta más: dormir bien, comer con calma o desconectar?','What is hardest for you: sleeping well, eating calmly or switching off?'],['Cuéntame una semana en la que estabas agotada.','Tell me about a week when you were exhausted.'],['¿Qué hábito sano quieres empezar en Vigo?','What healthy habit do you want to start in Vigo?'],['¿Te cuesta decir que no? ¿Cuándo?','Do you find it hard to say no? When?'],['¿Qué es un capricho para ti?','What is a treat for you?']]},
+ {id:'relaciones',n:'Relaciones',ico:'🤝',c1:'#b3306b',c2:'#fbe0ec',sub:'Las personas que me sostienen',en:'The people who hold me up',rec:['ll','r','j'],
+  warm:[['¿Con quién hablas más durante la semana?','Who do you talk to most during the week?'],['¿Qué te hace reír?','What makes you laugh?'],['¿Tienes amigos de la infancia?','Do you have childhood friends?']],
+  cloud:['la familia','los amigos','la confianza','el respeto','echar de menos','conocer gente','la pareja','los vecinos'],
+  s:[['Siempre he estado muy unida a mi familia.','I have always been very close to my family.'],
+   ['Por eso irme a otro país me da un poco de miedo: sé que los voy a echar mucho de menos.','So moving abroad scares me a little: I know I will miss them a lot.'],
+   ['Con los años he aprendido que no necesito muchos amigos, sino pocos y de verdad.','Over the years I have learned that I do not need many friends, but a few real ones.'],
+   ['Son las personas que me escuchan sin juzgarme y que están ahí en los momentos difíciles.','They listen to me without judging and are there in hard times.'],
+   ['Para mí, una buena relación se basa en la confianza, el respeto y el sentido del humor.','For me, a good relationship is based on trust, respect and a sense of humour.'],
+   ['En Vigo tendré que empezar de cero, conocer gente nueva y abrirme a los demás.','In Vigo I will have to start from scratch, meet new people and open up.'],
+   ['Me da vértigo, pero también me hace mucha ilusión.','It makes me nervous, but I am also really excited.']],
+  fij:'<b>Fíjate:</b> <b>no… sino…</b> (no muchos amigos, sino pocos) · <b>echar de menos</b> · futuro: <b>tendré que</b> empezar de cero.',
+  v:[['estar unida a alguien','to be close to someone'],['echar de menos','to miss'],['juzgar','to judge'],['estar ahí','to be there for someone'],['basarse en','to be based on'],['empezar de cero','to start from scratch'],['abrirse a los demás','to open up to others'],['me da vértigo','it makes me nervous']],
+  tr:[['Ayer en la calle llovía y yo llevaba un paraguas amarillo.','Yesterday it was raining in the street and I had a yellow umbrella.'],['El perro de San Roque no tiene rabo porque Ramón Ramírez se lo ha cortado.','San Roque\'s dog has no tail because Ramón Ramírez cut it off.']],
+  h:[['¿Quién es la persona que más te apoya? ¿Por qué?','Who supports you most? Why?'],['¿Qué o a quién vas a echar de menos de Brasil?','What or who will you miss from Brazil?'],['¿Cómo se hacen amigos en una ciudad nueva?','How do you make friends in a new city?'],['¿Qué es lo más importante en una amistad?','What matters most in a friendship?'],['Cuéntame cómo conociste a tu mejor amiga.','Tell me how you met your best friend.'],['¿Te abres fácilmente a la gente nueva?','Do you open up easily to new people?']]},
+ {id:'trabajo',n:'Trabajo y dinero',ico:'💼',c1:'#1f5f99',c2:'#dceaf7',sub:'Trabajar para vivir, no vivir para trabajar',en:'Working to live, not living to work',rec:['j','vb','n'],
+  warm:[['¿Cómo es un día normal de trabajo para ti?','What is a normal work day like for you?'],['¿Qué te gusta de teletrabajar?','What do you like about working remotely?'],['¿En qué gastas más dinero?','What do you spend most money on?']],
+  cloud:['el sueldo','teletrabajar','ahorrar','el jefe','la reunión','el equilibrio','los gastos','la mudanza'],
+  s:[['Durante mucho tiempo, mi vida giraba alrededor del trabajo.','For a long time, my life revolved around work.'],
+   ['Contestaba correos por la noche, comía delante del ordenador y nunca tenía tiempo para mí.','I answered emails at night, ate at my computer and never had time for myself.'],
+   ['Ganaba un buen sueldo, pero no era feliz.','I earned a good salary, but I was not happy.'],
+   ['Un día me di cuenta de que el dinero da tranquilidad, pero no compra tiempo.','One day I realised money gives peace of mind but does not buy time.'],
+   ['Desde entonces intento encontrar el equilibrio: trabajo con ganas, pero también sé desconectar.','Since then I try to find balance: I work hard, but I also know how to switch off.'],
+   ['Teletrabajar me da libertad, aunque a veces me cuesta separar la casa de la oficina.','Remote work gives me freedom, although sometimes it is hard to separate home and office.'],
+   ['Ahorro una parte de lo que gano para mis proyectos y para la mudanza.','I save part of what I earn for my projects and for the move.'],
+   ['Para mí, un buen trabajo es el que te permite crecer sin dejar de vivir.','For me, a good job lets you grow without stopping living.']],
+  fij:'<b>Fíjate:</b> imperfecto para lo que pasaba siempre (<b>contestaba, comía</b>) e indefinido para el momento concreto (<b>un día me di cuenta</b>).',
+  v:[['girar alrededor de','to revolve around'],['el sueldo','salary'],['darse cuenta de','to realise'],['el equilibrio','balance'],['con ganas','with enthusiasm'],['teletrabajar','to work remotely'],['ahorrar','to save money'],['la mudanza','the move']],
+  tr:[['Jorge el joven trabaja los jueves y viaja con la gente de Jaén.','Young Jorge works on Thursdays and travels with the people from Jaén.'],['Vivo bien, voy en barco y vuelvo el viernes a Vigo.','I live well, I go by boat and come back to Vigo on Friday.']],
+  h:[['¿Vives para trabajar o trabajas para vivir?','Do you live to work or work to live?'],['¿Qué te da tu trabajo además de dinero?','What does your job give you apart from money?'],['¿Para qué estás ahorrando ahora?','What are you saving for now?'],['¿Cómo separas la casa de la oficina?','How do you separate home and office?'],['Cuéntame tu primer trabajo.','Tell me about your first job.'],['¿Cómo sería tu trabajo ideal en España?','What would your ideal job in Spain be like?']]},
+ {id:'proposito',n:'Propósito',ico:'✨',c1:'#8a5a00',c2:'#fdeec4',sub:'Lo que me mueve',en:'What drives me',rec:['r','ie','z'],
+  warm:[['¿Qué te hace sentir viva?','What makes you feel alive?'],['¿Qué querías ser de pequeña?','What did you want to be as a child?'],['¿Qué te gustaría aprender este año?','What would you like to learn this year?']],
+  cloud:['soñar','la meta','atreverse','el camino','equivocarse','crecer','el sueño','sentirse orgullosa'],
+  s:[['A veces me pregunto qué quiero hacer realmente con mi vida.','Sometimes I ask myself what I really want to do with my life.'],
+   ['No tengo todas las respuestas, pero sé lo que me hace sentir viva: viajar, aprender y conocer otras culturas.','I do not have all the answers, but I know what makes me feel alive: travelling, learning and other cultures.'],
+   ['Cuando era pequeña soñaba con vivir en otro país, y ahora ese sueño está a punto de hacerse realidad.','As a child I dreamed of living abroad, and now that dream is about to come true.'],
+   ['Aprender español no es solo estudiar un idioma: es abrir la puerta a una vida nueva.','Learning Spanish is not just studying a language: it opens the door to a new life.'],
+   ['Me he equivocado muchas veces, pero cada error me ha enseñado algo.','I have made many mistakes, but each one taught me something.'],
+   ['Mi propósito no es llegar a una meta, sino disfrutar del camino.','My purpose is not to reach a goal, but to enjoy the journey.'],
+   ['Quiero ser una persona que se atreve, que no se queda con las ganas.','I want to be someone who dares and does not hold back.'],
+   ['Dentro de unos años me gustaría mirar atrás y sentirme orgullosa de mis decisiones.','In a few years I would like to look back and feel proud of my decisions.']],
+  fij:'<b>Fíjate:</b> <b>cuando era pequeña</b> + imperfecto · <b>estar a punto de</b> + infinitivo · <b>no… sino…</b>',
+  v:[['lo que me mueve','what drives me'],['sentirse viva','to feel alive'],['estar a punto de','to be about to'],['hacerse realidad','to come true'],['equivocarse','to make a mistake'],['la meta','the goal'],['atreverse','to dare'],['quedarse con las ganas','to hold back'],['sentirse orgullosa','to feel proud']],
+  tr:[['Tres tristes tigres tragaban trigo en un trigal.','Three sad tigers swallowed wheat in a wheat field.'],['Quien quiere puede, y quien puede siempre vuelve a empezar.','Whoever wants to can, and whoever can always starts again.']],
+  h:[['¿Qué soñabas cuando eras pequeña?','What did you dream of as a child?'],['¿De qué decisión te sientes orgullosa?','Which decision are you proud of?'],['¿Qué error te ha enseñado algo importante?','Which mistake taught you something important?'],['¿Qué te da miedo y quieres hacer igualmente?','What scares you but you want to do anyway?'],['¿Dónde te ves dentro de cinco años?','Where do you see yourself in five years?'],['¿Qué significa para ti «quedarse con las ganas»?','What does "holding back" mean to you?']]},
+ {id:'presentate',n:'Preséntate',ico:'🙋‍♀️',c1:'#B00000',c2:'#FDE3E3',sub:'Quién soy y mi trayectoria en 2 minutos',en:'Who I am and my path in 2 minutes',rec:['vb','z','ie'],guion:true,
+  warm:[['¿Dónde naciste y dónde vives ahora?','Where were you born and where do you live now?'],['¿A qué te dedicas?','What do you do?'],['¿Qué tres palabras te describen?','Which three words describe you?']],
+  cloud:['me llamo','soy de','me dedico a','llevo… años','empecé en','me considero','se me da bien','me hace ilusión'],
+  s:[['Hola, me llamo Carla y soy brasileña, de Curitiba.','Hi, my name is Carla and I am Brazilian, from Curitiba.'],
+   ['Ahora vivo con mis padres y con mi perro.','Now I live with my parents and my dog.'],
+   ['Empecé a trabajar muy joven, en una inmobiliaria, y allí aprendí a tratar con clientes.','I started working very young at an estate agency, where I learned to deal with clients.'],
+   ['Después cambié de trabajo y ahora llevo dos años trabajando en remoto desde un coworking.','Then I changed jobs and I have now been working remotely from a coworking for two years.'],
+   ['Me considero una persona alegre, organizada y muy trabajadora.','I consider myself cheerful, organised and very hard-working.'],
+   ['Se me da bien hablar con la gente, pero a veces soy un poco impaciente.','I am good at talking to people, but sometimes I am a bit impatient.'],
+   ['En mi tiempo libre me encanta viajar, salir con mis amigas y hacer fotos.','In my free time I love travelling, going out with friends and taking photos.'],
+   ['En febrero me mudo a Vigo y me hace mucha ilusión vivir en España.','In February I am moving to Vigo and I am really excited to live in Spain.']],
+  fij:'<b>Ojo:</b> <b>Llevo dos años trabajando</b> (no «tengo dos años trabajando») · <b>Me mudo a Vigo en febrero</b> (presente para planes cercanos) · <b>Me hace ilusión</b> + infinitivo.',
+  v:[['me dedico a','I work in / as'],['llevo + tiempo + gerundio','I have been … for'],['la trayectoria','career path'],['me considero','I consider myself'],['se me da bien','I am good at'],['tratar con clientes','to deal with clients'],['me hace ilusión','I am excited about'],['mudarse','to move house']],
+  tr:[['En noviembre vivo en Brasil y en febrero vuelvo a vivir en Vigo.','In November I live in Brazil and in February I live in Vigo again.'],['Diciembre empieza con cielo gris y cena con cerveza.','December begins with grey skies and dinner with beer.']],
+  h:[['Háblame de ti.','Tell me about yourself.'],['¿Por qué te mudas a España?','Why are you moving to Spain?'],['¿Qué se te da bien?','What are you good at?'],['¿Cuál ha sido tu mejor trabajo hasta ahora?','What has been your best job so far?'],['¿Cómo te describirían tus amigas?','How would your friends describe you?'],['¿Qué te hace ilusión de vivir en Vigo?','What are you excited about living in Vigo?']]}
+];
+
+const FASES=[
+ {k:'warm',n:'Calentamiento',m:5,goal:'Rompe el hielo con el tema',en:'Break the ice with the topic'},
+ {k:'son',n:'Sonidos',m:10,goal:'Los sonidos que más te cuestan, con palabras del tema',en:'Your trickiest sounds, with words from the topic'},
+ {k:'sha',n:'Shadowing',m:15,goal:'Escucha, repite y habla a la vez',en:'Listen, repeat and speak along'},
+ {k:'tra',n:'Trabalenguas',m:5,goal:'Primero lento, luego rápido',en:'Slow first, then fast'},
+ {k:'hab',n:'Habla tú',m:10,goal:'Saca una carta y responde usando el vocabulario',en:'Draw a card and answer using the vocabulary'},
+ {k:'cie',n:'Cierre',m:5,goal:'¿Qué ya digo bien y qué repaso?',en:'What do I already say well and what do I review?'}
+];
+
+/* ---------- estado ---------- */
+let T=null,fi=0,snd=null,si=0,ph=0,ti=0,spd=0,hi=-1;
+const used=new Set();
+
+/* resaltar un sonido en un texto */
+const mark=(txt,k)=>{const s=k&&sById(k);if(!s)return esc(txt);let out='',last=0;s.re.lastIndex=0;let m;
+ while((m=s.re.exec(txt))){out+=esc(txt.slice(last,m.index))+'<span class="hl">'+esc(m[0])+'</span>';last=m.index+m[0].length;if(!m[0].length)s.re.lastIndex++}
+ return out+esc(txt.slice(last))};
+const has=(w,k)=>{const s=sById(k);s.re.lastIndex=0;const r=s.re.test(w);s.re.lastIndex=0;return r};
+
+/* ---------- inicio ---------- */
+$('plan').innerHTML=FASES.map((f,i)=>`<span><b>${i+1}</b> ${f.n} · ${f.m}′</span>`).join('');
+$('temas').innerHTML=TEMAS.map((t,i)=>`<button class="tema" data-t="${i}" style="--c1:${t.c1};--c2:${t.c2}">
+ <span class="ico">${t.ico}</span><h3>${esc(t.n)}</h3><p>${esc(t.sub)}</p><span class="en">${esc(t.en)}</span>
+ <span class="snd">${t.rec.map(k=>`<i>${esc(sById(k).l)}</i>`).join('')}</span></button>`).join('');
+$('temas').addEventListener('click',e=>{const b=e.target.closest('.tema');if(b)start(+b.dataset.t)});
+
+const start=i=>{T=TEMAS[i];fi=0;snd=T.rec[0];si=0;ph=0;ti=0;spd=0;hi=-1;used.clear();
+ document.documentElement.style.setProperty('--tc',T.c1);document.documentElement.style.setProperty('--tl',T.c2);
+ $('inicio').hidden=true;$('clase').hidden=false;$('home').hidden=false;
+ $('tchip').innerHTML=`${T.ico} ${esc(T.n)}`;go(0);scrollTo(0,0)};
+$('home').onclick=()=>{stopT();$('clase').hidden=true;$('inicio').hidden=false;$('home').hidden=true;
+ document.documentElement.style.setProperty('--tc','#B00000');document.documentElement.style.setProperty('--tl','#FDE3E3');scrollTo(0,0)};
+
+/* ---------- temporizador ---------- */
+let tm=null,left=300;
+const fmt=s=>{const a=Math.abs(s);return (s<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const paint=()=>{$('clock').textContent=fmt(left);$('clock').classList.toggle('over',left<0);$('tgo').textContent=tm?'⏸':'▶'};
+const stopT=()=>{clearInterval(tm);tm=null;paint()};
+$('tgo').onclick=()=>{if(tm){stopT();return}tm=setInterval(()=>{left--;paint()},1000);paint()};
+$('trs').onclick=()=>{stopT();left=FASES[fi].m*60;paint()};
+
+/* ---------- fases ---------- */
+const renderFases=()=>{$('fases').innerHTML=FASES.map((f,i)=>`<button data-f="${i}" class="${i<fi?'done':''}" ${i===fi?'aria-current="step"':''}>${i+1} · ${f.n}<small>${f.m} min</small></button>`).join('')};
+$('fases').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.f)});
+const go=i=>{fi=i;stopT();left=FASES[i].m*60;paint();renderFases();render();
+ const st=$('stage');if(st.getBoundingClientRect().top<0)st.scrollIntoView({block:'start'})};
+
+const head=()=>{const f=FASES[fi];return `<div class="sh"><h2>${fi+1} · ${f.n}</h2><span class="goal">${f.goal}<span class="en">${f.en}</span></span></div>`};
+const foot=()=>`<div class="nav2">${fi>0?`<button class="ghost" data-go="${fi-1}">← ${FASES[fi-1].n}</button>`:'<span></span>'}${fi<FASES.length-1?`<button class="main" data-go="${fi+1}">${FASES[fi+1].n} →</button>`:''}</div>`;
+
+const R={
+ warm:()=>`<div class="grid2"><div class="wq">${T.warm.map((q,i)=>`<div class="card"><span class="num">${i+1}</span><div class="big-q" style="font-size:clamp(20px,2.6vw,26px)">${esc(q[0])}<span class="en">${esc(q[1])}</span></div></div>`).join('')}</div>
+  <div class="card"><span class="lbl" style="margin-top:0">Palabras del tema</span><div class="cloud">${T.cloud.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+  <div class="tip">Usa al menos <b>tres</b> de estas palabras en tus respuestas.<span class="en">Use at least three of these words in your answers.</span></div></div></div>`,
+ son:()=>{const s=sById(snd);const all=[...new Set(T.s.flatMap(x=>x[0].replace(/[.,:;¿?¡!«»()]/g,' ').split(/\s+/)).filter(w=>w.length>2&&has(w,snd)).map(w=>w.toLowerCase()))].slice(0,14);
+  return `<div class="stabs" role="tablist">${SND.map(x=>`<button role="tab" data-s="${x.k}" class="${T.rec.includes(x.k)?'rec':''}" aria-selected="${x.k===snd}">${esc(x.l)}</button>`).join('')}</div>
+  <p class="status" style="margin:-6px 0 12px;color:var(--mut);font-size:14px">★ = recomendados para este tema</p>
+  <div class="card"><div class="mouth"><span class="m">${s.m}</span><div><h3>${esc(s.t)}</h3><span class="en">${esc(s.en)}</span></div></div>
+   <div class="tip">${s.tip}<span class="en">${esc(s.tipen)}</span></div>
+   <span class="lbl">Palabras clave</span><div class="words">${s.base.map(w=>`<button class="w">${mark(w[0],snd)}<span class="en">${esc(w[1])}</span></button>`).join('')}</div>
+   <span class="lbl">En el texto de hoy</span><div class="words">${all.length?all.map(w=>`<button class="w">${mark(w,snd)}</button>`).join(''):'<span style="color:var(--mut)">Este sonido casi no aparece en el texto: practica con las palabras clave.</span>'}</div>
+   <span class="lbl">¿Lo oyes? Parejas</span><div class="pairs">${s.pairs.map(p=>`<span class="pair"><span>${mark(p[0],snd)}</span><i>/</i><span>${mark(p[1],snd)}</span></span>`).join('')}</div>
+   <div class="tip" style="margin-top:16px">Toca una palabra para marcarla mientras la dices. 3 veces lento, 3 veces normal.<span class="en">Tap a word to mark it while you say it. 3 times slow, 3 times normal.</span></div></div>`},
+ sha:()=>{const x=T.s[si];const P=['👂 Escucha','🔁 Repite','🗣️ A la vez'],PE=['Listen without reading','Repeat in the pause','Read and speak along'];
+  return `<div class="phase">${P.map((p,i)=>`<button data-ph="${i}" aria-pressed="${i===ph}">${p}</button>`).join('')}</div>
+  <div class="stage-sent"><span class="cnt">Frase ${si+1}/${T.s.length} · sonido: ${esc(sById(snd).l)}</span>
+   <div class="s">${ph===0?'<span style="color:var(--mut);font-size:.7em">🎧 Escucha sin leer…</span>':mark(x[0],snd)}</div><span class="en">${ph===0?esc(PE[0]):esc(x[1])}</span></div>
+  <div class="dots">${T.s.map((_,i)=>`<button data-si="${i}" class="${i===si?'on':''}" aria-label="Frase ${i+1}"></button>`).join('')}</div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="ghost" id="prev">← Anterior</button><button class="main" id="next">${ph<2?'Siguiente paso →':(si<T.s.length-1?'Siguiente frase →':'¡Texto completo! ✓')}</button><button class="ghost" id="full">📄 Texto entero</button></div>
+  <div class="card full" id="fullt" hidden><span class="lbl" style="margin-top:0">${esc(T.sub)}</span>${T.s.map(y=>`<p>${mark(y[0],snd)}<span class="en">${esc(y[1])}</span></p>`).join('')}</div>
+  <div class="fij">${T.fij}</div>
+  <p style="text-align:center;color:var(--mut);font-size:14px">Teclado: ← → para avanzar</p>`},
+ tra:()=>{const x=T.tr[ti];return `<div class="card"><div class="tw">${mark(x[0],snd)}</div><span class="en" style="text-align:center">${esc(x[1])}</span>
+  <div class="speed">${['🐢 Lento','🚶 Normal','🚀 Rápido','🔥 3 veces sin parar'].map((p,i)=>`<button data-sp="${i}" aria-pressed="${i===spd}">${p}</button>`).join('')}</div></div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${T.tr.map((_,i)=>`<button class="${i===ti?'main':'ghost'}" data-ti="${i}">Trabalenguas ${i+1}</button>`).join('')}</div>`},
+ hab:()=>{const c=hi<0?null:T.h[hi];
+  return `<div class="grid2"><div><div class="deck">${c?`<span class="k">Carta ${hi+1}/${T.h.length}</span><div class="q">${esc(c[0])}</div><span class="en">${esc(c[1])}</span>`:`<div class="q">🃏 Saca una carta</div><span class="en">Draw a card</span>`}</div>
+   <div class="mini"><button class="main" id="draw">🃏 ${c?'Otra carta':'Sacar carta'}</button><span class="clock" id="hclock">2:00</span><button class="sm" id="hgo">▶ 2 min</button></div></div>
+   <div class="card"><span class="lbl" style="margin-top:0">¿Qué vocabulario has usado?</span><div class="vchips">${T.v.map((w,i)=>`<button class="vc" data-v="${i}" aria-pressed="${used.has(i)}">${esc(w[0])}<span class="en">${esc(w[1])}</span></button>`).join('')}</div>
+   <div class="tip">Responde con 3-4 frases. Cuida el sonido <b>${esc(sById(snd).l)}</b>.<span class="en">Answer with 3-4 sentences. Watch the sound you practised.</span></div></div></div>
+   ${T.guion?`<div class="card" style="margin-top:14px"><span class="lbl" style="margin-top:0">Tu guion (2 minutos)</span>
+   <table><thead><tr><th>Estructura</th><th>Para…</th></tr></thead><tbody>${ES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}<span class="en">${esc(r[2])}</span></td></tr>`).join('')}</tbody></table>
+   <div class="guion" style="margin-top:12px">${G.map(g=>`<div><label for="g_${g[0]}">${esc(g[1])}</label><textarea id="g_${g[0]}" data-g="${g[0]}" placeholder="${esc(g[2])}">${esc(store.get('g_'+g[0],''))}</textarea></div>`).join('')}</div></div>`:''}`},
+ cie:()=>{const sv=store.get('self_'+T.id,{});return `<div class="grid2"><div class="card"><span class="lbl" style="margin-top:0">¿Cómo digo estos sonidos?</span><div class="selfs">${SND.map(s=>`<div class="self"><b>${esc(s.l)}</b><span class="opts">${[['ok','😀 Bien'],['mm','🙂 Casi'],['no','🔁 Repasar']].map(o=>`<button class="${o[0]}" data-self="${s.k}:${o[0]}" aria-pressed="${sv[s.k]===o[0]}">${o[1]}</button>`).join('')}</span></div>`).join('')}</div></div>
+  <div class="card"><span class="lbl" style="margin-top:0">Palabras y frases para repasar</span><textarea id="notes" style="min-height:160px" placeholder="Escribe aquí las palabras que te han costado…">${esc(store.get('notes_'+T.id,''))}</textarea>
+  <div class="tip"><b>Deberes:</b> cada día, 5 minutos de shadowing con el texto de «${esc(T.n)}». Primero escucha, luego repite y al final a la vez.<span class="en">Homework: 5 minutes of shadowing a day with today's text.</span></div>
+  <button class="main" id="otro" style="margin-top:6px">⌂ Elegir otro tema</button></div></div>
+  <div class="done-msg">¡Muy bien! 👏 Clase terminada</div>`}
+};
+const ES=[['Me llamo… y soy de…','presentarte','introduce yourself'],['Vivo en… con…','tu casa y tu familia','home and family'],['Me dedico a… / Trabajo en…','tu trabajo ahora','your job now'],['Llevo + tiempo + gerundio','cuánto tiempo','how long'],['Empecé en… · Después… · Ahora…','tu trayectoria','your career path'],['Me considero una persona…','cómo eres','what you are like'],['Se me da bien…','un punto fuerte','a strength'],['Me hace ilusión… · Me gustaría…','tus planes','your plans']];
+const G=[['quien','1 · Quién soy','Me llamo… y soy de… Vivo con…'],['trabajo','2 · Mi trabajo ahora','Trabajo en… / Me dedico a… Llevo… años…'],['tray','3 · Mi trayectoria','Empecé en… Después… Ahora…'],['como','4 · Cómo soy','Me considero… Se me da bien… A veces…'],['libre','5 · Tiempo libre y planes','Me encanta… En febrero me mudo a Vigo y…']];
+
+const render=()=>{$('stage').innerHTML=`<div class="stage">${head()}${R[FASES[fi].k]()}${foot()}</div>`};
+
+/* ---------- eventos ---------- */
+let htm=null,hleft=120;
+$('stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){go(+d.go);return}
+ if(d.s){snd=d.s;render();return}
+ if(b.classList.contains('w')){b.classList.toggle('on');return}
+ if(d.ph){ph=+d.ph;render();return}
+ if(d.si){si=+d.si;ph=0;render();return}
+ if(b.id==='next'){if(ph<2)ph++;else if(si<T.s.length-1){si++;ph=0}render();return}
+ if(b.id==='prev'){if(ph>0)ph--;else if(si>0){si--;ph=2}render();return}
+ if(b.id==='full'){$('fullt').hidden=!$('fullt').hidden;return}
+ if(d.sp){spd=+d.sp;render();return}
+ if(d.ti){ti=+d.ti;spd=0;render();return}
+ if(b.id==='draw'){let n;do{n=Math.floor(Math.random()*T.h.length)}while(T.h.length>1&&n===hi);hi=n;clearInterval(htm);htm=null;hleft=120;render();return}
+ if(b.id==='hgo'){if(htm){clearInterval(htm);htm=null;b.textContent='▶ Seguir';return}if(hleft<=0)hleft=120;b.textContent='⏸';
+  htm=setInterval(()=>{hleft--;const c=$('hclock');if(c)c.textContent=hleft>0?fmt(hleft):'¡Tiempo!';if(hleft<=0){clearInterval(htm);htm=null;const g=$('hgo');if(g)g.textContent='↺ 2 min'}},1000);return}
+ if(d.v){const i=+d.v;used.has(i)?used.delete(i):used.add(i);b.setAttribute('aria-pressed',used.has(i));return}
+ if(d.self){const [k,v]=d.self.split(':');const sv=store.get('self_'+T.id,{});sv[k]=v;store.set('self_'+T.id,sv);b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.id==='otro'){$('home').click();return}
+});
+$('stage').addEventListener('input',e=>{if(e.target.id==='notes')store.set('notes_'+T.id,e.target.value);if(e.target.dataset.g)store.set('g_'+e.target.dataset.g,e.target.value)});
+document.addEventListener('keydown',e=>{if(!T||$('clase').hidden||FASES[fi].k!=='sha'||/TEXTAREA|INPUT/.test(e.target.tagName))return;
+ if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
+
+$('subs').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('subs',on)};
+$('hlb').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('nohl',!on)};
+}
+</script>
+</body></html>
