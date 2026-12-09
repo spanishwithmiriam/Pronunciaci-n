@@ -158,6 +158,28 @@ textarea{width:100%;min-height:64px;font:16px Poppins,sans-serif;border:1.5px so
 .self .opts button[aria-pressed=true].no{background:var(--red);color:#fff}
 .done-msg{text-align:center;font-size:22px;font-weight:600;color:var(--tc);margin-top:20px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
+
+/* panel de notas */
+body.np-right{padding-right:var(--nw,340px)}
+body.np-left{padding-left:var(--nw,340px)}
+#np{position:fixed;z-index:50;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line),0 10px 30px rgba(80,50,0,.15)}
+#np.right{top:0;bottom:0;right:0;width:var(--nw,340px)}
+#np.left{top:0;bottom:0;left:0;width:var(--nw,340px)}
+#np.float{width:360px;height:420px;border-radius:18px;resize:both;overflow:hidden;min-width:260px;min-height:220px}
+#np .nph{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 14px;background:var(--tc);color:#fff;flex-wrap:wrap}
+#np.float .nph{cursor:move;touch-action:none}
+#np .nph b{font-size:17px;margin-right:auto}
+#np .nph button{min-height:34px;padding:0 10px;background:rgba(255,255,255,.18);color:#fff;font-size:14px}
+#np .nph button[aria-pressed=true]{background:#fff;color:var(--tc)}
+#np .npt{color:var(--mut);font-size:13px;padding:8px 14px 0}
+#np textarea{flex:1;margin:8px 14px;width:auto;resize:none;border:1.5px solid var(--line);font-size:16px;line-height:1.6;min-height:0}
+#np .npf{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap}
+#np .npf button{min-height:36px;padding:0 12px;background:var(--cream);color:var(--ink);font-size:14px}
+#np .grip{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize;touch-action:none}
+#np.right .grip{left:-4px}#np.left .grip{right:-4px}#np.float .grip{display:none}
+#npb[aria-pressed=true]{background:var(--gold);color:#3a2700;border-color:var(--gold)}
+@media(max-width:700px){body.np-right,body.np-left{padding-left:0;padding-right:0;padding-bottom:45vh}
+ #np.right,#np.left{top:auto;left:0;right:0;bottom:0;width:auto;height:45vh;border-radius:18px 18px 0 0}#np .grip{display:none}}
 </style></head><body>
 
 <header><div class="wrap"><div class="top">
@@ -165,6 +187,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
  <div><h1>Pronuncia y preséntate</h1><p>Clase de 50 minutos · shadowing y sonidos difíciles</p><span class="en">50-minute class · shadowing and tricky sounds</span></div>
  <div class="ctr">
   <button class="ghost" id="home" hidden>⌂ Temas</button>
+  <button class="tog" id="npb" aria-pressed="false">📝 Notas</button>
   <button class="tog" id="hlb" aria-pressed="true">🔴 Marcar sonidos</button>
   <button class="tog" id="subs" aria-pressed="false">EN · Inglés</button>
  </div>
@@ -192,6 +215,17 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 0 30px}
  <div class="wrap"><div id="stage"></div></div>
 </section>
 </main>
+<aside id="np" class="right" hidden aria-label="Notas de clase">
+ <div class="grip" id="npg" title="Arrastra para cambiar el ancho"></div>
+ <div class="nph" id="nph"><b>📝 Notas</b>
+  <button data-pos="left" title="Pegar a la izquierda">⇤</button>
+  <button data-pos="float" title="Ventana flotante que se puede mover">⧉</button>
+  <button data-pos="right" title="Pegar a la derecha">⇥</button>
+  <button id="npx" title="Cerrar">✕</button></div>
+ <div class="npt" id="npt"></div>
+ <textarea id="npta" placeholder="Escribe aquí durante la clase: palabras que cuestan, correcciones, ideas…"></textarea>
+ <div class="npf"><button id="npfase">＋ Fase actual</button><button id="npcopy">📋 Copiar</button><button id="npclr">🗑 Borrar</button></div>
+</aside>
 <footer>Spanish with Miriam</footer>
 
 <script>
@@ -340,9 +374,9 @@ $('temas').addEventListener('click',e=>{const b=e.target.closest('.tema');if(b)s
 const start=i=>{T=TEMAS[i];fi=0;snd=T.rec[0];si=0;ph=0;ti=0;spd=0;hi=-1;used.clear();
  document.documentElement.style.setProperty('--tc',T.c1);document.documentElement.style.setProperty('--tl',T.c2);
  $('inicio').hidden=true;$('clase').hidden=false;$('home').hidden=false;
- $('tchip').innerHTML=`${T.ico} ${esc(T.n)}`;go(0);scrollTo(0,0)};
+ $('tchip').innerHTML=`${T.ico} ${esc(T.n)}`;go(0);if(!np.hidden)npLoad();scrollTo(0,0)};
 $('home').onclick=()=>{stopT();$('clase').hidden=true;$('inicio').hidden=false;$('home').hidden=true;
- document.documentElement.style.setProperty('--tc','#B00000');document.documentElement.style.setProperty('--tl','#FDE3E3');scrollTo(0,0)};
+ document.documentElement.style.setProperty('--tc','#B00000');document.documentElement.style.setProperty('--tl','#FDE3E3');T=null;if(!np.hidden)npLoad();scrollTo(0,0)};
 
 /* ---------- temporizador ---------- */
 let tm=null,left=300;
@@ -425,9 +459,39 @@ $('stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.self){const [k,v]=d.self.split(':');const sv=store.get('self_'+T.id,{});sv[k]=v;store.set('self_'+T.id,sv);b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
  if(b.id==='otro'){$('home').click();return}
 });
-$('stage').addEventListener('input',e=>{if(e.target.id==='notes')store.set('notes_'+T.id,e.target.value);if(e.target.dataset.g)store.set('g_'+e.target.dataset.g,e.target.value)});
+$('stage').addEventListener('input',e=>{if(e.target.id==='notes'){store.set('notes_'+T.id,e.target.value);if(!np.hidden)npta.value=e.target.value}if(e.target.dataset.g)store.set('g_'+e.target.dataset.g,e.target.value)});
 document.addEventListener('keydown',e=>{if(!T||$('clase').hidden||FASES[fi].k!=='sha'||/TEXTAREA|INPUT/.test(e.target.tagName))return;
  if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
+
+
+/* ---------- panel de notas ---------- */
+const np=$('np'),npta=$('npta');
+const nKey=()=>'notes_'+(T?T.id:'general');
+const npLoad=()=>{npta.value=store.get(nKey(),'');$('npt').textContent=T?`Tema: ${T.n} · se guardan solas`:'Notas generales · se guardan solas'};
+let npPos=store.get('np_pos','right'),npW=store.get('np_w',340),npXY=store.get('np_xy',null);
+const npApply=()=>{const open=!np.hidden;document.body.classList.toggle('np-right',open&&npPos==='right');document.body.classList.toggle('np-left',open&&npPos==='left');
+ np.className=npPos;document.documentElement.style.setProperty('--nw',npW+'px');
+ np.querySelectorAll('[data-pos]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pos===npPos));
+ if(npPos==='float'){const xy=npXY||{x:innerWidth-390,y:110};np.style.left=Math.max(0,Math.min(xy.x,innerWidth-200))+'px';np.style.top=Math.max(0,Math.min(xy.y,innerHeight-80))+'px'}else{np.style.left=np.style.top='';np.style.width=np.style.height=''}
+ $('npb').setAttribute('aria-pressed',open)};
+$('npb').onclick=()=>{np.hidden=!np.hidden;if(!np.hidden){npLoad();npta.focus()}npApply()};
+$('npx').onclick=()=>{np.hidden=true;npApply()};
+np.addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){npPos=b.dataset.pos;store.set('np_pos',npPos);npApply()}});
+npta.addEventListener('input',()=>{store.set(nKey(),npta.value);const c=$('notes');if(c)c.value=npta.value});
+$('npfase').onclick=()=>{const f=T&&!$('clase').hidden?`${fi+1} · ${FASES[fi].n}`:'Notas';const sep=npta.value&&!npta.value.endsWith('\n')?'\n':'';npta.value+=`${sep}— ${f} —\n`;store.set(nKey(),npta.value);npta.focus()};
+$('npcopy').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText(npta.value).then(()=>{b.textContent='✓ Copiado';setTimeout(()=>b.textContent='📋 Copiar',1500)})}catch(err){npta.select()}};
+$('npclr').onclick=()=>{if(!npta.value||confirm('¿Borrar todas las notas de este tema?')){npta.value='';store.set(nKey(),'');const c=$('notes');if(c)c.value=''}};
+/* mover la ventana flotante */
+$('nph').addEventListener('pointerdown',e=>{if(npPos!=='float'||e.target.closest('button'))return;const r=np.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;$('nph').setPointerCapture(e.pointerId);
+ const mv=ev=>{npXY={x:Math.max(0,Math.min(ev.clientX-dx,innerWidth-120)),y:Math.max(0,Math.min(ev.clientY-dy,innerHeight-50))};np.style.left=npXY.x+'px';np.style.top=npXY.y+'px'};
+ const up=()=>{$('nph').removeEventListener('pointermove',mv);$('nph').removeEventListener('pointerup',up);store.set('np_xy',npXY)};
+ $('nph').addEventListener('pointermove',mv);$('nph').addEventListener('pointerup',up)});
+/* cambiar el ancho del panel pegado */
+$('npg').addEventListener('pointerdown',e=>{$('npg').setPointerCapture(e.pointerId);
+ const mv=ev=>{npW=Math.round(Math.max(260,Math.min(innerWidth*0.6,npPos==='right'?innerWidth-ev.clientX:ev.clientX)));document.documentElement.style.setProperty('--nw',npW+'px')};
+ const up=()=>{$('npg').removeEventListener('pointermove',mv);$('npg').removeEventListener('pointerup',up);store.set('np_w',npW)};
+ $('npg').addEventListener('pointermove',mv);$('npg').addEventListener('pointerup',up)});
+npApply();
 
 $('subs').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('subs',on)};
 $('hlb').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('nohl',!on)};
