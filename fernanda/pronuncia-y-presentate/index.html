@@ -119,7 +119,7 @@ body.nohl .hl{color:inherit;background:none;font-weight:inherit}
 .dots button{width:14px;height:14px;min-height:0;padding:0;background:var(--line)}
 .dots button.on{background:var(--tc);width:34px}
 .full{margin-top:14px}
-.full p{margin:6px 0;font-size:18px}
+.full p{margin:10px 0;font-size:18px;line-height:1.7}
 .fij{background:var(--cream);border-radius:14px;padding:12px 16px;margin-top:14px}
 
 /* trabalenguas */
@@ -285,17 +285,20 @@ const TEMAS=[
   tr:[['Cinco cerezas en el cesto de Celia; Celia cena cerezas a las once.','Five cherries in Celia\'s basket; Celia eats cherries for dinner at eleven.'],['Siempre que duermo bien, puedo hacer nueve cosas.','Whenever I sleep well, I can do nine things.']],
   h:[['¿Qué haces tú para cuidarte?','What do you do to look after yourself?'],['¿Qué te cuesta más: dormir bien, comer con calma o desconectar?','What is hardest for you: sleeping well, eating calmly or switching off?'],['Cuéntame una semana en la que estabas agotada.','Tell me about a week when you were exhausted.'],['¿Qué hábito sano quieres empezar en Vigo?','What healthy habit do you want to start in Vigo?'],['¿Te cuesta decir que no? ¿Cuándo?','Do you find it hard to say no? When?'],['¿Qué es un capricho para ti?','What is a treat for you?']]},
  {id:'relaciones',n:'Relaciones',ico:'🤝',c1:'#b3306b',c2:'#fbe0ec',sub:'Las personas que me sostienen',en:'The people who hold me up',rec:['ll','r','j'],
-  warm:[['¿Con quién hablas más durante la semana?','Who do you talk to most during the week?'],['¿Qué te hace reír?','What makes you laugh?'],['¿Tienes amigos de la infancia?','Do you have childhood friends?']],
-  cloud:['la familia','los amigos','la confianza','el respeto','echar de menos','conocer gente','la pareja','los vecinos'],
-  s:[['Siempre he estado muy unida a mi familia.','I have always been very close to my family.'],
-   ['Por eso irme a otro país me da un poco de miedo: sé que los voy a echar mucho de menos.','So moving abroad scares me a little: I know I will miss them a lot.'],
-   ['Con los años he aprendido que no necesito muchos amigos, sino pocos y de verdad.','Over the years I have learned that I do not need many friends, but a few real ones.'],
-   ['Son las personas que me escuchan sin juzgarme y que están ahí en los momentos difíciles.','They listen to me without judging and are there in hard times.'],
-   ['Para mí, una buena relación se basa en la confianza, el respeto y el sentido del humor.','For me, a good relationship is based on trust, respect and a sense of humour.'],
-   ['En Vigo tendré que empezar de cero, conocer gente nueva y abrirme a los demás.','In Vigo I will have to start from scratch, meet new people and open up.'],
-   ['Me da vértigo, pero también me hace mucha ilusión.','It makes me nervous, but I am also really excited.']],
-  fij:'<b>Fíjate:</b> <b>no… sino…</b> (no muchos amigos, sino pocos) · <b>echar de menos</b> · futuro: <b>tendré que</b> empezar de cero.',
-  v:[['estar unida a alguien','to be close to someone'],['echar de menos','to miss'],['juzgar','to judge'],['estar ahí','to be there for someone'],['basarse en','to be based on'],['empezar de cero','to start from scratch'],['abrirse a los demás','to open up to others'],['me da vértigo','it makes me nervous']],
+  warm:[['¿Con quién hablas más durante la semana?','Who do you talk to most during the week?'],['¿Cómo eran los domingos en tu familia cuando eras pequeña?','What were Sundays like in your family when you were little?'],['¿Tienes amigas de toda la vida?','Do you have lifelong friends?']],
+  cloud:['la familia','las amigas de toda la vida','llamarse','apoyar','llorar','la calle','ya','echar de menos'],
+  p2:4,
+  s:[['Yo siempre he estado muy unida a mi familia y a mis amigas de toda la vida.','I have always been very close to my family and my lifelong friends.'],
+   ['Cuando era pequeña, los domingos llegábamos a casa de mi abuela y la mesa ya estaba llena de comida: paella, pollo y un pastel enorme.','When I was little, on Sundays we arrived at my grandmother\'s house and the table was already full of food: paella, chicken and a huge cake.'],
+   ['Después de comer, mis primos y yo salíamos a jugar a la calle hasta que nos llamaban para cenar.','After lunch, my cousins and I went out to play in the street until they called us for dinner.'],
+   ['Allí aprendí que la familia es el lugar donde puedes llorar, reír y ser tú misma.','There I learned that family is the place where you can cry, laugh and be yourself.'],
+   ['Ahora soy mayor y, aunque vivimos lejos, nos llamamos casi todos los días.','Now I am older and, although we live far apart, we call each other almost every day.'],
+   ['Mis amigas son como estrellas: no siempre las veo, pero sé que están ahí y me apoyan en todos mis proyectos.','My friends are like stars: I do not always see them, but I know they are there and support me in all my projects.'],
+   ['Ayer una de ellas me llamó para contarme que va a tener un bebé, ¡y lloré de alegría!','Yesterday one of them called me to tell me she is going to have a baby, and I cried with joy!'],
+   ['Cuando me mude a Vigo, llevaré en la maleta las llaves de mi casa y muchas ganas de conocer gente nueva.','When I move to Vigo, I will take my house keys in my suitcase and a great wish to meet new people.'],
+   ['Me da un poco de miedo empezar de cero, pero estoy segura de que allí también encontraré personas maravillosas.','I am a little scared of starting from scratch, but I am sure I will find wonderful people there too.']],
+  fij:'<b>Fíjate:</b> imperfecto para costumbres del pasado (<b>llegábamos, salíamos, nos llamaban</b>) · indefinido para un momento concreto (<b>ayer me llamó</b>) · <b>cuando</b> + subjuntivo para el futuro (<b>cuando me mude</b>).',
+  v:[['estar unida a alguien','to be close to someone'],['de toda la vida','lifelong'],['estar lleno/a de','to be full of'],['llamarse (unos a otros)','to call each other'],['estar ahí','to be there for someone'],['apoyar','to support'],['llorar de alegría','to cry with joy'],['empezar de cero','to start from scratch']],
   tr:[['Ayer en la calle llovía y yo llevaba un paraguas amarillo.','Yesterday it was raining in the street and I had a yellow umbrella.'],['El perro de San Roque no tiene rabo porque Ramón Ramírez se lo ha cortado.','San Roque\'s dog has no tail because Ramón Ramírez cut it off.']],
   h:[['¿Quién es la persona que más te apoya? ¿Por qué?','Who supports you most? Why?'],['¿Qué o a quién vas a echar de menos de Brasil?','What or who will you miss from Brazil?'],['¿Cómo se hacen amigos en una ciudad nueva?','How do you make friends in a new city?'],['¿Qué es lo más importante en una amistad?','What matters most in a friendship?'],['Cuéntame cómo conociste a tu mejor amiga.','Tell me how you met your best friend.'],['¿Te abres fácilmente a la gente nueva?','Do you open up easily to new people?']]},
  {id:'trabajo',n:'Trabajo y dinero',ico:'💼',c1:'#1f5f99',c2:'#dceaf7',sub:'Trabajar para vivir, no vivir para trabajar',en:'Working to live, not living to work',rec:['j','vb','n'],
@@ -414,7 +417,7 @@ const R={
    <div class="s">${ph===0?'<span style="color:var(--mut);font-size:.7em">🎧 Escucha sin leer…</span>':mark(x[0],snd)}</div><span class="en">${ph===0?esc(PE[0]):esc(x[1])}</span></div>
   <div class="dots">${T.s.map((_,i)=>`<button data-si="${i}" class="${i===si?'on':''}" aria-label="Frase ${i+1}"></button>`).join('')}</div>
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="ghost" id="prev">← Anterior</button><button class="main" id="next">${ph<2?'Siguiente paso →':(si<T.s.length-1?'Siguiente frase →':'¡Texto completo! ✓')}</button><button class="ghost" id="full">📄 Texto entero</button></div>
-  <div class="card full" id="fullt" hidden><span class="lbl" style="margin-top:0">${esc(T.sub)}</span>${T.s.map(y=>`<p>${mark(y[0],snd)}<span class="en">${esc(y[1])}</span></p>`).join('')}</div>
+  <div class="card full" id="fullt" hidden><span class="lbl" style="margin-top:0">${esc(T.sub)}</span>${(T.p2?[T.s.slice(0,T.p2),T.s.slice(T.p2)]:T.s.map(y=>[y])).map(p=>`<p>${p.map(y=>mark(y[0],snd)).join(' ')}<span class="en">${esc(p.map(y=>y[1]).join(' '))}</span></p>`).join('')}</div>
   <div class="fij">${T.fij}</div>
   <p style="text-align:center;color:var(--mut);font-size:14px">Teclado: ← → para avanzar</p>`},
  tra:()=>{const x=T.tr[ti];return `<div class="card"><div class="tw">${mark(x[0],snd)}</div><span class="en" style="text-align:center">${esc(x[1])}</span>
