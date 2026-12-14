@@ -1,0 +1,20 @@
+# Biblioteca de clases · Spanish with Miriam
+
+Biblioteca pública de clases generales, ordenada por nivel y por lo que se trabaja.
+Se abre en `https://spanishwithmiriam.github.io/Pronunciaci-n/biblioteca/`.
+
+## Cómo está organizada
+
+- `index.html`: el índice con filtros por nivel (Primeros pasos · A1, A2, B1, B2 · C1) y por tema
+  (pronunciación, vocabulario, gramática, conversación, cultura, exámenes).
+- `catalogo.js`: la lista de clases. Para añadir una clase, se añade un bloque aquí.
+- `clases/<nombre-de-la-clase>/`: clases generales nuevas o adaptadas de material de alumnos.
+- Las páginas generales que ya estaban en la raíz del repositorio (vocabulario, verbos, sonidos, etc.)
+  se quedan donde están, para no romper ningún enlace, y el índice las enlaza.
+
+## Reglas
+
+- Nada de nombres de alumnos, datos personales ni detalles de su vida (ciudades, viajes, trabajo).
+- Dentro de cada clase no se pone el nivel: el nivel solo se usa en el índice para ordenar.
+- Fondo claro, logo, Poppins, rojo #B00000 y dorado #E3A51A, con subtítulos en inglés opcionales.
+- Las páginas de cada alumno (`<alumno>/<fecha>/`) no se enlazan desde aquí.
