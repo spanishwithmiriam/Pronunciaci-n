@@ -60,22 +60,74 @@ input.right{border-color:#1f7a3a}input.wrong{border-color:#B00000}
 .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .panel[hidden]{display:none}
 h3{margin-top:28px}
+
+/* añadidos 14.12 */
+.en{display:none;color:#6b5a3a;font-style:italic;font-size:14.5px;line-height:1.6;margin:2px 0 8px}
+body.show-en .en{display:block}
+span.en{margin:0}body.show-en span.en{display:inline}
+.entoggle{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600;color:var(--red);background:var(--cream);border-radius:99px;padding:6px 14px;cursor:pointer}
+.entoggle input{width:auto;min-height:0;accent-color:var(--red)}
+.tabs button{min-height:40px}
+.c3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}
+.tc{border-radius:12px;padding:14px 16px;border-top:6px solid}
+.tc h3{margin:0 0 4px}.tc p{margin:6px 0}
+.tc.ind{background:#fde3e3;border-color:#B00000}.tc.ind h3{color:#B00000}
+.tc.per{background:#fff2c9;border-color:#E3A51A}.tc.per h3{color:#8a5a00}
+.tc.imp{background:#dff1f2;border-color:#1f6f78}.tc.imp h3{color:#1f6f78}
+.tc .q1{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tags span{background:#fff;border-radius:99px;padding:1px 10px;font-size:13.5px}
+.k-ind{color:#B00000;font-weight:600}.k-per{color:#8a5a00;font-weight:600}.k-imp{color:#1f6f78;font-weight:600}
+.hl-ind{background:#fde3e3;border-radius:4px;padding:0 3px}.hl-per{background:#fff2c9;border-radius:4px;padding:0 3px}.hl-imp{background:#dff1f2;border-radius:4px;padding:0 3px}
+.chu{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px}
+.chu th{text-align:center;border-radius:8px;padding:8px}
+.chu th.ind{background:#B00000}.chu th.per{background:#E3A51A;color:#3a2700}.chu th.imp{background:#1f6f78}
+.chu th.v{background:#fff;color:var(--red);text-align:left}
+.chu td{border:0;border-radius:8px;padding:8px 10px;line-height:1.55;vertical-align:top}
+.chu td.per{white-space:nowrap}.chu td.ind{background:#fde3e3}.chu td.per{background:#fff2c9}.chu td.imp{background:#dff1f2}
+.chu td.v{font-weight:700;color:var(--red);background:var(--cream)}
+.chu td.v small{display:block;font-weight:400;color:var(--soft)}
+.chu td b{font-weight:700}
+.chu .who-row td{background:#fff;color:var(--soft);font-size:13px;padding:2px 10px}
+@media(max-width:640px){.chu{font-size:13px;border-spacing:2px}.chu td,.chu th{padding:6px}}
+.print-btn{margin:6px 0 16px}
+.tq{background:#fff;border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:12px 0}
+.tq .gap{display:inline-block;min-width:90px;border-bottom:2px solid var(--gold);text-align:center;font-weight:700}
+.tq .why{display:none;font-size:14.5px;margin-top:8px;padding:8px 12px;border-radius:8px}
+.tq .why.on{display:block}
+.why.ind{background:#fde3e3}.why.per{background:#fff2c9}.why.imp{background:#dff1f2}
+.story{background:var(--cream);border-radius:12px;padding:16px 20px;line-height:2.1;display:none}.story.on{display:block}
+.story b{padding:1px 5px;border-radius:5px}
+.legend{font-size:14px;margin:6px 0}
+.legend span{padding:1px 8px;border-radius:5px;margin-right:6px}
+.flow{display:grid;gap:10px;margin:12px 0}
+.fstep{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.fstep b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;margin-right:8px;font-size:14px}
+.fq .path{margin-top:8px;font-size:15px}
+.fq .res{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-weight:600}.fq .res.on{display:block}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.mem button{min-height:70px;font-weight:600;background:var(--red);color:#fff;border-color:var(--red);transition:background .15s}
+.mem button.up{background:#fff;color:var(--ink);border-color:var(--gold)}
+.mem button.done{background:#d9f2df;color:#134d24;border-color:#1f7a3a}
+.mem button.en-card.up,.mem button.en-card.done{font-style:italic;font-weight:500}
+.score{font-weight:600;color:var(--red)}
+@media print{body *{visibility:hidden}#chuleta-print,#chuleta-print *{visibility:visible}#chuleta-print{position:absolute;left:0;top:0;width:100%}nav,.tabs,.print-btn,header,footer{display:none}.panel[hidden]{display:block!important}.chu td,.chu th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--red)}.stack td:empty{display:none}.logo{width:90px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 
 <header><div class="hin"><div class="logo"><img src="data:image/jpeg;base64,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" alt="Spanish with Miriam"></div>
-<div><h1>Resumen de clase</h1><p class="meta">Lunes, 14 de diciembre de 2026</p></div></div></header>
+<div><h1>Resumen de clase</h1><p class="meta">Lunes, 14 de diciembre de 2026</p>
+<label class="entoggle"><input type="checkbox" id="en"> Subtítulos en inglés · English subtitles</label></div></div></header>
 
 
 
 <main>
 <div class="tabs" role="tablist">
-<button role="tab" data-t="resumen" aria-selected="true">Resumen</button><button role="tab" data-t="explicaciones">Explicaciones</button><button role="tab" data-t="vocabulario">Vocabulario</button><button role="tab" data-t="correcciones">Correcciones</button><button role="tab" data-t="repaso">Repaso</button>
+<button role="tab" data-t="resumen" aria-selected="true">Resumen</button><button role="tab" data-t="explicaciones">Explicaciones</button><button role="tab" data-t="vocabulario">Vocabulario</button><button role="tab" data-t="chuleta">Chuleta</button><button role="tab" data-t="correcciones">Correcciones</button><button role="tab" data-t="deberes">Tus deberes</button><button role="tab" data-t="repaso">Repaso</button>
 </div>
 
 <section id="resumen" class="panel"><h2>Resumen</h2><div class="summary">
-<p class="lead">Repaso del indefinido, perfecto e imperfecto y vocabulario de «Mi primer trabajo». Los deberes costaron casi una hora; Miriam enviará las correcciones y un juego de vocabulario.</p>
+<p class="lead">Repaso del indefinido, el perfecto y el imperfecto, vocabulario del trabajo y el texto «Mi primer trabajo». Las correcciones de tus deberes están en la pestaña «Tus deberes».</p><p class="en">Review of the three past tenses, work vocabulary and the text «My first job». Your homework corrections are in the «Tus deberes» tab.</p>
 <h3>Repaso de los tiempos del pasado</h3><ul>
 <li>Indefinido: momentos concretos y terminados (el sábado, en 2019, ayer, el otro día). Ejemplos: hizo, fui, comí, estuve.</li>
 <li>Perfecto: tiempo no terminado (hoy, esta semana, este mes, este año, alguna vez). Ejemplos: he ido, me he levantado, ¿has comido alguna vez paella?</li>
@@ -95,17 +147,50 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <li>estresante, agotador (exhausting), bien pagado (well paid), divertido (fun)</li></ul></li>
 <li>Se practicó la pronunciación de «extra».</li>
 <li>Se mencionó una página con vocabulario por temas a la que se accede con el email.</li></ul>
+<h3>Texto «Mi primer trabajo»</h3><ul>
+<li>«Mi primer trabajo <b>fue</b> en un hotel»: hablamos de algo concreto. Con un adjetivo usamos <b>era</b>: «mi primer trabajo <b>era</b> aburrido».</li>
+<li>Costumbres y descripciones en imperfecto: «<b>tenía</b> 19 años», «muchas veces <b>tenía</b> el turno de noche», «<b>estaba</b> muy nerviosa», «<b>ganaba</b> muy poco».</li>
+<li>Momentos concretos en indefinido: «un día <b>llegó</b> un actor famoso y no lo <b>reconocí</b>», «le <b>pedí</b> el pasaporte», «<b>dejé</b> el trabajo en 2019».</li>
+<li>Nueva expresión: <b>no me arrepiento</b> (I don't regret it) · me arrepiento <b>de</b> + infinitivo: me arrepiento de comer tantos macarrones.</li></ul>
+<h3>Práctica guiada</h3><ul>
+<li>La edad siempre en imperfecto: «<b>tenía</b> 20 años cuando me casé».</li>
+<li>«<b>Siempre</b> había muchos clientes» › descripción · «<b>Un sábado</b> tuve un problema» › un momento concreto · «<b>Todos los sábados</b> tenía…» › costumbre.</li>
+<li>«Cambió de trabajo porque <b>quería</b>…» › una situación larga.</li></ul>
 <h3>Próximos pasos</h3><ul>
-<li>(Serika) Avisar si los próximos deberes resultan muy difíciles, o intentarlos sin Gemini para ver qué cuesta</li></ul>
+<li>Practicar poco a poco, sin estrés. Puedes mirar tus notas y la chuleta, pero sin miedo a equivocarte: los errores me ayudan a ver qué tenemos que repasar.</li>
+<li>Primero practicamos los pasados con <b>yo, tú y él / ella</b>. Cuando lo tengamos controlado, pasamos al plural.</li></ul>
 </div></section>
 
 <section id="explicaciones" class="panel" hidden>
 <h2>Explicaciones</h2>
-<h3>Los tres pasados</h3>
-<table class="stack"><thead><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><b>Indefinido</b><br>fui · estuve · hice</td><td>Un momento concreto que ya terminó: el sábado, ayer, en 2019, el otro día.</td><td><b>El sábado fui</b> al súper. <b>El domingo estuve</b> en una fiesta.</td></tr>
-<tr><td><b>Pretérito perfecto</b><br>he ido · he hecho</td><td>Un tiempo que todavía no ha terminado (hoy, esta semana, este año) o una experiencia (alguna vez).</td><td><b>Esta mañana</b> no <b>he hecho</b> nada. ¿<b>Has comido alguna vez</b> paella?</td></tr>
-<tr><td><b>Imperfecto</b><br>jugaba · comía · era</td><td>Descripciones y costumbres del pasado. Termina en <b>-aba</b> o <b>-ía</b>.</td><td><b>Cuando era pequeña, jugaba</b> con mis amigos todos los fines de semana.</td></tr></tbody></table>
+<h3>Los tres pasados por colores</h3>
+<p class="en">The three past tenses by colour. Each colour is one tense: red = preterite, gold = present perfect, blue = imperfect.</p>
+<div class="c3">
+<div class="tc ind"><h3>Indefinido</h3>
+<p class="q1">¿El tiempo ya ha terminado? › Sí</p>
+<p>Un momento <b>concreto</b> del pasado que ya terminó.</p>
+<div class="tags"><span>ayer</span><span>anoche</span><span>el sábado</span><span>el fin de semana pasado</span><span>en 2019</span><span>hace dos días</span><span>un día</span></div>
+<p><i><b>Ayer fui</b> al súper. <b>Un día llegó</b> un actor famoso.</i></p>
+<p class="en">A specific moment in the past that is finished.</p></div>
+<div class="tc per"><h3>Pretérito perfecto</h3>
+<p class="q1">¿El tiempo ya ha terminado? › No (o es una experiencia)</p>
+<p><b>he / has / ha</b> + -ado / -ido</p>
+<div class="tags"><span>hoy</span><span>esta mañana</span><span>esta semana</span><span>este año</span><span>ya</span><span>todavía no</span><span>nunca</span><span>alguna vez</span></div>
+<p><i><b>Esta mañana he desayunado</b> fruta. ¿<b>Has comido alguna vez</b> paella?</i></p>
+<p class="en">A time that hasn't finished yet, or a life experience.</p></div>
+<div class="tc imp"><h3>Imperfecto</h3>
+<p class="q1">¿Cómo era? ¿Qué hacía siempre?</p>
+<p><b>Descripciones</b>, <b>costumbres</b>, la <b>edad</b> y la <b>hora</b>. Termina en <b>-aba</b> / <b>-ía</b>.</p>
+<div class="tags"><span>cuando era pequeña</span><span>antes</span><span>siempre</span><span>normalmente</span><span>todos los días</span><span>mientras</span></div>
+<p><i><b>De pequeña jugaba</b> en el parque. La tienda <b>era</b> pequeña. <b>Tenía</b> 20 años.</i></p>
+<p class="en">Descriptions, habits, age and time of day in the past.</p></div>
+</div>
+<h3>Para no liarte: 2 preguntas</h3>
+<p class="en">So you don't get mixed up: ask yourself two questions, in this order.</p>
+<div class="flow">
+<div class="fstep"><b class="n">1</b>¿Es una <b>descripción</b>, una <b>costumbre</b>, la <b>edad</b> o la <b>hora</b>? › Sí › <span class="k-imp">imperfecto</span> (era, tenía, jugaba)<p class="en">Is it a description, a habit, an age or a time of day? Yes › imperfect.</p></div>
+<div class="fstep"><b class="n">2</b>Si no: ¿el tiempo <b>ya ha terminado</b>? › Sí › <span class="k-ind">indefinido</span> (fui, comí) · No, o es una experiencia › <span class="k-per">perfecto</span> (he ido, he comido)<p class="en">If not: has that time finished? Yes › preterite. No, or it's a life experience › present perfect.</p></div>
+</div>
 <div class="box rec"><b class="t">Para recordar:</b> ¿Qué tiempo hizo el fin de semana? › <b>Estuvo nublado</b> (indefinido: el fin de semana ya terminó). ¿Y hacía frío? › Sí, <b>hacía frío</b> (imperfecto: es una descripción).</div>
 
 <h3>El pretérito perfecto: haber + participio</h3>
@@ -130,12 +215,47 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <tr><td><b>me cuesta / me ha costado</b></td><td>Dificultad, esfuerzo (it's difficult for me)</td><td>El ejercicio que más <b>me ha costado</b> ha sido el primero.</td></tr></tbody></table>
 <div class="box ojo"><b class="t">Ojo:</b> con el sentido de dificultad funciona como <b>gustar</b>: no decimos «yo he costado», sino <b>me ha costado</b>. Los deberes <b>me han costado</b> casi una hora.</div>
 
+<h3>Arrepentirse (to regret)</h3>
+<table class="stack"><thead><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><b>no me arrepiento</b></td><td>I don't regret it</td><td>Ganaba muy poco, pero <b>no me arrepiento</b>.</td></tr>
+<tr><td><b>me arrepiento de</b> + infinitivo</td><td>I regret + -ing</td><td><b>Me arrepiento de comer</b> tantos macarrones. <b>Me arrepiento de</b> no ir al cine.</td></tr></tbody></table>
+<div class="box ojo"><b class="t">Ojo:</b> siempre con <b>de</b>: me arrepiento <b>de</b>… (no «me arrepiento comer»).</div>
+
 <h3>Contratar y despedir</h3>
 <table class="stack"><thead><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
 <tr><td><b>contratar</b></td><td>to hire (verbo)</td><td>La empresa me <b>contrató</b>.</td></tr>
 <tr><td><b>el contrato</b></td><td>the contract (nombre)</td><td>Firmé el <b>contrato</b>.</td></tr>
 <tr><td><b>despedir</b></td><td>to fire, lo contrario de contratar</td><td>La empresa lo <b>despidió</b>.</td></tr></tbody></table>
 <div class="box rec"><b class="t">Pronunciación:</b> la <b>x</b> de <b>extra</b> suena como «ks»: e<b>ks</b>tra. La paga extra, las horas extra.</div>
+</section>
+
+<section id="chuleta" class="panel" hidden><h2>Chuleta · yo, tú, él / ella</h2>
+<p>Empezamos solo con el singular para no liarnos. En cada casilla tienes, en orden: <b>yo</b>, <b>tú</b> y <b>él / ella</b>. Cuando esto esté controlado, pasamos al plural.</p>
+<p class="en">Cheat sheet. We start with the singular only so you don't get mixed up. In each box, in order: I, you, he / she. When this is under control, we move on to the plural.</p>
+<button class="main-btn print-btn" onclick="window.print()">Imprimir o guardar en PDF</button>
+<div id="chuleta-print">
+<h3>Verbos regulares</h3>
+<div class="scroll"><table class="chu"><thead><tr><th class="v"></th><th class="ind">Indefinido<br><small>ya terminó</small></th><th class="per">Perfecto<br><small>no ha terminado</small></th><th class="imp">Imperfecto<br><small>cómo era / siempre</small></th></tr></thead><tbody><tr class="who-row"><td></td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td></tr><tr><td class="v">trabajar<small>to work</small></td><td class="ind">trabaj<b>é</b><br>trabaj<b>aste</b><br>trabaj<b>ó</b></td><td class="per"><b>he</b> trabaj<b>ado</b><br><b>has</b> trabaj<b>ado</b><br><b>ha</b> trabaj<b>ado</b></td><td class="imp">trabaj<b>aba</b><br>trabaj<b>abas</b><br>trabaj<b>aba</b></td></tr>
+<tr><td class="v">comer<small>to eat</small></td><td class="ind">com<b>í</b><br>com<b>iste</b><br>com<b>ió</b></td><td class="per"><b>he</b> com<b>ido</b><br><b>has</b> com<b>ido</b><br><b>ha</b> com<b>ido</b></td><td class="imp">com<b>ía</b><br>com<b>ías</b><br>com<b>ía</b></td></tr>
+<tr><td class="v">vivir<small>to live</small></td><td class="ind">viv<b>í</b><br>viv<b>iste</b><br>viv<b>ió</b></td><td class="per"><b>he</b> viv<b>ido</b><br><b>has</b> viv<b>ido</b><br><b>ha</b> viv<b>ido</b></td><td class="imp">viv<b>ía</b><br>viv<b>ías</b><br>viv<b>ía</b></td></tr>
+</tbody></table></div>
+<h3>Irregulares que más usamos</h3>
+<div class="scroll"><table class="chu"><thead><tr><th class="v"></th><th class="ind">Indefinido<br><small>ya terminó</small></th><th class="per">Perfecto<br><small>no ha terminado</small></th><th class="imp">Imperfecto<br><small>cómo era / siempre</small></th></tr></thead><tbody><tr class="who-row"><td></td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td></tr><tr><td class="v">ser<small>to be</small></td><td class="ind">fui<br>fuiste<br>fue</td><td class="per">he sido<br>has sido<br>ha sido</td><td class="imp">era<br>eras<br>era</td></tr>
+<tr><td class="v">ir<small>to go</small></td><td class="ind">fui<br>fuiste<br>fue</td><td class="per">he ido<br>has ido<br>ha ido</td><td class="imp">iba<br>ibas<br>iba</td></tr>
+<tr><td class="v">estar<small>to be</small></td><td class="ind">estuve<br>estuviste<br>estuvo</td><td class="per">he estado<br>has estado<br>ha estado</td><td class="imp">estaba<br>estabas<br>estaba</td></tr>
+<tr><td class="v">tener<small>to have</small></td><td class="ind">tuve<br>tuviste<br>tuvo</td><td class="per">he tenido<br>has tenido<br>ha tenido</td><td class="imp">tenía<br>tenías<br>tenía</td></tr>
+<tr><td class="v">hacer<small>to do / make</small></td><td class="ind">hice<br>hiciste<br>hizo</td><td class="per">he <b>hecho</b><br>has <b>hecho</b><br>ha <b>hecho</b></td><td class="imp">hacía<br>hacías<br>hacía</td></tr>
+<tr><td class="v">ver<small>to see</small></td><td class="ind">vi<br>viste<br>vio</td><td class="per">he <b>visto</b><br>has <b>visto</b><br>ha <b>visto</b></td><td class="imp">veía<br>veías<br>veía</td></tr>
+</tbody></table></div>
+<div class="box rec"><b class="t">Trucos:</b><br>
+• Imperfecto: <b>yo</b> y <b>él / ella</b> son iguales: (yo) trabajaba · (ella) trabajaba.<br>
+• Indefinido: <b>yo</b> y <b>él / ella</b> llevan <b>tilde</b> en los regulares: trabaj<b>é</b>, trabaj<b>ó</b> · com<b>í</b>, com<b>ió</b>.<br>
+• Solo tres irregulares en imperfecto: <b>era</b>, <b>iba</b>, <b>veía</b>.<br>
+• <b>fui</b>, <b>fuiste</b>, <b>fue</b> sirven para <b>ser</b> y para <b>ir</b>: Ayer <b>fui</b> al cine · La película <b>fue</b> muy buena.
+<p class="en">Tips: in the imperfect, «yo» and «él / ella» are the same. In the preterite, regular «yo» and «él / ella» have an accent. Only three irregular verbs in the imperfect. «Fui, fuiste, fue» are both «ser» and «ir».</p></div>
+<div class="box ojo"><b class="t">Ojo con la tilde:</b> cambia el significado. trabaj<b>o</b> = yo, hoy (presente) · trabaj<b>ó</b> = él / ella, ayer (pasado).
+<p class="en">Careful with the accent: «trabajo» = I work (present) · «trabajó» = he / she worked (past).</p></div>
+</div>
 </section>
 
 <section id="vocabulario" class="panel" hidden><h2>Vocabulario</h2>
@@ -158,6 +278,9 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <tr><td><b>jubilarse</b></td><td>to retire · Mi abuelo se jubiló.</td></tr>
 <tr><td><b>agotador</b></td><td>exhausting · Agotador es «exhausting».</td></tr>
 <tr><td><b>bien pagado</b></td><td>well paid · Un trabajo bien pagado.</td></tr>
+<tr><td><b>arrepentirse (de)</b></td><td>to regret · Ganaba muy poco, pero no me arrepiento.</td></tr>
+<tr><td><b>reconocer</b></td><td>to recognise · Llegó un actor famoso y no lo reconocí.</td></tr>
+<tr><td><b>pedir</b></td><td>to ask for · Le pedí el pasaporte. (perder = to lose)</td></tr>
 </tbody></table></section>
 
 <section id="correcciones" class="panel" hidden><h2>Correcciones</h2>
@@ -174,13 +297,70 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <tr><td class="bad">Yo he costado los deberes casi una hora.</td><td class="good">Los deberes me han costado casi una hora.</td></tr>
 <tr><td class="bad">Creo que es no muy difícil.</td><td class="good">Creo que no es muy difícil.</td></tr>
 <tr><td class="bad">Todavía no entendé, todavía no recuerdo.</td><td class="good">Es que todavía no me acuerdo de las reglas.</td></tr>
-<tr><td class="bad">Era trabajo, era divertido.</td><td class="good">Mi trabajo era divertido.</td></tr></tbody></table>
-<div class="box rec"><b class="t">¡Muy bien!</b> «Hacía frío», «Estuve en la fiesta, cerca de casa… porque es el domingo» (¡muy bien pensado!), «No he hecho nada», «Sí, yo los he hecho», «Mi último trabajo era divertido» y «Agotador es exhausting». También pronunciaste muy bien «extra» al final y leíste sin problema «Al principio, poco a poco. Al final, aprendí mucho».</div>
+<tr><td class="bad">Era trabajo, era divertido.</td><td class="good">Mi trabajo era divertido.</td></tr>
+<tr><td class="bad">Mi primer trabajo era en un hotel.</td><td class="good">Mi primer trabajo fue en un hotel. (Con adjetivo: mi trabajo era aburrido.)</td></tr>
+<tr><td class="bad">Muchas veces tuve el turno de noche.</td><td class="good">Muchas veces tenía el turno de noche. (costumbre)</td></tr>
+<tr><td class="bad">Yo no lo conocía.</td><td class="good">Yo no lo reconocí. (un momento concreto)</td></tr>
+<tr><td class="bad">Le perdí el pasaporte.</td><td class="good">Le pedí el pasaporte. (pedir = to ask for · perder = to lose)</td></tr>
+<tr><td class="bad">Al final dejaba el trabajo.</td><td class="good">Al final dejé el trabajo en 2019.</td></tr>
+<tr><td class="bad">(Ayer) tenía una reunión con mi jefa.</td><td class="good">Ayer tuve una reunión con mi jefa.</td></tr>
+<tr><td class="bad">Lo dejé porque gané muy poco.</td><td class="good">Lo dejé porque ganaba muy poco. (situación larga)</td></tr>
+<tr><td class="bad">Siempre habían muchos clientes.</td><td class="good">Siempre había muchos clientes. (había, nunca «habían»)</td></tr>
+<tr><td class="bad">(20 años) Tuvo.</td><td class="good">Tenía 20 años. (la edad, siempre imperfecto)</td></tr></tbody></table>
+<div class="box rec"><b class="t">¡Muy bien!</b> «Hacía frío», «Estuve en la fiesta, cerca de casa… porque es el domingo» (¡muy bien pensado!), «No he hecho nada», «Sí, yo los he hecho», «Mi último trabajo era divertido» y «Agotador es exhausting». También pronunciaste muy bien «extra» al final y leíste sin problema «Al principio, poco a poco. Al final, aprendí mucho». En el texto acertaste solita «trabajaba», «estaba muy nerviosa», «eran de todo el mundo» (¡muy bien pensado: son personas, ellos!) y «la tienda era pequeña».</div>
+</section>
+
+<section id="deberes" class="panel" hidden><h2>Tus deberes · correcciones</h2>
+<div class="box rec"><b class="t">¡Muy buen trabajo!</b> Elegiste bien el pasado en casi todas las frases: en los ejercicios 1 y 3 y en los textos de la práctica D, ¡todo bien! Solo hay <b>un</b> error de tiempo verbal. Lo demás son sobre todo <b>tildes</b>, y eso se arregla muy fácil con la chuleta.
+<p class="en">Great work! You chose the right past tense in almost every sentence. There is only one tense mistake; the rest are mostly accents, which are easy to fix with the cheat sheet.</p></div>
+<h3>Lo que hiciste muy bien</h3>
+<ul>
+<li><b>Ejercicio 1 · A, B o C:</b> todas bien. «El martes fui» › A · «Esta semana he ido» › B · «Cuando vivía en Tokio, iba…» › C.</li>
+<li><b>Ejercicio 2:</b> 10 de 11. Muy bien: «Mientras <b>cocinaba</b>, de repente <b>se fue</b> la luz» y «¿<b>Has estado</b> alguna vez en Andorra?».</li>
+<li><b>Ejercicio 3:</b> todas bien: compré · he comprado · compraba · iba · he ido · fui.</li>
+<li><b>Prácticas B y D:</b> todos los tiempos bien: «Mientras cenábamos, empezaron los fuegos artificiales», «Cuando tenía diez años, fui a Tokio», «El lunes tuve tres reuniones», «Hoy todavía no he comido».</li>
+</ul>
+<h3>Lo que tenemos que revisar</h3>
+<table class="stack"><thead><tr><th>Escribiste</th><th>Mejor así</th><th>Por qué</th></tr></thead><tbody>
+<tr><td class="bad">Eran las once de la noche cuando ha llegado mi marido.</td><td class="good">Eran las once de la noche cuando llegó mi marido.</td><td>«Eran las once» es la escena (imperfecto). La llegada es un momento concreto de una noche que ya terminó › indefinido.</td></tr>
+<tr><td class="bad">Yo comia muchas arroz cada dia con mi familia.</td><td class="good">De pequeña, comía mucho arroz todos los días con mi familia.</td><td>Falta la pista «de pequeña». «Arroz» es masculino y no se cuenta › mucho arroz. «Comía» y «día» llevan tilde.</td></tr>
+<tr><td class="bad">has hestado</td><td class="good">has estado</td><td>«Estar» no lleva h.</td></tr>
+<tr><td class="bad">cenabamos · tenia</td><td class="good">cenábamos · tenía</td><td>El imperfecto en -ía lleva tilde (tenía, comía) y «nosotros» en -ábamos también.</td></tr>
+<tr><td class="bad">sono · cene · volvi · visite</td><td class="good">sonó · cené · volví · visité</td><td>Indefinido: «yo» y «él / ella» llevan tilde al final. Sin tilde, «ceno» o «visito» son presente.</td></tr>
+<tr><td class="bad">Ayer fuimos al supermercado con mi marido.</td><td class="good">Ayer mi marido y yo fuimos al supermercado. / Ayer fui al supermercado con mi marido.</td><td>Se entiende, pero es mejor que el verbo vaya con las personas que dices.</td></tr>
+</tbody></table>
+<div class="box ojo"><b class="t">Para la próxima vez:</b> hazlo sin Gemini. Puedes mirar la chuleta y tus notas, pero no pasa nada si te equivocas: tus errores me dicen qué tenemos que practicar. ¡Equivocarse también es aprender!
+<p class="en">Next time: do it without Gemini. You can look at the cheat sheet and your notes, but it's fine to make mistakes: your mistakes show me what we need to practise.</p></div>
 </section>
 
 <section id="repaso" class="panel" hidden><h2>Repaso</h2>
-<h3>Gramática</h3><p>Frases nuevas para practicar. Elige la opción correcta:</p><div id="qa"></div>
-<h3>Vocabulario</h3><p>El juego de «Mi primer trabajo». Elige la palabra correcta:</p><div id="qv"></div>
+<p>Hazlo con calma y, si quieres, con la chuleta al lado. Si fallas, lee la explicación y vuelve a intentarlo: ¡no pasa nada!</p>
+<p class="en">Take your time and, if you want, keep the cheat sheet next to you. If you get it wrong, read the explanation and try again.</p>
+
+<h3>1. Texto · Elige el pasado</h3>
+<p>«Mi trabajo en la cafetería». Elige el verbo correcto en cada frase. Piensa en la pista y en la intención.</p>
+<p class="en">«My job at the café». Choose the right verb in each sentence. Think about the clue and the intention.</p>
+<p class="legend"><span class="hl-ind">indefinido</span><span class="hl-per">perfecto</span><span class="hl-imp">imperfecto</span></p>
+<div id="tx"></div>
+<p><span class="score" id="txs"></span></p>
+<button class="main-btn" id="txb">Ver el texto completo por colores</button>
+<div class="story" id="story"></div>
+
+<h3>2. Las 2 preguntas</h3>
+<p>Para cada frase, responde a las preguntas en orden. Así encuentras el pasado sin liarte.</p>
+<p class="en">For each sentence, answer the questions in order. That way you find the right past tense without getting mixed up.</p>
+<div id="fl"></div>
+
+<h3>3. Gramática</h3><p>Frases nuevas para practicar. Elige la opción correcta:</p><div id="qa"></div>
+<h3>4. Vocabulario · Elige la palabra</h3><p>El juego de «Mi primer trabajo». Elige la palabra correcta:</p><div id="qv"></div>
+<h3>5. Vocabulario · Parejas</h3>
+<p>Ejercicio extra para recordar el vocabulario del trabajo: da la vuelta a dos tarjetas y busca la palabra en español con su traducción.</p>
+<p class="en">Extra exercise to remember the work vocabulary: turn over two cards and match the Spanish word with its English translation.</p>
+<div class="mem" id="mem"></div>
+<p><span class="score" id="mems"></span> <button id="memr">Volver a empezar</button></p>
+<h3>6. Ahora tú</h3>
+<p>Escribe 3 frases sobre tu primer trabajo (o tu trabajo de antes) en tu cuaderno: una con <span class="k-ind">indefinido</span> (Mi primer trabajo fue…), una con <span class="k-imp">imperfecto</span> (Tenía… años / Mi jefe era…) y una con <span class="k-per">perfecto</span> (Este año he…). Usa al menos dos palabras de vocabulario. ¡Sin miedo a equivocarte!</p>
+<p class="en">Write 3 sentences about your first job (or your previous job) in your notebook: one in the preterite, one in the imperfect and one in the present perfect. Use at least two vocabulary words. Don't be afraid of making mistakes!</p>
 </section>
 </main>
 <footer>Spanish with Miriam · Resumen de la clase del 14 de diciembre de 2026</footer>
@@ -193,9 +373,58 @@ el.innerHTML=data.map(([t,o],i)=>`<div class="q">${i+1}. ${t}<div class="opts">$
 el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.o===data[+b.dataset.q][2];
 b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'right':'wrong'})};
 quiz('qa',qa);quiz('qv',qv);
+const T={ind:'indefinido',per:'perfecto',imp:'imperfecto'};
+const tx=[
+["Cuando ___ 18 años, empecé a trabajar en una cafetería.",["tuve","he tenido","tenía"],2,"imp","Cuando… 18 años","La edad siempre va en imperfecto.","When I was 18, I started working in a café."],
+["La cafetería ___ pequeña, pero muy bonita.",["fue","ha sido","era"],2,"imp","pequeña, bonita","Es una descripción (era + adjetivo).","The café was small but very pretty."],
+["Todos los días ___ a las seis de la mañana.",["me levanté","me he levantado","me levantaba"],2,"imp","Todos los días","Es una costumbre.","Every day I used to get up at six in the morning."],
+["Mi jefa, Carmen, ___ muy simpática.",["fue","ha sido","era"],2,"imp","muy simpática","Describimos a una persona.","My boss, Carmen, was very nice."],
+["Un día ___ un actor famoso a la cafetería.",["llegó","ha llegado","llegaba"],0,"ind","Un día","Un momento concreto que ya terminó.","One day a famous actor came to the café."],
+["Mientras ___ las mesas, él me pidió un café.",["limpié","he limpiado","limpiaba"],2,"imp","Mientras","«Mientras» = una situación larga (la escena).","While I was cleaning the tables, he asked me for a coffee."],
+["Y yo no lo ___ .",["reconocí","he reconocido","reconocía"],0,"ind","(ese día)","Pasó una vez, en ese momento.","And I didn't recognise him."],
+["En 2019 ___ el trabajo.",["dejé","he dejado","dejaba"],0,"ind","En 2019","Un año concreto que ya terminó.","In 2019 I quit the job."],
+["Lo dejé porque ___ muy poco.",["gané","he ganado","ganaba"],2,"imp","porque… muy poco","Es la situación de aquella época, no un momento.","I quit because I earned very little."],
+["Pero no me arrepiento: al final ___ mucho.",["aprendí","he aprendido","aprendía"],0,"ind","al final","Al final de esa etapa, que ya terminó.","But I don't regret it: in the end I learned a lot."],
+["Esta semana ___ a la cafetería.",["volví","he vuelto","volvía"],1,"per","Esta semana","La semana todavía no ha terminado.","This week I have gone back to the café."],
+["Hoy Carmen me ___ a un café.",["invitó","ha invitado","invitaba"],1,"per","Hoy","Hoy todavía no ha terminado.","Today Carmen has treated me to a coffee."],
+["¿Y tú? ¿___ alguna vez en una cafetería?",["Trabajaste","Has trabajado","Trabajabas"],1,"per","alguna vez","Es una experiencia de tu vida.","And you? Have you ever worked in a café?"]];
+const txel=document.getElementById('tx'),txs=document.getElementById('txs');const done=new Set();
+txel.innerHTML=tx.map(([t,o,c,k,p,w,en],i)=>`<div class="tq">${i+1}. ${t.replace('___','<span class="gap" id="g'+i+'">…</span>')}<p class="en">${en}</p><div class="opts">${o.map((x,j)=>`<button data-q="${i}" data-o="${j}">${x}</button>`).join('')}</div><div class="why ${k}" id="w${i}"></div></div>`).join('');
+txel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,d=tx[i],ok=+b.dataset.o===d[2],w=document.getElementById('w'+i);
+b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'right':'wrong';
+if(ok){done.add(i);document.getElementById('g'+i).textContent=d[1][d[2]];w.className='why on '+d[3];w.innerHTML=`<b>✓ ${T[d[3]]}</b> · Pista: «${d[4]}». ${d[5]}`}
+else{w.className='why on';w.style.background='#fbd5d5';w.innerHTML=`Casi. Busca la pista: «${d[4]}». ¿Es una descripción o costumbre? ¿El tiempo ya ha terminado?`;setTimeout(()=>{},0)}
+if(ok)w.style.background='';txs.textContent=`${done.size} de ${tx.length}`+(done.size===tx.length?' · ¡Perfecto! 🎉':'')});
+document.getElementById('txb').addEventListener('click',()=>{const st=document.getElementById('story');st.innerHTML=tx.map(([t,o,c,k])=>t.replace('___',`<b class="hl-${k}">${o[c]}</b>`)).join(' ');st.classList.toggle('on')});
+const fl=[["El sábado ___ al cine.","fui","ind"],["De pequeña ___ mucho arroz.","comía","imp"],["Hoy ___ muy temprano.","me he levantado","per"],["La casa de mi abuela ___ muy grande.","era","imp"],["¿___ alguna vez en Andorra?","Has estado","per"],["Hace dos días ___ al médico.","fui","ind"],["___ la una de la mañana cuando sonó el teléfono.","Era","imp"],["Esta semana ___ mucho.","he trabajado","per"]];
+const flel=document.getElementById('fl');
+flel.innerHTML=fl.map(([t],i)=>`<div class="tq fq" data-i="${i}">${i+1}. ${t.replace('___','<span class="gap">…</span>')}
+<div class="path" data-s="1"><b>1.</b> ¿Es una descripción, una costumbre, la edad o la hora?<div class="opts"><button data-a="si1">Sí</button><button data-a="no1">No</button></div></div>
+<div class="path" data-s="2" hidden><b>2.</b> ¿El tiempo ya ha terminado?<div class="opts"><button data-a="si2">Sí, ya terminó</button><button data-a="no2">No, o es una experiencia</button></div></div>
+<div class="res"></div></div>`).join('');
+flel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.fq'),i=+q.dataset.i,[t,v,k]=fl[i],a=b.dataset.a,res=q.querySelector('.res');
+b.parentElement.querySelectorAll('button').forEach(x=>x.className='');
+const pick=a==='si1'?'imp':a==='si2'?'ind':a==='no2'?'per':null;
+if(a==='no1'){if(k==='imp'){b.className='wrong';res.className='res on';res.style.background='#fbd5d5';res.textContent='Mira otra vez: ¿estamos describiendo cómo era algo, una costumbre, la edad o la hora?';return}
+b.className='right';res.className='res';q.querySelector('[data-s="2"]').hidden=false;return}
+if(pick===k){b.className='right';res.className='res on';res.style.background=k==='ind'?'#fde3e3':k==='per'?'#fff2c9':'#dff1f2';res.innerHTML=`✓ ${T[k]}: <b>${v}</b>`;q.querySelector('.gap').textContent=v;q.querySelector('.gap').className='gap hl-'+k}
+else{b.className='wrong';res.className='res on';res.style.background='#fbd5d5';res.textContent=pick==='imp'?'Aquí no describimos ni hablamos de una costumbre: es algo que pasó. Pulsa «No».':'Mira la pista de tiempo de la frase: ¿ese momento ya ha terminado?'}});
+const pairs=[["la entrevista","interview"],["contratar","to hire"],["despedir","to fire"],["el sueldo","salary"],["el turno","shift"],["ahorrar","to save"],["el ascenso","promotion"],["jubilarse","to retire"],["agotador","exhausting"],["dejar el trabajo","to quit the job"]];
+const mem=document.getElementById('mem'),mems=document.getElementById('mems');
+let open=[],found=0,tries=0,lock=false;
+const deal=()=>{const cards=pairs.flatMap((p,i)=>[{t:p[0],i,e:0},{t:p[1],i,e:1}]);for(let k=cards.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cards[k],cards[j]]=[cards[j],cards[k]]}
+mem.innerHTML=cards.map(c=>`<button data-i="${c.i}" data-t="${c.t}" class="${c.e?'en-card':''}" aria-label="Tarjeta">?</button>`).join('');open=[];found=0;tries=0;lock=false;mems.textContent=''};
+mem.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock||b.classList.contains('up')||b.classList.contains('done'))return;
+b.classList.add('up');b.textContent=b.dataset.t;open.push(b);
+if(open.length===2){tries++;const[x,y]=open;if(x.dataset.i===y.dataset.i){x.className='done';y.className='done';found++;open=[];mems.textContent=`${found} de ${pairs.length} parejas`+(found===pairs.length?` · ¡Lo has conseguido en ${tries} intentos! 🎉`:'')}
+else{lock=true;setTimeout(()=>{[x,y].forEach(c=>{c.classList.remove('up');c.textContent='?'});open=[];lock=false},1100)}}});
+document.getElementById('memr').addEventListener('click',deal);deal();
+
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=t=>{if(!document.getElementById(t))t='resumen';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t)};
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){};window.scrollTo(0,0)}));
-show(location.hash.slice(1)||'resumen');addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'resumen');
+const en=document.getElementById('en');try{if(localStorage.getItem('swm-en')==='1'){en.checked=true;document.body.classList.add('show-en')}}catch(e){}
+en.addEventListener('change',()=>{document.body.classList.toggle('show-en',en.checked);try{localStorage.setItem('swm-en',en.checked?'1':'0')}catch(e){}});addEventListener('hashchange',()=>show(location.hash.slice(1)));
 }</script>
 </body></html>
