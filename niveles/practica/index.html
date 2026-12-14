@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practica tu español · Spanish with Miriam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun.css">
+<style>
+.login{max-width:460px;margin:10px auto;border:2px solid var(--gold);border-radius:18px;padding:22px;text-align:center}
+.login img{width:120px}
+.field{text-align:left;margin:12px 0}.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}.field input{width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;margin:12px 0;color:#555}.check input{min-height:0;margin-top:5px}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+.stats div{background:var(--cream);border-radius:12px;padding:10px 14px}.stats b{display:block;font-size:24px;color:var(--red);line-height:1.2}.stats span{font-size:13px;color:#7a5a00}
+.ubox{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.ubox .tt{font-weight:600;font-size:17px;line-height:1.3}
+.ubox .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ubox .row button{flex:1;font-size:14px;padding:6px 10px;line-height:1.3}
+.ubox .row button small{display:block;font-size:12px;color:#9a7b2c}
+.ubox .row button.done{background:#f1faf3;border-color:#9fd3ad}
+.sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sbar .prog{flex:1;min-width:140px;height:10px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.sbar .prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.sbar .clock{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.step h2 .pill{vertical-align:middle;margin-left:6px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{display:flex;align-items:center;gap:10px;border:2px solid var(--gold);border-radius:12px;padding:8px 12px}
+.vc b{font-size:16.5px;display:block;line-height:1.3}.vc span{color:#6b6b6b;font-style:italic;font-size:14px}
+.rec-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.rec-row audio{height:40px;max-width:100%}
+.recording{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.result{text-align:center;padding:10px}
+.result .big-num{font-size:56px;font-weight:700;color:var(--red);line-height:1.1}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--cream);border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px}
+</style>
+</head><body>
+<header><div class="hin">
+  <div class="logo" id="home" title="Inicio" role="button" tabindex="0"><img src="../logo.png" alt="Spanish with Miriam"></div>
+  <div><h1>Practica tu español</h1><p class="meta">15 minutos antes y 15 minutos después de cada clase</p></div>
+  <div class="hbtns topbar" id="top" hidden><span class="chip" id="streak"></span><button data-en-btn aria-pressed="false" id="bEn">Subtítulos EN</button><button id="bOut">Salir</button></div>
+</div></header>
+<main id="app"></main>
+<footer>Spanish with Miriam · Español de España</footer>
+<script src="../config.js"></script>
+<script src="../datos/a0.js"></script><script src="../datos/a1.js"></script><script src="../datos/a2.js"></script><script src="../datos/b1.js"></script><script src="../datos/b2.js"></script>
+<script src="../comun.js"></script>
+<script>
+const API_URL = window.SWM_API_URL || '';
+const STORE = 'swm-niveles';
+const ETAPA = k => 'Etapa ' + nivel(k).n;
+let P = null, S = null;
+const view = { name: 'login', lvl: null };
+
+/* ---------- Progreso ---------- */
+const today = () => new Date().toISOString().slice(0, 10);
+function newProgress(user) { return { user, settings: { en: true }, lvl: 'A0', units: {}, tot: { sessions: 0, sec: 0, n: 0, ok: 0 }, days: {}, updated: Date.now() }; }
+function save() { if (!P) return; P.updated = Date.now(); store.set(STORE + ':p:' + P.user.id, P); }
+function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.toISOString().slice(0, 10); if (P.days[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
+const deviceName = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Móvil / tablet' : 'Ordenador';
+
+/* ---------- Registro en Google Sheets ---------- */
+const QKEY = STORE + ':queue';
+function post(payload, beacon) {
+  if (!API_URL) return;
+  const body = JSON.stringify(payload);
+  if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(API_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) { } }
+  fetch(API_URL, { method: 'POST', mode: 'no-cors', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+    .catch(() => { const q = store.get(QKEY) || []; q.push(payload); store.set(QKEY, q.slice(-30)); });
+}
+function flushQueue() { if (!API_URL) return; const q = store.get(QKEY) || []; if (!q.length) return; store.set(QKEY, []); q.forEach(p => post(p)); }
+async function pullRemote(id) {
+  if (!API_URL) return null;
+  try {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(API_URL + '?action=progress&app=niveles&id=' + encodeURIComponent(id), { signal: ctrl.signal });
+    clearTimeout(tm); const j = await r.json(); return j && j.ok && j.progress ? j.progress : null;
+  } catch (e) { return null; }
+}
+window.addEventListener('online', flushQueue);
+
+/* ---------- Navegación ---------- */
+function go(name, extra) { view.name = name; Object.assign(view, extra || {}); render(); window.scrollTo(0, 0); }
+function render() {
+  $('#top').hidden = !P;
+  if (P) $('#streak').textContent = '🔥 ' + streak() + (streak() === 1 ? ' día' : ' días');
+  const m = $('#app');
+  if (view.name === 'login') m.innerHTML = loginHtml();
+  else if (view.name === 'home') m.innerHTML = homeHtml();
+  else if (view.name === 'session') m.innerHTML = stepHtml();
+  else if (view.name === 'result') m.innerHTML = resultHtml();
+  bind();
+}
+
+/* ---------- Entrar ---------- */
+function loginHtml() {
+  return '<div class="login"><img src="../logo.png" alt="Spanish with Miriam"><h2 style="border:0">¡Hola!</h2>' +
+    '<p>Practica antes y después de tus clases. Tu profesora verá tu progreso.</p><p class="en" style="display:block">Practise before and after your classes. Your teacher will see your progress.</p>' +
+    '<form id="lf" novalidate><div class="field"><label for="ln">Tu nombre <span class="en">Your name</span></label><input id="ln" autocomplete="given-name" maxlength="60"></div>' +
+    '<div class="field"><label for="lm">Tu correo electrónico <span class="en">Your email</span></label><input id="lm" type="email" autocomplete="email" maxlength="120" placeholder="nombre@correo.com"></div>' +
+    '<label class="check"><input type="checkbox" id="lok"><span>Acepto que Miriam vea mi nombre, mi correo y mi práctica (tiempo, aciertos y textos) para ayudarme en clase. No se comparte con nadie más. <i>I agree that Miriam can see my name, email and practice to help me in class.</i></span></label>' +
+    '<p class="err" id="lerr" role="alert"></p><button class="btn-red big" style="width:100%" type="submit">Empezar · Start</button></form></div>';
+}
+async function doLogin(e) {
+  e.preventDefault();
+  const name = $('#ln').value.trim().replace(/\s+/g, ' '), email = $('#lm').value.trim().toLowerCase();
+  const err = t => { $('#lerr').textContent = t; };
+  if (name.length < 2) return err('Escribe tu nombre, por favor. · Please write your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('Escribe tu correo. · Please write your email.');
+  if (!$('#lok').checked) return err('Marca la casilla para empezar. · Tick the box to start.');
+  const id = email, user = { id, name, email };
+  const b = $('#lf button[type=submit]'); b.disabled = true; b.textContent = '…';
+  let local = store.get(STORE + ':p:' + id);
+  const remote = await pullRemote(id);
+  if (remote && (!local || (remote.updated || 0) > (local.updated || 0))) local = remote;
+  P = local || newProgress(user); P.user = user; save(); store.set(STORE + ':current', id);
+  post({ action: 'login', app: 'niveles', user, consent: true, ts: new Date().toISOString(), device: deviceName() });
+  flushQueue(); setEn(P.settings.en !== false); go('home', { lvl: P.lvl || 'A0' });
+}
+
+/* ---------- Inicio ---------- */
+function homeHtml() {
+  const k = view.lvl || 'A0', L = nivel(k);
+  const pct = P.tot.n ? Math.round(P.tot.ok / P.tot.n * 100) + '%' : '—';
+  return '<h2 style="border:0;margin-bottom:4px">¡Hola, ' + esc(P.user.name.split(' ')[0]) + '!</h2>' + en('Choose your unit and do the practice before or after class.', 'p') +
+    '<div class="stats"><div><b>' + P.tot.sessions + '</b><span>prácticas · sessions</span></div><div><b>' + Math.round(P.tot.sec / 60) + '</b><span>minutos · minutes</span></div><div><b>' + pct + '</b><span>aciertos · correct</span></div><div><b>' + streak() + '</b><span>días seguidos · day streak</span></div></div>' +
+    '<div class="tabs" role="tablist">' + ORDEN.map(x => '<button role="tab" aria-selected="' + (x === k) + '" data-lvl="' + x + '">' + ETAPA(x) + '<small>' + esc(nivel(x).t) + '</small></button>').join('') + '</div>' +
+    '<div class="goal"><b>' + ETAPA(k) + ' · ' + esc(L.t) + '</b><br>' + esc(L.ob) + en(L.obe) + '</div>' +
+    '<div class="grid">' + L.uds.map((u, i) => { const st = P.units[u.id] || {};
+      const b = (kind, lbl, lble) => { const s = st[kind]; return '<button class="' + (s && s.done ? 'done' : '') + '" data-start="' + u.id + '" data-kind="' + kind + '">' + (s && s.done ? '✓ ' : '') + lbl + '<small>' + (s && s.done ? s.pct + '% · ' + s.date.slice(5).split('-').reverse().join('/') : '15 min · ' + lble) + '</small></button>'; };
+      return '<div class="ubox"><span class="num" style="font-weight:700;color:var(--red);font-size:14px">Unidad ' + (i + 1) + '</span><span class="tt">' + esc(u.t) + '</span>' + en(u.te) +
+        '<div class="row">' + b('antes', 'Antes de clase', 'before class') + b('despues', 'Después de clase', 'after class') + '</div></div>'; }).join('') + '</div>';
+}
+
+/* ---------- Sesión ---------- */
+function buildSteps(u, kind) {
+  if (kind === 'antes') {
+    const others = u.voc.map(v => v[1]);
+    const vq = shuffle(u.voc).slice(0, 8).map(([es, t]) => ['¿Qué significa «' + es + '»?', [t].concat(shuffle(others.filter(x => x !== t)).slice(0, 2))]);
+    return [
+      { type: 'vocab', t: 'Escucha el vocabulario', te: 'Listen to the vocabulary' },
+      { type: 'quiz', t: '¿Qué significa?', te: 'What does it mean?', items: vq, tag: 'voc' },
+      { type: 'lec', t: 'Lee y escucha', te: 'Read and listen' },
+      { type: 'prep', t: 'Prepárate para la clase', te: 'Get ready for class' }
+    ];
+  }
+  return [
+    { type: 'gram', t: 'Repasa la gramática', te: 'Review the grammar' },
+    { type: 'quiz', t: 'Elige la opción correcta', te: 'Choose the right option', items: u.ele, tag: 'gram' },
+    { type: 'hue', t: 'Completa las frases', te: 'Complete the sentences' },
+    { type: 'ord', t: 'Ordena las frases', te: 'Put the sentences in order' },
+    { type: 'hab', t: 'Habla', te: 'Speak' },
+    { type: 'tar', t: 'Escribe', te: 'Write' }
+  ];
+}
+function startSession(id, kind) {
+  const f = findUnit(id);
+  S = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), unit: id, kind, steps: buildSteps(f.u, kind), i: 0, started: new Date(), active: 0, savedSec: 0,
+    stats: { cN: 0, cOk: 0, wN: 0, wOk: 0 }, wrong: [], text: {}, answered: {}, running: true };
+  clearInterval(window._tick);
+  window._tick = setInterval(() => { if (!S || !S.running || document.hidden) return; S.active++; const c = $('#sclock'); if (c) c.textContent = fmt(S.active) + ' / 15:00'; }, 1000);
+  go('session');
+}
+function stepHtml() {
+  const { k, L, u, i } = findUnit(S.unit), st = S.steps[S.i];
+  const head = '<div class="crumb"><a data-home>Inicio</a> › ' + ETAPA(k) + ' › Unidad ' + (i + 1) + ' · ' + esc(u.t) + '</div>' +
+    '<div class="sbar"><span class="pill ' + (S.kind === 'antes' ? '' : 'red') + '">' + (S.kind === 'antes' ? 'Antes de clase' : 'Después de clase') + '</span><div class="prog"><i style="width:' + Math.round(S.i / S.steps.length * 100) + '%"></i></div><span class="clock" id="sclock">' + fmt(S.active) + ' / 15:00</span></div>' +
+    '<div class="step"><h2>' + (S.i + 1) + '. ' + st.t + '<span class="pill">' + (S.i + 1) + ' / ' + S.steps.length + '</span>' + en(st.te) + '</h2>';
+  let body = '';
+  const quiz = (items, tag) => items.map(([q, o], n) => '<div class="q" data-qi="' + n + '"><div class="qt">' + (n + 1) + '. ' + esc(q) + '</div><div class="opts">' +
+    shuffle(o.map((x, j) => [x, j === 0])).map(([x, ok]) => '<button data-opt="' + (ok ? 1 : 0) + '" data-tag="' + tag + '" data-q="' + esc(q) + '" data-right="' + esc(o[0]) + '">' + esc(x) + '</button>').join('') + '</div></div>').join('');
+  switch (st.type) {
+    case 'vocab': body = '<p class="meta">Pulsa ▶ y repite cada palabra en voz alta. <span class="en">Tap ▶ and repeat each word aloud.</span></p><div class="vocab">' +
+      u.voc.map(([es, t]) => '<div class="vc">' + playBtn(es) + '<div><b>' + esc(es) + '</b><span>' + esc(t) + '</span></div></div>').join('') + '</div>'; break;
+    case 'quiz': body = '<p class="meta">Responde todas las preguntas. <span class="en">Answer all the questions.</span></p>' + quiz(st.items, st.tag); break;
+    case 'lec': { const [tt, tx, qs] = u.lec; body = '<div class="reading"><h3>' + playBtn(tx) + esc(tt) + '</h3><p>' + esc(tx) + '</p></div><h3>¿Has entendido? <span class="en">Did you understand?</span></h3>' + quiz(qs, 'lectura'); break; }
+    case 'prep': body = '<p>En la próxima clase vas a hablar de esto. Piensa tus respuestas y escribe algunas ideas.</p>' + en('In your next class you will talk about this. Think about your answers and write some ideas.', 'p') +
+      u.cal.map(([es, t], n) => '<div class="q"><div class="qt">' + (n + 1) + '. ' + esc(es) + '</div>' + en(t, 'div') + '</div>').join('') +
+      '<textarea id="txt" placeholder="Mis ideas…">' + esc(S.text.prep || '') + '</textarea>'; break;
+    case 'gram': body = '<ul class="list">' + u.gr.map(([es, t]) => '<li>' + esc(es) + en(t) + '</li>').join('') + '</ul>' + tableHtml(u.tab) + '<h3>Ejemplos <span class="en">Examples</span></h3>' +
+      u.ej.map(([es, t]) => '<div class="exr">' + playBtn(es) + '<span class="es">' + esc(es) + '</span><span class="tr en">' + esc(t) + '</span></div>').join(''); break;
+    case 'hue': body = '<p class="meta">Escribe la palabra que falta y pulsa «Comprobar». <span class="en">Write the missing word and check.</span></p>' +
+      u.hue.map(([f, a], n) => '<div class="q" data-hi="' + n + '">' + (n + 1) + '. ' + f.split('___').map(esc).join('<input class="gap" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Respuesta">') + ' <span class="fb"></span></div>').join('') +
+      '<button id="chkH" class="btn-red">Comprobar · Check</button>'; break;
+    case 'ord': body = '<p class="meta">Toca las palabras en orden. <span class="en">Tap the words in order.</span></p>' +
+      u.ord.map((s, n) => { const ws = s.replace(/[¿?¡!.,]/g, '').split(' '); return '<div class="q" data-oi="' + n + '"><div class="ans" aria-live="polite"></div><div class="chips">' + shuffle(ws.map((w, j) => [w, j])).map(([w, j]) => '<button data-w="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div><div class="opts"><button class="oChk">Comprobar</button><button class="oClr">Borrar</button> <span class="fb"></span></div></div>'; }).join(''); break;
+    case 'hab': body = '<p>Habla en voz alta. Si quieres, grábate y escúchate. <span class="en">Speak aloud. You can record yourself and listen.</span></p>' +
+      u.hab.map(([es, t], n) => '<div class="q"><div class="qt">' + (n + 1) + '. ' + esc(es) + '</div>' + en(t, 'div') +
+        (window.MediaRecorder ? '<div class="rec-row"><button class="recB" data-n="' + n + '">🎙️ Grabar</button><audio controls hidden></audio></div>' : '') + '</div>').join(''); break;
+    case 'tar': body = '<div class="box rec">✍️ ' + esc(u.tar[0]) + en(u.tar[1], 'div') + '</div><textarea id="txt" placeholder="Escribe aquí…">' + esc(S.text.tar || '') + '</textarea><p class="meta">Miriam leerá tu texto. <span class="en">Miriam will read your text.</span></p>'; break;
+  }
+  const last = S.i === S.steps.length - 1;
+  return head + body + '</div><div class="navb">' + (S.i > 0 ? '<button id="prev">← Atrás</button>' : '<button data-home>Salir</button>') +
+    '<button class="btn-red big" id="next">' + (last ? 'Terminar ✓' : 'Siguiente →') + '</button></div>';
+}
+function tableHtml(tab) {
+  if (!tab) return '';
+  return '<div class="scroll"><table><thead><tr>' + tab[0].map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    tab.slice(1).map(r => '<tr>' + r.map((c, j) => '<td>' + (j === 0 ? '<b>' + esc(c) + '</b>' : esc(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+function markWrong(t) { if (S.wrong.indexOf(t) < 0) S.wrong.push(t); }
+function stepComplete() {
+  const st = S.steps[S.i], key = S.i;
+  if (st.type === 'quiz' || st.type === 'lec') return $$('.q').every(q => q.dataset.done);
+  if (st.type === 'hue') return !!S.answered['h' + key];
+  if (st.type === 'ord') return $$('.q').every(q => q.dataset.done);
+  return true;
+}
+function keepText() { const t = $('#txt'); if (t) S.text[S.steps[S.i].type] = t.value; }
+
+/* ---------- Resultado ---------- */
+function finish() {
+  keepText(); S.running = false; clearInterval(window._tick);
+  const f = findUnit(S.unit), n = S.stats.cN + S.stats.wN, ok = S.stats.cOk + S.stats.wOk;
+  const pct = n ? Math.round(ok / n * 100) : 100;
+  const delta = S.active - S.savedSec;
+  P.units[S.unit] = P.units[S.unit] || {};
+  P.units[S.unit][S.kind] = { done: true, pct, date: today(), min: Math.round(S.active / 60) };
+  P.tot.sessions++; P.tot.sec += delta; P.tot.n += n; P.tot.ok += ok; P.days[today()] = (P.days[today()] || 0) + delta; P.lvl = f.k;
+  save(); post(payload(true)); S.result = { pct, n, ok };
+  go('result');
+}
+function payload(completed) {
+  const f = findUnit(S.unit);
+  const txt = [S.text.prep ? 'Ideas: ' + S.text.prep : '', S.text.tar ? 'Texto: ' + S.text.tar : ''].filter(Boolean).join(' · ');
+  return { action: 'session', app: 'niveles', sessionId: S.id, user: P.user, level: f.k, levelName: f.L.t, unit: 'U' + (f.i + 1) + ' · ' + f.u.t,
+    kind: S.kind, start: S.started.toISOString(), end: new Date().toISOString(), activeSec: S.active,
+    cN: S.stats.cN, cOk: S.stats.cOk, wN: S.stats.wN, wOk: S.stats.wOk, review: S.wrong.slice(0, 15).join('; '), text: txt.slice(0, 3000),
+    completed, device: deviceName(), progress: P };
+}
+function resultHtml() {
+  const f = findUnit(S.unit), r = S.result;
+  const msg = r.pct >= 85 ? '¡Excelente!' : r.pct >= 60 ? '¡Muy bien!' : '¡Sigue practicando!';
+  return '<div class="result"><h2 style="border:0">' + msg + '</h2><div class="big-num">' + r.pct + '%</div><p>' + r.ok + ' de ' + r.n + ' respuestas correctas · ' + Math.max(1, Math.round(S.active / 60)) + ' min</p>' +
+    (S.wrong.length ? '<div class="box ojo" style="text-align:left"><b>Para repasar · To review:</b><ul class="list">' + S.wrong.slice(0, 15).map(w => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' : '') +
+    '<p class="meta">' + (API_URL ? 'Tu práctica se ha enviado a Miriam ✓' : 'Tu práctica se ha guardado en este dispositivo ✓') + '</p>' +
+    '<div class="navb" style="justify-content:center">' + (S.kind === 'antes' ? '' : '') + '<button class="btn-red big" data-home>Volver al inicio</button></div></div>';
+}
+
+/* ---------- Eventos ---------- */
+function bind() {
+  const lf = $('#lf'); if (lf) lf.onsubmit = doLogin;
+  $$('[data-home]').forEach(b => b.onclick = () => { if (S && S.running) { if (!confirmBox('¿Salir? Tu progreso de esta práctica se guardará como no terminado.')) return; partial(); S.running = false; } go('home'); });
+  $$('[data-lvl]').forEach(b => b.onclick = () => { P.lvl = b.dataset.lvl; save(); go('home', { lvl: b.dataset.lvl }); });
+  $$('[data-start]').forEach(b => b.onclick = () => startSession(b.dataset.start, b.dataset.kind));
+  /* opciones */
+  $$('.q .opts button[data-opt]').forEach(b => b.onclick = () => {
+    const q = b.closest('.q'); if (q.dataset.done) return;
+    q.dataset.done = 1; const cnt = !S.answered['s' + S.i]; if (cnt) S.stats.cN++;
+    if (b.dataset.opt === '1') { b.classList.add('right'); if (cnt) S.stats.cOk++; }
+    else { b.classList.add('wrong'); q.querySelector('[data-opt="1"]').classList.add('right'); if (cnt) markWrong(b.dataset.q.replace('___', '…') + ' → ' + b.dataset.right); }
+  });
+  /* huecos */
+  const ch = $('#chkH'); if (ch) ch.onclick = () => {
+    const u = findUnit(S.unit).u, first = !S.answered['h' + S.i];
+    $$('.q[data-hi]').forEach(q => { const n = +q.dataset.hi, inp = q.querySelector('.gap'), [f, a] = u.hue[n], r = checkAnswer(inp.value, a), fb = q.querySelector('.fb');
+      inp.className = 'gap ' + (r === 'ok' ? 'right' : 'wrong');
+      fb.textContent = r === 'ok' ? '✓' : r === 'tilde' ? 'Casi: revisa la tilde → ' + a.split('|')[0] : '→ ' + a.split('|')[0]; fb.className = 'fb ' + (r === 'ok' ? 'ok' : 'no');
+      if (first) { S.stats.wN++; if (r === 'ok') S.stats.wOk++; else markWrong(f.replace('___', a.split('|')[0])); } });
+    S.answered['h' + S.i] = true; ch.textContent = 'Comprobado ✓'; ch.disabled = true;
+  };
+  /* ordenar */
+  $$('.q[data-oi]').forEach(q => {
+    const ans = q.querySelector('.ans'), fb = q.querySelector('.fb');
+    q.querySelectorAll('.chips button').forEach(b => b.onclick = () => { if (q.dataset.done) return; ans.appendChild(b); });
+    ans.onclick = e => { const b = e.target.closest('button'); if (b && !q.dataset.done) q.querySelector('.chips').appendChild(b); };
+    q.querySelector('.oClr').onclick = () => { if (q.dataset.done) return; ans.querySelectorAll('button').forEach(b => q.querySelector('.chips').appendChild(b)); };
+    q.querySelector('.oChk').onclick = () => {
+      if (q.dataset.done) return;
+      const s = findUnit(S.unit).u.ord[+q.dataset.oi], got = Array.from(ans.querySelectorAll('button')).map(b => b.dataset.w).join(' ');
+      if (q.querySelector('.chips').children.length) { fb.textContent = 'Usa todas las palabras · Use all the words'; fb.className = 'fb no'; return; }
+      const ok = norm(got) === norm(s), cnt = !S.answered['s' + S.i]; q.dataset.done = 1; if (cnt) S.stats.wN++;
+      if (ok) { if (cnt) S.stats.wOk++; ans.classList.add('right'); fb.textContent = '✓'; fb.className = 'fb ok'; }
+      else { ans.classList.add('wrong'); fb.textContent = '→ ' + s; fb.className = 'fb no'; if (cnt) markWrong(s); }
+    };
+  });
+  /* grabar */
+  $$('.recB').forEach(b => b.onclick = async () => {
+    if (b._rec) { b._rec.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), rec = new MediaRecorder(stream), chunks = [];
+      rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const a = b.parentElement.querySelector('audio'); a.src = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); a.hidden = false; b._rec = null; b.classList.remove('recording'); b.textContent = '🎙️ Grabar otra vez'; };
+      rec.start(); b._rec = rec; b.classList.add('recording'); b.textContent = '⏹ Parar';
+    } catch (e) { b.textContent = 'Micrófono no disponible'; b.disabled = true; }
+  });
+  const nx = $('#next'); if (nx) nx.onclick = () => {
+    if (!stepComplete()) { nx.textContent = 'Responde todo primero · Answer everything first'; setTimeout(() => { if ($('#next')) $('#next').textContent = 'Siguiente →'; }, 1800); return; }
+    keepText(); S.answered['s' + S.i] = true; if (S.i === S.steps.length - 1) finish(); else { S.i++; go('session'); }
+  };
+  const pv = $('#prev'); if (pv) pv.onclick = () => { keepText(); S.i--; go('session'); };
+}
+function partial(beacon) {
+  if (!S || !S.running) return;
+  const delta = S.active - S.savedSec;
+  if (delta > 0) { P.tot.sec += delta; P.days[today()] = (P.days[today()] || 0) + delta; S.savedSec = S.active; save(); }
+  keepText(); post(payload(false), beacon);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) partial(true); });
+window.addEventListener('pagehide', () => partial(true));
+
+/* ---------- Arranque ---------- */
+$('#bEn').onclick = () => { const on = !document.body.classList.contains('en-on'); setEn(on); if (P) { P.settings.en = on; save(); } };
+$('#bOut').onclick = () => { if (S && S.running) partial(); store.del(STORE + ':current'); P = null; S = null; go('login'); };
+$('#home').onclick = () => { if (P && !(S && S.running)) go('home'); };
+(function () {
+  const id = store.get(STORE + ':current'); const p = id && store.get(STORE + ':p:' + id);
+  if (p) { P = p; setEn(P.settings.en !== false); flushQueue(); go('home', { lvl: P.lvl || 'A0' }); }
+  else { setEn(true); go('login'); }
+})();
+</script>
+</body></html>

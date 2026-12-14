@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clases por niveles · Spanish with Miriam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun.css">
+<style>
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin:0 0 16px}
+.plan div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
+.plan b{display:block;color:var(--red);font-size:15px}
+.unitlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.cap{font-size:12.5px;color:#9a7b2c}
+</style>
+</head><body>
+<header><div class="hin">
+  <div class="logo" id="home" title="Inicio" role="button" tabindex="0"><img src="../logo.png" alt="Spanish with Miriam"></div>
+  <div><h1>Clases por niveles</h1><p class="meta">Clases de 50 minutos · elige nivel y unidad</p></div>
+  <div class="hbtns"><button id="bCanva" hidden>📋 Texto para Canva</button><button data-en-btn aria-pressed="false" id="bEn">Subtítulos EN</button></div>
+</div></header>
+<main id="app"></main>
+<button class="nbtn" id="nbtn" aria-expanded="false">📝 Notas</button>
+<div class="notes" id="notes" hidden>
+  <div class="nh"><b id="ntitle">Notas</b><button id="nclose" aria-label="Cerrar notas">✕</button></div>
+  <textarea id="ntext" placeholder="Escribe aquí durante la clase…" aria-label="Notas de clase"></textarea>
+  <div class="nf"><span id="nsaved"></span><button id="ncopy">Copiar</button><button id="nclear">Borrar</button></div>
+</div>
+<footer>Spanish with Miriam · Progresión basada en «Complete Spanish Step-by-Step» · Español de España</footer>
+<script src="../datos/a0.js"></script><script src="../datos/a1.js"></script><script src="../datos/a2.js"></script><script src="../datos/b1.js"></script><script src="../datos/b2.js"></script>
+<script src="../comun.js"></script>
+<script>
+const PASOS = [
+  { id: 'cal', t: 'Calentamiento', te: 'Warm-up', min: 5 },
+  { id: 'voc', t: 'Vocabulario', te: 'Vocabulary', min: 8 },
+  { id: 'gr', t: 'Gramática', te: 'Grammar', min: 10 },
+  { id: 'pra', t: 'Práctica', te: 'Practice', min: 10 },
+  { id: 'lec', t: 'Lectura', te: 'Reading', min: 7 },
+  { id: 'con', t: 'Conversación', te: 'Speaking', min: 8 },
+  { id: 'cie', t: 'Cierre', te: 'Wrap-up', min: 2 }
+];
+const view = { unit: null, paso: 'cal' };
+const timer = { left: 0, run: false, iv: null };
+const notes = initNotes(() => view.unit ? 'Notas · ' + findUnit(view.unit).u.t : 'Notas generales', () => 'swm-niveles:notas-clase:' + (view.unit || 'general'));
+
+function go(unit, paso) {
+  view.unit = unit; view.paso = paso || 'cal';
+  stopTimer(); if (unit) resetTimer();
+  location.hash = unit ? unit + '/' + view.paso : '';
+  render(); notes.refresh(); window.scrollTo(0, 0);
+}
+function render() {
+  $('#bCanva').hidden = !view.unit;
+  $('#app').innerHTML = view.unit ? unitHtml() : homeHtml();
+  bind();
+}
+/* ---------- Inicio ---------- */
+function homeHtml() {
+  return '<div class="intro"><p><b>Cada unidad es una clase de 50 minutos</b> con 7 pasos: calentamiento, vocabulario, gramática, práctica, lectura, conversación y cierre. Usa el temporizador de cada paso y el botón 📝 Notas durante la clase.</p>' +
+    '<p>El alumno tiene su práctica de <b>15 minutos antes</b> y <b>15 minutos después</b> de cada unidad en la web de práctica, con registro en tu hoja de Google.</p>' + en('Each unit is a 50-minute class in 7 steps. Students practise 15 minutes before and after in the practice site.', 'p') + '</div>' +
+    ORDEN.map(k => { const L = nivel(k); return '<section class="lvl"><h2><span class="pill red">' + k + '</span> ' + esc(L.t) + '</h2>' + en(L.te, 'p') + '<p style="margin:2px 0 0">' + esc(L.ob) + '</p>' + en(L.obe, 'p') +
+      '<div class="unitlist">' + L.uds.map((u, i) => '<button class="card" data-unit="' + u.id + '"><span class="num">Unidad ' + (i + 1) + '</span><span class="tt">' + esc(u.t) + '</span>' + en(u.te) + '<span class="cap">' + esc(u.cap) + '</span></button>').join('') + '</div></section>'; }).join('');
+}
+/* ---------- Unidad ---------- */
+function unitHtml() {
+  const { k, L, u, i } = findUnit(view.unit);
+  const p = PASOS.find(x => x.id === view.paso);
+  return '<div class="crumb"><a data-home>Niveles</a> › <span class="pill red">' + k + '</span> ' + esc(L.t) + ' › Unidad ' + (i + 1) + '</div>' +
+    '<h2 style="border:0;margin:0">' + esc(u.t) + en(u.te) + '</h2><p class="cap" style="margin:0 0 10px">Referencia: ' + esc(u.cap) + '</p>' +
+    '<div class="goal"><b>Objetivo:</b> ' + esc(u.ob) + en(u.obe) + '</div>' +
+    '<div class="plan">' + PASOS.map(x => '<div><b>' + x.min + ' min</b>' + x.t + '</div>').join('') + '</div>' +
+    '<div class="tabs" role="tablist">' + PASOS.map((x, n) => '<button role="tab" aria-selected="' + (x.id === view.paso) + '" data-paso="' + x.id + '">' + (n + 1) + '. ' + x.t + '<small>' + x.min + '′</small></button>').join('') + '</div>' +
+    '<div class="timer" id="timer"><span class="clock" id="clock">' + fmt(timer.left) + '</span><button id="tPlay">▶ Empezar</button><button id="tReset">↺</button><span class="meta">' + p.t + ' · ' + p.min + ' minutos</span></div>' +
+    '<section>' + pasoHtml(u, p.id) + '</section>' + navHtml(i, L);
+}
+function navHtml(i, L) {
+  const n = PASOS.findIndex(x => x.id === view.paso);
+  const prev = n > 0 ? '<button data-paso="' + PASOS[n - 1].id + '">← ' + PASOS[n - 1].t + '</button>' : '<span></span>';
+  const next = n < PASOS.length - 1 ? '<button class="btn-red" data-paso="' + PASOS[n + 1].id + '">' + PASOS[n + 1].t + ' →</button>'
+    : (i < L.uds.length - 1 ? '<button class="btn-red" data-unit="' + L.uds[i + 1].id + '">Siguiente unidad →</button>' : '<button data-home>Volver a los niveles</button>');
+  return '<div class="navb">' + prev + next + '</div>';
+}
+function tableHtml(tab) {
+  if (!tab) return '';
+  return '<div class="scroll"><table><thead><tr>' + tab[0].map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+    tab.slice(1).map(r => '<tr>' + r.map((c, j) => '<td>' + (j === 0 ? '<b>' + esc(c) + '</b>' : esc(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+const exr = ([es, t]) => '<div class="exr">' + playBtn(es) + '<span class="es">' + esc(es) + '</span><span class="tr en">' + esc(t) + '</span></div>';
+function quizHtml(items, tag) {
+  return items.map(([q, o], n) => '<div class="q" data-q="' + tag + n + '"><div class="qt">' + (n + 1) + '. ' + esc(q) + '</div><div class="opts">' +
+    shuffle(o.map((x, j) => [x, j === 0])).map(([x, ok]) => '<button data-opt="' + (ok ? 1 : 0) + '">' + esc(x) + '</button>').join('') + '</div></div>').join('');
+}
+function pasoHtml(u, id) {
+  switch (id) {
+    case 'cal': return '<h3>Para empezar</h3><p class="meta">Preguntas para romper el hielo y conectar con el tema.</p><div class="cgrid">' +
+      u.cal.map(([es, t], n) => '<div class="ccard"><div class="ct">Pregunta ' + (n + 1) + '</div><div class="cb">' + esc(es) + en(t, 'div') + '</div></div>').join('') + '</div>' +
+      '<div class="box rec"><b>Repaso de la práctica previa:</b> pregunta qué palabras recuerda del vocabulario que vio antes de clase.</div>';
+    case 'voc': return '<h3>Vocabulario de la unidad</h3><p class="meta">Pasa el cursor (o toca) para ver la traducción. Pulsa ▶ para escuchar.</p><div>' +
+      u.voc.map(([es, t]) => '<button class="w" data-en="' + esc(t) + '" data-say="' + esc(es) + '">' + esc(es) + '</button>').join('') + '</div>' +
+      '<div class="box rec"><b>Actividad:</b> el alumno hace una frase con cada palabra sobre su vida o su trabajo.</div>';
+    case 'gr': return '<h3>Explicación</h3><ul class="list">' + u.gr.map(([es, t]) => '<li>' + esc(es) + en(t) + '</li>').join('') + '</ul>' + tableHtml(u.tab) +
+      '<h3>Ejemplos</h3>' + u.ej.map(exr).join('');
+    case 'pra': return '<h3>Elige la opción correcta</h3>' + quizHtml(u.ele, 'e') + '<p class="score" id="sc"></p>' +
+      '<h3>Completa</h3>' + u.hue.map(([f, a], n) => '<div class="q">' + (n + 1) + '. ' + f.split('___').map(esc).join('<input class="gap" data-ans="' + esc(a) + '" aria-label="Respuesta">') + ' <span class="fb"></span></div>').join('') +
+      '<button id="chk">Comprobar</button> <button id="sol">Ver soluciones</button>';
+    case 'lec': { const [tt, tx, qs] = u.lec; return '<div class="reading"><h3>' + playBtn(tx) + esc(tt) + '</h3><p>' + esc(tx) + '</p></div><h3>¿Has entendido?</h3>' + quizHtml(qs, 'l') +
+      '<div class="box rec"><b>Después:</b> el alumno resume el texto con sus palabras y lo relaciona con su experiencia.</div>'; }
+    case 'con': return '<h3>Tarjetas de conversación</h3><div class="cgrid">' + u.con.map(([es, t], n) => '<div class="ccard"><div class="ct">Tarjeta ' + (n + 1) + '</div><div class="cb">' + esc(es) + en(t, 'div') + '</div></div>').join('') + '</div>' +
+      '<h3>Juego de rol</h3><div class="box rec">🎭 ' + esc(u.rol[0]) + en(u.rol[1], 'div') + '</div>';
+    case 'cie': return '<h3>Resumen de hoy</h3><div class="goal">Hoy hemos practicado: <b>' + esc(u.t) + '</b>. ' + esc(u.ob) + '</div>' +
+      '<h3>Para casa</h3><div class="box rec">✍️ ' + esc(u.tar[0]) + en(u.tar[1], 'div') + '</div>' +
+      '<div class="box ojo"><b>Práctica de 15 minutos después de clase:</b> recuérdale que entre en la web de práctica, en esta misma unidad, y haga «Después de clase».<br><a href="../practica/" target="_blank" rel="noopener">Abrir la web de práctica ↗</a></div>';
+  }
+  return '';
+}
+/* ---------- Eventos ---------- */
+function bind() {
+  $$('[data-unit]').forEach(b => b.onclick = () => go(b.dataset.unit));
+  $$('[data-home]').forEach(b => b.onclick = () => go(null));
+  $$('[data-paso]').forEach(b => b.onclick = () => go(view.unit, b.dataset.paso));
+  $$('.q .opts button').forEach(b => b.onclick = () => {
+    const box = b.closest('.q'); if (box.dataset.done) return;
+    if (b.dataset.opt === '1') { b.classList.add('right'); box.dataset.done = 1; } else b.classList.add('wrong');
+  });
+  const chk = $('#chk'); if (chk) chk.onclick = () => $$('.gap').forEach(i => { const r = checkAnswer(i.value, i.dataset.ans); i.className = 'gap ' + (r === 'ok' ? 'right' : 'wrong'); i.nextElementSibling && i.nextElementSibling.classList && 0; const fb = i.parentElement.querySelector('.fb'); fb.textContent = r === 'ok' ? '✓' : r === 'tilde' ? 'Revisa la tilde' : ''; fb.className = 'fb ' + (r === 'ok' ? 'ok' : 'no'); });
+  const sol = $('#sol'); if (sol) sol.onclick = () => $$('.gap').forEach(i => { i.value = i.dataset.ans.split('|')[0]; i.className = 'gap right'; });
+  $$('.w').forEach(w => w.addEventListener('click', () => w.classList.toggle('show')));
+  const tp = $('#tPlay'); if (tp) { tp.onclick = () => timer.run ? stopTimer() : startTimer(); $('#tReset').onclick = () => { stopTimer(); resetTimer(); }; }
+}
+/* ---------- Temporizador ---------- */
+function resetTimer() { const p = PASOS.find(x => x.id === view.paso); timer.left = p.min * 60; const c = $('#clock'); if (c) c.textContent = fmt(timer.left); const t = $('#timer'); if (t) t.classList.remove('end'); }
+function startTimer() {
+  timer.run = true; $('#tPlay').textContent = '⏸ Pausa';
+  timer.iv = setInterval(() => { timer.left--; const c = $('#clock'); if (c) c.textContent = fmt(timer.left); if (timer.left <= 0) { stopTimer(); const t = $('#timer'); if (t) t.classList.add('end'); } }, 1000);
+}
+function stopTimer() { timer.run = false; clearInterval(timer.iv); const b = $('#tPlay'); if (b) b.textContent = '▶ Empezar'; }
+/* ---------- Texto para Canva (un solo bloque) ---------- */
+function canvaText() {
+  const { u } = findUnit(view.unit);
+  const L = [];
+  L.push(u.t.toUpperCase()); L.push('Spanish with Miriam'); L.push('');
+  L.push('Objetivo: ' + u.ob); L.push(u.obe); L.push('');
+  L.push('1. PARA EMPEZAR'); u.cal.forEach(([a, b]) => L.push('• ' + a + ' (' + b + ')')); L.push('');
+  L.push('2. VOCABULARIO'); u.voc.forEach(([a, b]) => L.push('• ' + a + ' — ' + b)); L.push('');
+  L.push('3. GRAMÁTICA'); u.gr.forEach(([a]) => L.push('• ' + a));
+  if (u.tab) { L.push(''); u.tab.forEach(r => L.push(r.join(' | '))); }
+  L.push(''); L.push('Ejemplos:'); u.ej.forEach(([a, b]) => L.push('• ' + a + ' (' + b + ')')); L.push('');
+  L.push('4. PRÁCTICA · Elige'); u.ele.forEach(([q, o], n) => L.push((n + 1) + '. ' + q + '  →  ' + shuffle(o).join(' / ')));
+  L.push(''); L.push('Completa'); u.hue.forEach(([f], n) => L.push((n + 1) + '. ' + f)); L.push('');
+  L.push('5. LECTURA · ' + u.lec[0]); L.push(u.lec[1]); u.lec[2].forEach(([q], n) => L.push((n + 1) + '. ' + q)); L.push('');
+  L.push('6. CONVERSACIÓN'); u.con.forEach(([a, b]) => L.push('• ' + a + ' (' + b + ')')); L.push('🎭 ' + u.rol[0]); L.push('');
+  L.push('7. PARA CASA'); L.push('• ' + u.tar[0] + ' (' + u.tar[1] + ')'); L.push('• Práctica de 15 minutos después de clase en la web de Spanish with Miriam.');
+  return L.join('\n');
+}
+$('#bCanva').onclick = () => {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div role="dialog" aria-label="Texto para Canva"><h2>Texto para Canva</h2><p class="meta">Todo en un bloque para copiar y pegar.</p><textarea id="cv" readonly></textarea><div class="navb"><button id="cvClose">Cerrar</button><button class="btn-red" id="cvCopy">Copiar todo</button></div></div>';
+  document.body.appendChild(m); $('#cv').value = canvaText();
+  $('#cvClose').onclick = () => m.remove(); m.onclick = e => { if (e.target === m) m.remove(); };
+  $('#cvCopy').onclick = () => { const t = $('#cv'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.resolve(document.execCommand('copy'))).then(() => { $('#cvCopy').textContent = '¡Copiado!'; }); };
+};
+/* ---------- Arranque ---------- */
+$('#bEn').onclick = () => setEn(!document.body.classList.contains('en-on'));
+$('#home').onclick = () => go(null); $('#home').onkeydown = e => { if (e.key === 'Enter') go(null); };
+setEn(!!store.get(EN_KEY));
+(function () { const [u, p] = location.hash.slice(1).split('/'); if (u && findUnit(u)) { view.unit = u; view.paso = PASOS.some(x => x.id === p) ? p : 'cal'; resetTimer(); } render(); })();
+</script>
+</body></html>

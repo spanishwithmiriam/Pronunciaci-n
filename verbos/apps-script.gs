@@ -14,11 +14,23 @@ const CAB_ALUMNOS = ['Alumno', 'Correo', 'Primer acceso', 'Último acceso', 'Dis
 const CAB_SESIONES = ['Fecha', 'Alumno', 'Correo', 'Qué practicó', 'Bloque', 'Tipo', 'Minutos', 'Elegir (bien/total)', 'Escribir (bien/total)', '% aciertos', 'Para repasar', 'Terminada', 'Dispositivo', 'ID sesión', 'ID'];
 const CAB_PROGRESO = ['ID', 'Actualizado', 'Progreso (no tocar)'];
 
+/* Plataforma por niveles (web «Practica tu español»): pestañas propias en esta misma hoja */
+const HOJA_N_RESUMEN = 'Niveles · Resumen';
+const HOJA_N_SESIONES = 'Niveles · Sesiones';
+const HOJA_N_PROGRESO = 'Niveles · Progreso';
+const CAB_N_RESUMEN = ['Alumno', 'Correo', 'Último acceso', 'Etapa actual', 'Prácticas', 'Minutos en total', '% aciertos', 'Días seguidos', 'Unidades (antes ✓)', 'Unidades (después ✓)', 'ID'];
+const CAB_N_SESIONES = ['Fecha', 'Alumno', 'Correo', 'Nivel', 'Unidad', 'Momento', 'Minutos', 'Elegir (bien/total)', 'Escribir (bien/total)', '% aciertos', 'Para repasar', 'Texto del alumno', 'Terminada', 'Dispositivo', 'ID sesión', 'ID'];
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const data = JSON.parse(e.postData.contents);
+    if (data.app === 'niveles') {
+      if (data.action === 'login') { guardarAlumno(data.user, data.device, data.ts); nivelesResumen(data.user, null, data.ts); }
+      if (data.action === 'session') nivelesSesion(data);
+      return json({ ok: true });
+    }
     if (data.action === 'login') guardarAlumno(data.user, data.device, data.ts);
     if (data.action === 'session') guardarSesion(data);
     return json({ ok: true });
@@ -31,6 +43,11 @@ function doPost(e) {
 
 function doGet(e) {
   const p = e.parameter || {};
+  if (p.action === 'progress' && p.id && p.app === 'niveles') {
+    const sh = hoja(HOJA_N_PROGRESO, CAB_PROGRESO), fila = buscarFila(sh, 1, p.id);
+    if (!fila) return json({ ok: true, progress: null });
+    try { return json({ ok: true, progress: JSON.parse(sh.getRange(fila, 3).getValue()) }); } catch (err) { return json({ ok: true, progress: null }); }
+  }
   if (p.action === 'progress' && p.id) {
     const fila = buscarFila(hoja(HOJA_PROGRESO, CAB_PROGRESO), 1, p.id);
     if (!fila) return json({ ok: true, progress: null });
@@ -122,6 +139,44 @@ function racha(days) {
   while (days[k(d)] >= 60) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+/* ---------- Plataforma por niveles ---------- */
+function nivelesSesion(d) {
+  const u = d.user || {};
+  guardarAlumno(u, d.device, d.end);
+  const sh = hoja(HOJA_N_SESIONES, CAB_N_SESIONES);
+  const n = (d.cN || 0) + (d.wN || 0), ok = (d.cOk || 0) + (d.wOk || 0);
+  const filaDatos = [
+    new Date(d.start || new Date()), u.name || '', u.email || '', d.level || '', d.unit || '',
+    d.kind === 'antes' ? 'Antes de clase' : d.kind === 'despues' ? 'Después de clase' : (d.kind || ''),
+    Math.round((d.activeSec || 0) / 6) / 10,
+    (d.cOk || 0) + '/' + (d.cN || 0), (d.wOk || 0) + '/' + (d.wN || 0),
+    n ? Math.round(ok / n * 100) / 100 : '',
+    d.review || '', String(d.text || '').slice(0, MAX_CELDA), d.completed ? 'Sí' : 'No', d.device || '', d.sessionId || '', u.id || ''
+  ];
+  const fila = d.sessionId ? buscarFila(sh, 15, d.sessionId) : null;
+  if (fila) sh.getRange(fila, 1, 1, filaDatos.length).setValues([filaDatos]);
+  else sh.appendRow(filaDatos);
+  sh.getRange(fila || sh.getLastRow(), 10).setNumberFormat('0%');
+  if (d.progress) {
+    nivelesResumen(u, d.progress, d.end);
+    const sp = hoja(HOJA_N_PROGRESO, CAB_PROGRESO), txt = JSON.stringify(d.progress).slice(0, MAX_CELDA), fp = buscarFila(sp, 1, u.id);
+    if (fp) sp.getRange(fp, 2, 1, 2).setValues([[new Date(), txt]]); else sp.appendRow([u.id, new Date(), txt]);
+  }
+}
+function nivelesResumen(u, P, ts) {
+  if (!u || !u.id) return;
+  const sh = hoja(HOJA_N_RESUMEN, CAB_N_RESUMEN), ahora = ts ? new Date(ts) : new Date();
+  let fila = buscarFila(sh, 11, u.id);
+  if (!fila) { sh.appendRow([u.name || '', u.email || '', ahora, '', 0, 0, '', 0, '', '', u.id]); fila = sh.getLastRow(); }
+  sh.getRange(fila, 1, 1, 3).setValues([[u.name || '', u.email || '', ahora]]);
+  if (!P || !P.tot) return;
+  const antes = [], despues = [];
+  Object.keys(P.units || {}).sort().forEach(id => { const x = P.units[id]; if (x.antes && x.antes.done) antes.push(id.toUpperCase()); if (x.despues && x.despues.done) despues.push(id.toUpperCase()); });
+  const acc = P.tot.n ? Math.round(P.tot.ok / P.tot.n * 100) / 100 : '';
+  sh.getRange(fila, 4, 1, 7).setValues([[P.lvl || '', P.tot.sessions || 0, Math.round((P.tot.sec || 0) / 60), acc, racha(P.days || {}), antes.join(', '), despues.join(', ')]]);
+  sh.getRange(fila, 7).setNumberFormat('0%');
+}
+
 function tipo(k) { return k === 'stage' ? 'Etapa' : k === 'gym' ? 'Irregulares' : k === 'review' ? 'Repaso' : (k || ''); }
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -137,4 +192,7 @@ function prepararHoja() {
   hoja(HOJA_ALUMNOS, CAB_ALUMNOS);
   hoja(HOJA_SESIONES, CAB_SESIONES);
   hoja(HOJA_PROGRESO, CAB_PROGRESO);
+  hoja(HOJA_N_RESUMEN, CAB_N_RESUMEN);
+  hoja(HOJA_N_SESIONES, CAB_N_SESIONES);
+  hoja(HOJA_N_PROGRESO, CAB_PROGRESO);
 }
