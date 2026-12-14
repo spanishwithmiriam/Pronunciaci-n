@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Español desde cero · Spanish with Miriam</title>
+<meta name="claude:search" content="Interactive beginner Spanish study guide for English speakers. A route of six main topics (sounds, first contact, numbers, survival phrases, family and work, everyday life), each with subtopics that have an explanation with audio examples, class activities, homework and key words. Light red, gold and cream design with an English subtitles switch and class notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Estilo Spanish with Miriam: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins; siempre fondo claro */
+
+
+:root{color-scheme:light;--bg:#fff;--ink:#2b2b2b;--soft:#6b5a3a;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--line:#f0dca0;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:4px solid var(--gold);padding:clamp(16px,3vw,30px) max(5vw,16px)}
+.hin{max-width:980px;margin:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.logo{width:110px;flex:none;cursor:pointer}.logo img{width:100%;display:block}
+h1{font-size:clamp(24px,4.4vw,36px);line-height:1.1;margin:0;color:var(--red);text-wrap:balance}
+.meta{margin:4px 0 0;color:#9a7b2c;font-weight:500}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:980px;margin:auto;padding:24px max(4vw,16px) 60px}
+h2{color:var(--red);font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+h3{color:var(--red);font-size:17px;margin:22px 0 6px}
+button{font:inherit;font-size:15px;min-height:42px;padding:6px 16px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#fffaf0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.w:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}.btn-red:hover{background:#8f0000}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--cream);color:#7a5a00}
+.pill.red{background:var(--red);color:#fff}
+.en{display:none;color:#6b6b6b;font-size:.9em;font-style:italic}
+body.en-on .en{display:block}body.en-on span.en{display:inline}
+.intro{background:var(--cream);border-radius:14px;padding:18px 22px;margin-bottom:24px}
+.intro p{margin:4px 0}
+.progress{height:10px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card .num{font-weight:700;color:var(--red);font-size:14px}
+.card .tt{font-weight:600;font-size:18px;line-height:1.3}
+.card .ob{font-size:14px;color:#555;line-height:1.5}
+.card.done{border-color:#9fd3ad;background:#f6fcf7}
+.card.done .num::after{content:" ✓ hecha";color:var(--ok)}
+.back{margin-bottom:14px}
+.chead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.chead .ic{font-size:44px;line-height:1}
+.chead h2{border:0;margin:0;padding:0;font-size:clamp(22px,4vw,30px)}
+.goal{background:var(--cream);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 16px}
+.goal b{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;background:#fff;z-index:4;border-bottom:1px solid #eee;margin-bottom:18px}
+.tabs button{flex:none;border-radius:99px;font-weight:600;color:var(--red);padding:4px 14px;min-height:38px;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.panel[hidden]{display:none}
+.list li{margin:10px 0}
+.reading{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:17px;line-height:2}
+.reading h3{margin-top:0}
+.reading p{margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th{background:var(--red);color:#fff;text-align:left;padding:7px 10px;font-weight:600}
+td{padding:10px;line-height:1.6;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+.box{border-radius:8px;padding:10px 14px;margin:14px 0}
+.ojo{background:var(--pink);border-left:6px solid var(--red)}
+.rec{background:var(--cream);border-left:6px solid var(--gold)}
+.box b.t{color:var(--red)}
+.q{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button.right{background:#d9f2df;border-color:var(--ok);color:#134d24}
+button.wrong{background:#fbd5d5;border-color:var(--red);color:#7a0000}
+input,textarea{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input{min-height:42px;width:min(260px,100%)}
+textarea{width:100%;min-height:200px;line-height:1.6}
+input.right{border-color:var(--ok);background:#f1faf3}input.wrong{border-color:var(--red);background:#fff5f5}
+.fb{font-size:14px;font-weight:600;margin-left:6px}
+.score{font-weight:600;color:var(--red);margin-top:10px}
+/* Vocabulario con traducción al pasar el cursor */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vset{border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.vset h4{margin:0 0 6px;color:var(--red);font-size:15px}
+.w{position:relative;display:inline-block;background:var(--cream);border-radius:99px;padding:2px 11px;margin:3px 2px;border-bottom:2px dotted var(--gold);cursor:help;font-size:15px;line-height:1.6}
+.w:hover,.w.show{background:var(--gold);color:#3a2600}
+.w::after{content:attr(data-en);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#2b2b2b;color:#fff;font-size:13px;font-style:normal;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.w::before{content:"";position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#2b2b2b;opacity:0;transition:opacity .12s}
+.w:hover::after,.w:hover::before,.w:focus-visible::after,.w:focus-visible::before,.w.show::after,.w.show::before{opacity:1}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 10px}
+/* Texto con opciones */
+.ch{display:inline;color:var(--red);font-weight:600}
+.ch .par{color:var(--red)}
+.ch button{display:inline;min-height:0;padding:0 2px;font-size:inherit;line-height:inherit;border:0;border-radius:4px;background:none;color:var(--red);font-weight:600;border-bottom:2px dotted var(--gold)}
+.ch button:hover{background:var(--cream)}
+.ch button.wrong{background:none;color:#b9a7a7;text-decoration:line-through;border-bottom-color:transparent}
+.ch button.right{background:#d9f2df;color:#134d24;border-bottom-color:var(--ok)}
+.ch.done .par,.ch.done button:not(.right){display:none}
+/* Completa */
+.gap{width:auto;min-height:34px;padding:2px 8px;margin:0 2px;font-size:16px;border-width:0 0 2px;border-radius:4px;border-color:var(--gold);background:#fffaf0}
+.gap.right{border-color:var(--ok);background:#f1faf3}.gap.wrong{border-color:var(--red);background:#fff5f5}
+.hintv{color:#9a7b2c;font-size:14px}
+.cgap{color:var(--red);font-weight:600;letter-spacing:1px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.bank span{background:var(--cream);border-radius:8px;padding:2px 12px;font-weight:500}
+/* Cartas */
+.convo{background:var(--cream);border-radius:14px;padding:22px;text-align:center;margin:10px 0 16px}
+.convo .big{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.4;margin:8px 0 6px}
+.convo .k{font-size:13px;color:#9a7b2c;font-weight:600}
+.convo .st{color:var(--red);font-weight:500;margin:4px 0 8px}
+.convo .w{background:#fff}.convo .ex{font-style:italic;color:#8a6a10;font-size:14.5px;margin:8px 0 12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ccard{border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:#fff}
+.ccard .ct{background:var(--red);color:#fff;font-weight:600;padding:5px 12px;font-size:14.5px}
+.ccard .cb{padding:8px 12px;font-size:15px}
+.ccard .st{color:var(--red);margin:2px 0 4px}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:14px 0}
+.timer .clock{font-size:30px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;min-width:96px}
+.timer.end .clock{animation:blink 1s 4}
+@keyframes blink{50%{opacity:.2}}
+.task{border:2px solid var(--red);border-radius:14px;padding:16px 20px;margin:10px 0}
+.donebar{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:2px solid var(--gold);padding-top:16px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
+/* Notas de clase */
+.nbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--red);color:#fff;border-color:var(--red);border-radius:99px;font-weight:600;padding:10px 20px;box-shadow:0 6px 18px rgba(176,0,0,.25)}
+.nbtn:hover{background:#8f0000}
+.notes{position:fixed;right:18px;bottom:76px;z-index:20;width:min(400px,calc(100vw - 36px));background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.notes[hidden]{display:none}
+.notes .nh{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cream);border-radius:12px 12px 0 0;padding:8px 12px}
+.notes .nh b{color:var(--red);font-size:15px;line-height:1.3}
+.notes .nh button{min-height:34px;padding:2px 10px}
+.notes textarea{border:0;border-radius:0;min-height:min(46vh,360px);resize:vertical;padding:12px 14px;font-size:15.5px}
+.notes textarea:focus-visible{outline:none}
+.notes .nf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 12px}
+.notes .nf span{font-size:13px;color:var(--soft);margin-right:auto}
+.notes .nf button{min-height:36px;padding:2px 12px;font-size:14px}
+footer{padding-bottom:80px}
+
+@media(max-width:600px){.tabs{flex-wrap:nowrap}.logo{width:84px}.hbtns{margin-left:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0}.stack td{border:0;padding:2px 0}.stack td:first-child{font-size:15.5px}.w::after{white-space:normal;width:max-content;max-width:200px}}
+/* Extra de la guía */
+body.en-on .can span.en,body.en-on .card span.en,body.en-on h2 span.en,body.en-on h3 span.en{display:block;font-size:14px;font-weight:400}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.route .card{position:relative}
+.card .ic2{font-size:30px;line-height:1}
+.card .bar{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:auto}
+.card .bar i{display:block;height:100%;background:var(--gold)}
+.card .cnt{font-size:13px;color:#9a7b2c;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0 4px}
+.step{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.step b{color:var(--red);display:block;font-size:17px}
+.step p{margin:2px 0;font-size:14.5px;line-height:1.5}
+.can{margin:6px 0 0;padding-left:22px}.can li{margin:4px 0}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin-bottom:12px}
+.crumb a{color:var(--red);font-weight:600;text-decoration:none;border-bottom:2px dotted var(--gold)}
+.ex{display:grid;gap:6px;margin:10px 0}
+.exr{display:flex;align-items:center;gap:10px;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.exr .es{font-weight:600;font-size:16.5px}.exr .tr{color:#6b6b6b;font-size:14px;font-style:italic;margin-left:auto;text-align:right}
+.play{flex:none;width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;background:var(--red);border-color:var(--red);color:#fff;font-size:14px}
+.play:hover{background:#8f0000}
+.blk{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff}
+.blk>h3{margin:0 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.blk>h3 .pill{font-size:12px}
+.ins{color:var(--soft);font-size:14px;margin:0 0 8px}
+.rep{display:flex;flex-wrap:wrap;gap:8px}
+.rep button{display:flex;gap:8px;align-items:center;border-radius:99px;padding:4px 14px 4px 6px}
+.rep button i{font-style:normal;background:var(--red);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:11px}
+.rep button small{color:#7a7a7a;font-style:italic}
+.une{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.une .col{display:grid;gap:8px;align-content:start}
+.une button{text-align:left;line-height:1.3}
+.une button.sel{background:var(--cream);border-color:var(--red)}
+.une button.ok{background:#d9f2df;border-color:var(--ok);color:#134d24;cursor:default}
+.une button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ord{margin:12px 0;padding:10px 0;border-top:1px dashed var(--line)}
+.ord:first-of-type{border-top:0}
+.ans{min-height:48px;border:2px dashed var(--gold);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:#fffaf0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button,.ans button{min-height:38px;padding:2px 12px;border-radius:8px}
+.ans.right{border-color:var(--ok);background:#f1faf3}.ans.wrong{border-color:var(--red);background:#fff5f5}
+.deck{background:var(--cream);border-radius:14px;padding:20px;text-align:center}
+.deck .big{font-size:clamp(18px,3vw,22px);font-weight:600;line-height:1.4;margin:6px 0}
+.deck .k{font-size:13px;color:#9a7b2c;font-weight:600}
+.deck .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.wtask textarea{min-height:120px;margin-top:6px}
+.wtask p{margin:8px 0 0;font-weight:500}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.palc{display:flex;align-items:center;gap:10px;border:2px solid var(--gold);border-radius:12px;padding:8px 12px;background:#fff}
+.palc b{font-size:17px;display:block;line-height:1.3}
+.palc span{color:#6b6b6b;font-style:italic;font-size:14px;transition:filter .2s}
+.mem .palc span{filter:blur(6px);cursor:pointer}.mem .palc span.show{filter:none}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.abc button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;border-radius:12px;line-height:1.25}
+.abc button b{font-size:28px;color:var(--red)}.abc button .nm{font-weight:600;font-size:14px}.abc button small{font-size:12.5px;color:#6b6b6b}.abc button small i{display:block}
+.abc button.ny{background:var(--cream);border-color:var(--red)}
+.tip{background:var(--cream);border-left:6px solid var(--gold);border-radius:10px;padding:10px 14px;margin:14px 0}
+.tip b{color:var(--red)}
+.src{font-size:13px;color:var(--soft)}
+.navb{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:28px;border-top:2px solid var(--gold);padding-top:16px}
+.okmsg{color:var(--ok);font-weight:600;font-size:14px}
+@media(max-width:600px){.une{grid-template-columns:1fr 1fr}.exr{flex-wrap:wrap}.exr .tr{margin-left:50px;text-align:left;width:100%}}
+</style></head><body>
+<header><div class="hin">
+  <div class="logo" id="home" title="Inicio" role="button" tabindex="0"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEOAWgDASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAEGBQcIBAMCCf/EAFUQAAEDAwIDBQUCBwsIBwkAAAEAAgMEBREGBxIhMRNBUWFxCBQiMoGRoRUWQlJiscEjJDNTcoKSsrPR8Cc0NUNzosLhFyZFY8Pi8RglNlRldZOj0v/EABsBAQADAQEBAQAAAAAAAAAAAAADBAUGAgEH/8QAPBEAAQQBAgMECQIFAwQDAAAAAQACAxEEITEFEkFRYXGBBhMiMpGhscHwFNEVI0JS4TNi8SQlcpKCosL/2gAMAwEAAhEDEQA/AOyURERERERFKhEREyiIiZTKIiIiIiIiIiIiIiIiJ1RECIURERAiIpUIiIiIiIiIiIiIiIiIiIiIiIiIERERERERERERERERERERSiIoRERERERECclKhERERERERETuREREREREREKImERERERPNERERERECIiIpUIiIiIiIiIiJ6IiIiIgRERERECIiIiIiIiIiIiIiIiIERERERERERERERERERERECIilQiIiIiIiIiIiBEREUoiIoRYrUl1ls0DK11OJqQODZi04ezPQjuIXtttbTXGijrKSQSRSDIPePI+BVVmZC+d2OD7YF13do7R4KQwvDBJWhXpQdUWO1Nerfp2wVt7us4ho6OIyyOPl0A8STgAeJVkkAWV5Yx0jg1oslastWun2r2lbzoeoqXSW+5xRS07XOyIKkQtcWt8A4DmPHHiVuRcV6OkuOo93NN64q2virL7qVzqdmeQgi4eLHkAQ3P6JXahVPClMgde16eB1XS+k+BHhvhDfe5AHf8Ak32T9K8lClQpV1cuoRERfUQoiIiIiIgQoiIiIiIiIpRFCIiIiIiIiKURFCKURFCKVCIiIiIiIiIiIiIiIgRERERERFKIvhXVMdHRy1UrJnsjbxObFE6R59GtBJ+gWtm787atuj7bV3aroZ2O4He90EsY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" alt="Spanish with Miriam"></div>
+  <div><h1>Español desde cero</h1><p class="meta">Guía para empezar · elige un tema y un subtema</p></div>
+  <div class="hbtns"><button id="bEn" aria-pressed="false">Subtítulos EN</button></div>
+</div></header>
+<main id="app"><p>Cargando…</p></main>
+<button class="nbtn" id="nbtn" aria-expanded="false">📝 Notas</button>
+<div class="notes" id="notes" hidden>
+  <div class="nh"><b id="ntitle">Notas</b><button id="nclose" aria-label="Cerrar notas">✕</button></div>
+  <textarea id="ntext" placeholder="Escribe aquí durante la clase…" aria-label="Notas de clase"></textarea>
+  <div class="nf"><span id="nsaved"></span><button id="ncopy">Copiar</button><button id="nclear">Borrar</button></div>
+</div>
+<footer>Spanish with Miriam · Contenidos basados en el Plan Curricular del Instituto Cervantes (pronunciación, funciones y nociones para empezar) · Español de España</footer>
+<script>
+/* Contenido basado en los inventarios del Plan Curricular del Instituto Cervantes para empezar:
+   pronunciación y prosodia, funciones (saludar, presentarse, dar datos personales, controlar la comunicación)
+   y nociones específicas (identidad, relaciones personales, trabajo, alimentación, tiempo, gustos). Español de España.
+   Actividades: la primera opción es siempre la correcta (se barajan al mostrarse). */
+const TEMAS = [
+{id:"sonidos", ic:"🗣️", t:"Los sonidos del español", te:"The sounds of Spanish",
+ ob:"Lee en voz alta cualquier palabra nueva, aunque no la conozcas.",
+ obe:"Read any new word aloud, even if you don't know it.",
+ can:[["Pronunciar las 5 vocales con claridad","Pronounce the 5 vowels clearly"],["Decir y reconocer las letras del alfabeto","Say and recognise the letters of the alphabet"],["Leer las letras que cambian respecto al inglés","Read the letters that differ from English"],["Diferenciar pero y perro","Tell pero and perro apart"],["Saber qué sílaba suena más fuerte","Know which syllable is stressed"]],
+ subs:[
+ {id:"alfabeto", t:"El alfabeto", te:"The alphabet",
+  exp:[["El alfabeto español tiene 27 letras: las mismas que el inglés y una más, la Ñ.","The Spanish alphabet has 27 letters: the same as English plus one more, Ñ."],
+       ["Cada letra tiene un nombre. Pulsa cada letra para escuchar su nombre y una palabra de ejemplo.","Each letter has a name. Tap each letter to hear its name and an example word."],
+       ["Las letras K y W casi solo aparecen en palabras de otros idiomas: kilo, wifi. CH y LL no son letras del alfabeto, pero son sonidos muy comunes: chocolate, llave.","K and W appear mostly in borrowed words: kilo, wifi. CH and LL are not letters of the alphabet, but they are very common sounds: chocolate, llave."]],
+  abc:[["A","a","amigo","friend"],["B","be","bien","well"],["C","ce","casa","house"],["D","de","día","day"],["E","e","euro","euro"],["F","efe","foto","photo"],["G","ge","gato","cat"],["H","hache","hola","hello"],["I","i","isla","island"],["J","jota","jamón","ham"],["K","ka","kilo","kilo"],["L","ele","luna","moon"],["M","eme","mamá","mum"],["N","ene","noche","night"],["Ñ","eñe","España","Spain"],["O","o","ojo","eye"],["P","pe","pan","bread"],["Q","cu","queso","cheese"],["R","erre","rojo","red"],["S","ese","sol","sun"],["T","te","té","tea"],["U","u","uva","grape"],["V","uve","vino","wine"],["W","uve doble","wifi","wifi"],["X","equis","taxi","taxi"],["Y","i griega","yo","I"],["Z","zeta","zumo","juice"]],
+  ej:[["—¿Cómo te llamas?","—What's your name?"],["—Ana.","—Ana."],["—¿Cómo se escribe?","—How is it spelt?"],["—A, ene, a.","—A, N, A."]],
+  tr:["Las letras que más confunden: E (e) suena como la «a» inglesa de say, I (i) como la «e» inglesa de see. Y la G se llama ge y la J se llama jota.","The tricky ones: Spanish E sounds like English A, and Spanish I like English E. G is called «ge» and J is called «jota»."],
+  c:[["repite","Escucha y repite","Listen and repeat",[["a, be, ce, de","A, B, C, D"],["e, efe, ge, hache","E, F, G, H"],["i, jota, ka, ele","I, J, K, L"],["eme, ene, eñe, o","M, N, Ñ, O"],["pe, cu, erre, ese","P, Q, R, S"],["te, u, uve, uve doble","T, U, V, W"],["equis, i griega, zeta","X, Y, Z"]]],
+     ["escucha","¿Qué letra oyes?","Which letter do you hear?",[["e",["E","I","A"]],["i",["I","E","Y"]],["ge",["G","J","H"]],["cu",["Q","K","U"]],["erre",["R","A","E"]]]],
+     ["elige","Elige","Choose",[["¿Cuántas letras tiene el alfabeto español?","How many letters are there in the Spanish alphabet?",["27","26","30"]],["¿Qué letra no existe en inglés?","Which letter doesn't exist in English?",["Ñ","W","K"]],["La letra Q se llama…","The letter Q is called…",["cu","kiu","ka"]]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Deletrea tu nombre.","Spell your name."],["Di el alfabeto entero sin mirar.","Say the whole alphabet without looking."],["Tu profesora deletrea una palabra. Escríbela.","Your teacher spells a word. Write it down."]]]],
+  h:[["escucha","¿Qué palabra es?","Which word is it?",[["ce, a, ese, a",["CASA","KASA","CAZA"]],["jota, a, eme, o, ene",["JAMÓN","GAMÓN","HAMÓN"]],["uve, i, ene, o",["VINO","BINO","VENO"]]]],
+     ["escribe","Tu alfabeto","Your alphabet",[["Escribe 5 letras que se llaman diferente que en inglés y una palabra en español para cada una.","Write 5 letters with a different name from English and a Spanish word for each one."]]]],
+  pal:[["la letra","letter"],["el alfabeto","alphabet"],["¿cómo se escribe?","how is it spelt?"],["mayúscula","capital letter"],["minúscula","lower-case letter"],["eñe","Ñ"]]},
+ {id:"vocales", t:"Las cinco vocales", te:"The five vowels",
+  exp:[["En español hay solo cinco vocales: a, e, i, o, u. Y siempre suenan igual, en todas las palabras.","Spanish has only five vowel sounds, and they always sound the same, in every word."],
+       ["Son cortas y limpias. No se deslizan como en inglés: «no» es «no», no «nou».","They are short and clean. They don't glide like English vowels: «no» is not «nou»."],
+       ["Si sabes leer las vocales, ya puedes leer casi cualquier palabra en español.","If you can read the vowels, you can already read almost any Spanish word."]],
+  ej:[["a — casa","house"],["e — mesa","table"],["i — sí","yes"],["o — no","no"],["u — uno","one"]],
+  tr:["Abre bien la boca con la A, sonríe con la E y la I, y haz un círculo con los labios para la O y la U.","Open wide for A, smile for E and I, round your lips for O and U."],
+  c:[["repite","Escucha y repite","Listen and repeat",[["mamá","mum"],["bebé","baby"],["sí","yes"],["solo","alone"],["tú","you"],["agua","water"],["euro","euro"],["idea","idea"]]],
+     ["escucha","¿Qué palabra oyes?","Which word do you hear?",[["mesa",["mesa","misa","masa"]],["peso",["peso","piso","paso"]],["luna",["luna","lona","lana"]],["pelo",["pelo","polo","palo"]]]],
+     ["elige","¿Qué vocal falta?","Which vowel is missing?",[["m_sa (table)","",["e","a","i"]],["c_sa (house)","",["a","o","e"]],["_no (one)","",["u","o","a"]],["l_bro (book)","",["i","e","u"]]]]],
+  h:[["escucha","Escucha otra vez","Listen again",[["cosa",["cosa","casa","cesa"]],["mapa",["mapa","mopa","pupa"]],["dedo",["dedo","dado","dudo"]]]],
+     ["escribe","Lee en voz alta","Read aloud",[["Escribe 5 palabras en español que ya conoces (de comida, de viajes…) y léelas en voz alta tres veces.","Write 5 Spanish words you already know (food, travel…) and read them aloud three times."]]]],
+  pal:[["hola","hello"],["sí","yes"],["no","no"],["casa","house"],["agua","water"],["uno","one"]]},
+ {id:"letras", t:"Letras con truco", te:"Tricky letters",
+  exp:[["Casi todas las letras suenan como esperas, pero algunas son diferentes al inglés.","Most letters sound as you expect, but a few are different from English."],
+       ["La H no suena nunca: hola se dice «ola».","H is always silent: hola sounds like «ola»."],
+       ["La J (y la G delante de E, I) suena fuerte, desde la garganta: jamón, gente.","J (and G before E, I) is a strong sound from the throat: jamón, gente."],
+       ["En España, la Z (y la C delante de E, I) suena como «th» en think: zumo, cena. C con A, O, U suena como K: casa.","In Spain, Z (and C before E, I) sounds like «th» in think: zumo, cena. C with A, O, U sounds like K: casa."],
+       ["La Ñ suena como «ny» en canyon: España. LL e Y suenan casi igual: llave, yo. B y V suenan igual: vino, bien.","Ñ sounds like «ny» in canyon: España. LL and Y sound almost the same: llave, yo. B and V sound the same: vino, bien."]],
+  ej:[["H — hola","hello"],["J — jamón","ham"],["G — gente","people"],["Z — zumo","juice"],["C — cena","dinner"],["Ñ — mañana","tomorrow / morning"],["LL — llave","key"],["V — vino","wine"]],
+  tr:["Para la J, imagina que empañas un espejo con la garganta, pero más fuerte.","For J, imagine fogging up a mirror with your throat, but stronger."],
+  c:[["repite","Escucha y repite","Listen and repeat",[["hola","hello"],["jamón","ham"],["gente","people"],["zapato","shoe"],["cerveza","beer"],["España","Spain"],["llave","key"],["vino","wine"]]],
+     ["elige","Elige la respuesta","Choose the answer",[["¿Cómo suena la H en «hola»?","How does H sound in «hola»?",["No suena","Como en hello","Como una J"]],["¿Qué palabra tiene el sonido «th»?","Which word has the «th» sound?",["cena","casa","queso"]],["¿Qué palabra suena como «ny»?","Which word has the «ny» sound?",["niño","nido","mano"]],["¿En qué palabra la G suena fuerte, como la J?","In which word does G sound like J?",["gente","gato","gusto"]]]],
+     ["une","Une cada palabra con su traducción","Match each word with its translation",[["gracias","thank you"],["mañana","tomorrow"],["zapato","shoe"],["jamón","ham"],["llave","key"],["gente","people"]]]],
+  h:[["escucha","¿Qué palabra oyes?","Which word do you hear?",[["caza",["caza","casa","gasa"]],["gato",["gato","pato","dato"]],["zumo",["zumo","sumo","humo"]],["llave",["llave","clave","nave"]]]],
+     ["escribe","Tus letras","Your letters",[["Escribe tu nombre, tu calle y tu ciudad. ¿Tienen alguna letra con truco? ¿Cómo suena?","Write your name, street and city. Do they have any tricky letters? How do they sound?"]]]],
+  pal:[["gracias","thank you"],["España","Spain"],["mañana","tomorrow / morning"],["zumo","juice"],["jamón","ham"],["llave","key"]]},
+ {id:"erre", t:"La R y la RR", te:"R and RR",
+  exp:[["La R suave: la lengua toca una vez, muy rápido, detrás de los dientes de arriba. Se parece a la «tt» de butter en inglés americano: pero, caro.","Soft R: the tongue taps once, very fast, behind the upper teeth. Like the «tt» in American butter: pero, caro."],
+       ["La RR fuerte: la lengua vibra varias veces: perro, arroz. Una R al principio de palabra también es fuerte: Roma, rojo.","Strong RR: the tongue trills several times: perro, arroz. An R at the start of a word is also strong: Roma, rojo."],
+       ["¡Cuidado! Cambia el significado: pero (but) / perro (dog), caro (expensive) / carro (cart).","Careful! It changes the meaning: pero (but) / perro (dog), caro (expensive) / carro (cart)."]],
+  ej:[["pero","but"],["perro","dog"],["caro","expensive"],["carro","cart"],["rojo","red"],["arroz","rice"]],
+  tr:["Di «tedá, tedá, tedá» muy rápido: la lengua hace el movimiento de la R suave. Para la RR, intenta mantenerlo como un motor: trrr.","Say «tedá, tedá» very fast: that's the soft R movement. For RR, keep it going like an engine: trrr."],
+  c:[["repite","Escucha y repite","Listen and repeat",[["pero","but"],["perro","dog"],["para","for"],["guitarra","guitar"],["Roma","Rome"],["rojo","red"],["arroz","rice"],["hora","hour"]]],
+     ["escucha","¿R o RR?","R or RR?",[["perro",["perro","pero"]],["caro",["caro","carro"]],["cero",["cero","cerro"]],["carro",["carro","caro"]]]],
+     ["elige","¿Fuerte o suave?","Strong or soft?",[["rosa","",["Fuerte","Suave"]],["cara","",["Suave","Fuerte"]],["guitarra","",["Fuerte","Suave"]],["Perú","",["Suave","Fuerte"]]]]],
+  h:[["habla","Trabalenguas","Tongue twister",[["Erre con erre, cigarro; erre con erre, barril. Rápido ruedan los carros cargados de azúcar del ferrocarril.","A classic tongue twister: say it slowly first, then faster."],["El perro de Rosa corre por la carretera.","Rosa's dog runs along the road."]]],
+     ["escucha","¿Qué palabra oyes?","Which word do you hear?",[["pero",["pero","perro"]],["coro",["coro","corro"]],["parra",["parra","para"]]]]],
+  pal:[["perro","dog"],["pero","but"],["rojo","red"],["arroz","rice"],["caro","expensive"],["la hora","the time / hour"]]},
+ {id:"acento", t:"La fuerza de la palabra", te:"Word stress",
+  exp:[["Cada palabra tiene una sílaba más fuerte. Hay reglas muy claras para saber cuál es.","Every word has one stressed syllable. Clear rules tell you which one."],
+       ["Si la palabra termina en vocal, N o S, la fuerza va en la penúltima sílaba: CA-sa, HA-blan, LU-nes.","If the word ends in a vowel, N or S, stress the second-to-last syllable: CA-sa, HA-blan, LU-nes."],
+       ["Si termina en otra consonante, la fuerza va en la última: ha-BLAR, ciu-DAD, es-pa-ÑOL.","If it ends in any other consonant, stress the last syllable: ha-BLAR, ciu-DAD, es-pa-ÑOL."],
+       ["Si una palabra no sigue la regla, lleva tilde (´) y la tilde manda: ca-FÉ, MÚ-si-ca, te-LÉ-fo-no.","If a word breaks the rule, it has a written accent (´), and the accent wins: ca-FÉ, MÚ-si-ca, te-LÉ-fo-no."]],
+  ej:[["CA-sa","house"],["ha-BLAR","to speak"],["ca-FÉ","coffee"],["MÚ-si-ca","music"],["PA-pa","potato"],["pa-PÁ","dad"]],
+  tr:["Da una palmada en la sílaba fuerte mientras dices la palabra.","Clap on the stressed syllable as you say the word."],
+  c:[["elige","¿Dónde va la fuerza?","Where is the stress?",[["casa","",["CA-sa","ca-SA"]],["hablar","",["ha-BLAR","HA-blar"]],["café","",["ca-FÉ","CA-fe"]],["Madrid","",["Ma-DRID","MA-drid"]],["lunes","",["LU-nes","lu-NES"]]]],
+     ["escucha","¿Papa o papá?","Papa or papá?",[["papá",["papá","papa"]],["papa",["papa","papá"]],["mamá",["mamá","mama"]]]],
+     ["repite","Escucha y repite","Listen and repeat",[["teléfono","phone"],["español","Spanish"],["ciudad","city"],["música","music"],["lápiz","pencil"],["examen","exam"]]]],
+  h:[["elige","¿Dónde va la fuerza?","Where is the stress?",[["reloj","",["re-LOJ","RE-loj"]],["examen","",["e-XA-men","e-xa-MEN"]],["sofá","",["so-FÁ","SO-fa"]],["número","",["NÚ-me-ro","nu-ME-ro"]]]],
+     ["escribe","Palmadas","Clapping",[["Busca 5 palabras en español (en un menú, una canción, una calle…). Escríbelas y marca en MAYÚSCULAS la sílaba fuerte.","Find 5 Spanish words (a menu, a song, a street…). Write them and mark the stressed syllable in CAPITALS."]]]],
+  pal:[["café","coffee"],["teléfono","phone"],["música","music"],["español","Spanish"],["papá","dad"],["ciudad","city"]]}
+ ]},
+{id:"contactos", ic:"👋", t:"Primeros contactos", te:"First contact",
+ ob:"Saluda, preséntate y di de dónde eres.",
+ obe:"Greet people, introduce yourself and say where you're from.",
+ can:[["Saludar y despedirte según la hora","Greet and say goodbye depending on the time"],["Decir tu nombre y preguntar el de otra persona","Say your name and ask someone's"],["Decir de dónde eres y dónde vives","Say where you're from and where you live"],["Elegir entre tú y usted","Choose between tú and usted"]],
+ subs:[
+ {id:"hola", t:"Saludar y despedirse", te:"Hello and goodbye",
+  exp:[["«Hola» sirve para todo el día. Además, según la hora: buenos días (por la mañana, hasta la comida), buenas tardes (hasta que es de noche) y buenas noches.","«Hola» works all day. Also, depending on the time: buenos días (morning, until lunch), buenas tardes (until dark) and buenas noches."],
+       ["Para preguntar cómo está alguien: ¿Qué tal? o ¿Cómo estás? Respuestas: Muy bien / Bien / Regular / Mal… y siempre: ¿y tú?","To ask how someone is: ¿Qué tal? or ¿Cómo estás? Answers: very well / fine / so-so / bad… and always: and you?"],
+       ["Para irte: adiós, hasta luego (muy común, aunque no vuelvas a ver a la persona hoy) o hasta mañana. En España, entre amigos, se dan dos besos.","To leave: adiós, hasta luego (very common, even if you won't see them again today) or hasta mañana. In Spain, friends greet with two kisses."]],
+  ej:[["—¡Hola! ¿Qué tal?","—Hi! How are you?"],["—Muy bien, ¿y tú?","—Very well, and you?"],["—Bien, gracias.","—Fine, thanks."],["—¡Hasta luego!","—See you later!"]],
+  tr:["Buenos días (masculino) pero buenas tardes y buenas noches (femenino).","Buenos días (masculine) but buenas tardes and buenas noches (feminine)."],
+  c:[["elige","¿Qué dices?","What do you say?",[["Son las 9:00 de la mañana.","It's 9 a.m.",["Buenos días","Buenas tardes","Buenas noches"]],["Son las 17:00.","It's 5 p.m.",["Buenas tardes","Buenos días","Buenas noches"]],["Te vas a dormir.","You're going to bed.",["Buenas noches","Buenos días","Hola, ¿qué tal?"]],["—¿Qué tal?","—How are you?",["Bien, ¿y tú?","Me llamo Ana","Hasta mañana"]]]],
+     ["une","Une","Match",[["hola","hello"],["adiós","goodbye"],["hasta luego","see you later"],["hasta mañana","see you tomorrow"],["¿qué tal?","how's it going?"],["regular","so-so"]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Muy bien, ¿y tú?","Very well, and you?"],["Buenos días, ¿qué tal?","Good morning, how are you?"],["Hasta mañana, Pedro","See you tomorrow, Pedro"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Saluda a tu profesora y pregunta qué tal está.","Greet your teacher and ask how she is."],["Son las 8 de la tarde. Saluda a un vecino.","It's 8 p.m. Greet a neighbour."],["Despídete hasta la próxima clase.","Say goodbye until the next class."]]]],
+  h:[["escucha","¿Qué oyes?","What do you hear?",[["Buenas tardes",["Buenas tardes","Buenas noches","Buenos días"]],["Hasta luego",["Hasta luego","Hasta mañana","Hola"]],["Regular",["Regular","Muy bien","Mal"]]]],
+     ["escribe","Mini diálogo","Mini dialogue",[["Escribe un diálogo corto: saludar, preguntar «¿qué tal?», responder y despedirte. Luego léelo en voz alta.","Write a short dialogue: greet, ask «¿qué tal?», answer and say goodbye. Then read it aloud."]]]],
+  pal:[["hola","hello"],["adiós","goodbye"],["buenos días","good morning"],["buenas noches","good evening / night"],["¿qué tal?","how are you?"],["hasta luego","see you later"]]},
+ {id:"presentarse", t:"Me llamo…", te:"My name is…",
+  exp:[["Para decir tu nombre: Me llamo + nombre, o Soy + nombre.","To say your name: Me llamo + name, or Soy + name."],
+       ["Para preguntar: ¿Cómo te llamas? (informal) o ¿Cómo se llama? (formal).","To ask: ¿Cómo te llamas? (informal) or ¿Cómo se llama? (formal)."],
+       ["Al conocer a alguien: encantado (si eres hombre), encantada (si eres mujer) o mucho gusto (para todos). Respuesta: igualmente.","When you meet someone: encantado (if you're a man), encantada (if you're a woman) or mucho gusto (everyone). Answer: igualmente (likewise)."]],
+  ej:[["—Hola, me llamo Laura. ¿Y tú?","—Hi, I'm Laura. And you?"],["—Me llamo Tom.","—My name is Tom."],["—Encantada.","—Nice to meet you."],["—Igualmente.","—Likewise."]],
+  tr:["No digas «Mi nombre es…»: es correcto, pero suena formal. «Me llamo…» es lo natural.","«Mi nombre es…» is correct but sounds formal. «Me llamo…» is the natural choice."],
+  c:[["ordena","Ordena la frase","Put the sentence in order",[["Me llamo Laura","My name is Laura"],["¿Cómo te llamas?","What's your name?"],["Hola, soy Tom, encantado","Hi, I'm Tom, nice to meet you"]]],
+     ["elige","Elige","Choose",[["Tom es un hombre. Dice:","Tom is a man. He says:",["Encantado","Encantada"]],["Laura es una mujer. Dice:","Laura is a woman. She says:",["Encantada","Encantado"]],["—Encantada. —…","",["Igualmente","Me llamo","Buenas noches"]]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Preséntate: saluda, di tu nombre y pregunta el nombre de tu profesora.","Introduce yourself: greet, say your name and ask your teacher's name."],["Conoces a una persona en una fiesta. ¿Qué dices?","You meet someone at a party. What do you say?"]]]],
+  h:[["une","Une","Match",[["me llamo","my name is"],["¿cómo te llamas?","what's your name?"],["encantado","nice to meet you"],["igualmente","likewise"],["mucho gusto","pleased to meet you"]]],
+     ["escribe","Preséntate","Introduce yourself",[["Preséntate en 3 frases: saludo, nombre y «encantado/a». Grábate con el móvil y escúchate.","Introduce yourself in 3 sentences: greeting, name and «encantado/a». Record yourself on your phone and listen."]]]],
+  pal:[["me llamo","my name is"],["¿cómo te llamas?","what's your name?"],["encantado/a","nice to meet you"],["igualmente","likewise"],["mucho gusto","pleased to meet you"],["¿y tú?","and you?"]]},
+ {id:"origen", t:"¿De dónde eres?", te:"Where are you from?",
+  exp:[["Pregunta: ¿De dónde eres? Respuesta: Soy de + país o ciudad. Soy de Londres.","Question: ¿De dónde eres? Answer: Soy de + country or city. Soy de Londres."],
+       ["La nacionalidad cambia si eres hombre o mujer: inglés / inglesa, australiano / australiana. Algunas son iguales: estadounidense, canadiense.","Nationality changes for men and women: inglés / inglesa, australiano / australiana. Some stay the same: estadounidense, canadiense."],
+       ["Para decir dónde vives: Vivo en + ciudad. Soy de Escocia, pero vivo en Madrid.","To say where you live: Vivo en + city. I'm from Scotland, but I live in Madrid."]],
+  ej:[["Inglaterra — inglés / inglesa","England — English"],["Estados Unidos — estadounidense","USA — American"],["Australia — australiano / australiana","Australia — Australian"],["Irlanda — irlandés / irlandesa","Ireland — Irish"],["Canadá — canadiense","Canada — Canadian"],["España — español / española","Spain — Spanish"]],
+  tr:["Las nacionalidades se escriben en minúscula: soy inglés, no «soy Inglés».","Nationalities are written in lower case in Spanish: soy inglés."],
+  c:[["une","Une el país","Match the country",[["Inglaterra","England"],["Estados Unidos","United States"],["Escocia","Scotland"],["Gales","Wales"],["Irlanda","Ireland"],["Alemania","Germany"]]],
+     ["elige","Elige","Choose",[["Emma es de Irlanda. Es…","Emma is from Ireland. She is…",["irlandesa","irlandés","Irlanda"]],["John es de Australia. Es…","John is from Australia. He is…",["australiano","australiana","Australia"]],["—¿De dónde eres?","—Where are you from?",["Soy de Canadá","Vivo bien","Me llamo Canadá"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Soy de Londres, pero vivo en Madrid","I'm from London, but I live in Madrid"],["¿De dónde eres?","Where are you from?"]]]],
+  h:[["escucha","¿Qué oyes?","What do you hear?",[["inglesa",["inglesa","inglés","Inglaterra"]],["Soy de Gales",["Soy de Gales","Soy de Escocia","Soy de Irlanda"]],["Vivo en Valencia",["Vivo en Valencia","Soy de Valencia","Voy a Valencia"]]]],
+     ["escribe","Tú","You",[["¿De dónde eres? ¿Dónde vives? ¿Y tu familia? Escribe 3 frases.","Where are you from? Where do you live? And your family? Write 3 sentences."]]]],
+  pal:[["¿de dónde eres?","where are you from?"],["soy de…","I'm from…"],["vivo en…","I live in…"],["el país","country"],["la ciudad","city"],["inglés / inglesa","English"]]},
+ {id:"tu-usted", t:"¿Tú o usted?", te:"Tú or usted?",
+  exp:[["Tú es informal: amigos, familia, compañeros, gente joven. En España se usa mucho, incluso con personas que no conoces de tu edad.","Tú is informal: friends, family, colleagues, young people. In Spain it's used a lot, even with strangers your age."],
+       ["Usted es formal: personas mayores, el médico, un hotel elegante, situaciones serias.","Usted is formal: older people, the doctor, a smart hotel, serious situations."],
+       ["Con usted, el verbo cambia: ¿Cómo te llamas? → ¿Cómo se llama? / ¿De dónde eres? → ¿De dónde es?","With usted, the verb changes: ¿Cómo te llamas? → ¿Cómo se llama? / ¿De dónde eres? → ¿De dónde es?"]],
+  ej:[["¿Cómo te llamas? / ¿Cómo se llama?","What's your name?"],["¿De dónde eres? / ¿De dónde es?","Where are you from?"],["¿Y tú? / ¿Y usted?","And you?"],["vosotros (amigos) / ustedes (formal)","you all"]],
+  tr:["Si no sabes cuál usar, empieza con usted: la otra persona te dirá «tutéame» (háblame de tú).","If unsure, start with usted: the other person will tell you «tutéame» (call me tú)."],
+  c:[["elige","¿Tú o usted?","Tú or usted?",[["Hablas con un amigo.","You're talking to a friend.",["tú","usted"]],["Hablas con una señora mayor en una tienda.","You're talking to an elderly lady in a shop.",["usted","tú"]],["Hablas con un niño.","You're talking to a child.",["tú","usted"]],["En la recepción de un hotel de lujo.","At the reception of a luxury hotel.",["usted","tú"]]]],
+     ["une","Informal → formal","Informal → formal",[["¿Cómo te llamas?","¿Cómo se llama?"],["¿De dónde eres?","¿De dónde es?"],["¿Y tú?","¿Y usted?"],["¿Dónde vives?","¿Dónde vive?"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Pregunta el nombre a tu compañero de clase (tú).","Ask a classmate's name (tú)."],["Pregunta el nombre a un señor mayor (usted).","Ask an older man's name (usted)."]]]],
+  h:[["elige","Formal","Formal",[["Formal: ¿Cómo …?","",["se llama","te llamas"]],["Formal: ¿De dónde …?","",["es","eres"]],["Informal: ¿Dónde …?","",["vives","vive"]]]],
+     ["escribe","Dos preguntas","Two questions",[["Escribe dos preguntas para tu profesora: una con tú y otra con usted.","Write two questions for your teacher: one with tú and one with usted."]]]],
+  pal:[["tú","you (informal)"],["usted","you (formal)"],["señor","sir / Mr"],["señora","madam / Mrs"],["vosotros","you all (Spain)"],["¿y usted?","and you? (formal)"]]}
+ ]},
+{id:"numeros", ic:"🔢", t:"Números y datos", te:"Numbers and personal details",
+ ob:"Di tu edad, tu teléfono y deletrea tu nombre.",
+ obe:"Say your age, your phone number and spell your name.",
+ can:[["Contar del 0 al 100","Count from 0 to 100"],["Deletrear tu nombre y tu apellido","Spell your first and last name"],["Dar tu edad, tu teléfono y tu correo","Give your age, phone number and email"]],
+ subs:[
+ {id:"num20", t:"Del 0 al 20", te:"From 0 to 20",
+  exp:[["Del 0 al 15, cada número tiene su palabra. Del 16 al 19 se unen «diez y…»: dieciséis, diecisiete, dieciocho, diecinueve.","0 to 15 each have their own word. 16 to 19 join «ten and…»: dieciséis, diecisiete, dieciocho, diecinueve."],
+       ["«Uno» cambia delante de una cosa: un café (masculino), una cerveza (femenino).","«Uno» changes before a noun: un café (masculine), una cerveza (feminine)."]],
+  ej:[["0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro","0–4"],["5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve","5–9"],["10 diez · 11 once · 12 doce · 13 trece","10–13"],["14 catorce · 15 quince · 16 dieciséis","14–16"],["17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte","17–20"]],
+  tr:["Cuenta escalones, platos o pasos en español durante el día.","Count stairs, plates or steps in Spanish during the day."],
+  c:[["escucha","¿Qué número oyes?","Which number do you hear?",[["siete",["siete","seis","diecisiete"]],["doce",["doce","dos","diez"]],["quince",["quince","cinco","catorce"]],["trece",["trece","tres","dieciséis"]]]],
+     ["elige","Calcula","Work it out",[["tres + cuatro =","",["siete","seis","ocho"]],["diez + cinco =","",["quince","catorce","cinco"]],["veinte − ocho =","",["doce","once","trece"]]]],
+     ["une","Une","Match",[["4","cuatro"],["9","nueve"],["11","once"],["14","catorce"],["16","dieciséis"],["20","veinte"]]]],
+  h:[["escucha","¿Qué número oyes?","Which number do you hear?",[["once",["once","doce","uno"]],["dieciocho",["dieciocho","ocho","diecinueve"]],["catorce",["catorce","cuatro","cuarenta"]]]],
+     ["escribe","Con letras","In words",[["Escribe con letras los números de tu teléfono (puedes inventarlos) y léelos en voz alta.","Write the digits of your phone number in words (you can make them up) and read them aloud."]]]],
+  pal:[["cero","zero"],["uno / una","one"],["cinco","five"],["diez","ten"],["quince","fifteen"],["veinte","twenty"]]},
+ {id:"num100", t:"Del 20 al 100", te:"From 20 to 100",
+  exp:[["Del 21 al 29 es una sola palabra: veintiuno, veintidós, veintitrés…","21 to 29 is one word: veintiuno, veintidós, veintitrés…"],
+       ["Desde el 31: decena + y + unidad, en tres palabras: treinta y uno, cuarenta y cinco.","From 31: tens + y + units, three words: treinta y uno, cuarenta y cinco."],
+       ["El 100 es cien.","100 is cien."]],
+  ej:[["30 treinta · 40 cuarenta · 50 cincuenta","30, 40, 50"],["60 sesenta · 70 setenta","60, 70"],["80 ochenta · 90 noventa · 100 cien","80, 90, 100"],["45 cuarenta y cinco","45"],["28 veintiocho","28"]],
+  tr:["Sesenta (60) y setenta (70) se confunden: sesenta tiene S, como seis.","Sesenta (60) and setenta (70) are easy to mix: sesenta has S, like seis (6)."],
+  c:[["escucha","¿Qué número oyes?","Which number do you hear?",[["cuarenta y cinco",["45","54","40"]],["sesenta",["60","70","16"]],["setenta y dos",["72","62","27"]],["treinta y tres",["33","23","13"]],["noventa",["90","19","80"]]]],
+     ["elige","¿Cómo se escribe?","How is it written?",[["28 =","",["veintiocho","veinte y ocho","dieciocho"]],["50 =","",["cincuenta","quince","cinco"]],["100 =","",["cien","ciento","mil"]]]],
+     ["une","Une","Match",[["30","treinta"],["40","cuarenta"],["60","sesenta"],["70","setenta"],["80","ochenta"],["99","noventa y nueve"]]]],
+  h:[["escucha","¿Qué número oyes?","Which number do you hear?",[["ochenta y uno",["81","18","71"]],["cincuenta y seis",["56","65","15"]],["veinticuatro",["24","42","14"]]]],
+     ["escribe","Edades","Ages",[["Escribe con letras tu edad y la de dos personas de tu familia.","Write your age and two family members' ages in words."]]]],
+  pal:[["treinta","thirty"],["cincuenta","fifty"],["cien","one hundred"],["¿cuánto cuesta?","how much is it?"],["euros","euros"],["más o menos","more or less"]]},
+ {id:"deletrear", t:"Deletrear tu nombre", te:"Spelling your name",
+  exp:[["Las letras en español: a, be, ce, de, e, efe, ge, hache, i, jota, ka, ele, eme, ene, eñe, o, pe, cu, erre, ese, te, u, uve, uve doble, equis, i griega, zeta.","The Spanish alphabet letter names."],
+       ["Para preguntar: ¿Cómo se escribe? Respuesta: Se escribe te, o, eme.","To ask: How is it spelt? Answer: It's spelt T, O, M."],
+       ["Muy útil en el médico, en un hotel o por teléfono.","Very useful at the doctor's, at a hotel or on the phone."]],
+  ej:[["H — hache","H"],["J — jota","J"],["G — ge","G"],["V — uve","V"],["Y — i griega","Y"],["Z — zeta","Z"]],
+  tr:["Las letras que más confunden a los angloparlantes: la G (ge) y la J (jota), y la E (e) y la I (i).","The letters English speakers mix up most: G (ge) and J (jota), E (e) and I (i)."],
+  c:[["repite","Escucha y repite","Listen and repeat",[["a, be, ce","A, B, C"],["hache","H"],["jota","J"],["eñe","Ñ"],["uve","V"],["zeta","Z"]]],
+     ["escucha","¿Qué letra oyes?","Which letter do you hear?",[["jota",["J","G","H"]],["hache",["H","J","G"]],["uve",["V","B","U"]],["ge",["G","J","Y"]],["i griega",["Y","I","G"]]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Deletrea tu nombre.","Spell your first name."],["Deletrea tu apellido.","Spell your surname."],["Deletrea el nombre de tu ciudad.","Spell your city."]]]],
+  h:[["escucha","¿Qué nombre es?","Which name is it?",[["te, o, eme",["TOM","DOM","TON"]],["a, ene, a",["ANA","AMA","ENA"]],["ele, u, ce, a, ese",["LUCAS","LUKAS","LUCAZ"]]]],
+     ["escribe","Tu nombre","Your name",[["Escribe cómo se deletrea tu nombre completo (por ejemplo: eme, a, erre…) y practícalo en voz alta.","Write how your full name is spelt (e.g. eme, a, erre…) and practise it aloud."]]]],
+  pal:[["¿cómo se escribe?","how do you spell it?"],["la letra","letter"],["el nombre","first name"],["el apellido","surname"],["se escribe con…","it's spelt with…"],["deletrear","to spell"]]},
+ {id:"datos", t:"Edad, teléfono y correo", te:"Age, phone and email",
+  exp:[["La edad se dice con «tener», no con «ser»: Tengo 30 años (literalmente, I have 30 years). Pregunta: ¿Cuántos años tienes?","Age uses «tener», not «ser»: Tengo 30 años (literally, I have 30 years). Question: ¿Cuántos años tienes?"],
+       ["El teléfono: ¿Cuál es tu número de teléfono / tu móvil? En España se dice número a número o de dos en dos.","Phone: ¿Cuál es tu número de teléfono / tu móvil? In Spain numbers are said one by one or in pairs."],
+       ["El correo electrónico: @ = arroba, . = punto, - = guion, _ = guion bajo.","Email: @ = arroba, . = punto, - = guion, _ = guion bajo."]],
+  ej:[["—¿Cuántos años tienes?","—How old are you?"],["—Tengo veintiocho años.","—I'm twenty-eight."],["—¿Cuál es tu móvil?","—What's your mobile number?"],["—Es el seis, siete, cuatro…","—It's 6, 7, 4…"],["ana arroba gmail punto com","ana@gmail.com"]],
+  tr:["Nunca «soy 30»: en español, los años se tienen.","Never «soy 30»: in Spanish, you «have» years."],
+  c:[["elige","Elige","Choose",[["I am 25 years old.","",["Tengo veinticinco años","Soy veinticinco años","Estoy veinticinco años"]],["¿Cómo se dice «@»?","",["arroba","punto","guion"]],["—¿Cuántos años tienes?","",["Tengo cuarenta años","Me llamo cuarenta","Soy de cuarenta"]]]],
+     ["escucha","¿Qué correo oyes?","Which email do you hear?",[["ana arroba gmail punto com",["ana@gmail.com","ana.gmail@com","ana-gmail.com"]],["tom guion bajo uk arroba yahoo punto es",["tom_uk@yahoo.es","tom-uk@yahoo.es","tomuk@yahoo.es"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Tengo treinta y dos años","I'm thirty-two"],["¿Cuál es tu número de teléfono?","What's your phone number?"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Eres recepcionista: pregunta nombre, edad, teléfono y correo (datos inventados).","You're a receptionist: ask for name, age, phone and email (made-up data)."],["Ahora cambia: tú eres el cliente.","Now swap: you're the customer."]]]],
+  h:[["escribe","Tu ficha","Your form",[["Completa (puedes inventar los datos): Me llamo… Tengo… años. Soy de… Vivo en… Mi móvil es el… Mi correo es…","Complete (you can make up the data): Me llamo… Tengo… años. Soy de… Vivo en… Mi móvil es el… Mi correo es…"]]],
+     ["elige","Repasa","Review",[["«Punto» es…","",[".","@","-"]],["She is 19.","",["Tiene diecinueve años","Es diecinueve años","Tiene nueve años"]]]]],
+  pal:[["¿cuántos años tienes?","how old are you?"],["tengo … años","I'm … years old"],["el móvil","mobile phone"],["el correo electrónico","email"],["arroba","@"],["punto","dot"]]}
+ ]},
+{id:"clase", ic:"🛟", t:"Frases para sobrevivir", te:"Survival phrases",
+ ob:"Sigue la conversación aunque no lo entiendas todo.",
+ obe:"Keep the conversation going even when you don't understand everything.",
+ can:[["Pedir que te repitan o que hablen más despacio","Ask people to repeat or slow down"],["Preguntar cómo se dice una palabra","Ask how to say a word"],["Ser amable: por favor, gracias, perdona","Be polite: please, thank you, excuse me"]],
+ subs:[
+ {id:"noentiendo", t:"Cuando no entiendes", te:"When you don't understand",
+  exp:[["No entender es normal. Lo importante es decirlo en español y seguir hablando.","Not understanding is normal. What matters is saying so in Spanish and carrying on."],
+       ["Frases clave: No entiendo. ¿Puedes repetir, por favor? Más despacio, por favor. ¿Qué significa…? Perdona, ¿cómo?","Key phrases: I don't understand. Can you repeat, please? Slower, please. What does … mean? Sorry, what?"]],
+  ej:[["No entiendo.","I don't understand."],["¿Puedes repetir, por favor?","Can you repeat, please?"],["Más despacio, por favor.","Slower, please."],["¿Qué significa «mesa»?","What does «mesa» mean?"],["Un momento…","Just a moment…"]],
+  tr:["Con un desconocido mayor, usa usted: ¿Puede repetir, por favor?","With an older stranger, use usted: ¿Puede repetir, por favor?"],
+  c:[["elige","¿Qué dices?","What do you say?",[["La profesora habla muy rápido.","The teacher speaks very fast.",["Más despacio, por favor","Muy bien, gracias","Hasta luego"]],["No has oído bien.","You didn't hear well.",["¿Puedes repetir, por favor?","Me llamo Ana","De nada"]],["No conoces la palabra «mesa».","You don't know the word «mesa».",["¿Qué significa mesa?","¿Cómo te llamas?","Soy de mesa"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["¿Puedes repetir, por favor?","Can you repeat, please?"],["Más despacio, por favor","Slower, please"]]],
+     ["habla","Juego en clase","Class game",[["La profesora dice una frase muy rápido. Reacciona con una frase de hoy.","The teacher says a sentence very fast. React with one of today's phrases."],["La profesora usa una palabra que no conoces. Pregunta qué significa.","The teacher uses a word you don't know. Ask what it means."]]]],
+  h:[["une","Une","Match",[["no entiendo","I don't understand"],["más despacio","slower"],["un momento","just a moment"],["¿qué significa?","what does it mean?"],["repetir","to repeat"]]],
+     ["escribe","Tus frases","Your phrases",[["Escribe las 3 frases que más vas a usar en clase y pégalas cerca de tu ordenador.","Write the 3 phrases you'll use most in class and stick them near your computer."]]]],
+  pal:[["no entiendo","I don't understand"],["¿puedes repetir?","can you repeat?"],["más despacio","slower"],["por favor","please"],["¿qué significa…?","what does … mean?"],["un momento","just a moment"]]},
+ {id:"comosedice", t:"Preguntar por palabras", te:"Asking about words",
+  exp:[["Tu mejor herramienta: ¿Cómo se dice «…» en español? Respuesta: Se dice…","Your best tool: How do you say «…» in Spanish? Answer: You say…"],
+       ["Otras preguntas útiles: ¿Cómo se escribe? ¿Cómo se pronuncia? ¿Está bien así?","Other useful questions: How is it spelt? How is it pronounced? Is this right?"],
+       ["Y si no sabes la respuesta: No sé. Está bien decirlo.","And if you don't know the answer: No sé (I don't know). It's fine to say it."]],
+  ej:[["—¿Cómo se dice «apple» en español?","—How do you say «apple» in Spanish?"],["—Se dice «manzana».","—You say «manzana»."],["¿Cómo se pronuncia?","How is it pronounced?"],["Tengo una pregunta.","I have a question."]],
+  tr:["Ten siempre una libreta de «palabras que pregunté»: es tu diccionario personal.","Keep a «words I asked about» notebook: it's your personal dictionary."],
+  c:[["elige","¿Qué dices?","What do you say?",[["Quieres saber cómo se dice «dog».","You want to know the word for «dog».",["¿Cómo se dice dog en español?","¿Qué tal dog?","¿De dónde es dog?"]],["No sabes la respuesta.","You don't know the answer.",["No sé","No, gracias","Hasta luego"]],["Quieres saber si lo has dicho bien.","You want to check you said it right.",["¿Está bien así?","¿Cómo te llamas?","¿Cuántos años tienes?"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["¿Cómo se dice «apple» en español?","How do you say «apple» in Spanish?"],["Se dice manzana","You say manzana"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Pregunta a tu profesora cómo se dicen 3 cosas que ves en tu habitación.","Ask your teacher how to say 3 things you can see in your room."],["Pregunta cómo se escribe una de ellas.","Ask how one of them is spelt."]]]],
+  h:[["une","Une","Match",[["¿cómo se dice?","how do you say?"],["no sé","I don't know"],["¿está bien así?","is this right?"],["tengo una pregunta","I have a question"],["¿cómo se pronuncia?","how is it pronounced?"]]],
+     ["escribe","Para la próxima clase","For next class",[["Escribe 5 palabras en inglés que quieres aprender. En la próxima clase pregunta: ¿Cómo se dice…?","Write 5 English words you want to learn. Next class, ask: ¿Cómo se dice…?"]]]],
+  pal:[["¿cómo se dice…?","how do you say…?"],["se dice…","you say…"],["¿cómo se pronuncia?","how is it pronounced?"],["no sé","I don't know"],["tengo una pregunta","I have a question"],["¿está bien así?","is this right?"]]},
+ {id:"cortesia", t:"Por favor, gracias, perdona", te:"Please, thank you, excuse me",
+  exp:[["Por favor y gracias (o muchas gracias). Si te dan las gracias, responde: de nada.","Please and thank you (or thank you very much). If someone thanks you: de nada (you're welcome)."],
+       ["Perdona / perdone: para llamar la atención o pedir disculpas pequeñas. Lo siento: para disculparte de verdad.","Perdona / perdone: to get attention or for small apologies. Lo siento: for a real apology."],
+       ["Vale = OK. Lo vas a oír todo el tiempo en España.","Vale = OK. You'll hear it all the time in Spain."]],
+  ej:[["Perdona, ¿dónde está el baño?","Excuse me, where's the toilet?"],["Un café, por favor.","A coffee, please."],["—Muchas gracias. —De nada.","—Thanks a lot. —You're welcome."],["Lo siento mucho.","I'm very sorry."],["—¿Un café? —¡Vale!","—A coffee? —OK!"]],
+  tr:["En España «por favor» se usa menos que en inglés; el tono amable cuenta mucho.","In Spain «por favor» is used less than in English; a friendly tone matters a lot."],
+  c:[["elige","¿Qué dices?","What do you say?",[["Alguien te dice «gracias».","Someone says «gracias».",["De nada","Por favor","Lo siento"]],["Quieres preguntar algo a una persona en la calle.","You want to ask someone something in the street.",["Perdone…","De nada","Vale"]],["Rompes un vaso de tu amigo.","You break your friend's glass.",["Lo siento","De nada","Hola"]],["Tu amigo propone: ¿Un café?","Your friend suggests: a coffee?",["Vale","De nada","Lo siento"]]]],
+     ["une","Une","Match",[["por favor","please"],["de nada","you're welcome"],["perdona","excuse me"],["lo siento","I'm sorry"],["vale","OK"]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Perdona, ¿dónde está el baño?","Excuse me, where's the toilet?"],["Un café, por favor","A coffee, please"]]]],
+  h:[["escucha","¿Qué oyes?","What do you hear?",[["De nada",["De nada","Por nada","Nada más"]],["Lo siento mucho",["Lo siento mucho","Lo sé mucho","Lo tengo mucho"]],["Perdona",["Perdona","Persona","Por favor"]]]],
+     ["escribe","Situaciones","Situations",[["Escribe 3 situaciones de tu semana en las que puedes usar «perdona», «gracias» o «lo siento».","Write 3 situations this week where you could use «perdona», «gracias» or «lo siento»."]]]],
+  pal:[["por favor","please"],["gracias","thank you"],["de nada","you're welcome"],["perdona","excuse me"],["lo siento","I'm sorry"],["vale","OK"]]}
+ ]},
+{id:"yo", ic:"👪", t:"Yo y mi gente", te:"Me and my people",
+ ob:"Habla de ti, de tu familia y de tu trabajo.",
+ obe:"Talk about yourself, your family and your job.",
+ can:[["Usar soy, tengo y estoy en frases sobre ti","Use soy, tengo and estoy about yourself"],["Presentar a tu familia","Introduce your family"],["Decir a qué te dedicas","Say what you do for a living"]],
+ subs:[
+ {id:"soytengo", t:"Soy, tengo, estoy", te:"I am, I have, I am",
+  exp:[["No necesitas gramática para empezar: aprende estas tres palabras como bloques.","You don't need grammar to start: learn these three words as chunks."],
+       ["Soy: quién eres (nombre, origen, profesión): Soy Tom. Soy inglés. Soy enfermero.","Soy: who you are (name, origin, job): Soy Tom. Soy inglés. Soy enfermero."],
+       ["Tengo: lo que tienes (y la edad): Tengo dos hijos. Tengo un perro. Tengo 40 años.","Tengo: what you have (and age): Tengo dos hijos. Tengo un perro. Tengo 40 años."],
+       ["Estoy: cómo o dónde estás ahora: Estoy bien. Estoy cansado. Estoy en casa.","Estoy: how or where you are now: Estoy bien. Estoy cansado. Estoy en casa."]],
+  ej:[["Soy de Escocia.","I'm from Scotland."],["Tengo un gato.","I have a cat."],["Tengo treinta años.","I'm thirty."],["Estoy cansada.","I'm tired."],["Estoy en casa.","I'm at home."]],
+  tr:["Pregunta rápida: ¿es para siempre (soy), lo tienes (tengo) o es ahora (estoy)?","Quick test: is it who you are (soy), something you have (tengo) or how/where you are now (estoy)?"],
+  c:[["elige","Soy, tengo o estoy","Soy, tengo or estoy",[["___ de Escocia.","",["Soy","Tengo","Estoy"]],["___ treinta años.","",["Tengo","Soy","Estoy"]],["___ cansado.","",["Estoy","Soy","Tengo"]],["___ un gato.","",["Tengo","Soy","Estoy"]],["___ en casa.","",["Estoy","Soy","Tengo"]],["___ ingeniera.","",["Soy","Tengo","Estoy"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Soy Tom y tengo un perro","I'm Tom and I have a dog"],["Hoy estoy muy bien","Today I'm very well"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Di 3 frases sobre ti: una con soy, una con tengo y una con estoy.","Say 3 sentences about yourself: one with soy, one with tengo and one with estoy."],["Pregunta a tu profesora: ¿Cómo estás hoy?","Ask your teacher: How are you today?"]]]],
+  h:[["elige","Repasa","Review",[["___ un hermano.","",["Tengo","Soy","Estoy"]],["___ americana.","",["Soy","Tengo","Estoy"]],["___ en el trabajo.","",["Estoy","Soy","Tengo"]]]],
+     ["escribe","Sobre ti","About you",[["Escribe 2 frases con soy, 2 con tengo y 2 con estoy.","Write 2 sentences with soy, 2 with tengo and 2 with estoy."]]]],
+  pal:[["soy","I am (who)"],["tengo","I have"],["estoy","I am (how / where)"],["bien","well / fine"],["cansado/a","tired"],["en casa","at home"]]},
+ {id:"familia", t:"La familia", te:"Family",
+  exp:[["Palabras básicas: padre, madre, hermano, hermana, hijo, hija, abuelo, abuela, pareja, marido, mujer.","Basic words: father, mother, brother, sister, son, daughter, grandfather, grandmother, partner, husband, wife."],
+       ["En plural, la forma masculina incluye a todos: padres = parents, hermanos = brothers and sisters, hijos = children.","In the plural, the masculine form includes everyone: padres = parents, hermanos = siblings, hijos = children."],
+       ["Para presentar: Mi hermana se llama Lucía. Tengo dos hijos. No tengo hermanos.","To introduce: My sister is called Lucía. I have two children. I don't have siblings."]],
+  ej:[["mi madre / mis padres","my mother / my parents"],["mi hermano / mis hermanos","my brother / my siblings"],["mi hija / mis hijos","my daughter / my children"],["mi pareja","my partner"],["—¿Tienes hermanos? —Sí, una hermana.","—Do you have siblings? —Yes, a sister."]],
+  tr:["«Mi» con una persona, «mis» con varias: mi hijo, mis hijos.","«Mi» for one person, «mis» for several: mi hijo, mis hijos."],
+  c:[["une","Une","Match",[["madre","mother"],["hermano","brother"],["hija","daughter"],["abuelo","grandfather"],["pareja","partner"],["padres","parents"]]],
+     ["elige","Elige","Choose",[["La madre de mi madre es mi…","My mother's mother is my…",["abuela","hermana","hija"]],["«Hermanos» puede significar…","«Hermanos» can mean…",["brothers and sisters","only sisters","cousins"]],["—¿Tienes hijos?","—Do you have children?",["Sí, tengo dos hijos","Sí, soy dos hijos","Me llamo hijos"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Mi hermana se llama Lucía","My sister is called Lucía"],["No tengo hermanos","I don't have siblings"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Enseña una foto de tu familia y presenta a 3 personas.","Show a photo of your family and introduce 3 people."],["Pregunta a tu profesora: ¿Tienes hermanos?","Ask your teacher: Do you have siblings?"]]]],
+  h:[["escucha","¿Qué oyes?","What do you hear?",[["mis abuelos",["mis abuelos","mi abuelo","mis hermanos"]],["Tengo una hija",["Tengo una hija","Tengo un hijo","Soy una hija"]]]],
+     ["escribe","Tu familia","Your family",[["Describe tu familia en 4 frases (Tengo… Mi… se llama… Vive en…).","Describe your family in 4 sentences (Tengo… Mi… se llama… Vive en…)."]]]],
+  pal:[["la familia","family"],["los padres","parents"],["hermano / hermana","brother / sister"],["hijo / hija","son / daughter"],["la pareja","partner"],["abuelo / abuela","grandfather / grandmother"]]},
+ {id:"trabajo", t:"¿A qué te dedicas?", te:"What do you do?",
+  exp:[["Pregunta: ¿A qué te dedicas? o ¿En qué trabajas? Respuesta: Soy + profesión, sin «un/una»: Soy profesora.","Question: What do you do? Answer: Soy + job, without «un/una»: Soy profesora (I'm a teacher)."],
+       ["Dónde: Trabajo en un hospital / en una oficina / desde casa. Otras opciones: Estudio… / Estoy jubilado.","Where: I work in a hospital / an office / from home. Other options: I study… / I'm retired."],
+       ["Muchas profesiones cambian con -o / -a: médico / médica, ingeniero / ingeniera. Otras no: estudiante, periodista.","Many jobs change -o / -a: médico / médica. Others don't: estudiante, periodista."]],
+  ej:[["—¿A qué te dedicas?","—What do you do?"],["—Soy ingeniera.","—I'm an engineer."],["Trabajo desde casa.","I work from home."],["Estoy jubilado.","I'm retired."],["Soy estudiante.","I'm a student."]],
+  tr:["Nunca «Soy un profesor»: en español, sin artículo.","Never «Soy un profesor»: in Spanish, no article."],
+  c:[["une","Une","Match",[["médico","doctor"],["enfermera","nurse"],["abogado","lawyer"],["camarera","waitress"],["profesor","teacher"],["programadora","programmer"]]],
+     ["elige","Elige","Choose",[["I'm a teacher.","",["Soy profesor","Soy un profesor","Tengo profesor"]],["Laura trabaja en un hospital y cuida a los pacientes. Es…","Laura works in a hospital and looks after patients. She is…",["enfermera","abogada","camarera"]],["—¿A qué te dedicas?","",["Soy ingeniera","Tengo 30 años","Soy de Perú"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Trabajo en una oficina en el centro","I work in an office in the centre"],["¿A qué te dedicas?","What do you do?"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Di a qué te dedicas y dónde trabajas.","Say what you do and where you work."],["Pregunta a tu profesora a qué se dedica su familia.","Ask your teacher what her family do."]]]],
+  h:[["elige","Repasa","Review",[["Mi hermana trabaja en un restaurante. Es…","",["camarera","médica","abogada"]],["Ya no trabajo, tengo 70 años. Estoy…","",["jubilado","estudiante","cansado"]]]],
+     ["escribe","Tu trabajo","Your job",[["¿A qué te dedicas? ¿Dónde trabajas? ¿Te gusta? Escribe 3 o 4 frases.","What do you do? Where do you work? Do you like it? Write 3 or 4 sentences."]]]],
+  pal:[["el trabajo","work / job"],["¿a qué te dedicas?","what do you do?"],["la oficina","office"],["desde casa","from home"],["jubilado/a","retired"],["estudiante","student"]]}
+ ]},
+{id:"dia", ic:"☕", t:"Mi día a día", te:"My everyday life",
+ ob:"Di la hora, pide en un bar y habla de lo que te gusta.",
+ obe:"Tell the time, order at a bar and talk about what you like.",
+ can:[["Decir los días de la semana y la hora","Say the days of the week and the time"],["Pedir algo en un bar y pagar","Order something at a bar and pay"],["Decir lo que te gusta y lo que no","Say what you like and don't like"]],
+ subs:[
+ {id:"dias", t:"Días y horas", te:"Days and times",
+  exp:[["Los días: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Se escriben en minúscula. El lunes = on Monday.","Days: Monday to Sunday. Written in lower case. El lunes = on Monday."],
+       ["La hora: ¿Qué hora es? Es la una. Son las dos, son las tres…","The time: What time is it? It's one o'clock. It's two, three…"],
+       ["Y cuarto (:15), y media (:30), menos cuarto (:45). Para citas: a las ocho = at eight.","Quarter past (:15), half past (:30), quarter to (:45). For appointments: a las ocho = at eight."]],
+  ej:[["Es la una.","It's one o'clock."],["Son las tres y cuarto.","It's quarter past three."],["Son las cinco y media.","It's half past five."],["Son las ocho menos cuarto.","It's quarter to eight."],["La clase es el martes a las seis.","The class is on Tuesday at six."]],
+  tr:["Solo la 1 usa «es la»; todas las demás horas usan «son las».","Only 1 o'clock uses «es la»; every other hour uses «son las»."],
+  c:[["elige","Elige","Choose",[["Después del martes va el…","After Tuesday comes…",["miércoles","jueves","lunes"]],["3:30","",["Son las tres y media","Es la tres y media","Son las tres y cuarto"]],["1:15","",["Es la una y cuarto","Son las una y cuarto","Es la una y media"]],["7:45","",["Son las ocho menos cuarto","Son las siete menos cuarto","Son las siete y cuarto"]]]],
+     ["une","Une","Match",[["lunes","Monday"],["miércoles","Wednesday"],["jueves","Thursday"],["viernes","Friday"],["sábado","Saturday"],["domingo","Sunday"]]],
+     ["escucha","¿Qué oyes?","What do you hear?",[["jueves",["jueves","viernes","martes"]],["Son las cinco y media",["5:30","5:15","6:30"]],["Es la una menos cuarto",["12:45","1:15","1:45"]]]]],
+  h:[["elige","Repasa","Review",[["El fin de semana es el sábado y el…","",["domingo","viernes","lunes"]],["10:30","",["Son las diez y media","Son las diez y cuarto","Es la diez y media"]]]],
+     ["escribe","Tu semana","Your week",[["¿Qué días tienes clase de español? ¿A qué hora? ¿Qué día es tu favorito?","Which days do you have Spanish class? At what time? What's your favourite day?"]]]],
+  pal:[["hoy","today"],["mañana","tomorrow"],["el fin de semana","the weekend"],["¿qué hora es?","what time is it?"],["son las…","it's … o'clock"],["y media","half past"]]},
+ {id:"bar", t:"En el bar", te:"At the bar",
+  exp:[["Para pedir: Un café con leche, por favor. Muy de España: ¿Me pones…? (Can you get me…?).","To order: A white coffee, please. Very Spanish: ¿Me pones…? (Can you get me…?)."],
+       ["Una caña es una cerveza pequeña de barril. Para mí… = for me…","A caña is a small draught beer. Para mí… = for me…"],
+       ["Para pagar: ¿Cuánto es? o La cuenta, por favor. Para llevar = to take away.","To pay: How much is it? or The bill, please. Para llevar = to take away."]],
+  ej:[["—Hola, ¿qué te pongo?","—Hi, what can I get you?"],["—Un café con leche y una tostada, por favor.","—A white coffee and a toast, please."],["—¿Algo más?","—Anything else?"],["—No, nada más. ¿Cuánto es?","—No, nothing else. How much is it?"],["—Son tres euros.","—That's three euros."]],
+  tr:["En España no hace falta un «can I have…» muy largo: «Un café, por favor» es perfecto.","In Spain no long «can I have…» is needed: «Un café, por favor» is perfect."],
+  c:[["ordena","Ordena la frase","Put the sentence in order",[["Un café con leche, por favor","A white coffee, please"],["¿Me pones una caña?","Can you get me a small beer?"],["La cuenta, por favor","The bill, please"]]],
+     ["elige","¿Qué dices?","What do you say?",[["Quieres pagar.","You want to pay.",["La cuenta, por favor","Para mí un agua","Hola, buenos días"]],["Quieres una cerveza pequeña de barril.","You want a small draught beer.",["Una caña","Un vaso","Un café"]],["El camarero pregunta: ¿Algo más?","The waiter asks: Anything else?",["No, nada más, gracias","Sí, me llamo Tom","Hasta mañana"]]]],
+     ["habla","Juego de rol","Role play",[["Tú eres el cliente: pide una bebida y algo de comer.","You're the customer: order a drink and something to eat."],["Ahora tú eres el camarero: ¿Qué te pongo? ¿Algo más? Son… euros.","Now you're the waiter: What can I get you? Anything else? That's… euros."]]]],
+  h:[["une","Une","Match",[["café","coffee"],["agua","water"],["zumo de naranja","orange juice"],["tostada","toast"],["cerveza","beer"],["tortilla de patatas","Spanish omelette"]]],
+     ["escribe","Tu pedido","Your order",[["Escribe tu pedido ideal en un bar de España (bebida + tapa) y cómo pagas.","Write your ideal order in a Spanish bar (drink + tapa) and how you pay."]]]],
+  pal:[["un café","a coffee"],["una caña","a small beer"],["un agua","a water"],["la cuenta","the bill"],["¿cuánto es?","how much is it?"],["para llevar","to take away"]]},
+ {id:"gustos", t:"Me gusta…", te:"I like…",
+  exp:[["Me gusta + una cosa o una acción: Me gusta el café. Me gusta viajar.","Me gusta + one thing or an action: I like coffee. I like travelling."],
+       ["Me gustan + varias cosas: Me gustan los perros.","Me gustan + several things: I like dogs."],
+       ["Para decir más: me encanta (I love it). Para decir menos: no me gusta. Para reaccionar: a mí también / a mí tampoco.","To say more: me encanta (I love it). Less: no me gusta. To react: me too / me neither."]],
+  ej:[["Me gusta el chocolate.","I like chocolate."],["Me gustan los gatos.","I like cats."],["Me encanta bailar.","I love dancing."],["No me gustan los lunes.","I don't like Mondays."],["—¿Te gusta el fútbol? —No mucho.","—Do you like football? —Not much."]],
+  tr:["«También» después de algo positivo; «tampoco» después de algo negativo.","«También» after something positive; «tampoco» after something negative."],
+  c:[["elige","Elige","Choose",[["Me ___ el chocolate.","",["gusta","gustan"]],["Me ___ los gatos.","",["gustan","gusta"]],["Me ___ bailar.","",["gusta","gustan"]],["—Me gusta la playa. —A mí ___.","(me too)",["también","tampoco"]],["—No me gusta el frío. —A mí ___.","(me neither)",["tampoco","también"]]]],
+     ["ordena","Ordena la frase","Put the sentence in order",[["Me encanta viajar","I love travelling"],["No me gustan los lunes","I don't like Mondays"],["¿Te gusta el fútbol?","Do you like football?"]]],
+     ["habla","Tarjetas para hablar","Speaking cards",[["Pregunta a tu profesora: ¿Te gusta…? (el café, viajar, los perros, cocinar…)","Ask your teacher: Do you like…? (coffee, travelling, dogs, cooking…)"],["Di 2 cosas que te encantan y 1 que no te gusta nada.","Say 2 things you love and 1 you don't like at all."]]]],
+  h:[["elige","Repasa","Review",[["Me ___ las películas de miedo.","",["gustan","gusta"]],["Me ___ cocinar.","",["gusta","gustan"]]]],
+     ["escribe","Tus gustos","Your likes",[["Escribe 3 cosas que te gustan, 2 que te encantan y 1 que no te gusta.","Write 3 things you like, 2 you love and 1 you don't like."]]]],
+  pal:[["me gusta","I like"],["me encanta","I love"],["no me gusta","I don't like"],["¿te gusta…?","do you like…?"],["a mí también","me too"],["a mí tampoco","me neither"]]}
+ ]}
+];
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const store = { get(k, d) { try { const v = localStorage.getItem('swm-cero-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('swm-cero-' + k, JSON.stringify(v)) } catch (e) { } } };
+const en = (t, tag = 'p') => t ? `<${tag} class="en">${t}</${tag}>` : '';
+const sh = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[b[i], b[j]] = [b[j], b[i]] } return b };
+const at = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/* Voz en español de España */
+let voz = null;
+const elegirVoz = () => { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; voz = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null };
+if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz }
+function say(t) {
+  if (!('speechSynthesis' in window)) return;
+  const txt = String(t).replace(/—/g, '').replace(/…/g, '').replace(/(\p{L}+)o\/a\b/gu, '$1o, $1a').replace(/ \/ /g, ', ').replace(/«|»/g, '');
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'es-ES'; u.rate = .85; if (voz) u.voice = voz; speechSynthesis.speak(u) } catch (e) { }
+}
+const pb = t => `<button class="play" data-say="${at(t)}" aria-label="Escuchar">▶</button>`;
+
+/* Subtítulos */
+const bEn = $('#bEn');
+function setEn(on) { document.body.classList.toggle('en-on', on); bEn.setAttribute('aria-pressed', on); bEn.textContent = on ? 'Subtítulos EN ✓' : 'Subtítulos EN'; store.set('en', on) }
+bEn.onclick = () => setEn(!document.body.classList.contains('en-on'));
+setEn(store.get('en', true));
+$('#home').onclick = () => location.hash = '';
+$('#home').onkeydown = e => { if (e.key === 'Enter') location.hash = '' };
+
+/* Notas */
+const nb = $('#nbtn'), np = $('#notes'), nt = $('#ntext'), ns = $('#nsaved'), nclr = $('#nclear');
+let nKey = 'inicio', nTimer = null, clearArm = false;
+function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); if (on) nt.focus() }
+function setNotes(key, title) { nKey = key; $('#ntitle').textContent = title; nt.value = store.get('notas-' + key, ''); ns.textContent = nt.value ? 'Guardado' : ''; clearArm = false; nclr.textContent = 'Borrar' }
+nb.onclick = () => openNotes(np.hidden);
+$('#nclose').onclick = () => openNotes(false);
+nt.oninput = () => { ns.textContent = 'Guardando…'; clearTimeout(nTimer); nTimer = setTimeout(() => { store.set('notas-' + nKey, nt.value); ns.textContent = 'Guardado' }, 400) };
+$('#ncopy').onclick = async () => { try { await navigator.clipboard.writeText(nt.value); ns.textContent = '✓ Copiado' } catch (e) { nt.select(); ns.textContent = 'Copia con Ctrl/Cmd + C' } };
+nclr.onclick = () => { if (!clearArm) { clearArm = true; nclr.textContent = '¿Seguro? Pulsa otra vez'; return } nt.value = ''; store.set('notas-' + nKey, ''); ns.textContent = 'Borrado'; clearArm = false; nclr.textContent = 'Borrar' };
+openNotes(store.get('notas-abiertas', false));
+
+const ALL = []; TEMAS.forEach(t => t.subs.forEach(s => ALL.push([t, s])));
+const done = () => store.get('hechos', []);
+
+/* Portada */
+function home() {
+  setNotes('inicio', 'Notas generales');
+  const d = done();
+  app.innerHTML = `
+  <div class="intro">
+    <p><b>¿Cómo funciona?</b> Esta guía es tu ruta para empezar a hablar español desde el primer día. Elige un <b>tema</b> y, dentro, un <b>subtema</b>. Cada subtema tiene una <b>explicación</b>, actividades <b>para la clase</b>, una <b>tarea para casa</b> y las <b>palabras para llevarte</b>.</p>
+    ${en('This guide is your route to start speaking Spanish from day one. Choose a topic and, inside it, a subtopic. Each subtopic has an explanation, activities for class, homework, and words to take with you.')}
+    <div class="steps">
+      <div class="step"><b>1. Escucha</b><p>Pulsa ▶ y escucha cada palabra.</p>${en('Press ▶ and listen to each word.')}</div>
+      <div class="step"><b>2. Repite</b><p>Dilo en voz alta, sin miedo.</p>${en('Say it out loud, without fear.')}</div>
+      <div class="step"><b>3. Practica</b><p>Haz las actividades en clase y en casa.</p>${en('Do the activities in class and at home.')}</div>
+      <div class="step"><b>4. Úsalo</b><p>Usa las palabras nuevas esta semana.</p>${en('Use the new words this week.')}</div>
+    </div>
+    <p style="margin-top:10px"><b>Tu progreso:</b> ${d.length} de ${ALL.length} subtemas</p>
+    <div class="progress"><i style="width:${d.length / ALL.length * 100}%"></i></div>
+  </div>
+  <h2>Tu ruta<span class="en">Your route</span></h2>
+  <p class="hint">Recomendado: empieza por los sonidos y sigue en orden. También puedes elegir el tema que necesites hoy.</p>
+  <div class="route">${TEMAS.map((t, i) => {
+    const n = t.subs.filter(s => d.includes(s.id)).length;
+    return `<button class="card ${n === t.subs.length ? 'done' : ''}" data-h="${t.id}">
+      <span class="ic2">${t.ic}</span>
+      <span class="num">Tema ${i + 1}</span>
+      <span class="tt">${t.t}${en(t.te, 'span')}</span>
+      <span class="ob">${t.ob}</span>
+      <span class="cnt">${t.subs.length} subtemas · ${n} hechos</span>
+      <span class="bar"><i style="width:${n / t.subs.length * 100}%"></i></span>
+    </button>` }).join('')}</div>`;
+}
+
+/* Tema */
+function tema(t) {
+  setNotes('tema-' + t.id, 'Notas · ' + t.t);
+  const d = done(), i = TEMAS.indexOf(t);
+  app.innerHTML = `
+  <div class="crumb"><a href="#">Inicio</a> › <span>${t.t}</span></div>
+  <div class="chead"><span class="ic">${t.ic}</span><div><span class="pill red">Tema ${i + 1}</span><h2>${t.t}</h2>${en(t.te)}</div></div>
+  <div class="goal"><b>Al terminar este tema podrás:</b>${en('By the end of this topic you will be able to:')}
+    <ul class="can">${t.can.map(c => `<li>${c[0]}${en(c[1], 'span')}</li>`).join('')}</ul></div>
+  <h3>Elige un subtema<span class="en">Choose a subtopic</span></h3>
+  <div class="grid">${t.subs.map((s, j) => `
+    <button class="card ${d.includes(s.id) ? 'done' : ''}" data-h="${s.id}">
+      <span class="num">${i + 1}.${j + 1}</span>
+      <span class="tt">${s.t}${en(s.te, 'span')}</span>
+      <span class="ob">${s.pal.slice(0, 3).map(p => p[0]).join(' · ')}…</span>
+    </button>`).join('')}</div>
+  <div class="navb">${i > 0 ? `<button data-h="${TEMAS[i - 1].id}">← ${TEMAS[i - 1].t}</button>` : '<span></span>'}${i < TEMAS.length - 1 ? `<button class="btn-red" data-h="${TEMAS[i + 1].id}">${TEMAS[i + 1].t} →</button>` : ''}</div>`;
+}
+
+/* Actividades */
+let uid = 0;
+function act(a) {
+  const [k, ti, te, it] = a, id = 'a' + (uid++);
+  const lab = { repite: 'Escucha y repite', escucha: 'Escucha', elige: 'Elige', une: 'Une', ordena: 'Ordena', habla: 'Habla', escribe: 'Escribe' }[k];
+  let body = '', ins = '';
+  if (k === 'repite') { ins = 'Pulsa cada palabra, escucha y repite en voz alta.'; body = `<div class="rep">${it.map(w => `<button data-say="${at(w[0])}"><i>▶</i>${w[0]} <small>${w[1]}</small></button>`).join('')}</div>` }
+  if (k === 'escucha') { ins = 'Pulsa ▶, escucha y elige lo que oyes.'; body = it.map(q => `<div class="q" data-a="${at(q[1][0])}"><div class="opts">${pb(q[0])}${sh(q[1]).map(o => `<button class="o">${o}</button>`).join('')}</div></div>`).join('') }
+  if (k === 'elige') { ins = 'Elige la opción correcta.'; body = it.map(q => `<div class="q" data-a="${at(q[2][0])}"><div class="qt">${q[0]}</div>${en(q[1])}<div class="opts">${sh(q[2]).map(o => `<button class="o">${o}</button>`).join('')}</div></div>`).join('') }
+  if (k === 'une') { ins = 'Pulsa una palabra de la izquierda y después su pareja de la derecha.'; body = `<div class="une" data-left=""><div class="col">${sh(it.map((p, i) => [p[0], i])).map(p => `<button data-side="l" data-i="${p[1]}">${p[0]}</button>`).join('')}</div><div class="col">${sh(it.map((p, i) => [p[1], i])).map(p => `<button data-side="r" data-i="${p[1]}">${p[0]}</button>`).join('')}</div></div><p class="score" hidden>¡Muy bien! Todo unido ✓</p>` }
+  if (k === 'ordena') { ins = 'Pulsa las palabras en el orden correcto. Pulsa una palabra de arriba para quitarla.'; body = it.map(s => { const w = s[0].split(' '); let m = sh(w.map((x, i) => [x, i])); if (w.length > 1) while (m.map(x => x[0]).join(' ') === s[0]) m = sh(m); return `<div class="ord" data-s="${at(s[0])}"><div class="ans" aria-label="Tu frase"></div><div class="chips">${m.map(x => `<button data-w="${at(x[0])}">${x[0]}</button>`).join('')}</div>${en(s[1])}<span class="fb"></span></div>` }).join('') }
+  if (k === 'habla') { ins = 'Habla en voz alta. Pasa a la siguiente tarjeta cuando termines.'; body = `<div class="deck" data-n="0" data-c='${at(JSON.stringify(it))}'><div class="k">Tarjeta 1 de ${it.length}</div><div class="big">${it[0][0]}</div>${en(it[0][1])}<div class="row"><button class="dprev">← Anterior</button><button class="dsay">▶ Escuchar</button><button class="btn-red dnext">Siguiente →</button></div></div>` }
+  if (k === 'escribe') { ins = 'Escribe aquí. Se guarda solo en este navegador; pulsa Copiar para enviárselo a tu profesora.'; body = it.map((p, i) => `<div class="wtask"><p>${p[0]}</p>${en(p[1])}<textarea data-k="${at(ti + i)}" aria-label="Tu respuesta">${at(store.get('txt-' + ti + i, ''))}</textarea></div>`).join('') + `<div class="opts"><button class="wcopy">Copiar mis respuestas</button><span class="fb"></span></div>` }
+  return `<div class="blk" id="${id}"><h3><span class="pill">${lab}</span>${ti}</h3>${en(te)}<p class="ins">${ins}</p>${body}</div>`;
+}
+
+/* Subtema */
+let tabSel = 'exp';
+function sub(t, s) {
+  setNotes('sub-' + s.id, 'Notas · ' + s.t);
+  const ti = TEMAS.indexOf(t), si = t.subs.indexOf(s), gi = ALL.findIndex(x => x[1] === s);
+  const nx = ALL[gi + 1], pv = ALL[gi - 1], isDone = done().includes(s.id);
+  const P = [['exp', 'Explicación'], ['clase', 'En clase'], ['casa', 'En casa'], ['pal', 'Palabras para llevarte']];
+  app.innerHTML = `
+  <div class="crumb"><a href="#">Inicio</a> › <a href="#${t.id}">${t.t}</a> › <span>${s.t}</span></div>
+  <div class="chead"><span class="ic">${t.ic}</span><div><span class="pill red">Tema ${ti + 1}.${si + 1}</span><h2>${s.t}</h2>${en(s.te)}</div></div>
+  <div class="tabs" role="tablist">${P.map((p, i) => `<button role="tab" data-t="${p[0]}" aria-selected="false">${i + 1}. ${p[1]}</button>`).join('')}</div>
+  <section class="panel" id="p-exp">
+    ${s.exp.map(p => `<p>${p[0]}</p>${en(p[1])}`).join('')}
+    ${s.abc ? `<h3>Las 27 letras<span class="en">The 27 letters</span></h3><div class="abc">${s.abc.map(l => `<button class="${l[0] === 'Ñ' ? 'ny' : ''}" data-say="${at(l[1] + '. ' + l[2])}"><b>${l[0]}</b><span class="nm">${l[1]}</span><small>${l[2]}<i>${l[3]}</i></small></button>`).join('')}</div>` : ''}
+    <h3>Ejemplos<span class="en">Examples</span></h3>
+    <div class="ex">${s.ej.map(e => `<div class="exr">${pb(e[0])}<span class="es">${e[0]}</span><span class="tr">${e[1]}</span></div>`).join('')}</div>
+    <div class="tip"><b>Truco:</b> ${s.tr[0]}${en(s.tr[1])}</div>
+  </section>
+  <section class="panel" id="p-clase"><p class="hint">Para hacer juntos durante la clase.</p>${en('To do together during the class.')}${s.c.map(act).join('')}</section>
+  <section class="panel" id="p-casa"><p class="hint">Tu tarea para practicar en casa (10–15 minutos).</p>${en('Your homework to practise at home (10–15 minutes).')}${s.h.map(act).join('')}</section>
+  <section class="panel" id="p-pal">
+    <p>Seis palabras o frases útiles de este subtema. Escúchalas y úsalas esta semana.</p>${en('Six useful words or phrases from this subtopic. Listen and use them this week.')}
+    <div class="opts" style="margin:8px 0 14px"><button id="bMem" aria-pressed="false">Modo memoria: esconder el inglés</button></div>
+    <div class="pals" id="pals">${s.pal.map(p => `<div class="palc">${pb(p[0])}<div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join('')}</div>
+  </section>
+  <div class="navb">
+    ${pv ? `<button data-h="${pv[1].id}">← ${pv[1].t}</button>` : '<span></span>'}
+    <button id="bDone" class="${isDone ? '' : 'btn-red'}">${isDone ? '✓ Subtema hecho' : 'Marcar como hecho'}</button>
+    ${nx ? `<button data-h="${nx[1].id}">${nx[1].t} →</button>` : '<span></span>'}
+  </div>`;
+  const tabs = [...app.querySelectorAll('[role=tab]')];
+  const go = id => { tabSel = id; tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); app.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + id) };
+  tabs.forEach(b => b.onclick = () => go(b.dataset.t));
+  go(tabSel);
+  $('#bDone').onclick = () => { let d = done(); d = d.includes(s.id) ? d.filter(x => x !== s.id) : d.concat(s.id); store.set('hechos', d); sub(t, s) };
+  $('#bMem').onclick = e => { const on = $('#pals').classList.toggle('mem'); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Modo memoria ✓ (pulsa para ver)' : 'Modo memoria: esconder el inglés'; app.querySelectorAll('.palc span').forEach(x => x.classList.remove('show')) };
+}
+
+/* Eventos (delegados) */
+app.addEventListener('click', e => {
+  const b = e.target.closest('button,span'); if (!b) return;
+  if (b.matches('.palc span') && b.closest('.mem')) { b.classList.toggle('show'); return }
+  if (b.tagName !== 'BUTTON') return;
+  if (b.dataset.h !== undefined) { tabSel = 'exp'; location.hash = b.dataset.h; return }
+  if (b.dataset.say) { say(b.dataset.say); return }
+  if (b.classList.contains('o')) {
+    const q = b.closest('.q'); if (q.dataset.done) return;
+    if (b.textContent === q.dataset.a) { b.classList.add('right'); q.dataset.done = 1; const p = q.querySelector('.play'); if (!p) say(b.textContent) }
+    else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 700) }
+    return;
+  }
+  if (b.dataset.side) {
+    const u = b.closest('.une'); if (b.classList.contains('ok')) return;
+    if (b.dataset.side === 'l') { u.querySelectorAll('[data-side=l]').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); say(b.textContent); return }
+    const l = u.querySelector('[data-side=l].sel'); if (!l) return;
+    if (l.dataset.i === b.dataset.i) { l.classList.remove('sel'); l.classList.add('ok'); b.classList.add('ok'); if (!u.querySelector('button:not(.ok)')) u.nextElementSibling.hidden = false }
+    else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 350) }
+    return;
+  }
+  if (b.dataset.w !== undefined) {
+    const o = b.closest('.ord'), ans = o.querySelector('.ans'), ch = o.querySelector('.chips'), fb = o.querySelector('.fb');
+    if (o.dataset.ok) return;
+    (b.parentElement === ans ? ch : ans).appendChild(b);
+    ans.classList.remove('wrong'); fb.textContent = '';
+    if (!ch.children.length) {
+      const got = [...ans.children].map(x => x.dataset.w).join(' ');
+      if (got === o.dataset.s) { ans.classList.add('right'); o.dataset.ok = 1; fb.textContent = '✓ ¡Perfecto!'; fb.style.color = 'var(--ok)'; say(got) }
+      else { ans.classList.add('wrong'); fb.textContent = 'Casi… pulsa una palabra para cambiarla.'; fb.style.color = 'var(--red)' }
+    }
+    return;
+  }
+  const dk = b.closest('.deck');
+  if (dk) {
+    const c = JSON.parse(dk.dataset.c); let n = +dk.dataset.n;
+    if (b.classList.contains('dsay')) { say(c[n][0]); return }
+    n = b.classList.contains('dnext') ? (n + 1) % c.length : (n - 1 + c.length) % c.length; dk.dataset.n = n;
+    dk.querySelector('.k').textContent = `Tarjeta ${n + 1} de ${c.length}`; dk.querySelector('.big').textContent = c[n][0]; const pe = dk.querySelector('.en'); if (pe) pe.textContent = c[n][1];
+    return;
+  }
+  if (b.classList.contains('wcopy')) {
+    const blk = b.closest('.blk'), fb = b.nextElementSibling;
+    const txt = [...blk.querySelectorAll('.wtask')].map(w => w.querySelector('p').textContent + '\n' + w.querySelector('textarea').value).join('\n\n');
+    navigator.clipboard.writeText(txt).then(() => fb.textContent = '✓ Copiado', () => fb.textContent = 'Selecciona el texto y cópialo');
+  }
+});
+app.addEventListener('input', e => { if (e.target.dataset.k) store.set('txt-' + e.target.dataset.k, e.target.value) });
+
+function route() {
+  const h = location.hash.slice(1);
+  const t = TEMAS.find(x => x.id === h), f = ALL.find(x => x[1].id === h);
+  if (f) sub(f[0], f[1]); else if (t) tema(t); else home();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body></html>
