@@ -50,6 +50,8 @@ td{padding:12px 12px;line-height:1.7;border-bottom:1px solid var(--line);vertica
 button{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer}
 button.right{background:#d9f2df;border-color:#1f7a3a;color:#134d24}
 button.wrong{background:#fbd5d5;border-color:#B00000;color:#7a0000}
+select{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border-radius:8px;border:2px solid var(--gold);background:#fff;color:var(--ink);margin:2px 4px}select.right{border-color:#1f7a3a;background:#d9f2df}select.wrong{border-color:#B00000;background:#fbd5d5}
+.tags.bank span{border:1.5px solid var(--gold);background:var(--cream);font-weight:600;font-size:14.5px;padding:3px 12px}
 input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(220px,100%)}
 input.right{border-color:#1f7a3a}input.wrong{border-color:#B00000}
 .fb{font-size:14px;font-weight:600;margin-left:6px}
@@ -110,7 +112,6 @@ span.en{margin:0}body.show-en span.en{display:inline}
 .mem button.done{background:#d9f2df;color:#134d24;border-color:#1f7a3a}
 .mem button.en-card.up,.mem button.en-card.done{font-style:italic;font-weight:500}
 .score{font-weight:600;color:var(--red)}
-@media print{body *{visibility:hidden}#chuleta-print,#chuleta-print *{visibility:visible}#chuleta-print{position:absolute;left:0;top:0;width:100%}nav,.tabs,.print-btn,header,footer{display:none}.panel[hidden]{display:block!important}.chu td,.chu th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--red)}.stack td:empty{display:none}.logo{width:90px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
@@ -123,7 +124,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 
 <main>
 <div class="tabs" role="tablist">
-<button role="tab" data-t="resumen" aria-selected="true">Resumen</button><button role="tab" data-t="explicaciones">Explicaciones</button><button role="tab" data-t="vocabulario">Vocabulario</button><button role="tab" data-t="chuleta">Chuleta</button><button role="tab" data-t="correcciones">Correcciones</button><button role="tab" data-t="deberes">Tus deberes</button><button role="tab" data-t="repaso">Repaso</button>
+<button role="tab" data-t="resumen" aria-selected="true">Resumen</button><button role="tab" data-t="explicaciones">Explicaciones</button><button role="tab" data-t="vocabulario">Vocabulario</button><button role="tab" data-t="chuleta">Chuleta</button><button role="tab" data-t="correcciones">Correcciones de la clase</button><button role="tab" data-t="deberes">Correcciones de tus deberes</button><button role="tab" data-t="repaso">Repaso</button>
 </div>
 
 <section id="resumen" class="panel"><h2>Resumen</h2><div class="summary">
@@ -232,7 +233,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <section id="chuleta" class="panel" hidden><h2>Chuleta · yo, tú, él / ella</h2>
 <p>Empezamos solo con el singular para no liarnos. En cada casilla tienes, en orden: <b>yo</b>, <b>tú</b> y <b>él / ella</b>. Cuando esto esté controlado, pasamos al plural.</p>
 <p class="en">Cheat sheet. We start with the singular only so you don't get mixed up. In each box, in order: I, you, he / she. When this is under control, we move on to the plural.</p>
-<button class="main-btn print-btn" onclick="window.print()">Imprimir o guardar en PDF</button>
+<p><a class="main-btn print-btn" style="display:inline-block;text-decoration:none;padding:10px 18px;border-radius:10px" href="chuleta-los-tres-pasados.pdf" target="_blank">Descargar la chuleta en PDF (1 página A4 horizontal)</a></p><p class="en">Download the cheat sheet as a PDF: one landscape A4 page, ready to print.</p>
 <div id="chuleta-print">
 <h3>Verbos regulares</h3>
 <div class="scroll"><table class="chu"><thead><tr><th class="v"></th><th class="ind">Indefinido<br><small>ya terminó</small></th><th class="per">Perfecto<br><small>no ha terminado</small></th><th class="imp">Imperfecto<br><small>cómo era / siempre</small></th></tr></thead><tbody><tr class="who-row"><td></td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td><td>yo · tú · él, ella</td></tr><tr><td class="v">trabajar<small>to work</small></td><td class="ind">trabaj<b>é</b><br>trabaj<b>aste</b><br>trabaj<b>ó</b></td><td class="per"><b>he</b> trabaj<b>ado</b><br><b>has</b> trabaj<b>ado</b><br><b>ha</b> trabaj<b>ado</b></td><td class="imp">trabaj<b>aba</b><br>trabaj<b>abas</b><br>trabaj<b>aba</b></td></tr>
@@ -283,7 +284,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <tr><td><b>pedir</b></td><td>to ask for · Le pedí el pasaporte. (perder = to lose)</td></tr>
 </tbody></table></section>
 
-<section id="correcciones" class="panel" hidden><h2>Correcciones</h2>
+<section id="correcciones" class="panel" hidden><h2>Correcciones de la clase</h2>
 <table class="stack"><thead><tr><th>Dijiste</th><th>Mejor así</th></tr></thead><tbody>
 <tr><td class="bad">(El fin de semana) Lloviendo.</td><td class="good">El fin de semana estuvo nublado / llovió.</td></tr>
 <tr><td class="bad">Mis deberes estaban difíciles.</td><td class="good">Los deberes fueron difíciles. / Los deberes me resultaron difíciles.</td></tr>
@@ -310,7 +311,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <div class="box rec"><b class="t">¡Muy bien!</b> «Hacía frío», «Estuve en la fiesta, cerca de casa… porque es el domingo» (¡muy bien pensado!), «No he hecho nada», «Sí, yo los he hecho», «Mi último trabajo era divertido» y «Agotador es exhausting». También pronunciaste muy bien «extra» al final y leíste sin problema «Al principio, poco a poco. Al final, aprendí mucho». En el texto acertaste solita «trabajaba», «estaba muy nerviosa», «eran de todo el mundo» (¡muy bien pensado: son personas, ellos!) y «la tienda era pequeña».</div>
 </section>
 
-<section id="deberes" class="panel" hidden><h2>Tus deberes · correcciones</h2>
+<section id="deberes" class="panel" hidden><h2>Correcciones de tus deberes</h2>
+<p>Aquí tienes corregidos los ejercicios «¿Qué pasado uso?» de tu cuaderno.</p><p class="en">Here are the corrections of the «¿Qué pasado uso?» exercises in your notebook.</p>
 <div class="box rec"><b class="t">¡Muy buen trabajo!</b> Elegiste bien el pasado en casi todas las frases: en los ejercicios 1 y 3 y en los textos de la práctica D, ¡todo bien! Solo hay <b>un</b> error de tiempo verbal. Lo demás son sobre todo <b>tildes</b>, y eso se arregla muy fácil con la chuleta.
 <p class="en">Great work! You chose the right past tense in almost every sentence. There is only one tense mistake; the rest are mostly accents, which are easy to fix with the cheat sheet.</p></div>
 <h3>Lo que hiciste muy bien</h3>
@@ -353,11 +355,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 
 <h3>3. Gramática</h3><p>Frases nuevas para practicar. Elige la opción correcta:</p><div id="qa"></div>
 <h3>4. Vocabulario · Elige la palabra</h3><p>El juego de «Mi primer trabajo». Elige la palabra correcta:</p><div id="qv"></div>
-<h3>5. Vocabulario · Parejas</h3>
-<p>Ejercicio extra para recordar el vocabulario del trabajo: da la vuelta a dos tarjetas y busca la palabra en español con su traducción.</p>
-<p class="en">Extra exercise to remember the work vocabulary: turn over two cards and match the Spanish word with its English translation.</p>
-<div class="mem" id="mem"></div>
-<p><span class="score" id="mems"></span> <button id="memr">Volver a empezar</button></p>
+<h3>5. Vocabulario · Completa las frases</h3>
+<p>Ejercicio extra para recordar el vocabulario del trabajo. Lee cada frase, piensa en el significado y elige la palabra que falta. Cada palabra se usa una vez.</p>
+<p class="en">Extra exercise to remember the work vocabulary. Read each sentence, think about the meaning and choose the missing word. Each word is used once.</p>
+<div class="tags bank" id="bank"></div>
+<div id="fillv"></div>
+<button class="main-btn" id="fillc">Comprobar</button> <span class="score" id="fills"></span>
 <h3>6. Ahora tú</h3>
 <p>Escribe 3 frases sobre tu primer trabajo (o tu trabajo de antes) en tu cuaderno: una con <span class="k-ind">indefinido</span> (Mi primer trabajo fue…), una con <span class="k-imp">imperfecto</span> (Tenía… años / Mi jefe era…) y una con <span class="k-per">perfecto</span> (Este año he…). Usa al menos dos palabras de vocabulario. ¡Sin miedo a equivocarte!</p>
 <p class="en">Write 3 sentences about your first job (or your previous job) in your notebook: one in the preterite, one in the imperfect and one in the present perfect. Use at least two vocabulary words. Don't be afraid of making mistakes!</p>
@@ -409,16 +412,23 @@ if(a==='no1'){if(k==='imp'){b.className='wrong';res.className='res on';res.style
 b.className='right';res.className='res';q.querySelector('[data-s="2"]').hidden=false;return}
 if(pick===k){b.className='right';res.className='res on';res.style.background=k==='ind'?'#fde3e3':k==='per'?'#fff2c9':'#dff1f2';res.innerHTML=`✓ ${T[k]}: <b>${v}</b>`;q.querySelector('.gap').textContent=v;q.querySelector('.gap').className='gap hl-'+k}
 else{b.className='wrong';res.className='res on';res.style.background='#fbd5d5';res.textContent=pick==='imp'?'Aquí no describimos ni hablamos de una costumbre: es algo que pasó. Pulsa «No».':'Mira la pista de tiempo de la frase: ¿ese momento ya ha terminado?'}});
-const pairs=[["la entrevista","interview"],["contratar","to hire"],["despedir","to fire"],["el sueldo","salary"],["el turno","shift"],["ahorrar","to save"],["el ascenso","promotion"],["jubilarse","to retire"],["agotador","exhausting"],["dejar el trabajo","to quit the job"]];
-const mem=document.getElementById('mem'),mems=document.getElementById('mems');
-let open=[],found=0,tries=0,lock=false;
-const deal=()=>{const cards=pairs.flatMap((p,i)=>[{t:p[0],i,e:0},{t:p[1],i,e:1}]);for(let k=cards.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cards[k],cards[j]]=[cards[j],cards[k]]}
-mem.innerHTML=cards.map(c=>`<button data-i="${c.i}" data-t="${c.t}" class="${c.e?'en-card':''}" aria-label="Tarjeta">?</button>`).join('');open=[];found=0;tries=0;lock=false;mems.textContent=''};
-mem.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock||b.classList.contains('up')||b.classList.contains('done'))return;
-b.classList.add('up');b.textContent=b.dataset.t;open.push(b);
-if(open.length===2){tries++;const[x,y]=open;if(x.dataset.i===y.dataset.i){x.className='done';y.className='done';found++;open=[];mems.textContent=`${found} de ${pairs.length} parejas`+(found===pairs.length?` · ¡Lo has conseguido en ${tries} intentos! 🎉`:'')}
-else{lock=true;setTimeout(()=>{[x,y].forEach(c=>{c.classList.remove('up');c.textContent='?'});open=[];lock=false},1100)}}});
-document.getElementById('memr').addEventListener('click',deal);deal();
+const fv=[["Antes de empezar en la empresa, tuve una ___ con la jefa.","entrevista","Before starting at the company, I had an interview with the boss."],
+["Me gustó mucho la entrevista y la empresa me ___ al día siguiente.","contrató","I really liked the interview and the company hired me the next day."],
+["Estoy buscando trabajo, así que he actualizado mi ___ .","currículum","I am looking for a job, so I have updated my CV."],
+["Trabajaba de diez de la noche a seis de la mañana: tenía el ___ de noche.","turno","I worked from ten at night to six in the morning: I had the night shift."],
+["Trabajaba mucho, pero ganaba muy poco: el ___ era muy bajo.","sueldo","I worked a lot but earned very little: the salary was very low."],
+["Cada mes ___ un poco de dinero para viajar a España.","ahorraba","Every month I saved a little money to travel to Spain."],
+["Después de dos años me dieron un ___ y ahora soy la jefa del equipo.","ascenso","After two years they gave me a promotion and now I am the team leader."],
+["Mi compañero llegaba tarde todos los días y al final la empresa lo ___ .","despidió","My colleague was late every day and in the end the company fired him."],
+["Trabajar doce horas seguidas era ___ : siempre llegaba a casa muy cansada.","agotador","Working twelve hours in a row was exhausting: I always got home very tired."],
+["En 2019 ___ el trabajo porque quería cambiar de vida.","dejé","In 2019 I quit the job because I wanted to change my life."]];
+const bank=[...fv.map(x=>x[1])].sort((a,b)=>a.localeCompare(b,'es'));
+document.getElementById('bank').innerHTML=bank.map(w=>`<span>${w}</span>`).join('');
+document.getElementById('fillv').innerHTML=fv.map(([t,w,en],i)=>`<div class="tq">${i+1}. ${t.replace('___',`<select data-i="${i}" aria-label="Palabra ${i+1}"><option value="">…</option>${bank.map(b=>`<option>${b}</option>`).join('')}</select>`)} <span class="fb" id="fv${i}"></span><p class="en">${en}</p></div>`).join('');
+document.getElementById('fillc').addEventListener('click',()=>{let ok=0;fv.forEach(([t,w],i)=>{const sel=document.querySelector(`#fillv select[data-i="${i}"]`),f=document.getElementById('fv'+i);
+if(sel.value===w){ok++;sel.className='right';f.textContent='✓';f.style.color='#1f7a3a'}else{sel.className=sel.value?'wrong':'';f.textContent=sel.value?'✗ prueba otra vez':'';f.style.color='#B00000'}});
+document.getElementById('fills').textContent=`${ok} de ${fv.length}`+(ok===fv.length?' · ¡Muy bien! 🎉':'')});
+
 
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=t=>{if(!document.getElementById(t))t='resumen';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t)};
