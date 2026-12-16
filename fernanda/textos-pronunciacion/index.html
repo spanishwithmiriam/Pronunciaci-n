@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Textos para el shadowing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#fffdf8;--ink:#2a1a12;--red:#b3121f;--gold:#e0a419;--soft:#fbf1dc;--line:#ecdcc0;
+--ll:#cc1a26;--cz:#1c5fbf;--vb:#1f8c40;--n:#8c40b3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,44px);color:var(--red)}h2{font-size:26px;color:var(--red)}
+header{background:var(--soft);border-bottom:4px solid var(--gold);padding:20px 16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.top img{width:110px;height:auto}
+.tog{margin-left:auto;font:inherit;font-size:16px;font-weight:700;padding:10px 16px;min-height:44px;border-radius:24px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.tog[aria-pressed=true]{background:var(--red);color:#fff}
+.en{display:none;color:#6b5a4c;font-style:italic;font-size:15px}body.showen .en{display:block}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;padding:8px 14px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:22px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:16px}
+.bar b.ll{color:var(--ll)}.bar b.cz{color:var(--cz)}.bar b.vb{color:var(--vb)}.bar b.n{color:var(--n)}
+select{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+button.b{font:inherit;font-size:16px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.b.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+ol.fr{padding-left:1.4em;display:grid;gap:12px;margin:0}
+ol.fr li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.say{width:38px;height:38px;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;cursor:pointer;vertical-align:middle;margin-right:6px}
+.w-ll{color:var(--ll);font-weight:800}.w-cz{color:var(--cz);font-weight:800}.w-vb{color:var(--vb);font-weight:800}.w-n{color:var(--n);font-weight:800}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#6b5a4c}
+</style></head><body>
+<header><div class="wrap top"><img src="../../verbos/logo.png" alt="Spanish with Miriam"><div><h1>Textos para el shadowing</h1><p style="margin:0">Escucha, repite y lee a la vez que el audio.</p></div><button class="tog" aria-pressed="false">English</button></div></header>
+<nav><div class="wrap"><a href="#t1">El móvil</a><a href="#t2">Las apps de citas</a><a href="#t3">Sin móvil</a><a href="#t4">La boda</a></div></nav>
+<main class="wrap">
+<div class="bar"><span><b class="ll">ll / y</b> suenan igual, plano, sin «i»</span><span><b class="cz">ce · ci · z</b> como la «th» inglesa, no «s»</span><span><b class="vb">v / b</b> suenan igual</span><span><b class="n">ñ</b></span>
+<label>Velocidad: <select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select></label></div>
+<p class="en">Each sound has its own colour. Press ▶ to listen to a sentence, repeat it and then read along with the audio.</p>
+<div id="texts"></div>
+</main>
+<footer>Spanish with Miriam</footer>
+<script>{
+const T=[
+{id:'t1',title:'📱 El móvil y nuestros hábitos',en:'My phone and our habits',s:[
+['Ayer hice una prueba: miré cuántas horas paso con el móvil.','Yesterday I did a test: I checked how many hours I spend on my phone.'],
+['¡Vaya sorpresa! Casi cinco horas al día.','What a surprise! Almost five hours a day.'],
+['Lo primero que hago al despertarme es revisar los mensajes, y lo último antes de dormir, las redes sociales.','The first thing I do when I wake up is check my messages, and the last thing before going to sleep, social media.'],
+['Muchas personas de mi generación viven igual: siempre conectadas, siempre disponibles.','Many people of my generation live the same way: always connected, always available.'],
+['Por eso este año quiero cambiar mis hábitos.','That\'s why this year I want to change my habits.'],
+['Voy a silenciar las notificaciones, dejaré el móvil fuera del dormitorio y los domingos saldré a pasear por la playa sin pantalla.','I\'m going to mute my notifications, I\'ll leave my phone outside the bedroom and on Sundays I\'ll go for a walk on the beach without a screen.'],
+['También quiero leer más libros y llamar a mi familia en vez de mandar audios.','I also want to read more books and call my family instead of sending voice messages.'],
+['Mi sueño es vivir el presente, con calma y sin prisas.','My dream is to live in the moment, calmly and without rushing.'],
+['¿Lo conseguiré? Ya veremos.','Will I manage it? We\'ll see.']]},
+{id:'t2',title:'❤️ El amor en los tiempos de las apps',en:'Love in the age of apps',s:[
+['Mi amiga Yolanda tiene treinta años y lleva un año usando aplicaciones de citas.','My friend Yolanda is thirty and has been using dating apps for a year.'],
+['Dice que conocer a alguien hoy es una aventura: deslizas a la derecha, chateas una semana y, a veces, la otra persona desaparece sin explicación.','She says meeting someone today is an adventure: you swipe right, chat for a week and sometimes the other person disappears without an explanation.'],
+['¡Vaya! A eso lo llaman hacer ghosting.','Wow! That\'s what they call ghosting.'],
+['Yo prefiero conocer a la gente en persona: en una cena con amigos, en el gimnasio o bailando en una fiesta.','I prefer meeting people in person: at a dinner with friends, at the gym or dancing at a party.'],
+['Creo que el amor de verdad se construye poco a poco, con confianza, respeto y sentido del humor.','I think real love is built little by little, with trust, respect and a sense of humour.'],
+['No busco a una persona perfecta, sino a alguien que me acompañe en mis sueños y que no tenga miedo al compromiso.','I\'m not looking for a perfect person, but for someone who goes with me in my dreams and isn\'t afraid of commitment.'],
+['Y tú, ¿crees en el amor a primera vista?','And you, do you believe in love at first sight?']]},
+{id:'t3',title:'📵 Un fin de semana sin móvil',en:'A weekend without my phone',s:[
+['El viernes pasado decidí hacer un experimento: apagué el móvil todo el fin de semana.','Last Friday I decided to do an experiment: I switched off my phone for the whole weekend.'],
+['Al principio fue difícil: el sábado busqué el teléfono cinco veces antes de desayunar.','At first it was hard: on Saturday I looked for my phone five times before breakfast.'],
+['Después salí a la calle y caminé hasta la playa.','Then I went out and walked to the beach.'],
+['Llovía un poco, pero el cielo estaba precioso y el mar estaba tranquilo.','It was raining a little, but the sky was beautiful and the sea was calm.'],
+['Me senté en una terraza, pedí un zumo de naranja y leí un libro entero.','I sat on a terrace, ordered an orange juice and read a whole book.'],
+['Por la tarde llamé a mi mejor amiga desde el teléfono fijo de mis padres. ¡Hacía años que no lo usaba!','In the afternoon I called my best friend from my parents\' landline. I hadn\'t used it for years!'],
+['El domingo volví a casa en bicicleta, cociné una cena sencilla y me acosté temprano.','On Sunday I cycled home, cooked a simple dinner and went to bed early.'],
+['El lunes encendí el móvil y vi cien mensajes. Ninguno era urgente. ¡Vaya lección!','On Monday I switched my phone on and saw a hundred messages. None was urgent. What a lesson!']]},
+{id:'t4',title:'💍 La boda de mi prima en la playa',en:'My cousin\'s wedding on the beach',s:[
+['En septiembre mi prima Lucía se casó en una playa de Galicia.','In September my cousin Lucía got married on a beach in Galicia.'],
+['La ceremonia fue sencilla y muy bonita: la novia llevaba un vestido blanco con flores amarillas.','The ceremony was simple and very beautiful: the bride wore a white dress with yellow flowers.'],
+['El novio estaba tan nervioso que casi se olvidó de los anillos.','The groom was so nervous that he almost forgot the rings.'],
+['Cuando ella dijo «sí, quiero», su abuela empezó a llorar de alegría.','When she said «I do», her grandmother started to cry with joy.'],
+['Después cenamos marisco y pescado a la brasa, y brindamos con cava.','Afterwards we had seafood and grilled fish for dinner, and we toasted with cava.'],
+['A las once empezó el baile. Yo bailé con mis primos hasta las cuatro de la mañana.','At eleven the dancing started. I danced with my cousins until four in the morning.'],
+['Me dolían los pies, ¡pero valió la pena!','My feet hurt, but it was worth it!'],
+['Al día siguiente desayunamos churros con chocolate en el pueblo. Fue uno de los días más felices del año.','The next day we had churros and chocolate in the village for breakfast. It was one of the happiest days of the year.']]}];
+const cat=w=>{const l=w.toLowerCase();if(l.includes('ll')||/y[aeiouáéíóú]/.test(l))return'll';if(/c[eiéí]|z/.test(l))return'cz';if(l.includes('ñ'))return'n';if(/[vb]/.test(l))return'vb';return''};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const color=s=>esc(s).replace(/[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+/g,w=>{const c=cat(w);return c?'<span class="w-'+c+'">'+w+'</span>':w});
+const box=document.getElementById('texts');
+T.forEach(t=>{const sec=document.createElement('section');sec.id=t.id;
+ const all=t.s.map(x=>x[0]).join(' ');
+ sec.innerHTML='<h2>'+t.title+'</h2><p class="en">'+t.en+'</p><div class="btns"><button class="b say-all">▶ Escuchar todo</button><button class="b alt stop">■ Parar</button></div><ol class="fr">'+
+ t.s.map(x=>'<li><button class="say" aria-label="Escuchar frase">▶</button><span>'+color(x[0])+'</span><span class="en">'+esc(x[1])+'</span></li>').join('')+'</ol>';
+ sec.querySelector('.say-all').dataset.t=all;
+ sec.querySelectorAll('li').forEach((li,i)=>li.querySelector('.say').dataset.t=t.s[i][0]);
+ box.appendChild(sec)});
+const pick=()=>{const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))};
+document.querySelectorAll('.say,.say-all').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang='es-ES';const v=pick();if(v)u.voice=v;u.rate=+document.getElementById('rt').value;speechSynthesis.speak(u)}catch(e){}}));
+document.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}}));
+const tg=document.querySelector('.tog');tg.onclick=()=>{const on=document.body.classList.toggle('showen');tg.setAttribute('aria-pressed',on)};
+}</script></body></html>
