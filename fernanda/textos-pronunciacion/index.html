@@ -32,7 +32,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#6b5a4c}
 <nav><div class="wrap"><a href="#t1">El móvil</a><a href="#t2">Las apps de citas</a><a href="#t3">Sin móvil</a><a href="#t4">La boda</a></div></nav>
 <main class="wrap">
 <div class="bar"><span><b class="ll">ll / y</b> suenan igual, plano, sin «i»</span><span><b class="cz">ce · ci · z</b> como la «th» inglesa, no «s»</span><span><b class="vb">v / b</b> suenan igual</span><span><b class="n">ñ</b></span>
-<label>Velocidad: <select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select></label></div>
+<label>Velocidad: <select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select></label><label>Voz: <select id="voz" style="max-width:240px"><option>Cargando…</option></select></label></div><p style="font-size:14px;margin:6px 0 0">💡 Para la voz más natural: en el ordenador, abre la página con <b>Microsoft Edge</b> y elige una voz «Natural» (Elvira o Álvaro). En iPhone o Mac: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España) y descarga <b>Mónica (mejorada)</b>.</p><p class="en" style="font-size:14px">For the most natural voice, open this page in Microsoft Edge and choose a «Natural» voice, or download the enhanced Spanish (Spain) voice on your iPhone or Mac.</p>
 <p class="en">Each sound has its own colour. Press ▶ to listen to a sentence, repeat it and then read along with the audio.</p>
 <div id="texts"></div>
 </main>
@@ -86,7 +86,18 @@ T.forEach(t=>{const sec=document.createElement('section');sec.id=t.id;
  sec.querySelector('.say-all').dataset.t=all;
  sec.querySelectorAll('li').forEach((li,i)=>li.querySelector('.say').dataset.t=t.s[i][0]);
  box.appendChild(sec)});
-const pick=()=>{const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))};
+const VKEY='swm-voz';
+const score=v=>{let s=0;const n=v.name;if(v.lang==='es-ES')s+=20;else if((v.lang||'').startsWith('es'))s+=5;else return -1;
+if(/Natural|Neural|Online/i.test(n))s+=40;if(/Premium|Enhanced|mejorada|Siri/i.test(n))s+=30;if(/Google/i.test(n))s+=15;
+if(/Elvira|Álvaro|Alvaro|Ximena|Arnau|Dario|Mónica|Monica|Marisol|Jorge|Lucía|Lucia/i.test(n))s+=8;if(/compact|eSpeak/i.test(n))s-=20;return s};
+const voices=()=>speechSynthesis.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a));
+const vsel=document.getElementById('voz');
+const fill=()=>{if(!vsel)return;const vs=voices();if(!vs.length)return;let saved='';try{saved=localStorage.getItem(VKEY)||''}catch(e){}
+ vsel.innerHTML=vs.map(v=>'<option value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')</option>').join('');
+ if(saved&&vs.some(v=>v.name===saved))vsel.value=saved};
+try{fill();speechSynthesis.onvoiceschanged=fill}catch(e){}
+if(vsel)vsel.onchange=()=>{try{localStorage.setItem(VKEY,vsel.value)}catch(e){}};
+const pick=()=>{const vs=voices();if(vsel&&vsel.value){const f=vs.find(v=>v.name===vsel.value);if(f)return f}return vs[0]};
 document.querySelectorAll('.say,.say-all').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang='es-ES';const v=pick();if(v)u.voice=v;u.rate=+document.getElementById('rt').value;speechSynthesis.speak(u)}catch(e){}}));
 document.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}}));
 const tg=document.querySelector('.tog');tg.onclick=()=>{const on=document.body.classList.toggle('showen');tg.setAttribute('aria-pressed',on)};
