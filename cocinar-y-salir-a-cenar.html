@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cocinar y salir a cenar</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b2b2b;--soft:#6b5a3a;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--pink:#FDE3E3;--line:#f0dca0;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Fredoka','Nunito',sans-serif;line-height:1.1;margin:0 0 .4em}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.en{display:none;color:var(--soft);font-size:14px;font-style:italic;margin:4px 0 0}
+body.subs .en{display:block}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.au{border:2px solid var(--gold);background:#fff;border-radius:50%;width:44px;height:44px;flex:none;font-size:18px;line-height:1;color:var(--red)}
+.au:hover{background:var(--cream)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
+</head>
+<body>
+
+<style>
+header{background:var(--cream);border-bottom:4px solid var(--gold)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.top img{height:64px;border-radius:10px}
+.top .grow{flex:1}
+.pill{border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:9px 16px;font-weight:800;min-height:44px}
+.pill[aria-pressed=true]{background:var(--red);color:#fff}
+.hero{padding:22px 0 26px}
+.hero h1{font-size:clamp(32px,6vw,48px);color:var(--red)}
+.hero p{margin:0;max-width:62ch}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <img src="temas/logo.jpg" alt="Spanish with Miriam">
+   <div class="grow"></div>
+   <button class="pill" id="subs" type="button" aria-pressed="false">Subtítulos en inglés</button>
+  </div>
+  <div class="hero">
+   <h1>Cocinar y salir a cenar</h1>
+   <p>Comida en casa y en el restaurante. Pulsa 🔊 para escuchar.</p>
+   <p class="en">Food at home and at the restaurant. Press 🔊 to listen.</p>
+   <div class="steps"><a href="#vocab">1 · Vocabulario</a><a href="#receta">2 · Cómo preparar un plato</a><a href="#elige">3 · ¿Qué palabra es?</a><a href="#casa">4 · En casa</a><a href="#restaurante">5 · En el restaurante</a></div>
+  </div>
+ </div>
+</header>
+
+<style>
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,4vw,32px);color:var(--red)}
+h3{margin:18px 0 8px;font-size:19px;color:var(--soft)}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.v{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;text-align:left;min-height:64px;display:flex;gap:10px;align-items:center;width:100%}
+.v .au{width:36px;height:36px;font-size:15px;pointer-events:none}
+.v b{display:block;font-size:18px}
+.v b i{font-style:normal;color:var(--red)}
+.v small{display:none;color:var(--soft);font-style:italic}
+.v.open small,body.subs .v small{display:block}
+.v.open{background:var(--cream);border-color:var(--gold)}
+</style>
+<section id="vocab"><div class="wrap">
+ <h2>1. Vocabulario</h2>
+ <p>Toca una tarjeta para escucharla y ver la traducción. Repite en voz alta con el artículo.</p>
+ <p class="en">Tap a card to hear it and see the translation. Repeat out loud with the article.</p>
+ <div id="vv"></div>
+</div></section>
+
+<style>
+.recipe{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.info{display:flex;flex-wrap:wrap;gap:8px}
+.info span{background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.st{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.st .t{flex:1;font-size:18px}
+.st .t b{color:var(--red)}
+.conn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.cx{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:14px;padding:10px 12px}
+.cx div{flex:1}
+.cx b{color:var(--red)}
+.playall{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;min-height:44px}
+</style>
+<section id="receta"><div class="wrap">
+ <h2>2. Cómo preparar un plato</h2>
+ <p>Para explicar una receta, ordenamos los pasos y decimos cuánto tiempo lleva.</p>
+ <p class="en">To explain a recipe, we put the steps in order and say how long it takes.</p>
+ <h3>Palabras para ordenar y hablar del tiempo</h3>
+ <div class="conn" id="cc"></div>
+ <h3>Receta: tortilla de patatas</h3>
+ <div class="recipe">
+  <div class="info"><span>Para 4 personas</span><span>Preparación: 10 min</span><span>Cocción: 40 min</span><span>Total: 50 min</span></div>
+  <div id="rr" class="recipe"></div>
+  <div><button class="playall" id="all" type="button">🔊 Escuchar toda la receta</button></div>
+ </div>
+</div></section>
+
+<style>
+.q{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.q .line{font-size:18px;margin-bottom:8px}
+.q .bs{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:44px;border:2px solid var(--gold);background:var(--cream);border-radius:10px;font-weight:800;padding:6px 12px}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--pink);border-color:var(--red);text-decoration:line-through}
+.q.ok{border-color:var(--ok);background:#eaf6ee}
+.q.bad{border-color:var(--red);background:var(--pink)}
+.score{font-weight:800;color:var(--ok)}
+</style>
+<section id="elige"><div class="wrap">
+ <h2>3. ¿Qué palabra es?</h2>
+ <p>Elige la palabra correcta. <span class="score" id="s1"></span></p>
+ <p class="en">Choose the right word.</p>
+ <div id="ee"></div>
+</div></section>
+
+<style>
+.scene{background:var(--cream);border-radius:14px;padding:12px 16px;margin-top:6px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.msg{max-width:90%;display:flex;gap:8px;align-items:flex-start}
+.msg .b{border-radius:16px;padding:10px 14px;font-size:18px}
+.msg.l{align-self:flex-start}
+.msg.r{align-self:flex-end;flex-direction:row-reverse}
+.msg.l .b{background:var(--cream);border-bottom-left-radius:4px}
+.msg.r .b{background:#fff;border:2px solid var(--line);border-bottom-right-radius:4px}
+.msg .who{font-size:13px;font-weight:800;color:var(--soft);display:block}
+.msg select{font:inherit;font-size:16px;font-weight:800;color:var(--red);border:2px solid var(--gold);background:#fff;border-radius:8px;padding:4px 6px;min-height:44px;max-width:100%}
+.msg select.ok{border-color:var(--ok);background:#eaf6ee;color:var(--ok)}
+.msg select.bad{border-color:var(--red);background:var(--pink)}
+.go{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;min-height:44px;margin-top:14px}
+.fb2{margin-top:8px;font-weight:700}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:18px}
+</style>
+<section id="casa"><div class="wrap">
+ <h2>4. Situación real: cocinando en casa</h2>
+ <div class="scene">Es viernes por la noche. Ana y Pablo están en casa y deciden qué preparar para cenar.<p class="en">It's Friday night. Ana and Pablo are at home deciding what to make for dinner.</p></div>
+ <p>Completa la conversación. Después, pulsa 🔊 para escuchar cada frase. <span class="score" id="sc"></span></p>
+ <p class="en">Complete the conversation. Then press 🔊 to hear each line.</p>
+ <div class="chat" id="d1"></div>
+ <button class="go" data-d="0" type="button">Comprobar</button>
+ <div class="fb2" id="fb0"></div>
+</div></section>
+
+<section id="restaurante"><div class="wrap">
+ <h2>5. Situación real: en el restaurante</h2>
+ <div class="scene">Dos amigos llegan a un restaurante en el centro. Habla el camarero.<p class="en">Two friends arrive at a restaurant in the city centre. The waiter speaks.</p></div>
+ <p>Completa la conversación entre el camarero y el cliente. <span class="score" id="sr"></span></p>
+ <p class="en">Complete the conversation between the waiter and the customer.</p>
+ <div class="chat" id="d2"></div>
+ <button class="go" data-d="1" type="button">Comprobar</button>
+ <div class="fb2" id="fb1"></div>
+</div></section>
+<footer>Spanish with Miriam</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const sb=$('#subs');
+sb.onclick=()=>{const on=document.body.classList.toggle('subs');sb.setAttribute('aria-pressed',on)};
+
+/* audio: voz de España */
+let voice=null;
+const pick=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const say=(t,rate=.9)=>{try{speechSynthesis.cancel();const list=[].concat(t);list.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='es-ES';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)})}catch(e){}};
+
+/* 1. vocabulario */
+const V=[['En la cocina',[['la','sartén','frying pan'],['la','olla','pot'],['el','horno','oven'],['el','cuchillo','knife'],['la','tabla de cortar','chopping board'],['el','fuego','heat / burner'],['la','receta','recipe'],['las','sobras','leftovers']]],
+['Cocinar',[['','cortar / picar','to cut / to chop'],['','freír','to fry'],['','hervir','to boil'],['','asar','to roast / grill'],['','batir','to beat / whisk'],['','probar','to taste / try'],['','pelar','to peel'],['','calentar','to heat up']]],
+['Salir a cenar',[['la','reserva','booking'],['la','carta','menu'],['el','menú del día','set lunch menu'],['el','primer plato','starter / first course'],['el','postre','dessert'],['la','cuenta','the bill'],['la','propina','tip'],['el','camarero','waiter']]],
+['¿Cómo está?',[['','rico / delicioso','tasty'],['','soso','bland'],['','picante','spicy'],['','poco hecho','rare (meat)'],['','al punto','medium'],['','casero','homemade'],['','salado','salty'],['','pesado','heavy (food)']]]];
+$('#vv').innerHTML=V.map(([t,ws])=>`<h3>${t}</h3><div class="voc">${ws.map(w=>`<button class="v" type="button" data-s="${(w[0]?w[0]+' ':'')+w[1].replace(' / ',', ')}"><span class="au" aria-hidden="true">🔊</span><span><b>${w[0]?`<i>${w[0]}</i> `:''}${w[1]}</b><small>${w[2]}</small></span></button>`).join('')}</div>`).join('');
+$('#vv').onclick=e=>{const b=e.target.closest('.v');if(!b)return;b.classList.add('open');say(b.dataset.s)};
+
+/* 2. receta */
+const CX=[['Primero…','First…'],['Luego… / Después…','Then… / After that…'],['A continuación…','Next…'],['Mientras tanto…','Meanwhile…'],['Al final… / Por último…','In the end… / Finally…'],['Tarda 40 minutos.','It takes 40 minutes (to cook).'],['La preparación lleva 10 minutos.','Preparation takes 10 minutes.'],['Necesitas 50 minutos en total.','You need 50 minutes in total.'],['a fuego lento / medio / fuerte','on low / medium / high heat'],['hasta que esté dorado','until it is golden'],['dar la vuelta','to flip / turn over'],['un poco de sal','a little salt']];
+$('#cc').innerHTML=CX.map(x=>`<div class="cx"><button class="au" type="button" data-s="${x[0].replace(/…/g,'').replace(' / ',', ')}" aria-label="Escuchar">🔊</button><div><b>${x[0]}</b><p class="en">${x[1]}</p></div></div>`).join('');
+const R=[['<b>Primero</b>, pelas las patatas y las cortas en trozos finos.','First, peel the potatoes and cut them into thin slices.'],
+['<b>Luego</b>, picas la cebolla.','Then, chop the onion.'],
+['<b>Después</b>, calientas el aceite en la sartén y fríes las patatas y la cebolla a fuego lento. Tarda unos 25 minutos.','After that, heat the oil in the pan and fry the potatoes and onion on low heat. It takes about 25 minutes.'],
+['<b>Mientras tanto</b>, bates los huevos en un bol con un poco de sal.','Meanwhile, beat the eggs in a bowl with a little salt.'],
+['<b>A continuación</b>, quitas el aceite y lo mezclas todo con los huevos.','Next, drain the oil and mix everything with the eggs.'],
+['<b>Luego</b>, echas la mezcla en la sartén y la cocinas unos 10 minutos, hasta que esté dorada.','Then, pour the mixture into the pan and cook it for about 10 minutes, until it is golden.'],
+['<b>Al final</b>, le das la vuelta con un plato y la cocinas 5 minutos más. ¡Y a comer!','Finally, flip it with a plate and cook it for 5 more minutes. Time to eat!']];
+const plain=h=>h.replace(/<[^>]+>/g,'');
+$('#rr').innerHTML=R.map(x=>`<div class="st"><button class="au" type="button" data-s="${plain(x[0])}" aria-label="Escuchar">🔊</button><div class="t">${x[0]}<p class="en">${x[1]}</p></div></div>`).join('');
+$('#all').onclick=()=>say(['Tortilla de patatas. Para cuatro personas. La preparación lleva diez minutos y tarda cuarenta minutos en hacerse. En total, necesitas cincuenta minutos.',...R.map(x=>plain(x[0]))]);
+document.addEventListener('click',e=>{const b=e.target.closest('button.au[data-s]');if(b)say(b.dataset.s)});
+
+/* 3. elige */
+const E=[['Para freír un huevo necesito una…',['olla','sartén','tabla'],1,'To fry an egg I need a…'],
+['Esta sopa no tiene sal. Está muy…',['picante','sosa','pesada'],1,'This soup has no salt. It is very…'],
+['Al final de la cena pedimos…',['la cuenta','la receta','la reserva'],0,'At the end of dinner we ask for…'],
+['Quiero la carne roja por dentro: poco…',['hecha','asada','casera'],0,'I want the meat red inside: rare.'],
+['La tortilla está lista: tarda 40 minutos y la preparación…',['lleva','pela','prueba'],0,'The omelette is ready: it takes 40 minutes and the preparation takes…'],
+['Primero pelas las patatas, … las cortas.',['al final','luego','mientras'],1,'First you peel the potatoes, then you cut them.']];
+let s1=0;
+$('#ee').innerHTML=E.map((x,i)=>`<div class="q" id="q${i}"><div class="line">${i+1}. ${x[0]}</div><div class="bs">${x[1].map((o,j)=>`<button class="opt" type="button" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><p class="en">${x[3]}</p></div>`).join('');
+$('#ee').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i,q=$('#q'+i);if(q.dataset.done)return;q.dataset.done=1;
+ const ok=+b.dataset.j===E[i][2];q.classList.add(ok?'ok':'bad');if(!ok)b.classList.add('wrong');q.querySelectorAll('.opt')[E[i][2]].classList.add('right');
+ if(ok)s1++;$('#s1').textContent=`${s1}/${E.length}`};
+
+/* 4 y 5. situaciones reales */
+const DL=[{el:'#d1',sc:'#sc',names:['Ana','Pablo'],op:['de cena','las sobras','pelar','la sartén','¿Cuánto tarda?','de sal','pruébala','el horno'],
+ lines:[[0,'¿Qué hacemos ___ esta noche? Tengo hambre.','de cena','What shall we make for dinner tonight? I\'m hungry.'],
+ [1,'Podemos comer ___ de ayer…','las sobras','We could eat yesterday\'s leftovers…'],
+ [0,'Mejor hacemos una tortilla de patatas. ¿Me ayudas a ___ las patatas?','pelar','Let\'s make a potato omelette instead. Can you help me peel the potatoes?'],
+ [1,'Vale. ¿Me pasas ___? Voy a calentar el aceite.','la sartén','OK. Can you pass me the frying pan? I\'m going to heat the oil.'],
+ [0,'Toma. ___ Es que tengo mucha hambre.','¿Cuánto tarda?','Here you go. How long does it take? I\'m really hungry.'],
+ [1,'Unos cuarenta minutos. Mientras tanto, bate los huevos, por favor.','','About forty minutes. Meanwhile, beat the eggs, please.'],
+ [0,'Ya están. ¿Está bien ___?','de sal','Done. Is there enough salt?'],
+ [1,'No sé, ___ tú y me dices.','pruébala','I don\'t know, taste it and tell me.'],
+ [0,'¡Mmm, está riquísima! Al final le damos la vuelta y a cenar.','','Mmm, it\'s delicious! At the end we flip it and dinner\'s ready.']]},
+{el:'#d2',sc:'#sr',names:['Camarero','Cliente'],op:['una reserva','la carta','de primero','de segundo','para beber','¿Qué tal','de postre','la cuenta'],
+ lines:[[0,'Buenas noches. ¿Tienen ___?','una reserva','Good evening. Do you have a booking?'],
+ [1,'Sí, a nombre de García, para dos. ¿Nos puede traer ___, por favor?','la carta','Yes, under García, for two. Could you bring us the menu, please?'],
+ [0,'Claro. ¿Qué van a tomar ___?','de primero','Of course. What will you have as a starter?'],
+ [1,'Una ensalada de la casa y, ___, el pescado a la plancha.','de segundo','A house salad and, for the main course, the grilled fish.'],
+ [0,'Muy bien. ¿Y ___?','para beber','Very good. And to drink?'],
+ [1,'Agua sin gas y una copa de vino tinto.','','Still water and a glass of red wine.'],
+ [0,'¿___ está todo?','¿Qué tal','How is everything?'],
+ [1,'Riquísimo, gracias. ¿Qué tienen ___?','de postre','Delicious, thanks. What do you have for dessert?'],
+ [0,'Tarta de queso, flan casero y fruta del tiempo.','','Cheesecake, homemade flan and seasonal fruit.'],
+ [1,'Un flan, por favor. Y después, ¿nos trae ___?','la cuenta','A flan, please. And afterwards, could you bring us the bill?']]}];
+DL.forEach(d=>{const sel=a=>`<select aria-label="hueco" data-a="${a}"><option value="">…</option>${d.op.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ $(d.el).innerHTML=d.lines.map(x=>`<div class="msg ${x[0]?'r':'l'}"><button class="au" type="button" data-s="${x[1].replace('___',x[2])}" aria-label="Escuchar">🔊</button><div class="b"><span class="who">${d.names[x[0]]}</span>${x[1].replace('___',sel(x[2]))}<p class="en">${x[3]}</p></div></div>`).join('')});
+document.querySelectorAll('.go[data-d]').forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.d,d=DL[k];let s=0;const ss=document.querySelectorAll(d.el+' select');
+ ss.forEach(x=>{const ok=x.value===x.dataset.a;x.className=ok?'ok':'bad';if(ok)s++});$(d.sc).textContent=`${s}/${ss.length}`;
+ $('#fb'+k).textContent=s===ss.length?'¡Perfecto! Ahora leed el diálogo en voz alta, cada uno con un papel.':'Revisa los huecos en rojo y vuelve a comprobar.'});
+}
+</script>
+</body>
+</html>
