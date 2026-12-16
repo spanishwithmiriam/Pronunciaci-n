@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Las 2 preguntas · ¿qué pasado uso?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--bg:#fffdf8;--ink:#2a1a12;--red:#b3121f;--gold:#e0a419;--soft:#fbf1dc;--line:#ecdcc0;--ok:#1d7a3e;--bad:#b3121f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px);color:var(--red)}h2{font-size:28px;color:var(--red);margin-top:0}h3{font-size:20px}
+header{background:var(--soft);border-bottom:4px solid var(--gold);padding:20px 16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.top img{width:120px;height:auto}
+.tog{margin-left:auto;font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border-radius:24px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.tog[aria-pressed=true]{background:var(--red);color:#fff}
+.en{display:none;color:#6b5a4c;font-style:italic;font-size:15px}body.showen .en{display:block}body.showen span.en{display:inline}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;padding:8px 14px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.ex{display:grid;gap:10px;counter-reset:n}.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.item input{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;width:11em;max-width:100%}
+.item input.ok{border-color:var(--ok);background:#eef8f1}.item input.bad{border-color:var(--bad);background:#fdf0f0}
+.fb{font-size:15px;margin-top:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.b{font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.b.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
+.score{font-weight:800;font-size:18px;margin-top:10px}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;min-height:90px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vgroup{margin:22px 0 6px;font-size:19px;color:var(--red)}
+.vcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px}
+.vcard b{font-size:17px}.vcard .ej{display:block;font-size:15px;color:#4a3a2e;margin-top:2px}
+.vq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vq .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vq button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:var(--ink);cursor:pointer}
+.vq button.right{background:#eef8f1;border-color:var(--ok);color:#134d24}.vq button.wrong{background:#fdf0f0;border-color:var(--bad);color:#7a0000}
+footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#6b5a4c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap top"><img src="../../verbos/logo.png" alt="Spanish with Miriam"><div><h1>Las 2 preguntas</h1><p style="margin:0">¿Qué pasado uso? Practica con yo, tú, él / ella.</p></div><button class="tog" aria-pressed="false">English</button></div></header>
+<nav><div class="wrap"><a href="#preguntas">Las 2 preguntas</a><a href="#chuleta">Chuleta</a><a href="#practica">Practica</a><a href="#ken">Mi primer trabajo</a><a href="#vocabulario">Vocabulario</a><a href="#deberes">Deberes</a></div></nav>
+<main class="wrap">
+<section id="preguntas"><h2>Las 2 preguntas</h2>
+<p>Antes de escribir el verbo, hazte estas dos preguntas. Hoy trabajamos solo el singular: <b>yo, tú, él / ella</b>.</p><p class="en">Before writing the verb, ask yourself these two questions. Today we only work with the singular: I, you, he / she.</p>
+<div class="grid">
+<div class="card"><h3>1. ¿Es una descripción, una costumbre, la edad o la hora?</h3><p>Sí › <b>imperfecto</b>: era, tenía, iba, estaba.</p><p>Era bonito · Siempre iba a la playa · Tenía 12 años · Eran las dos cuando llamó mi marido.</p><p class="en">Yes › imperfect: a description, a habit, an age or the time.</p></div>
+<div class="card"><h3>2. Si no: ¿el tiempo ya ha terminado?</h3><p>Sí, y es concreto (ayer, en 2016, el verano pasado) › <b>indefinido</b>: fui, tuve, comí.</p><p class="en">Yes, a finished and specific time › preterite.</p></div>
+<div class="card"><h3>…o no ha terminado, o es una experiencia</h3><p>Hoy, esta mañana, este mes, alguna vez, nunca › <b>pretérito perfecto</b>: he ido, he comido.</p><p class="en">Not finished yet, or a life experience › present perfect.</p></div>
+</div>
+<p style="margin-top:16px"><b>Ejemplo:</b> Ayer hacía sol (descripción › imperfecto) y fui a la playa (ayer ya terminó › indefinido). Hoy he paseado (hoy no ha terminado › perfecto).</p>
+<p class="en">Yesterday it was sunny and I went to the beach. Today I've been for a walk.</p></section>
+
+<section id="chuleta"><h2>Tu chuleta: los tres pasados en singular</h2>
+<div class="scroll"><table><tr><th>Persona</th><th>Hoy (perfecto)</th><th>Ayer (indefinido)</th><th>Antes (imperfecto)</th></tr>
+<tr><td>yo</td><td>he hablado · he comido</td><td>hablé · comí</td><td>hablaba · comía</td></tr>
+<tr><td>tú</td><td>has hablado · has comido</td><td>hablaste · comiste</td><td>hablabas · comías</td></tr>
+<tr><td>él / ella</td><td>ha hablado · ha comido</td><td>habló · comió</td><td>hablaba · comía</td></tr></table></div>
+<h3 style="margin-top:22px">Irregulares en indefinido (los que más usas)</h3>
+<div class="scroll"><table><tr><th>Verbo</th><th>yo</th><th>tú</th><th>él / ella</th></tr>
+<tr><td>ir / ser</td><td>fui</td><td>fuiste</td><td>fue</td></tr><tr><td>tener</td><td>tuve</td><td>tuviste</td><td>tuvo</td></tr>
+<tr><td>hacer</td><td>hice</td><td>hiciste</td><td>hizo</td></tr><tr><td>estar</td><td>estuve</td><td>estuviste</td><td>estuvo</td></tr>
+<tr><td>ver</td><td>vi</td><td>viste</td><td>vio</td></tr><tr><td>poder</td><td>pude</td><td>pudiste</td><td>pudo</td></tr></table></div>
+<p><b>Ojo:</b> en imperfecto, yo y él / ella son iguales (yo cantaba · ella cantaba). Solo hay tres irregulares: era, iba, veía. Y vi, vio, fui, fue van sin tilde.</p>
+<p class="en">Careful: in the imperfect, «yo» and «él / ella» are the same. Only three irregular verbs: era, iba, veía.</p></section>
+
+<section id="practica"><h2>Practica: responde las 2 preguntas y escribe el verbo</h2>
+<p class="en">Answer the two questions and write the verb.</p>
+<div class="ex" data-set><div class="item"><b>1.</b> Cuando era pequeña, en Año Nuevo siempre <input data-a="iba" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir, yo)</b> a casa de mis abuelos.<span class="en"> — When I was little, I always went to my grandparents' at New Year.</span><div class="fb"></div></div>
+<div class="item"><b>2.</b> Ayer <input data-a="cené" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cenar, yo)</b> con mi marido en un restaurante nuevo.<span class="en"> — Yesterday I had dinner with my husband at a new restaurant.</span><div class="fb"></div></div>
+<div class="item"><b>3.</b> Esta semana todavía no <input data-a="he comprado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(comprar, yo)</b> los regalos.<span class="en"> — This week I haven't bought the presents yet.</span><div class="fb"></div></div>
+<div class="item"><b>4.</b> El sábado pasado <input data-a="fui" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir, yo)</b> al mercado y <input data-a="compré" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(comprar, yo)</b> fruta.<span class="en"> — Last Saturday I went to the market and bought fruit.</span><div class="fb"></div></div>
+<div class="item"><b>5.</b> ¿Alguna vez <input data-a="has probado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(probar, tú)</b> el turrón?<span class="en"> — Have you ever tried turrón?</span><div class="fb"></div></div>
+<div class="item"><b>6.</b> Mi abuela <input data-a="era" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ser)</b> muy buena cocinera.<span class="en"> — My grandmother was a very good cook.</span><div class="fb"></div></div>
+<div class="item"><b>7.</b> Esta mañana <input data-a="me he levantado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(levantarse, yo)</b> a las seis.<span class="en"> — This morning I got up at six.</span><div class="fb"></div></div>
+<div class="item"><b>8.</b> Mientras <input data-a="cocinaba" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cocinar, yo)</b>, de repente <input data-a="sonó" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(sonar)</b> el teléfono.<span class="en"> — While I was cooking, suddenly the phone rang.</span><div class="fb"></div></div>
+<div class="item"><b>9.</b> Hace dos años mi hermana <input data-a="vino" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(venir)</b> a visitarme.<span class="en"> — Two years ago my sister came to visit me.</span><div class="fb"></div></div>
+<div class="item"><b>10.</b> El año pasado <input data-a="tuve" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(tener, yo)</b> unas vacaciones muy tranquilas.<span class="en"> — Last year I had a very quiet holiday.</span><div class="fb"></div></div></div></section>
+
+<section id="ken"><h2>Hablamos: mi primer trabajo</h2>
+<p>Completa la historia de Ken. Después, cuenta la tuya: ¿dónde fue tu primer trabajo? ¿Cuántos años tenías? ¿Cómo era? ¿Qué pasó un día? ¿Qué has aprendido?</p>
+<p class="en">Complete Ken's story. Then tell yours: where was your first job? How old were you? What was it like? What happened one day? What have you learnt?</p>
+<div class="ex" data-set><div class="item"><b>1.</b> El primer trabajo de Ken <input data-a="fue" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ser)</b> en una tienda de ropa.<span class="en"> — Ken's first job was in a clothes shop.</span><div class="fb"></div></div>
+<div class="item"><b>2.</b> En esa época, Ken <input data-a="tenía" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(tener)</b> veinte años.<span class="en"> — At that time, Ken was twenty.</span><div class="fb"></div></div>
+<div class="item"><b>3.</b> La tienda <input data-a="era" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ser)</b> pequeña, pero siempre <input data-a="había" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(haber)</b> muchos clientes.<span class="en"> — The shop was small, but there were always lots of customers.</span><div class="fb"></div></div>
+<div class="item"><b>4.</b> Un sábado, Ken <input data-a="tuvo" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(tener)</b> un problema con una clienta muy enfadada.<span class="en"> — One Saturday, Ken had a problem with a very angry customer.</span><div class="fb"></div></div>
+<div class="item"><b>5.</b> Ken <input data-a="trabajó" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(trabajar)</b> allí tres años y en 2020 <input data-a="cambió" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cambiar)</b> de trabajo porque <input data-a="quería" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(querer)</b> ganar más.<span class="en"> — Ken worked there for three years and in 2020 he changed jobs because he wanted to earn more.</span><div class="fb"></div></div></div></section>
+
+<section id="vocabulario"><h2>Repaso de vocabulario: un viaje inolvidable</h2>
+<p>Las palabras de la clase del 16 de diciembre. Léelas en voz alta, después haz los dos ejercicios. Pulsa <b>English</b> arriba para ver la traducción.</p>
+<p class="en">The words from the 16 December class. Read them aloud, then do the two exercises. Press English at the top to see the translation.</p>
+
+<h3 class="vgroup">🧳 Preparar el viaje</h3>
+<div class="grid">
+<div class="vcard"><b>reservar</b> <span class="en">to book</span><span class="ej">He reservado el hotel para tres noches.</span></div>
+<div class="vcard"><b>el billete</b> <span class="en">ticket</span><span class="ej">Compré el billete de tren por internet.</span></div>
+<div class="vcard"><b>la maleta</b> <span class="en">suitcase</span><span class="ej">Siempre hago la maleta la noche antes.</span></div>
+<div class="vcard"><b>el alojamiento</b> <span class="en">accommodation</span><span class="ej">el hotel · el hostal · la habitación compartida</span></div>
+<div class="vcard"><b>el seguro de viaje</b> <span class="en">travel insurance</span><span class="ej">Nunca viajo sin seguro de viaje.</span></div>
+<div class="vcard"><b>soler / solía + infinitivo</b> <span class="en">I usually / I used to</span><span class="ej">Suelo coger un hostal. · Antes solía ir a hoteles.</span></div>
+</div>
+
+<h3 class="vgroup">✈️ En el viaje</h3>
+<div class="grid">
+<div class="vcard"><b>coger un avión</b> <span class="en">to take a plane</span><span class="ej">Cogí un avión a Sevilla.</span></div>
+<div class="vcard"><b>el vuelo · el retraso</b> <span class="en">flight · delay</span><span class="ej">El vuelo va con retraso. · ¡Espérame, voy con retraso!</span></div>
+<div class="vcard"><b>perder el tren</b> <span class="en">to miss the train</span><span class="ej">perder = to lose / to miss: perder las llaves, perder el avión</span></div>
+<div class="vcard"><b>alquilar</b> <span class="en">to rent</span><span class="ej">Alquilamos un coche para ir a la montaña.</span></div>
+<div class="vcard"><b>hacer turismo</b> <span class="en">to go sightseeing</span><span class="ej">Ayer hicimos turismo por la ciudad.</span></div>
+<div class="vcard"><b>el casco antiguo</b> <span class="en">old town</span><span class="ej">el casco (de la moto) = helmet</span></div>
+<div class="vcard"><b>la excursión</b> <span class="en">trip, outing</span><span class="ej">Una excursión de un día por Madrid.</span></div>
+<div class="vcard"><b>el mirador</b> <span class="en">viewpoint</span><span class="ej">Desde el mirador se ve toda la ciudad.</span></div>
+<div class="vcard"><b>hacer cola</b> <span class="en">to queue</span><span class="ej">la cola = queue · el kiwi = la fruta</span></div>
+</div>
+
+<h3 class="vgroup">🆘 Cuando algo sale mal</h3>
+<div class="grid">
+<div class="vcard"><b>Me he perdido.</b> <span class="en">I'm lost.</span><span class="ej">No sé dónde estoy.</span></div>
+<div class="vcard"><b>Me han robado la cartera.</b> <span class="en">My wallet has been stolen.</span><span class="ej">la cartera = wallet</span></div>
+<div class="vcard"><b>Me han cancelado el vuelo.</b> <span class="en">My flight has been cancelled.</span><span class="ej">Tuve que dormir en el aeropuerto.</span></div>
+<div class="vcard"><b>perder la maleta · ponerse enfermo</b> <span class="en">to lose your suitcase · to get ill</span><span class="ej">En Granada me puse enfermo.</span></div>
+</div>
+
+<h3 class="vgroup">💬 Cómo era y qué tal fue</h3>
+<div class="grid">
+<div class="vcard"><b>precioso · tranquilo · lleno de gente</b> <span class="en">beautiful · quiet · full of people</span><span class="ej">El pueblo era precioso y muy tranquilo.</span></div>
+<div class="vcard"><b>caro · barato</b> <span class="en">expensive · cheap</span><span class="ej">El hotel era un poco caro.</span></div>
+<div class="vcard"><b>lo mejor fue · lo peor fue</b> <span class="en">the best / worst thing was</span><span class="ej">Lo mejor fue el flamenco.</span></div>
+<div class="vcard"><b>merecer la pena</b> <span class="en">to be worth it</span><span class="ej">Hacer cola para comer allí merece la pena.</span></div>
+</div>
+
+<h3 style="margin-top:32px">Ejercicio 1 · ¿Qué significa?</h3>
+<p>Elige la traducción correcta.</p><p class="en">Choose the right translation.</p>
+<div class="grid" id="vquiz"></div>
+<div class="score" id="vscore"></div>
+
+<h3 style="margin-top:32px">Ejercicio 2 · Completa con la palabra</h3>
+<p>Escribe la palabra que falta. La pista está entre paréntesis.</p><p class="en">Write the missing word. The clue is in brackets.</p>
+<div class="ex" data-set>
+<div class="item"><b>1.</b> El vuelo va con <input data-a="retraso" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(delay)</b>.<span class="en"> — The flight is delayed.</span><div class="fb"></div></div>
+<div class="item"><b>2.</b> Llegué tarde a la estación y <input data-a="perdí" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(perder, yo)</b> el tren.<span class="en"> — I got to the station late and missed the train.</span><div class="fb"></div></div>
+<div class="item"><b>3.</b> Por la tarde paseamos por el <input data-a="casco" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> antiguo <b>(old town)</b>.<span class="en"> — In the afternoon we walked around the old town.</span><div class="fb"></div></div>
+<div class="item"><b>4.</b> Para dormir barato, suelo buscar un <input data-a="hostal" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cheap hotel)</b>.<span class="en"> — To sleep cheaply, I usually look for a hostel.</span><div class="fb"></div></div>
+<div class="item"><b>5.</b> Desde el <input data-a="mirador" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> se ve toda la ciudad <b>(viewpoint)</b>.<span class="en"> — From the viewpoint you can see the whole city.</span><div class="fb"></div></div>
+<div class="item"><b>6.</b> Hay mucha gente: tenemos que hacer <input data-a="cola" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(queue)</b>.<span class="en"> — There are lots of people: we have to queue.</span><div class="fb"></div></div>
+<div class="item"><b>7.</b> ¡Socorro! Me han robado la <input data-a="cartera" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(wallet)</b>.<span class="en"> — Help! My wallet has been stolen.</span><div class="fb"></div></div>
+<div class="item"><b>8.</b> El restaurante es caro, pero merece la <input data-a="pena" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(worth it)</b>.<span class="en"> — The restaurant is expensive, but it's worth it.</span><div class="fb"></div></div>
+<div class="item"><b>9.</b> Vamos a <input data-a="alquilar" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> un coche para ir a la montaña <b>(to rent)</b>.<span class="en"> — We're going to rent a car to go to the mountains.</span><div class="fb"></div></div>
+<div class="item"><b>10.</b> Me he <input data-a="perdido" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false">, no sé dónde estoy <b>(lost)</b>.<span class="en"> — I'm lost, I don't know where I am.</span><div class="fb"></div></div>
+<div class="item"><b>11.</b> Ahora <input data-a="suelo" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> beber té caliente <b>(soler, yo, ahora)</b>.<span class="en"> — Now I usually drink hot tea.</span><div class="fb"></div></div>
+<div class="item"><b>12.</b> De pequeña <input data-a="solía" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> beber leche con chocolate <b>(soler, yo, antes)</b>.<span class="en"> — As a child I used to drink chocolate milk.</span><div class="fb"></div></div>
+</div></section>
+
+<section id="deberes"><h2>Deberes: repaso de los tres pasados</h2>
+<p>Hazte una pregunta: <b>¿sé cuándo pasó?</b> No lo sé o es una descripción › imperfecto · Sé cuándo y ya terminó › indefinido · Sé cuándo, pero no ha terminado › perfecto.</p>
+<p class="en">Ask yourself: do I know when it happened?</p>
+<div class="ex" data-set><div class="item"><b>1.</b> Ayer <input data-a="comí" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, comer)</b> con mis amigas.<span class="en"> — Yesterday I ate with my friends.</span><div class="fb"></div></div>
+<div class="item"><b>2.</b> Este mes <input data-a="he ido" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, ir)</b> dos veces al cine.<span class="en"> — This month I've been to the cinema twice.</span><div class="fb"></div></div>
+<div class="item"><b>3.</b> Cuando era pequeña, <input data-a="tenía" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, tener)</b> un perro.<span class="en"> — When I was little, I had a dog.</span><div class="fb"></div></div>
+<div class="item"><b>4.</b> Hace dos años <input data-a="vivió" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(él, vivir)</b> en Madrid.<span class="en"> — Two years ago he lived in Madrid.</span><div class="fb"></div></div>
+<div class="item"><b>5.</b> Todavía no <input data-a="he visto" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, ver)</b> esa película.<span class="en"> — I haven't seen that film yet.</span><div class="fb"></div></div>
+<div class="item"><b>6.</b> Antes mi hermana <input data-a="trabajaba" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ella, trabajar)</b> en un hotel.<span class="en"> — My sister used to work in a hotel.</span><div class="fb"></div></div>
+<div class="item"><b>7.</b> ¿Anoche <input data-a="saliste" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(tú, salir)</b> con tus amigos?<span class="en"> — Did you go out with your friends last night?</span><div class="fb"></div></div>
+<div class="item"><b>8.</b> Nunca <input data-a="he estado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, estar)</b> en Japón.<span class="en"> — I've never been to Japan.</span><div class="fb"></div></div>
+<div class="item"><b>9.</b> Mientras <input data-a="cocinaba" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(yo, cocinar)</b>, sonó el teléfono.<span class="en"> — While I was cooking, the phone rang.</span><div class="fb"></div></div>
+<div class="item"><b>10.</b> De repente <input data-a="empezó" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(empezar)</b> a llover.<span class="en"> — Suddenly it started to rain.</span><div class="fb"></div></div></div>
+<h3 style="margin-top:28px">Escribe: tus vacaciones en tres pasados</h3>
+<p>Escribe 2 o 3 frases en cada parte. Usa las palabras de viaje de la clase: el alojamiento, la excursión, el mirador, el casco antiguo, merecer la pena, lo mejor fue…</p>
+<p class="en">Write 2 or 3 sentences for each part. Use the travel words from class.</p>
+<div class="grid">
+<label class="card"><b>Antes:</b> Cuando era pequeña, en vacaciones siempre… <span class="en">(imperfect)</span><textarea class="w" data-label="Antes: "></textarea></label>
+<label class="card"><b>El año pasado:</b> El año pasado, en vacaciones, fui a… <span class="en">(preterite)</span><textarea class="w" data-label="El año pasado: "></textarea></label>
+<label class="card"><b>Esta semana:</b> Esta semana ya he… / todavía no he… <span class="en">(present perfect)</span><textarea class="w" data-label="Esta semana: "></textarea></label>
+</div>
+<div class="btns"><button class="b" data-copy=".w">Copiar mis frases</button></div>
+<p>Copia tus frases y pégalas en tu cuaderno o en un email. Y unos minutos cada día con el <a href="https://spanishwithmiriam.github.io/Pronunciaci-n/verbos/">Juego de verbos</a>.</p>
+</section></main>
+<footer>Spanish with Miriam</footer><script>{
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.¡!¿?]/g,'');
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+document.querySelectorAll('.ex[data-set]').forEach(ex=>{
+  const btn=document.createElement('div');btn.className='btns';
+  btn.innerHTML='<button class="b chk">Comprobar</button><button class="b alt sol">Ver soluciones</button><button class="b alt rst">Borrar</button>';
+  const sc=document.createElement('div');sc.className='score';
+  ex.after(btn,sc);
+  const inputs=()=>[...ex.querySelectorAll('input[data-a]')];
+  btn.querySelector('.chk').onclick=()=>{let ok=0,all=inputs();all.forEach(i=>{
+    const ans=i.dataset.a.split('|'),v=norm(i.value);const fb=i.closest('.item').querySelector('.fb');
+    let good=ans.some(a=>norm(a)===v),near=!good&&v&&ans.some(a=>strip(norm(a))===strip(v));
+    i.className=good?'ok':'bad';if(good)ok++;
+    if(fb){fb.className='fb '+(good?'ok':'bad');fb.textContent=good?'✓ ¡Muy bien!':near?'Casi: revisa la tilde.':(v?'Inténtalo otra vez.':'')+(i.dataset.h&&!good?' Pista: '+i.dataset.h:'')}});
+    sc.textContent=ok+' de '+all.length+' correctas'};
+  btn.querySelector('.sol').onclick=()=>inputs().forEach(i=>{i.value=i.dataset.a.split('|')[0];i.className='ok'});
+  btn.querySelector('.rst').onclick=()=>{inputs().forEach(i=>{i.value='';i.className=''});ex.querySelectorAll('.fb').forEach(f=>f.textContent='');sc.textContent=''};
+});
+const t=document.querySelector('.tog');if(t)t.onclick=()=>{const on=document.body.classList.toggle('showen');t.setAttribute('aria-pressed',on)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const txt=[...document.querySelectorAll(b.dataset.copy)].map(x=>(x.dataset.label||'')+x.value).join('\n');try{await navigator.clipboard.writeText(txt);b.textContent='Copiado ✓'}catch(e){b.textContent='No se pudo copiar'}});
+}
+</script>
+<script>{
+const Q=[['el alojamiento','accommodation',['luggage','ticket']],['el retraso','delay',['queue','flight']],['perder el tren','to miss the train',['to take the train','to rent a train']],['el casco antiguo','old town',['old helmet','old castle']],['el mirador','viewpoint',['mirror','tour guide']],['merecer la pena','to be worth it',['to be sorry','to feel pain']],['hacer cola','to queue',['to drink cola','to make a list']],['la cartera','wallet',['letter','map']],['el seguro de viaje','travel insurance',['safe trip','travel guide']],['alquilar','to rent',['to book','to buy']]];
+const box=document.getElementById('vquiz'),sc=document.getElementById('vscore');let done=0,ok=0;
+Q.forEach(([es,good,bad],n)=>{const d=document.createElement('div');d.className='vq';d.innerHTML='<b>'+(n+1)+'. '+es+'</b><div class="opts"></div>';
+ const o=d.querySelector('.opts');const opts=[good,...bad].sort(()=>Math.random()-.5);let answered=false;
+ opts.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{
+  if(t===good){b.className='right';if(!answered){ok++;}answered=true;o.querySelectorAll('button').forEach(x=>x.disabled=true);done++;sc.textContent=ok+' de '+Q.length+' a la primera'+(done===Q.length?' · ¡Terminado!':'');}
+  else{b.className='wrong';answered=true;}};o.appendChild(b)});box.appendChild(d)});
+}</script></body></html>
