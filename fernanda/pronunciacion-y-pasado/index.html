@@ -1,143 +1,104 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pronunciación y pasado</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verbos para completar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light;--bg:#fffdf8;--ink:#2a1a12;--red:#b3121f;--gold:#e0a419;--soft:#fbf1dc;--line:#ecdcc0;--ok:#1d7a3e;--bad:#b3121f}
+<style>:root{color-scheme:light;--bg:#fffdf8;--ink:#2a1a12;--red:#b3121f;--gold:#e0a419;--soft:#fbf1dc;--line:#ecdcc0;--ok:#1d7a3e;--bad:#b3121f;
+--pre:#1c5fbf;--pas:#b3121f;--fut:#1f8c40}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0 0 .4em}
-h1{font-size:clamp(30px,5vw,46px);color:var(--red)}h2{font-size:28px;color:var(--red);margin-top:0}h3{font-size:20px}
+h1{font-size:clamp(30px,5vw,44px);color:var(--red)}h2{font-size:26px;color:var(--red)}h3{font-size:20px}
 header{background:var(--soft);border-bottom:4px solid var(--gold);padding:20px 16px}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.top img{width:120px;height:auto}
-.tog{margin-left:auto;font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border-radius:24px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.top img{width:110px;height:auto}
+.tog{margin-left:auto;font:inherit;font-size:16px;font-weight:700;padding:10px 16px;min-height:44px;border-radius:24px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer}
 .tog[aria-pressed=true]{background:var(--red);color:#fff}
 .en{display:none;color:#6b5a4c;font-style:italic;font-size:15px}body.showen .en{display:block}body.showen span.en{display:inline}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
-nav a{flex:none;padding:8px 14px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
-section{padding:36px 0;border-bottom:1px solid var(--line)}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.ex{display:grid;gap:10px;counter-reset:n}.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.item input{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;width:11em;max-width:100%}
+main{padding:24px 0 40px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:14px 0}
+.blk{font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:16px 18px;min-height:110px}
+.blk b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:26px;color:var(--c)}
+.blk[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.sets{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.set{font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:10px 16px;min-height:44px;border-radius:24px;border:2px solid var(--c);background:#fff;color:var(--c)}
+.set[aria-pressed=true]{background:var(--c);color:#fff}
+.set .done{margin-left:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.ex{display:grid;gap:10px;margin-top:10px}.item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:2.1}
+.item input{font:inherit;font-size:17px;padding:4px 8px;border:2px solid var(--line);border-radius:8px;width:10em;max-width:100%;background:#fff}
 .item input.ok{border-color:var(--ok);background:#eef8f1}.item input.bad{border-color:var(--bad);background:#fdf0f0}
-.fb{font-size:15px;margin-top:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{font-weight:800;color:#6b5a4c;font-size:15px}
+.fb{font-size:15px;line-height:1.5}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 button.b{font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
 button.b.alt{background:#fff;color:var(--red);border:2px solid var(--red)}
-.score{font-weight:800;font-size:18px;margin-top:10px}
+.score{font-weight:800;font-size:19px;margin-top:12px}
+.log{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:8px}.log li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.send{background:#eef8f1;border:2px solid var(--ok);border-radius:14px;padding:16px 18px;margin-top:22px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#6b5a4c}
-.s1{color:#b3121f;font-style:normal;font-weight:800}.s2{color:#1d5fa8;font-style:normal;font-weight:800}.s3{color:#1d7a3e;font-style:normal;font-weight:800}.s4{color:#8a4bb0;font-style:normal;font-weight:800}
-.fr{padding-left:1.2em;display:grid;gap:8px}.fr li{line-height:1.7}.say{cursor:pointer}.fr .say{width:36px;height:36px;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;vertical-align:middle}
-.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.tx+.tx{margin-top:18px}.rate{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 18px}select{font:inherit;font-size:16px;padding:8px;border-radius:8px;border:2px solid var(--line)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="wrap top"><img src="../../verbos/logo.png" alt="Spanish with Miriam"><div><h1>Pronunciación y pasado</h1><p style="margin:0">Dos textos para el shadowing y tus ejercicios del pasado.</p></div><button class="tog" aria-pressed="false">English</button></div></header>
-<nav><div class="wrap"><a href="#pronunciacion">Pronunciación</a><a href="#chuleta">Chuleta</a><a href="#p1">Indefinido</a><a href="#p2">Perfecto</a><a href="#p3">¿Perfecto o indefinido?</a></div></nav>
+<header><div class="wrap top"><img src="../../verbos/logo.png" alt="Spanish with Miriam"><div><h1>Verbos para completar</h1><p style="margin:0">Elige un tiempo, completa los huecos y comprueba.</p></div><button class="tog" aria-pressed="false">English</button></div></header>
 <main class="wrap">
-<section id="pronunciacion"><h2>Pronunciación: dos textos nuevos</h2>
-<p>Escucha cada frase, repítela y después léela a la vez que el audio (shadowing). Fíjate en los colores.</p>
-<p class="en">Listen to each sentence, repeat it and then read along with the audio (shadowing). Look at the colours.</p>
-<div class="leg"><span><i class="s1">ll / y</i>: suenan igual, plano, sin «i»</span><span><i class="s2">ce · ci · z</i>: como la «th» inglesa, no «s»</span><span><i class="s3">v / b</i>: suenan igual</span><span><i class="s4">ñ</i></span></div>
-<div class="rate"><label for="rt"><b>Velocidad:</b></label><select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select><label>Voz: <select id="voz" style="max-width:240px"><option>Cargando…</option></select></label><span class="en">Speed · Voice</span></div><p style="font-size:14px;margin:6px 0 0">💡 Para la voz más natural: en el ordenador, abre la página con <b>Microsoft Edge</b> y elige una voz «Natural» (Elvira o Álvaro). En iPhone o Mac: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España) y descarga <b>Mónica (mejorada)</b>.</p><p class="en" style="font-size:14px">For the most natural voice, open this page in Microsoft Edge and choose a «Natural» voice, or download the enhanced Spanish (Spain) voice on your iPhone or Mac.</p>
-<div class="card tx"><h3>Texto 1 · Un fin de semana sin móvil</h3><p class="en">A weekend without my phone</p>
-<div class="btns" style="margin-top:0"><button class="b say" data-t="El viernes pasado decidí hacer un experimento: apagué el móvil todo el fin de semana. Al principio fue difícil: el sábado busqué el teléfono cinco veces antes de desayunar. Después salí a la calle y caminé hasta la playa. Llovía un poco, pero el cielo estaba precioso y el mar estaba tranquilo. Me senté en una terraza, pedí un zumo de naranja y leí un libro entero. Por la tarde llamé a mi mejor amiga desde el teléfono fijo de mis padres. ¡Hacía años que no lo usaba! El domingo volví a casa en bicicleta, cociné una cena sencilla y me acosté temprano. El lunes encendí el móvil y vi cien mensajes. Ninguno era urgente. ¡Vaya lección!">▶ Escuchar todo</button><button class="b alt stop">■ Parar</button></div>
-<ol class="fr"><li><button class="say" data-t="El viernes pasado decidí hacer un experimento: apagué el móvil todo el fin de semana." aria-label="Escuchar frase">▶</button> <span>El <i class="s3">v</i>iernes pasado de<i class="s2">c</i>idí ha<i class="s2">c</i>er un experimento: apagué el mó<i class="s3">v</i>il todo el fin de semana.</span><span class="en">Last Friday I decided to do an experiment: I switched off my phone for the whole weekend.</span></li><li><button class="say" data-t="Al principio fue difícil: el sábado busqué el teléfono cinco veces antes de desayunar." aria-label="Escuchar frase">▶</button> <span>Al prin<i class="s2">c</i>ipio fue difí<i class="s2">c</i>il: el sá<i class="s3">b</i>ado <i class="s3">b</i>usqué el teléfono <i class="s2">c</i>inco <i class="s3">v</i>e<i class="s2">c</i>es antes de desa<i class="s1">y</i>unar.</span><span class="en">At first it was hard: on Saturday I looked for my phone five times before breakfast.</span></li><li><button class="say" data-t="Después salí a la calle y caminé hasta la playa." aria-label="Escuchar frase">▶</button> <span>Después salí a la ca<i class="s1">ll</i>e y caminé hasta la pla<i class="s1">y</i>a.</span><span class="en">Then I went out and walked to the beach.</span></li><li><button class="say" data-t="Llovía un poco, pero el cielo estaba precioso y el mar estaba tranquilo." aria-label="Escuchar frase">▶</button> <span><i class="s1">Ll</i>o<i class="s3">v</i>ía un poco, pero el <i class="s2">c</i>ielo esta<i class="s3">b</i>a pre<i class="s2">c</i>ioso y el mar esta<i class="s3">b</i>a tranquilo.</span><span class="en">It was raining a little, but the sky was beautiful and the sea was calm.</span></li><li><button class="say" data-t="Me senté en una terraza, pedí un zumo de naranja y leí un libro entero." aria-label="Escuchar frase">▶</button> <span>Me senté en una terra<i class="s2">z</i>a, pedí un <i class="s2">z</i>umo de naranja y leí un li<i class="s3">b</i>ro entero.</span><span class="en">I sat on a terrace, ordered an orange juice and read a whole book.</span></li><li><button class="say" data-t="Por la tarde llamé a mi mejor amiga desde el teléfono fijo de mis padres. ¡Hacía años que no lo usaba!" aria-label="Escuchar frase">▶</button> <span>Por la tarde <i class="s1">ll</i>amé a mi mejor amiga desde el teléfono fijo de mis padres. ¡Ha<i class="s2">c</i>ía a<i class="s4">ñ</i>os que no lo usa<i class="s3">b</i>a!</span><span class="en">In the afternoon I called my best friend from my parents' landline. I hadn't used it for years!</span></li><li><button class="say" data-t="El domingo volví a casa en bicicleta, cociné una cena sencilla y me acosté temprano." aria-label="Escuchar frase">▶</button> <span>El domingo <i class="s3">v</i>ol<i class="s3">v</i>í a casa en <i class="s3">b</i>i<i class="s2">c</i>icleta, co<i class="s2">c</i>iné una <i class="s2">c</i>ena sen<i class="s2">c</i>i<i class="s1">ll</i>a y me acosté temprano.</span><span class="en">On Sunday I cycled home, cooked a simple dinner and went to bed early.</span></li><li><button class="say" data-t="El lunes encendí el móvil y vi cien mensajes. Ninguno era urgente. ¡Vaya lección!" aria-label="Escuchar frase">▶</button> <span>El lunes en<i class="s2">c</i>endí el mó<i class="s3">v</i>il y <i class="s3">v</i>i <i class="s2">c</i>ien mensajes. Ninguno era urgente. ¡<i class="s3">V</i>a<i class="s1">y</i>a lec<i class="s2">c</i>ión!</span><span class="en">On Monday I switched my phone on and saw a hundred messages. None was urgent. What a lesson!</span></li></ol></div><div class="card tx"><h3>Texto 2 · La boda de mi prima en la playa</h3><p class="en">My cousin's wedding on the beach</p>
-<div class="btns" style="margin-top:0"><button class="b say" data-t="En septiembre mi prima Lucía se casó en una playa de Galicia. La ceremonia fue sencilla y muy bonita: la novia llevaba un vestido blanco con flores amarillas. El novio estaba tan nervioso que casi se olvidó de los anillos. Cuando ella dijo «sí, quiero», su abuela empezó a llorar de alegría. Después cenamos marisco y pescado a la brasa, y brindamos con cava. A las once empezó el baile. Yo bailé con mis primos hasta las cuatro de la mañana. Me dolían los pies, ¡pero valió la pena! Al día siguiente desayunamos churros con chocolate en el pueblo. Fue uno de los días más felices del año.">▶ Escuchar todo</button><button class="b alt stop">■ Parar</button></div>
-<ol class="fr"><li><button class="say" data-t="En septiembre mi prima Lucía se casó en una playa de Galicia." aria-label="Escuchar frase">▶</button> <span>En septiem<i class="s3">b</i>re mi prima Lu<i class="s2">c</i>ía se casó en una pla<i class="s1">y</i>a de Gali<i class="s2">c</i>ia.</span><span class="en">In September my cousin Lucía got married on a beach in Galicia.</span></li><li><button class="say" data-t="La ceremonia fue sencilla y muy bonita: la novia llevaba un vestido blanco con flores amarillas." aria-label="Escuchar frase">▶</button> <span>La <i class="s2">c</i>eremonia fue sen<i class="s2">c</i>i<i class="s1">ll</i>a y muy <i class="s3">b</i>onita: la no<i class="s3">v</i>ia <i class="s1">ll</i>e<i class="s3">v</i>a<i class="s3">b</i>a un <i class="s3">v</i>estido <i class="s3">b</i>lanco con flores amari<i class="s1">ll</i>as.</span><span class="en">The ceremony was simple and very beautiful: the bride wore a white dress with yellow flowers.</span></li><li><button class="say" data-t="El novio estaba tan nervioso que casi se olvidó de los anillos." aria-label="Escuchar frase">▶</button> <span>El no<i class="s3">v</i>io esta<i class="s3">b</i>a tan ner<i class="s3">v</i>ioso que casi se ol<i class="s3">v</i>idó de los ani<i class="s1">ll</i>os.</span><span class="en">The groom was so nervous that he almost forgot the rings.</span></li><li><button class="say" data-t="Cuando ella dijo «sí, quiero», su abuela empezó a llorar de alegría." aria-label="Escuchar frase">▶</button> <span>Cuando e<i class="s1">ll</i>a dijo «sí, quiero», su a<i class="s3">b</i>uela empe<i class="s2">z</i>ó a <i class="s1">ll</i>orar de alegría.</span><span class="en">When she said «I do», her grandmother started to cry with joy.</span></li><li><button class="say" data-t="Después cenamos marisco y pescado a la brasa, y brindamos con cava." aria-label="Escuchar frase">▶</button> <span>Después <i class="s2">c</i>enamos marisco y pescado a la <i class="s3">b</i>rasa, y <i class="s3">b</i>rindamos con ca<i class="s3">v</i>a.</span><span class="en">Afterwards we had seafood and grilled fish for dinner, and we toasted with cava.</span></li><li><button class="say" data-t="A las once empezó el baile. Yo bailé con mis primos hasta las cuatro de la mañana." aria-label="Escuchar frase">▶</button> <span>A las on<i class="s2">c</i>e empe<i class="s2">z</i>ó el <i class="s3">b</i>aile. <i class="s1">Y</i>o <i class="s3">b</i>ailé con mis primos hasta las cuatro de la ma<i class="s4">ñ</i>ana.</span><span class="en">At eleven the dancing started. I danced with my cousins until four in the morning.</span></li><li><button class="say" data-t="Me dolían los pies, ¡pero valió la pena!" aria-label="Escuchar frase">▶</button> <span>Me dolían los pies, ¡pero <i class="s3">v</i>alió la pena!</span><span class="en">My feet hurt, but it was worth it!</span></li><li><button class="say" data-t="Al día siguiente desayunamos churros con chocolate en el pueblo. Fue uno de los días más felices del año." aria-label="Escuchar frase">▶</button> <span>Al día siguiente desa<i class="s1">y</i>unamos churros con chocolate en el pue<i class="s3">b</i>lo. Fue uno de los días más feli<i class="s2">c</i>es del a<i class="s4">ñ</i>o.</span><span class="en">The next day we had churros and chocolate in the village for breakfast. It was one of the happiest days of the year.</span></li></ol></div>
-<div class="card" style="margin-top:18px"><h3>Practica</h3><ul><li>Cada día, 5 minutos de shadowing con uno de los dos textos.</li><li>Grábate leyendo los dos textos y mándame los audios por WhatsApp al +34 674 316 581.</li><li>Lee despacio las palabras en color y después la frase entera, un poco más rápido.</li></ul>
-<p class="en">Every day, 5 minutes of shadowing. Record yourself reading both texts and send me the audios on WhatsApp.</p></div>
-<p style="font-size:14px">El audio usa la voz en español del navegador; si suena en otro acento, prueba desde otro navegador.</p></section>
-
-<section id="chuleta"><h2>Chuleta: el pasado</h2>
-<div class="grid">
-<div class="card"><h3>Indefinido · tiempo terminado</h3><p>ayer, anoche, el sábado pasado, en 2020, hace dos días › Ayer fui al coworking.</p><p>-ar › -é, -aste, -ó, -amos, -asteis, -aron<br>-er / -ir › -í, -iste, -ió, -imos, -isteis, -ieron</p><p>Irregulares: fui · hice (él hizo) · estuve · tuve · pude · vi</p><p class="en">Preterite: finished time.</p></div>
-<div class="card"><h3>Pretérito perfecto · tiempo no terminado</h3><p>hoy, esta mañana, esta semana, este mes, nunca, alguna vez › Hoy he ido a casa de mi hermano.</p><p>he, has, ha, hemos, habéis, han + participio (trabajado, comido, vivido)</p><p>Participios irregulares: hecho, visto, escrito, vuelto, abierto, dicho, puesto</p><p class="en">Present perfect: unfinished time or life experience.</p></div>
-</div><p><b>Ojo con la tilde:</b> vi, vio, fui, fue van sin tilde.</p></section>
-
-<section id="p1"><h2>Parte 1 · Indefinido: ayer comí</h2>
-<h3>1. Regulares</h3><div class="ex" data-set><div class="item"><b>1.</b> Ayer yo <input data-a="trabajé" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(trabajar)</b> hasta las seis.<div class="fb"></div></div>
-<div class="item"><b>2.</b> El sábado nosotros <input data-a="comimos" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(comer)</b> paella.<div class="fb"></div></div>
-<div class="item"><b>3.</b> ¿Tú <input data-a="comiste" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(comer)</b> algo en el festival?<div class="fb"></div></div>
-<div class="item"><b>4.</b> Mi hermana <input data-a="salió" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(salir)</b> con sus amigas.<div class="fb"></div></div>
-<div class="item"><b>5.</b> Anoche nosotros <input data-a="cenamos" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cenar)</b> pizza.<div class="fb"></div></div>
-<div class="item"><b>6.</b> El sábado yo <input data-a="conocí" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(conocer)</b> a una chica de Italia.<div class="fb"></div></div>
-<div class="item"><b>7.</b> El año pasado ellos <input data-a="vivieron" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(vivir)</b> en Madrid.<div class="fb"></div></div>
-<div class="item"><b>8.</b> Ellos <input data-a="volvieron" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(volver)</b> muy tarde.<div class="fb"></div></div></div>
-<h3 style="margin-top:28px">2. Irregulares</h3><div class="ex" data-set><div class="item"><b>1.</b> El lunes yo <input data-a="fui" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir)</b> al médico.<div class="fb"></div></div>
-<div class="item"><b>2.</b> Ayer yo <input data-a="hice" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(hacer)</b> la compra.<div class="fb"></div></div>
-<div class="item"><b>3.</b> ¿Qué <input data-a="hiciste" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(hacer)</b> tú el domingo?<div class="fb"></div></div>
-<div class="item"><b>4.</b> El domingo yo <input data-a="estuve" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(estar)</b> en casa.<div class="fb"></div></div>
-<div class="item"><b>5.</b> Anoche yo <input data-a="vi" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ver)</b> una serie.<div class="fb"></div></div>
-<div class="item"><b>6.</b> La semana pasada yo <input data-a="tuve" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(tener)</b> mucho trabajo.<div class="fb"></div></div>
-<div class="item"><b>7.</b> No <input data-a="pude" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(poder, yo)</b> dormir bien.<div class="fb"></div></div></div>
-<h3 style="margin-top:28px">3. Corrige el error</h3><p class="en">Write the whole sentence correctly.</p><div class="ex" data-set><div class="item"><b>1.</b> Ayer ví a Laura. › <input data-a="Ayer vi a Laura" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>
-<div class="item"><b>2.</b> El sábado él hició deporte. › <input data-a="El sábado él hizo deporte" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>
-<div class="item"><b>3.</b> Anoche yo tení frío. › <input data-a="Anoche yo tenía frío|Anoche yo tuve frío" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>
-<div class="item"><b>4.</b> La semana pasada fuí al médico. › <input data-a="La semana pasada fui al médico" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>
-<div class="item"><b>5.</b> Ayer yo hablo con mi madre. › <input data-a="Ayer yo hablé con mi madre" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>
-<div class="item"><b>6.</b> Ellos fueran a la playa. › <input data-a="Ellos fueron a la playa" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div></div></section>
-
-<section id="p2"><h2>Parte 2 · Pretérito perfecto: hoy he comido</h2>
-<h3>4. Conjuga en pretérito perfecto</h3><div class="ex" data-set><div class="item"><b>1.</b> Hoy yo <input data-a="he desayunado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(desayunar)</b> tostadas.<div class="fb"></div></div>
-<div class="item"><b>2.</b> Esta semana nosotros <input data-a="hemos trabajado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(trabajar)</b> mucho.<div class="fb"></div></div>
-<div class="item"><b>3.</b> ¿<input data-a="Has estado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(estar)</b> tú alguna vez en Japón?<div class="fb"></div></div>
-<div class="item"><b>4.</b> Ella todavía no <input data-a="ha llamado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(llamar)</b> a su madre.<div class="fb"></div></div>
-<div class="item"><b>5.</b> Este mes ellos <input data-a="han viajado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(viajar)</b> a Tenerife.<div class="fb"></div></div>
-<div class="item"><b>6.</b> Esta mañana yo <input data-a="he ido" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir)</b> a la playa.<div class="fb"></div></div></div>
-<h3 style="margin-top:28px">5. Participios irregulares</h3><div class="ex" data-set><div class="item"><b>1.</b> Hoy he <input data-a="hecho" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(hacer)</b> la cena.<div class="fb"></div></div>
-<div class="item"><b>2.</b> ¿Has <input data-a="visto" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ver)</b> la nueva serie?<div class="fb"></div></div>
-<div class="item"><b>3.</b> Le he <input data-a="escrito" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(escribir)</b> un mensaje.<div class="fb"></div></div>
-<div class="item"><b>4.</b> Han <input data-a="vuelto" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(volver)</b> muy tarde.<div class="fb"></div></div>
-<div class="item"><b>5.</b> ¿Quién ha <input data-a="abierto" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(abrir)</b> la ventana?<div class="fb"></div></div>
-<div class="item"><b>6.</b> No he <input data-a="dicho" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(decir)</b> nada.<div class="fb"></div></div></div></section>
-
-<section id="p3"><h2>Parte 3 · ¿Perfecto o indefinido?</h2>
-<h3>6. Fíjate en las palabras de tiempo</h3><div class="ex" data-set><div class="item"><b>1.</b> Hoy <input data-a="he sacado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(sacar, yo)</b> a pasear a mi perro a las ocho.<div class="fb"></div></div>
-<div class="item"><b>2.</b> El sábado pasado <input data-a="fui" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir, yo)</b> a casa de mi hermano.<div class="fb"></div></div>
-<div class="item"><b>3.</b> Esta semana <input data-a="he ido" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ir, yo)</b> al gimnasio dos veces.<div class="fb"></div></div>
-<div class="item"><b>4.</b> Ayer <input data-a="vi" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(ver, yo)</b> a mis amigas en la playa.<div class="fb"></div></div>
-<div class="item"><b>5.</b> Este mes <input data-a="he trabajado" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(trabajar, yo)</b> mucho.<div class="fb"></div></div>
-<div class="item"><b>6.</b> Anoche <input data-a="cené" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> <b>(cenar, yo)</b> en casa de una amiga.<div class="fb"></div></div></div>
-<h3 style="margin-top:28px">7. Mi fin de semana</h3><p>Completa con: fui · bailé · conocí · volví · me lo pasé · hice</p><div class="ex" data-set><div class="item"><b>1.</b> El sábado <input data-a="fui" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> a un festival con mis amigos.<div class="fb"></div></div>
-<div class="item"><b>2.</b> <input data-a="Bailé" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> mucho y <input data-a="conocí" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> a gente muy simpática.<div class="fb"></div></div>
-<div class="item"><b>3.</b> El domingo <input data-a="hice" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> deporte por la mañana y por la tarde <input data-a="volví" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> a casa.<div class="fb"></div></div>
-<div class="item"><b>4.</b> ¡<input data-a="Me lo pasé" aria-label="respuesta" autocomplete="off" autocapitalize="off" spellcheck="false"> genial!<div class="fb"></div></div></div>
-<p style="margin-top:20px">Y 10 minutos al día con el <a href="https://spanishwithmiriam.github.io/Pronunciaci-n/verbos/">Juego de verbos</a>.</p></section>
+<h2>1. Elige el tiempo</h2><p class="en">1. Choose the tense.</p>
+<div class="blocks" id="blocks"></div>
+<div id="setsBox" hidden><h2 style="margin-top:22px">2. Elige el ejercicio</h2><p class="en">2. Choose the exercise.</p><div class="sets" id="sets"></div></div>
+<div id="exBox"></div>
+<section class="send" id="resultados"><h3>📩 Tus resultados</h3>
+<p style="margin:0">Cada vez que pulsas <b>Comprobar</b>, se guarda tu intento. Cuando termines, pulsa el botón y envíame tus resultados por email (se abre tu correo con todo escrito: solo tienes que darle a enviar).</p>
+<p class="en">Every time you press «Comprobar», your attempt is saved. When you finish, press the button to email me your results (your email app opens with everything written: just press send).</p>
+<ul class="log" id="log"></ul>
+<div class="btns"><button class="b" id="sendBtn">📩 Enviar mis resultados a Miriam</button><button class="b alt" id="clearBtn">Borrar mis intentos</button></div></section>
 </main>
+<footer>Spanish with Miriam</footer>
 <script>{
-const VKEY='swm-voz';
-const score=v=>{let s=0;const n=v.name;if(v.lang==='es-ES')s+=20;else if((v.lang||'').startsWith('es'))s+=5;else return -1;
-if(/Natural|Neural|Online/i.test(n))s+=40;if(/Premium|Enhanced|mejorada|Siri/i.test(n))s+=30;if(/Google/i.test(n))s+=15;
-if(/Elvira|Álvaro|Alvaro|Ximena|Arnau|Dario|Mónica|Monica|Marisol|Jorge|Lucía|Lucia/i.test(n))s+=8;if(/compact|eSpeak/i.test(n))s-=20;return s};
-const voices=()=>speechSynthesis.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a));
-const vsel=document.getElementById('voz');
-const fill=()=>{if(!vsel)return;const vs=voices();if(!vs.length)return;let saved='';try{saved=localStorage.getItem(VKEY)||''}catch(e){}
- vsel.innerHTML=vs.map(v=>'<option value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')</option>').join('');
- if(saved&&vs.some(v=>v.name===saved))vsel.value=saved};
-try{fill();speechSynthesis.onvoiceschanged=fill}catch(e){}
-if(vsel)vsel.onchange=()=>{try{localStorage.setItem(VKEY,vsel.value)}catch(e){}};
-const pick=()=>{const vs=voices();if(vsel&&vsel.value){const f=vs.find(v=>v.name===vsel.value);if(f)return f}return vs[0]};
-document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.t);u.lang='es-ES';const v=pick();if(v)u.voice=v;u.rate=+document.getElementById('rt').value;speechSynthesis.speak(u)}catch(e){}}));
-document.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}}));
-}</script>
-<footer>Spanish with Miriam</footer><script>{
-const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.¡!¿?]/g,'');
+const DATA=[{"k": "presente", "t": "Presente", "en": "Present", "sets": [{"t": "Verbos regulares", "en": "Regular verbs", "i": [["Todos los días (yo) {trabajar} en casa.", "trabajo"], ["¿Dónde {vivir, tú} ahora?", "vives"], ["Mi hermano {comer} muy tarde.", "come"], ["Nosotros {hablar} portugués en casa.", "hablamos"], ["Mis amigas {escribir} mensajes todo el día.", "escriben"], ["¿Vosotros {aprender} gallego?", "aprendéis"], ["Yo {leer} antes de dormir.", "leo"], ["Ella {abrir} la tienda a las diez.", "abre"]]}, {"t": "Verbos irregulares", "en": "Irregular verbs", "i": [["(Yo) {tener} dos hermanas.", "tengo"], ["Los sábados {salir, yo} con mis amigas.", "salgo"], ["Todavía no {conocer, yo} a nadie en Vigo.", "conozco"], ["{hacer, yo} deporte tres veces por semana.", "hago"], ["¿A qué hora {empezar, tú} a trabajar?", "empiezas"], ["Mi novio {poder} venir el viernes.", "puede"], ["Nosotros {querer} vivir cerca del mar.", "queremos"], ["¿Qué {pedir, tú} normalmente en un restaurante?", "pides"], ["Yo siempre {decir} la verdad.", "digo"], ["Los niños {dormir} mucho.", "duermen"]]}, {"t": "Verbos reflexivos", "en": "Reflexive verbs", "i": [["(Yo) {levantarse} a las siete.", "me levanto"], ["¿A qué hora {acostarse, tú}?", "te acuestas"], ["Mi madre {ducharse} por la noche.", "se ducha"], ["Nosotras {llamarse} Ana y Fernanda.", "nos llamamos"], ["Ellos {vestirse} muy rápido.", "se visten"], ["(Yo) No {acordarse} de su nombre.", "me acuerdo"]]}]}, {"k": "pasado", "t": "Pasado", "en": "Past", "sets": [{"t": "Indefinido · ayer comí", "en": "Preterite", "i": [["Ayer (yo) {trabajar} hasta las nueve.", "trabajé"], ["El sábado {ir, nosotros} a la playa.", "fuimos"], ["¿Qué {hacer, tú} el fin de semana?", "hiciste"], ["Anoche mi hermana {llegar} muy tarde.", "llegó"], ["El año pasado {estar, yo} en Madrid.", "estuve"], ["Mis padres {venir} a verme en mayo.", "vinieron"], ["Ayer no {poder, yo} dormir.", "pude"], ["¿{ver, vosotros} el partido?", "visteis"], ["En 2020 {tener, yo} mi primer trabajo.", "tuve"], ["Ella me {decir} la verdad.", "dijo"]]}, {"t": "Pretérito perfecto · hoy he comido", "en": "Present perfect", "i": [["Hoy {desayunar, yo} muy pronto.", "he desayunado"], ["Esta semana {trabajar, nosotros} mucho.", "hemos trabajado"], ["¿{estar, tú} alguna vez en Galicia?", "has estado"], ["Todavía no {hacer, yo} la maleta.", "he hecho"], ["Este mes mis amigas {volver} de Lisboa.", "han vuelto"], ["Nunca {ver, yo} la nieve.", "he visto"], ["¿Quién {abrir} la ventana?", "ha abierto"], ["Esta mañana le {escribir, yo} a mi madre.", "he escrito"]]}, {"t": "Imperfecto · antes comía", "en": "Imperfect", "i": [["De pequeña {vivir, yo} en São Paulo.", "vivía"], ["Mi abuela siempre {cocinar} los domingos.", "cocinaba"], ["Antes {ser, yo} muy tímida.", "era"], ["Cuando {tener, yo} diez años, {ir, yo} al colegio andando.", "tenía", "iba"], ["Todos los veranos {ver, nosotros} a mis primos.", "veíamos"], ["La casa {estar} cerca del mar.", "estaba"], ["Mis padres {trabajar} mucho.", "trabajaban"], ["En verano {hacer} mucho calor.", "hacía"]]}, {"t": "¿Qué pasado? · mezcla", "en": "Which past tense? · mixed", "i": [["Ayer {ir, yo} al médico.", "fui"], ["Hoy {comer, yo} con mi hermano.", "he comido"], ["De pequeña siempre {jugar, yo} en la calle.", "jugaba"], ["{estar, yo} en la ducha cuando {sonar} el teléfono.", "estaba", "sonó"], ["Este año {viajar, nosotros} mucho.", "hemos viajado"], ["En 2019 {conocer, yo} a mi mejor amiga.", "conocí"], ["La playa {ser} preciosa y {haber} mucha gente.", "era", "había"], ["Nunca {probar, yo} el pulpo a la gallega.", "he probado"]]}]}, {"k": "futuro", "t": "Futuro", "en": "Future", "sets": [{"t": "Ir a + infinitivo · voy a comer", "en": "Going to", "i": [["Mañana {ir a + llamar, yo} a la inmobiliaria.", "voy a llamar"], ["¿Qué {ir a + hacer, tú} este fin de semana?", "vas a hacer"], ["En febrero {ir a + mudarse, yo} a Vigo.", "me voy a mudar|voy a mudarme"], ["Mis amigos {ir a + venir} a la fiesta.", "van a venir"], ["Nosotros {ir a + buscar} piso en el centro.", "vamos a buscar"], ["Esta noche {ir a + cenar, yo} en casa.", "voy a cenar"]]}, {"t": "Futuro simple · comeré", "en": "Simple future", "i": [["El año que viene {vivir, yo} en España.", "viviré"], ["¿Me {llamar, tú} mañana?", "llamarás"], ["Mi hermana {estudiar} en Madrid.", "estudiará"], ["Nosotros {comer} pulpo en Galicia.", "comeremos"], ["¿Vosotros {ir} a la playa?", "iréis"], ["Ellos {aprender} español muy rápido.", "aprenderán"]]}, {"t": "Futuro irregular · tendré", "en": "Irregular future", "i": [["En Vigo {tener, yo} más tiempo libre.", "tendré"], ["¿Qué {hacer, tú} el primer día?", "harás"], ["Mañana no {poder, yo} ir.", "podré"], ["{salir, nosotros} a las ocho.", "saldremos"], ["Mis padres {venir} en verano.", "vendrán"], ["Te lo {decir, yo} mañana.", "diré"], ["¿{haber} mucha gente en la playa?", "habrá"], ["¿Cuándo lo {saber, tú}?", "sabrás"]]}]}];
+const MAIL='msimonamoros@gmail.com', ALUMNA='Fernanda', LKEY='swm-fernanda-verbos';
+const COL={presente:'var(--pre)',pasado:'var(--pas)',futuro:'var(--fut)'};
+const $=s=>document.querySelector(s);
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/[.¡!¿?,]/g,'');
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
-document.querySelectorAll('.ex[data-set]').forEach(ex=>{
-  const btn=document.createElement('div');btn.className='btns';
-  btn.innerHTML='<button class="b chk">Comprobar</button><button class="b alt sol">Ver soluciones</button><button class="b alt rst">Borrar</button>';
-  const sc=document.createElement('div');sc.className='score';
-  ex.after(btn,sc);
-  const inputs=()=>[...ex.querySelectorAll('input[data-a]')];
-  btn.querySelector('.chk').onclick=()=>{let ok=0,all=inputs();all.forEach(i=>{
-    const ans=i.dataset.a.split('|'),v=norm(i.value);const fb=i.closest('.item').querySelector('.fb');
-    let good=ans.some(a=>norm(a)===v),near=!good&&v&&ans.some(a=>strip(norm(a))===strip(v));
-    i.className=good?'ok':'bad';if(good)ok++;
-    if(fb){fb.className='fb '+(good?'ok':'bad');fb.textContent=good?'✓ ¡Muy bien!':near?'Casi: revisa la tilde.':(v?'Inténtalo otra vez.':'')}});
-    sc.textContent=ok+' de '+all.length+' correctas'};
-  btn.querySelector('.sol').onclick=()=>inputs().forEach(i=>{i.value=i.dataset.a.split('|')[0];i.className='ok'});
-  btn.querySelector('.rst').onclick=()=>{inputs().forEach(i=>{i.value='';i.className=''});ex.querySelectorAll('.fb').forEach(f=>f.textContent='');sc.textContent=''};
-});
-const t=document.querySelector('.tog');if(t)t.onclick=()=>{const on=document.body.classList.toggle('showen');t.setAttribute('aria-pressed',on)};
-}
-</script></body></html>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let curB=null,curS=null;
+const blocks=$('#blocks');
+DATA.forEach(b=>{const el=document.createElement('button');el.className='blk';el.style.setProperty('--c',COL[b.k]);el.setAttribute('aria-pressed','false');
+ el.innerHTML='<b>'+b.t+'</b>'+b.sets.map(s=>esc(s.t.split(' · ')[0])).join(' · ')+'<span class="en">'+b.en+'</span>';
+ el.onclick=()=>showBlock(b,el);blocks.appendChild(el)});
+function doneMark(b,s){const a=LOG.filter(x=>x.bloque===b.t&&x.ejercicio===s.t);if(!a.length)return'';const best=Math.max(...a.map(x=>x.ok/x.n));return '<span class="done">'+(best===1?'✓':'·')+'</span>'}
+function showBlock(b,el){curB=b;document.querySelectorAll('.blk').forEach(x=>x.setAttribute('aria-pressed',x===el));
+ const box=$('#sets');box.innerHTML='';$('#setsBox').hidden=false;$('#exBox').innerHTML='';
+ b.sets.forEach(s=>{const sb=document.createElement('button');sb.className='set';sb.style.setProperty('--c',COL[b.k]);sb.setAttribute('aria-pressed','false');
+  sb.innerHTML=esc(s.t)+doneMark(b,s);sb.onclick=()=>{document.querySelectorAll('.set').forEach(x=>x.setAttribute('aria-pressed',x===sb));showSet(b,s)};box.appendChild(sb)});
+ $('#setsBox').scrollIntoView({behavior:'smooth',block:'start'})}
+function showSet(b,s){curS=s;const box=$('#exBox');
+ let html='<div class="card"><h3 style="color:'+COL[b.k]+'">'+esc(b.t)+' · '+esc(s.t)+'</h3><p class="en">'+esc(b.en)+' · '+esc(s.en)+'. Write the verb in the right form.</p><div class="ex">';
+ s.i.forEach((it,n)=>{let k=0;const txt=esc(it[0]).replace(/\{([^}]+)\}/g,(m,h)=>{k++;const ans=it[k]||'';return '<input data-a="'+esc(ans)+'" aria-label="'+esc(h)+'" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="hint">('+h+')</span>'});
+  html+='<div class="item"><b>'+(n+1)+'.</b> '+txt+'<div class="fb"></div></div>'});
+ html+='</div><div class="btns"><button class="b" id="chk">Comprobar</button><button class="b alt" id="sol">Ver soluciones</button><button class="b alt" id="rst">Otra vez</button></div><div class="score" id="sc"></div></div>';
+ box.innerHTML=html;
+ const ins=()=>[...box.querySelectorAll('input[data-a]')];
+ $('#chk').onclick=()=>{let ok=0;const fallos=[];ins().forEach(i=>{const ans=i.dataset.a.split('|'),v=norm(i.value);const it=i.closest('.item'),fb=it.querySelector('.fb');
+   const good=ans.some(a=>norm(a)===v),near=!good&&v&&ans.some(a=>strip(norm(a))===strip(v));i.className=good?'ok':'bad';if(good)ok++;
+   else fallos.push({frase:it.textContent.replace(/\s+/g,' ').trim().replace(/^\d+\.\s*/,''),puso:i.value.trim()||'(vacío)',bien:ans[0]});
+   const all=[...it.querySelectorAll('input')];const allOk=all.every(x=>x.className==='ok');
+   fb.className='fb '+(allOk?'ok':'bad');fb.textContent=allOk?'✓ ¡Muy bien!':near?'Casi: revisa la tilde.':'Inténtalo otra vez.'});
+  const n=ins().length;$('#sc').textContent=ok+' de '+n+' correctas'+(ok===n?' · ¡Perfecto! 🎉':'');
+  LOG.push({fecha:new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),bloque:b.t,ejercicio:s.t,ok,n,fallos});save();renderLog();
+  document.querySelectorAll('.set[aria-pressed=true]').forEach(x=>x.innerHTML=esc(s.t)+doneMark(b,s))};
+ $('#sol').onclick=()=>ins().forEach(i=>{i.value=i.dataset.a.split('|')[0];i.className='ok'});
+ $('#rst').onclick=()=>{ins().forEach(i=>{i.value='';i.className=''});box.querySelectorAll('.fb').forEach(f=>{f.textContent='';f.className='fb'});$('#sc').textContent=''};
+ box.scrollIntoView({behavior:'smooth',block:'start'})}
+function renderLog(){const ul=$('#log');if(!LOG.length){ul.innerHTML='<li>Todavía no hay intentos.</li>';return}
+ ul.innerHTML=LOG.slice(-12).reverse().map(x=>'<li><b>'+esc(x.bloque)+' · '+esc(x.ejercicio)+'</b>: '+x.ok+'/'+x.n+' <span style="color:#6b5a4c">('+esc(x.fecha)+')</span>'+(x.fallos.length?'<br>Fallos: '+x.fallos.map(f=>esc(f.puso)+' → <b>'+esc(f.bien)+'</b>').join(' · '):'')+'</li>').join('')}
+renderLog();
+$('#sendBtn').onclick=()=>{if(!LOG.length){alertBox();return}
+ let body='Hola, Miriam:\n\nEstos son mis resultados de «Verbos para completar».\n\n';
+ const lines=LOG.map(x=>'• '+x.fecha+' · '+x.bloque+' · '+x.ejercicio+': '+x.ok+'/'+x.n+(x.fallos.length?'\n'+x.fallos.map(f=>'   ✗ '+f.frase+' → puse «'+f.puso+'», es «'+f.bien+'»').join('\n'):''));
+ let out=[];for(let i=lines.length-1;i>=0;i--){if((body+out.join('\n')+lines[i]).length>1700){out.unshift('(…intentos más antiguos no incluidos)');break}out.unshift(lines[i])}
+ body+=out.join('\n')+'\n\nUn abrazo,\n'+ALUMNA;
+ location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Mis resultados · Verbos para completar · '+ALUMNA)+'&body='+encodeURIComponent(body)};
+function alertBox(){const ul=$('#log');ul.innerHTML='<li>Primero haz algún ejercicio y pulsa «Comprobar».</li>'}
+$('#clearBtn').onclick=()=>{if(LOG.length&&!clearArm){clearArm=true;$('#clearBtn').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{clearArm=false;$('#clearBtn').textContent='Borrar mis intentos'},4000);return}LOG=[];save();renderLog();clearArm=false;$('#clearBtn').textContent='Borrar mis intentos'};
+let clearArm=false;
+const tg=document.querySelector('.tog');tg.onclick=()=>{const on=document.body.classList.toggle('showen');tg.setAttribute('aria-pressed',on)};
+}</script></body></html>
