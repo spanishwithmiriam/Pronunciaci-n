@@ -32,7 +32,7 @@ footer{padding:28px 0 40px;text-align:center;font-size:14px;color:#6b5a4c}
 <nav><div class="wrap"><a href="#t1">El móvil</a><a href="#t2">Las apps de citas</a><a href="#t3">Sin móvil</a><a href="#t4">La boda</a></div></nav>
 <main class="wrap">
 <div class="bar"><span><b class="ll">ll / y</b> suenan igual, plano, sin «i»</span><span><b class="cz">ce · ci · z</b> como la «th» inglesa, no «s»</span><span><b class="vb">v / b</b> suenan igual</span><span><b class="n">ñ</b></span>
-<label>Velocidad: <select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select></label><label>Voz: <select id="voz" style="max-width:240px"><option>Cargando…</option></select></label></div><p style="font-size:14px;margin:6px 0 0">💡 Para la voz más natural: en el ordenador, abre la página con <b>Microsoft Edge</b> y elige una voz «Natural» (Elvira o Álvaro). En iPhone o Mac: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España) y descarga <b>Mónica (mejorada)</b>.</p><p class="en" style="font-size:14px">For the most natural voice, open this page in Microsoft Edge and choose a «Natural» voice, or download the enhanced Spanish (Spain) voice on your iPhone or Mac.</p>
+<label>Velocidad: <select id="rt"><option value=".7">Lenta</option><option value=".85" selected>Normal</option><option value="1">Rápida</option></select></label><label>Voz: <select id="voz" style="max-width:240px"><option>Cargando…</option></select></label></div><p style="font-size:14px;margin:6px 0 0">💡 La página usa solo voces naturales. Para tenerlas: en el ordenador, abre la página con <b>Microsoft Edge</b> y elige una voz «Natural» (Elvira o Álvaro). En iPhone o Mac: Ajustes › Accesibilidad › Contenido leído › Voces › Español (España) y descarga <b>Mónica (mejorada)</b>.</p><p class="en" style="font-size:14px">For the most natural voice, open this page in Microsoft Edge and choose a «Natural» voice, or download the enhanced Spanish (Spain) voice on your iPhone or Mac.</p><p id="aviso" hidden style="font-size:15px;background:#fdecea;border-left:5px solid #b3121f;padding:8px 12px;border-radius:8px">⚠️ Este navegador no tiene voces naturales en español, por eso la voz suena más robótica. Abre la página en <b>Microsoft Edge</b> o descarga la voz <b>Mónica (mejorada)</b> en tu iPhone o Mac.<span class="en">This browser has no natural Spanish voices. Open the page in Microsoft Edge or download the enhanced voice.</span></p>
 <p class="en">Each sound has its own colour. Press ▶ to listen to a sentence, repeat it and then read along with the audio.</p>
 <div id="texts"></div>
 </main>
@@ -90,7 +90,9 @@ const VKEY='swm-voz';
 const score=v=>{let s=0;const n=v.name;if(v.lang==='es-ES')s+=20;else if((v.lang||'').startsWith('es'))s+=5;else return -1;
 if(/Natural|Neural|Online/i.test(n))s+=40;if(/Premium|Enhanced|mejorada|Siri/i.test(n))s+=30;if(/Google/i.test(n))s+=15;
 if(/Elvira|Álvaro|Alvaro|Ximena|Arnau|Dario|Mónica|Monica|Marisol|Jorge|Lucía|Lucia/i.test(n))s+=8;if(/compact|eSpeak/i.test(n))s-=20;return s};
-const voices=()=>speechSynthesis.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a));
+const NAT=/Natural|Neural|Online|Premium|Enhanced|mejorada|Siri|Google/i;
+let onlyNat=true;
+const voices=()=>{const es=speechSynthesis.getVoices().filter(v=>score(v)>=0).sort((a,b)=>score(b)-score(a));const nat=es.filter(v=>NAT.test(v.name));onlyNat=nat.length>0;const av=document.getElementById('aviso');if(av&&es.length)av.hidden=onlyNat;return onlyNat?nat:es};
 const vsel=document.getElementById('voz');
 const fill=()=>{if(!vsel)return;const vs=voices();if(!vs.length)return;let saved='';try{saved=localStorage.getItem(VKEY)||''}catch(e){}
  vsel.innerHTML=vs.map(v=>'<option value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')</option>').join('');
