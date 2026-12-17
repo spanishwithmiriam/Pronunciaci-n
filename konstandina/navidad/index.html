@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso · La Navidad en España</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf0;--card:#fff;--ink:#2b1d18;--soft:#6b5a52;--red:#B00000;--gold:#E3A51A;--green:#1F6B45;--line:#f0dca0;--pink:#FCE4E4;--mint:#E4F1E8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}
+header{background:var(--red);color:#fff;border-bottom:6px solid var(--gold);padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{width:84px;border-radius:10px;background:#fff;padding:3px}
+header h1{font:700 clamp(22px,3.4vw,34px)/1.1 Lora,serif;margin:0}
+header p{margin:2px 0 0;color:#ffe7a8;font-size:14px}
+.entog{margin-left:auto;background:#fff;color:var(--red);border:0;border-radius:999px;padding:9px 16px;font:600 14px Poppins;cursor:pointer;min-height:44px}
+.entog[aria-pressed=true]{background:var(--gold);color:#2b1d18}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Poppins;cursor:pointer;min-height:44px}
+nav button.on{background:var(--red);border-color:var(--red);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 50px}
+section{display:none}section.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font:700 26px Lora,serif;color:var(--red);margin:0 0 4px}
+.intro{color:var(--soft);margin:0 0 18px}
+.en{display:none;color:#7a6a60;font-style:italic;font-size:.92em}
+body.showen .en{display:block}
+
+/* calendar cards */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.day{perspective:900px;height:230px;cursor:pointer}
+.day .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.day.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;padding:16px;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(120,60,20,.1)}
+.front{background:#fff;border-top:7px solid var(--red);align-items:center;justify-content:center;text-align:center}
+.front .n{font:700 52px/1 Lora,serif;color:var(--red)}.front .m{font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:13px;color:var(--soft)}
+.front .q{margin-top:10px;font-weight:600}
+.front small{color:var(--soft);margin-top:6px}
+.back{background:var(--pink);transform:rotateY(180deg);font-size:14px;overflow:auto}
+.back b{font-family:Lora,serif;color:var(--red);font-size:17px}
+.day:nth-child(3n+2) .front{border-top-color:var(--green)}.day:nth-child(3n+2) .front .n{color:var(--green)}.day:nth-child(3n+2) .back{background:var(--mint)}.day:nth-child(3n+2) .back b{color:var(--green)}
+.day:nth-child(3n) .front{border-top-color:var(--gold)}.day:nth-child(3n) .front .n{color:#a7790a}.day:nth-child(3n) .back{background:#FFF2C9}.day:nth-child(3n) .back b{color:#8a6206}
+/* photos */
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.ph figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(120,60,20,.1)}
+.ph img{width:100%;height:120px;object-fit:cover;display:block}
+.ph figcaption{padding:8px 10px;font-size:13px;font-weight:600}
+/* flashcards */
+.fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:.2s}
+.card:hover{border-color:var(--gold)}
+.card .w{font:700 20px Lora,serif;color:var(--red)}
+.card .d{display:none;font-size:14px;margin-top:6px}
+.card.open{background:#FFF2C9;border-color:var(--gold)}.card.open .d{display:block}
+/* quiz */
+.qbox{background:#fff;border-radius:18px;padding:22px;box-shadow:0 3px 12px rgba(120,60,20,.1)}
+.qtop{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:#f3e6c9;border-radius:9px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qq{font:600 20px Lora,serif;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:#fffdf8;border-radius:12px;padding:12px 14px;font:500 15px Poppins;cursor:pointer;min-height:48px}
+.opts button.ok{background:var(--mint);border-color:var(--green)}
+.opts button.ko{background:var(--pink);border-color:var(--red)}
+.fb{margin-top:12px;font-size:14.5px;min-height:24px}
+.next{margin-top:14px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:600 15px Poppins;cursor:pointer;min-height:44px}
+.next:disabled{opacity:.35;cursor:default}
+.score{text-align:center;padding:20px}.score .big{font:700 54px Lora,serif;color:var(--red)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:500 15px Poppins;cursor:pointer;min-height:52px}
+.match button.sel{border-color:var(--gold);background:#FFF2C9}
+.match button.done{background:var(--mint);border-color:var(--green);color:var(--green);cursor:default}
+.match button.bad{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.links{margin-top:22px;background:#fff;border-radius:14px;padding:14px 18px;border:2px dashed var(--line);font-size:14.5px}
+.links a{color:var(--red);font-weight:600}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
+@media(max-width:560px){.match{grid-template-columns:1fr 1fr}.match button{font-size:13.5px;padding:9px}}
+</style></head><body>
+<header><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADDAQQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7JooooAKKKKACjNFFABRRRQAUUUUAFFBooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAFooooASiiigAooNFABRRRQAUUUUAFFFFABR3o60UAFHaiigAopHdEXc7qq+pOBTqV1ewCUm9PMEe9d5G4Lnkj1x+NOrxH9oHxk/hn4keA2sHY3ME8kl6qn/l1laOMhvYnOPdRWdaqqUeZndl2Anj66oQ3ab+5N/jax7bRSmitTgEo7UUUDCiiigA7UUUUAJS0UUAFFFFABRRRQAtFFFACUtFJQAUUUUAFFFFAB3ooooAKKKKAClpKKAOdvvHXgyw1Y6TfeKNItb5TtME10qMD6HJ4roY3SSNZI2V0YAqynII9Qa4v4v8Aw90n4geF7ixuraFdSjjLWN3tG+KQdBnupPBH9cV5L8BPFN54XttKt9QlkHhzU7l9NljlYn+ydSQ48vJ6RSDBA7E47HPLKvKnU5ZrR9T3aOV0cXg3Ww8nzx3i+ujejXkno10te9r/AEZcQx3EEkEyh45FKsD3Brkfh3qFx5k+kXMrSrHuaB2OThW2kfyrsvp1rgNEDafbadq7KdkF1PBd4H3Fc/ePsDj868POakqGOw9aOllLm843gnfyV+bytc5MHFToVIPra3rZ/nax0/jPxFp3hPwxfeINVk2WtnEXYD7znoqj3JwB9a+bdN0bV/FvinQtY8RoV1vxhqUd2lv2s9JtiJMe28hAPXGepNeo/tGWX9r2Pg2ynbdotx4jtU1BgfkKNkLuP90k4+pFaGm2qj9ozU57lAvl+G4E08EYAj85vM2j2YLn6ivXrL2tRJ7K34/8DQ9rKqkcDg3Vh8clJ37KLSSX/bz5n5JHpPes691OK21ix004Ml1vOO6gDIP4moNe1eSzljsbC3+06hMpZEJwqL/fY9hXP+EbKbUPEcmtT3DXKwAp5/RZJDwQg/uqMivPx+ayWIp4TCq83JXfRJNOXq7fdfWzaT8GhhV7OVWporO3m9l+P9bncUlLWXr+vabojWCX84SXULuO0tYhy8sjnGAPQDknsBXvNpK7OOEJTlyxV2adFBo70yQooooAKKKKACiiigAo70UUALRSUUAFLSUUAFFFFABRRRQAUUUUAFFFFABS0hrl/EPhN9Q33MOp3bXPVVmkzGfbAxt/CuLHYjEUKXPQpe0fa6X5m1CnTqStUlyr0udTXglzo+kaL8VPE3gfxTCE8N+N9t7p8zHaq3Y++qt/C+45H0X1rvvDmq6xYmSJ4572K3bbc2rHdPB/tL/eX/PudXVB4U8a2I0jVNN/tOGQ5MM9q37sj+Ldj5SPUEGvNw2cYbHwjd8k+0uvRpd+2mqe6T0PYwntMvnNO7hJauO6s01Jdmmk+zXXW5Q8GWnj7QHj0fW59M13Sofli1VpmhuljHQSx7SrsB/EGGe9SXfiTSbK+uYdGtJdQuLpsyJHnymboSOuSe+Bg1k3JF28fhXQGe30axQrLK8rSfKDySzEkgdACefpUizw2UJtNJQwQ9Gl/wCWsvuT2HsK+ezXP25cuHaUYtrna5m3s1BPSy2cn8rm6wyqzc6i1fRe6rdHJK9m+yLc194lltvIfTNHtLfjEE5UAYORlSf6UC+1c6jbaje6Fp2pXNsrrDNayqZY1YYYDknBwOPYVmKrSOFVSzMcAAZJNQ3N3ptnP5N3rGm204OPLe5Xcp98Zx+NeNQzTHTd6Uqjt5pr7uS3ysbSw9OOjS+5/Prc6Q3Frq9trD6bJIuqXMKxvBIu2SNQMEDP4n603xh4v0jwJY6fpkVje6nqVwuyx0ywi8yebb1bH8KjPLH171iw6leajdpBoGlrrtzaOGbUZJ/LghbH3A45k9x0q1Pqmr6LqU2teIfDdpbSzwC2bVbNzOIUBJUOh5CBmJOMZ/KvscsnKMXXrK0mrXSdt23fdJtvWza0W1rHnyhT9ooyXNFfZuk3okvO1vK/Rb3OT8T+Pvira6c9/eaH4V8F6eelxrOo+bIB/sonLN/s7TXP/BHw34i8Z/EZPiP4l1S/1PTbBGXTZ7uHyRcSEEboov4IlycHuce4HSaVp3wqh1/+1vEOpzeKNadvn1LUo3lgVvRFx5aKOwA49a9ktpIJraOW2eN4GUGNoyCpXtjHavWo8mInfn5rdLp/fbT+tzvxOZ08JQlSw1JRc1Zy5WtHulzNyd+7a0+zckooor0j5UBRRRQAUUUUAFFFFAC0UlFAC0UUUAFJS0lABRRRQAUUUUAFFFFABRRRQAtFeM/FP4t6/Y6xP4f+Hvhi71y7tX8u9vltJJoLd+6AJ95h35AB455xxmlfFPxtLqIsLvx1o2k6kf8Aly1/QZLJM+gkBOPxIrlnjKcZcp7+H4bxlakquivrZ3bt3aSdl62PoDWtCF5dx6hZXT2OoR8CZBkOP7rDuKq65e6rpXhq8uL+4tnmKiOEwRleW4ycnr3/AArkrG9+N97boqWngJUkHF4lxPImP7wUdfzqx4itbyz8Em31DXjreoi+DX042qqSFT8ioP8AVqBjC9e5yTXh5vGGFwuIxdBOMuVvdpN2te17X87epNPCyU4U6k4y1Wi1dvW2i8m/kFnCNO8O29uoCzXo+0Tkddv8C/1qHCrE80kkcMMYzJLI4VFHuTV/WVaTUUihUtiGJUVRnjYKpaXZ2Gt+M4tK1F4JrTTbVbgW3mArNcOTksB97aABjtXxOHy14vF/V1pGHur5f56yfzO+Vf2dL2j3ev8AX4IyrzWtLnNrptlrkcBvphFNfKrIsEWMttZgBubhQRXo+l+F/Dun2K21npNmIyv32iV2fPcseTVXxtpUdzaW14LFLyOxLebabARLCy4dQPUDBH0rO+H14bK+uPDcl19otVjF3pUpOS9s38OfVDxX3eX4Knl9T2Eopp7P/h77u+voux4+IrPEU+eLatuv6ttp/VzA+Gyro4gWLMMkWpy6ZqMWeJGJLRyY7Htn0rrvincfZvh/rD5wXg8oe5Yhf61zmtxjS/iJPAMJFqclneJ/10SUI36Nmtr4oD7VaaPpA/5f9VhRh/sKSzfyrSlelhatJdNP0X36P5hUtOvCo+uv6v7tUbWj6baw+FrPTbuCF4UtESVHUbThRnI/OvPvBN7rv23VNM8HLZHSIpfOtv7R352MSMR4/gLKcZrr/iTfm20AWEUoim1KT7MH/wCeceCZH+gQN+lO8EWCWWnTalJELRblU8qJuPIt0XEan0O35j7k1vVp+0xEKcHblWrW9rbX+78OxlTnyUZTlrzPRfqHhbxHc32oT6JrVgNO1i3QSNGrbo5Yycb0Pce1dJXmGpa3qGueOtLvvDGmJMLWG4Ec1xJ5a3ScBiO+0HoTwTXZ+EfEUevQXCPay2V/ZyeVd2sn3o27EHuD2NaYPGRm3Tcr66O26tf0v+e5GJw7ilNK2mq7fr/VjcooNFekcYUUUUAFFFFABRRQKAFopKKAFpKWkoAKO1FFABRQaKACiiigAooooAjtoIbaEQ28McMYyQiKFAycnge9Z/ibw5oPiawNjr+k2mo256LPGGK+6nqp9wRWpQSACScAcmk0mrPYuFScJqcW0+/U8nh+AXgy1nJ07U/E2n25JJtbbVGWM+3TP610Z8O6HYeGrrwf4csVhjtYvtBCsWPm5z87HJZ2wcknNV9Q8T3erXsttpz3UVoh2/6JFvnl989EFaWg2mo7EtrXTn0qy8wSTzTSbricg5x7Z7n0r5CeZYbMHLDYaDcHeLaV730suiXeUmvJM9+tXxripYqq21ZpN/i+7+85TWLs3fhKykSfyVluYNP1GYHDRRZIJz2yNoz9a6fVvh94dudNhi0yygsbiD5oJ4wck/7RByc+uc1neI7a1s9fvobRIr23kt1l1PTMc+U7MBIPbKN05BHvTNHGs6bbJceEL5Na0lPvaZdvieAeiP8A0P61nlvJQlLCYqF5pWfdpfaj3T621T3WxniOeSVSlKy3+/o/0vo0XfDuu32k6guheInk5IWC5lOWBPAV26Mp7P8Ag2D1oeObZ/DGsaf4jtI2NnFdbpVX/liJOJR/usPm9mHvWuNQ8O+NrOXR7xJLW+UENbXC+XcRHuVz1H049ar6W86ed4G8VEzrPCy2V4el1Hj7pPaReP8APX2JLnpqCldfZl2fRP8Ar8bHJF8s+Zqz+0u67r+v1GfEyFTf+F9YiYFY9RjhLjukhBH4ZUfnV/X1+1/Ebw7bEZW1gubtvrhUH8zXOXDTx/Di/wBIu3L33h26iBY9WjSRWR/oU/lWvqOpw2XjHXNakAaLS9GjUe7OzOB+OFH40e0jKTk9OZxb8rXv93KPkaSS1tzJfO1v/SirdxP4p+Jz2/3tM0WIJMezysQxX9FB9gR3pvjLVpvEetnwjo6NcQRH/iYlG2hj2iLfwr/ePXsOahgfUdF8PWnh7SyH8U60Wurl2/5Ybzl5W9lHyj3FWoLzSvBVsnhvw/avq2uyjfIicszn+OVv4R7f/rrNu8WpO3M7yfXXaC7u2/8AwSrWa5Ve2kf1k/K+3/AN7TrLTfC2nyahql7bxylFSW4cCNEUfdjjXso7Acn3Ncx4O13Sr/4mavfQ3Agiv4IorPzEZPtZQfMy5HOMYx1rQ07whf6rcLqPjK6W6n6rbxHCRj+6PQfTk92NZnxFu9P1S40fwt4d8qTU4bxJFNuBttEXqSRwv09vpWlaU4QjNRUYxd0n8Unt+vnruRTjGUnG921q+iW/6HpVFFFe4eYFLSUUAFFLSUABooooAWikooAKKKKACiiigAooooAKKKKAAVz/AI88Z+HfA+inVfEeoLawk7YkA3STN/dRRyT+g74roa+L/jfqE3jD9pSPQ9Sdzp1new2McROAI/lMmPdiTz9PSuTGYn6vS5z28hyqOZYlwqO0Ypydt7Loj3jw18UvFni2L7d4U+Gd3caYeY7m/wBSjtTKvqqkHI9+R71s6P8AEWw1PXX8G+IdMv8Awvr9xERDb3hVkuAQRmGVSVfvxweOldb4YtYbXQrRIY1QNErEKMDkDgewGAB2AFeFftrTRwaZ4SlsyV1pNRZ7Rk/1gAUZx3+95f41zxqVJYVVpvdXt5Pp6nRhKOFx+O+qwpcid0mm200m7u7aa010XyPfdMsbXTbRLW0hWONR2HLH1PqazvG3ijR/B3h6fXNcufJtouFUDLyueiIO7H0/pWrZGZrKBrkATGNTIB2bHP618+/G+LxJ4u+POheD9FZIvsVh9rinkG5LVmYh7gr0ZlCgL/tEV0zccNRUaUbbJJHFlWCjjsU41pWik5Sd+i318/6T2LGneK9XtNQ1fW7iDd488VJHbaLoUZ3vp9qoPlvP/cHzGRt2On1x6tqfh+0trFNQaa5tr2GNTcXNmNpdgBucp6ZySBUfw7+Hvh7wRbyNp8T3WpXAzealdNvuLhupLMegJ5wOPqea6yQAxsGGQQQfpXLWy6GJouNZJvpfo+99Hf0t5GuPzKlKsvqysl12urJJW1tFJaJ3b1b1enCavprapcW2m315pWp3skJuLWUlre5EYIBeN1z0JGfqM9aoaqddstPOm+KrO4u9LUh4NWt2Ek9m4+674wTg/wAWB75rn7u8kn8cfDDR7Jma7iub27lYHmO2CshB9m6fgK9nupobe1lnuXVII0LSM3QKByT+Fefl2GhicOq8ZNcyT1fMtUnZt6u1+r9LDxqlhXTTSd7vs1aTWltFe19vvPKLzUxem4NxNC91d2D6devEcpOSjNb3CezEMvsTiqUms28k0st2GkhnmtrieMfekSC3jKxgdy0rqPzrC8ZGxn1ZrrwrY3llbNguHG1GLMCCi9VBIyAcZxkCsGyt7+SZWnS5W3GGlZSFPljGSCeBwRyeBkZryK2MqRm42vrv0f8AV3f1Z208NFx5tvLr/X/AO9sfEErXl1Fa3Ukms6g2dQvLaIzSxjtb26j+6OC5wuc8nium0Cy8S2VobXw94cs9Iik5e71S4824lY/xMF6n6mtb4cSeGxpz2uhWTWU0AX7TFMmJuRwWb+IHsQSK6uvosHgnKCqSqX9Px1evq9G3uePicSoycFD7/wDL8t0cRJ4L1jVf+Rj8XX1zEfvW9oogjPscdRXReHvD2j6BAYtJsY7fd99xy7/Vjya1aK9ClhKNOXOlr3er+9nJPEVJrlb07LRfgJRSLIjOyK6l1+8oPIpa6TEKKKKACiiigAoopaAEopaKAEopaKAEooooAKKK5b4m+PNB+H/h1tX1yZssSltbR4Mtw+PuqP5k8CplJRV3saUaNSvUVOmryeyOppa+YLTxD8Y/izMLixvz4P0CY/uEtVJnmT1U8M3+9lF9K63R/wBn3S5AJvEGua/qM55ZrjUWyfwXGP8Avo15qzONSbhRi5Nf1q9l87Ht1skpYRWxddRl2S5n+aX3NnuVfGf7WPh++8L/ABeh8V2assGp+XdQy44WeLaGX68K3/Aq99tfgh4Qth/ot94itT2NvrE6f+zGs/xp8B9C13w7dWa654iuL5Y2ayk1DVJLiOGXHB2txg9D3wTWmJp1MRS5XGz9TsyLG4LLMYqvtW4tWfu20f8A289mS+EfjB4cHw20/V5xcz3Uo8mCwtIWlnmlA/1aqO46ZOBjB71meEPAHiPxp8QIfiR8SrdbMWuP7I0Pdu+zqDlWk7ZB+bHUnrjAFeAfCPxjq3wn+IU2mazFJBAs5gvoH/5ZOON49sdSOowewr7gtNSsrrSl1RLiMWjReaZGYBVXGSSenFeblM219VrPWG3nFbX847P5PqdWe4aWT1HLCx0q39+99H0Xa/fVvpYuVmf2JYf8JR/wkYjxf/YjZM4/ii3hwD9Dn864zSfjb8ONV8Ux+HbHXhJcyMUjmMLLA7AZwJCMduvQ+tUta+Pfw902STZc6lqFvE+yS7s7J3t1b08w4B/DNe269G13JHztPK8xU+SNKSbXZ7P/ADPU6THGK5zwL448LeN7B7zw1q0V6sePNjwUliJ/vIcEfXpVvxb4o8P+E9N/tHxFq1tp1sTtVpW5c+iqOWPsAa154uPNfQ4nhq0avsXB83azv9x5zo2kzaF8f7WbUIStpcaLNZafOfutIJvNKg9mKFuP9k161eW8N3azWtzGJIZkMciHoykYIrzhPjZ8NLi9t7O+1SayMpD2739hLDG3owZ1wB78V3Wsa7ouj6M2s6pqlnaacFDfaZZQIyD0we+e2OtcOAoUsNR9jCV4rbyXZ+m3oelmSxdSdN1aTjKyWz1t2/rc4LV/Auu6ZBJb+HZoL6xEU3kwXT7JIZHXaXVgMOQuQC3TJqG18O+MLq6eW10y00VRNE8MtxcCWSLbEI3wqghlZVGQa6Hw38VPAHiC01G703xLamDTVD3ckwaERoTgN84GQTxx3+tZunfHD4XX+qLp0Hiu3WVm2q8sMkcbH/fZQv5mueWAwt01Oy7XX4dfuf5ItU8xfMvYttb+69Ouv/BRox2/hr4XeF9Q1zVdQkEIIe6upFyznOFRUUcctgKB3rR+Hvjfw7480Z9V8OXbTwxyeVKkkZR42xnDA+xznpWf8ZLLwfq3w+vLHxlq0WnaVPtIufOCMrg7lKddx46AHIzWH+zjo/gPSPCF0vgXW31mGW5zd3UuVcyAYClSBtAHTjvXZTSozjShZRt8yPY0amAniJ8zqc1r2923m7b/AD7aHqFV9Ss4NQ0+exuRIYJ4zHJskZGweuGUgg+4Ncv4n+Jngfw5qg0rU9ei/tHODaW0b3EwPoVjDEH61a8I+PPCPiu4ltdC1qC5u4eZbV1aKdPXMbgN+ldHtIN8t1c4fqeKhBVuSSjvezt63PjbTX1H4eftDmwsdQuT9k1j7MXaQkzQs2AH9cqwz7192QuJYY5R0dQw/EV8OfFf/k6G+x/0Grf+UdfUXiT4v/D7wf5Gm6zr0f25IkElvbxtM8Z2jhtoIU+xOa8LA1lSxlSDdo2X5s+04nwtXGU8LOnBynKGtld7J9PU9Dorm/Avjrwr43snuvDWrRXgj4ljwUkj/wB5GAI+vSukr3oVIzV4u58LVo1KM3CpFpro9GFFFFWZhRRRQAtFFFACUUUUAFFFFABXyd8ToJfHn7UcmhaqGk0vRoV225Pyuixq5H/A3cAn0+lfWNeSfFH4barceO7P4ieDvs8mrwx+TfWE8nlpexY28P8AwvjjnjhT258/M6VWrh5Ro/F0+7T8T3+HcZSwuJm5uzcWk+zduvTtfoel6BpUGlWSRIieaVHmOBjJA6D0UdAOwrkvi98VPDvw3sEOoF7zU51zbafAR5jjpuY/wr7n8Aa3NO8SXH/CP3eqa1oWo6OLG3aa4F0YjnYpLbSjtnoeeK+SvhKt38Ufjfc+JNc/fsj/AGlY3+ZUYsFiQA/woOQP9iuevXp5fhYxpRtpouv/AAW397OjKcqWMqVcRi37lPV2e76K66HuXhO7+M/jeMancalpfguwk5ito7AXNwB23+YcA+3X1Ap3i3xZ4++Fn2TVPFd5Y+KvDM06wXN3BafZbq1LdGKglWH5c8ccV69awR21ukEK4RBgf4/WvD/2yfE1hZ/DxPCqyLLqmq3EbJAvLrGjbi+PdgFHrk+ldDjOlQ56kve9dL9v6/AnAVo4/HQw6ox9nJ2soq6XV83xXS13MT9rXwJY+IfCtt8TPD6pLLDDG128Y4uLZgNknuVyP+An/ZqX9jXxtJqei3XhLUJd8tgA9vuOS0R4A/4CePoVr1jwJ4ckt/g1pfhfWkzIdGW1ukfnbujwyn6Zx+FfKX7Jsr2nxstYVYlGtriOQjoQBkfqq1yYqnyV6dVaN/0/vR7WDlHG5RicJN83sdYvy1t+T+8pfEvR7K4/aV1LR1gWK0n1lFeOMbRh9pYDHTOT+dfa2kaHplv4Zi0X7DbtYtAI5Lcxjy2UjldvTHtXx349x/w1jdE9P7ah/wDQUr7Xt8fZ4znjYP5VlgPezCqn0St83K/5Iw4qqzWFwav9hP52R8M6RdXHwt/aMlttNldLS01c2sibuJLWRwNp9flYH6gGvcPjj8LvGXiz4taD4j0y4spdHsxDvW6lAW22SbnJQ/eDDHTrjBwK8Rntm+If7Tk66WDNBda3v3qMjyImG5/ptTP4iuo8TeLNe+Lvxs/4Q2bU7mw8NpeSQC0gk2CRIyQS+PvMxHfpngcUe1p0qU+f4b6fI9/F0a88RRrwajONL321eya7d97HVftmeI/CWq+E9P0zT9UsL7WLW/DlbdxI0MZRgwZlyFydvBOTj2rX+BL/ANtfsyalY6oq3cMNndxxrKNwVQHwBn0xx6VmftWeHvDfhD4N6XouhWFrYLJqsZCRKA0u2OTLMerHkcknqK0f2bv+TddZOePs13/KSpxEp/X6V9G73/8AAJO34I8hql/YEHSvZVFZvfffTb019Txz9lnw1YeJviA0Gqxi4tIIRKbduY5GDcFl6MByQD3xXfftr+FdE02y8P63pmnW1lcyyyWs3kRhBIoUMuQOCRg8+9c7+xZ/yUW9/wCvQfzNd9+3P/yKHhz/ALCEn/oussH79Cu5dGkvui/zbPUxuIqLiajBSdrbeqZj3so139jJ7rVY0urmwWNbaaVdzxYnVRtJ5HHH0qH9k+XVIvhn41fRQx1FYpmtAByZRENmPfNO07H/AAxTqR/3f/Slas/scalZ6P4K8UavqMvk2dk7TzvjO1FRSTj6CuOi2/q939pr5JyX5GOJXLl2MUVe1XRf+A6fNnnP7NvxB0XwP41vbvxRFKRfDY96UMkkLZO4t/Fgk8454r3i+8DL45+M2ifFDw34s0yXSLRIvMFqcysU3ZQkcfMDg7sEDjFYTeCvhl8e9Pv/ABJ4bivtA1WOYxzTeSFEj4yGeMEq2c9QQfWvG9JXxf8ABX4xQaSbr9558SypC5MN5A5wDj/HkEV33eGg5P34N30fVaafdt36lVYU8yrVKmHk6WJUWpQkrq1v61X3B8ZluH/aT1VLSQQ3DatCschGdjFYwG/DrX1l4c+Gng6DwSuiT6FZXEV1Dm4kliV5ZGYcuXI3buc5z16V8pfFQk/tPXrEYJ1i2OPTiOvuDTf+Qfbf9ck/kKrA8tTHzuun5t/18zzeJsRVpYLBqEmvdT08krHw98ALi78OfHiHTrWZtguJ7SUZ4dULdf8Avmvug18MfClVb9pQK5251S8/P95X3Oa0ymMo163a0fv96/4JHNxtZ4ijLq4K4lFFFe8fFBRRRQAUUUUALSUUUAFFFFABRRRQBieP9Pn1XwJr2mWwJnutOnhjA7s0bAD86+Tv2PL6Gz+IF3ZXB2SzRxlQ3B+ViCP/AB8flX2ZXzZ8Yvg34h0fxmfiF8NIhLN5puLjTkwHVz94xj+JWycr154z28fOMLUrU1Kmrta/c7r8UfWcOY2h7GtgK0uX2i0b2v2fqfR93ALm0lt2kljEqFC8TlHXIxlWHIPvXnXhn4LeD9G8UnxPdy6pr2rB98dxq1155jbsRwMkdic47YrN8BfHPwxqNqlh4skl8Na5Cu24gv42jUsOpDEYH44rV8R/Gv4e6RATb60usXRH7q105DM8h7DI+Ufia644nD1oKpJpeT3Xy/ryOKllucYeUqFGnNc2jsnZr1Wlvnbua3xm8V23g34cavrM0irP5DQWik8vM4IQD6Hk+wNfPn7GfhS4m1y68U3ETCIKYLdiPvAEM7D2yFX8W9K1dU8MfED42+J7fUfEtjNoXhy2ObWwYkSbT1PI4Yjq7AcfdBr6G8IeHbDwzo0Om2EKRRRIEAUYCgdAPYfqSSeTXnzc8fXSgvcW7/T1e3ktXbS/q1qlLJcunhFNSrVPis7qK7X2v3+4+OPH8aXv7VF/Dl9r6uqEocEYVQcHseK+iNb8F/FXUtC/4R6H4h6dDpjxeU90NNK3rRkY2swbbnHGV2k189+AYm8YftN3V/D88T6pc3W4dNm5lU/qK+zdd1W00TTW1C98wW6OiMUXdt3MFBPtzWGCUZ4uvUk7RSX5yb/Cx18SYqrhfqtGmk5KC3SeuiW6ZyPwi+FXhr4b2Ug0sSXeozrtuL+cDzHH91QOFX2H4k1wPxA/Z+nvfHDeMPA/iNdCv5JzcPFJESiSk5LIw6AnJKkEcntxXtTa1p48QJoRm/057c3CpjgpnHX1/pWJP4ksLnUtPntbzUfLEt1ELeGAMt00S/N78dsdTXq11hXT9nK1r2t9yf5nzWHzTMKeIliFN80lrdXTXmtraadjgPEHwQ1LxhoF03jjxlPq3iFowljdJbiO3ssEEhYhgNuxhmODj6VF8Mvg/wCM/CPhnV9Fl8a20lrd28yW9pFbfuhI6Fd7sfmwM52jAJ711mm+KbrWPCHiBZ4NQEscd4Y52t/LRFXO1Nw/jHp14q74a8a6THo2lQXK34QwxQtevbt5Bk2gEbz78Z6Vyxq4Oc4zeml02/l+u50yzLMlRlRunG+3KrK3bTT5eu55/wDBT4Ha78O/F39sv4i0+9heIxSRLbupxnIIOfr+dd78bfh3bfEnwgNHe7+xXUEwuLW4KbgrgEEMO4IJH5HtWx8SpZIfAesSRSPE625w6MQRyOhFV/hnrM+p6D9j1Ekalp+2G4DHJYYyj/8AAlxz65rWFPD0a8sOo/Gr+vT77L8DnrZnjcRUjj5T9+LteyX9b2OB8AfBvWNN+HGr+BvE/iS3vNKvkYQxWlvhoHLBg+9uThgDtxjrzVf4R/A/VfBs+qWepeKYNQ0LUYmiuLCO02/aFII+ZmJK8Hnbz7100WvXur/FvTvs0jjR4TcW0RViFldEy7Y7jJAB9q3tJ8Sabp3hwajqeuyXsD30kAuXt9m07j8pA7DB5rKi8HN/DZRbs2+1nf73/VzorZpmPLOLkv3lm0orf7tHp6/ccV4P+GnjX4dyXlp4G8RaNc6RcyGRbXWLaQvCT6PGRu/ECneHPg1JcePv+E8+IGuJr+sqytBBDB5VrAV+7gEktt7Djnk5Ndnc+JrHUodNuNP1S7son1KODLWTf6RkE7PmAwp/vVd1nxdoul372MslxcXMah5Y7W3aYxKe7bRxW0I4OMXty376Xeu1zCeZ5hJyf25KzailJrzdvy+Z4r47/Z+8QeIviRqHjG28T6bavcXguYYmt3bZtxtBOefujNe+aJFfW+lW0GoyQSXUcYWRoQQhIHYHmspPGvht9Mm1NdQzaQzpA8vltgMwBHbpzye2DUUfj3wsyys+otD5a7gJoXQyAnAKAjL8+lOH1KnV9rGa5mu+6/4dGWMxuOxtKFKqrqGi93by29Dx/wAZ/s/a2fiU3jHwP4is9NeS7+2CO5jbMEpOW24BDKSTwQOuOa918N2mqWWkQw61qo1S/wCs1wsAhQn0VB0Ue5JqPQPEWk640yWE7maDHmwyxtHIgPQlWAOPetWunD06OtSk9H56GePzLF4qEKWI15FZaK9vXcKKKK6TzApaSigBaKSigAooooAKKKKACiiigAooooAqajpWmakANR02zvAOnnwLJj8waxfEc3hrwP4Z1DxCdIs7aGzhLstrbIjyHoqDA6sxAH1rpawPiH4bj8XeDdQ8PvcNatcopinAz5UisHRsdwGUcVnUj7raWp1YWovaQhVk1C6vr0vr+ByVj4J8Q+L7ZNS8eeINSsknUOmh6TcG2gtlPIWR1+eVx3OQM9BXEfHLwr4Q+G/gefWtI1jxFpOrynyrBINYmPnyHruVycqBknp+or0CTxH8UrKzFnJ8PLXU9QVdv2y21eOO1kP9/a4DqD124P1rlNN+D+ueL/Fsfi34uapbX7w4+y6NZE/ZoVzkKxPUeoHXuT0rkqQUo8sI3fd9P68j6LB4iVGr7XE1lGkvswafN5JLv1cvzOJ/Zq8O6h4K0VfHmraTI8GpjEbk4MMIPDkdtxOQTwRjnmvou4bTvFfhi7t7WdZIbqFoye6MRxkdiDg1riKIQ+SI0EW3Zs2jbtxjGPSvOfEfw71i0vn1b4d+JD4fvG+/aTxedaSewU8p9BkegFccMDXws5Om+eE/ii9GtLXT9Oj+TOPFZhTzbEOrWfs59Hq1bonu1bul6owrfT/ESeHz4v8As0x12G5W2RGQ7jCsfknjryx3frXVw6NJpGr+CLGOORxbJcCeRVJG8xZYse2WJqjpkPxtugLTVL3wZp0fR721hmmlx6rGxC5+px7V6Bpdq1lp8Nq11cXbRKA087bpJD3Zj0yT6YA7Vph8uhHVN9N+6abfzsr+hzYyq6ejlF7/AAu+lrLW1tLuxwGnTtb+HfFHh2WyvFvi19OF+ztsZGyVIbGDnPAq54mtJG+C6WiW8hkFjbDylQ7gQUzx1rvKK3WA9xwct4uO3RnG8X7ykl1TOY+I6O3w51ZFRmf7J90DJ7VieIdG11IdO1XwzHi8u7BLC8BO3apUbZfqvP6V6FRV18FGtJybtolpurN6/iTSxLppJLq/xscI2jx6P4t8GadZo5gtbe6UvjqdgyxPqTz+Nc9a2jyeB9KgktpGU+J/nRoz93zW6j0r1yisp5bFt2dk+lvKK/8AbfxLjjZJK6u/+C3+pyXxFjd5/DWxHYLrUBO0ZwMNWdomr2HhTV9dtNfEtrNc3z3UNyYWZbmNsbQCoPK9MV31IQDjIBx0rWeEk6vtYSs/S62t3REMQlDkktPXzueMyr9v0XWp102e2huPEds6wSRFW2nbyR75z+Ndx4ytll8Z+EGMAcJcz5OzO0CPI+nI/Suupayp5coRacr3t07Sci54zmaaXf8AFWORljZfi9BKiEK+isHYDgkS8ZNddRSV2UqXs+bXd3OepU57eSsFFAorYzCiiigBaKKKACikooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKWigApO9FFAAaSiigAoFFFAC0lFFAC0g60UUAFLRRQAdqDRRQAlLRRQAUnaiikACl9KKKYBSUUUAL2pKKKAF7UgoooAUdKBRRQAd6KKKQAaSiimAuaKKKAP/2Q==" alt="Spanish with Miriam"><div><h1>La Navidad en España</h1><p>Repaso de costumbres y vocabulario<span class="en" style="color:#ffe7a8">Review of customs and vocabulary</span></p></div>
+<button class="entog" id="entog" aria-pressed="false">🇬🇧 Subtítulos en inglés</button></header>
+<nav>
+ <button class="on" data-s="cal">🗓️ Calendario</button>
+ <button data-s="voc">📚 Vocabulario</button>
+ <button data-s="rel">🔗 Relaciona</button>
+ <button data-s="quiz">🎯 ¿Verdad o mentira?</button>
+</nav>
+<main>
+<section id="cal" class="on">
+ <h2>Las fiestas, día a día</h2>
+ <p class="intro">Haz clic en cada fecha para descubrir qué se celebra.<span class="en">Click on each date to find out what is celebrated.</span></p>
+ <div class="cal" id="calgrid"></div>
+ <div class="ph">
+  <figure><img src="img/arbol.jpg" alt=""><figcaption>El árbol de la Puerta del Sol</figcaption></figure>
+  <figure><img src="img/turron.jpg" alt=""><figcaption>El turrón</figcaption></figure>
+  <figure><img src="img/belen.jpg" alt=""><figcaption>Un belén</figcaption></figure>
+  <figure><img src="img/reloj.jpg" alt=""><figcaption>El reloj de las campanadas</figcaption></figure>
+  <figure><img src="img/reyes.jpg" alt=""><figcaption>Los Reyes Magos</figcaption></figure>
+  <figure><img src="img/roscon.jpg" alt=""><figcaption>El roscón de Reyes</figcaption></figure>
+ </div>
+</section>
+<section id="voc">
+ <h2>Palabras de la Navidad</h2>
+ <p class="intro">Lee la palabra, intenta recordar qué significa y haz clic para comprobarlo.<span class="en">Read the word, try to remember what it means and click to check.</span></p>
+ <div class="fc" id="fcgrid"></div>
+</section>
+<section id="rel">
+ <h2>Relaciona</h2>
+ <p class="intro">Elige una fiesta y después su costumbre.<span class="en">Choose a celebration and then its custom.</span></p>
+ <div class="match" id="match"></div>
+ <p class="fb" id="mfb"></p>
+ <button class="next" id="mreset">Otra vez</button>
+</section>
+<section id="quiz">
+ <h2>¿Verdad o mentira?</h2>
+ <p class="intro">¿Cuánto sabes de la Navidad en España?<span class="en">How much do you know about Christmas in Spain?</span></p>
+ <div class="qbox" id="qbox"></div>
+ <div class="links"><b>¿Quieres saber más?</b> · <a href="https://www.que.es/2026/12/03/nochevieja-uvas-origen-burla/" target="_blank">El origen de las uvas</a> · <a href="https://officialpress.es/anuncio-de-la-loteria-de-navidad-2026/" target="_blank">El anuncio de la Lotería 2026</a> · <a href="https://es.euronews.com/2026/01/01/este-es-el-origen-del-roscon-de-reyes" target="_blank">El origen del roscón</a> · <a href="https://www.que.es/2026/12/14/cabalgata-reyes-madrid-2027/" target="_blank">La Cabalgata de Madrid 2027</a></div>
+</section>
+</main>
+<footer>Spanish with Miriam · Fotos: Wikimedia Commons (CC BY-SA / CC0)</footer>
+<script>
+const days=[
+["22","dic","Lotería de Navidad","El Gordo","Los niños de San Ildefonso cantan los números. Mucha gente comparte décimos con la familia, los amigos o el trabajo.","The children of San Ildefonso sing the winning numbers. Many people share lottery tickets with family, friends or colleagues."],
+["24","dic","Nochebuena","Christmas Eve","Gran cena en familia: marisco, cordero o pavo y, de postre, turrón, polvorones y mazapán.","Big family dinner: seafood, lamb or turkey, and turrón, polvorones and marzipan for dessert."],
+["25","dic","Navidad","Christmas Day","Comida familiar. En muchas casas hay un belén además del árbol.","Family lunch. Many homes have a nativity scene as well as a tree."],
+["28","dic","Santos Inocentes","Holy Innocents' Day","Día de bromas, como el 1 de abril en otros países. La broma se llama «inocentada».","A day of pranks, like April Fools' Day. The prank is called an «inocentada»."],
+["31","dic","Nochevieja","New Year's Eve","A medianoche se comen 12 uvas, una con cada campanada del reloj de la Puerta del Sol.","At midnight people eat 12 grapes, one with each chime of the Puerta del Sol clock."],
+["1","ene","Año Nuevo","New Year's Day","Día tranquilo: mucha gente ve el Concierto de Año Nuevo en la tele.","A quiet day: many people watch the New Year's Concert on TV."],
+["5","ene","Cabalgata de Reyes","Three Kings Parade","Los Reyes Magos desfilan y tiran caramelos. Los niños dejan los zapatos preparados.","The Three Kings parade and throw sweets. Children leave their shoes ready."],
+["6","ene","Día de Reyes","Epiphany","Los niños abren los regalos y se come el roscón, con una figurita y un haba dentro.","Children open their presents and people eat the roscón, with a figurine and a bean inside."]];
+const g=document.getElementById('calgrid');
+days.forEach(d=>{const e=document.createElement('div');e.className='day';e.innerHTML=`<div class="in"><div class="face front"><div class="n">${d[0]}</div><div class="m">${d[1]}</div><div class="q">¿Qué se celebra?</div><small>Haz clic 👆</small></div><div class="face back"><b>${d[2]}</b><span class="en">${d[3]}</span><p style="margin:8px 0 0">${d[4]}</p><span class="en" style="margin-top:4px">${d[5]}</span></div></div>`;e.onclick=()=>e.classList.toggle('flip');g.appendChild(e)});
+const voc=[["el belén","la escena del nacimiento de Jesús, con figuritas","nativity scene"],["el villancico","canción tradicional de Navidad","Christmas carol"],["el turrón","dulce típico de almendra y miel","nougat"],["los polvorones","dulces de almendra y manteca que se deshacen en la boca","crumbly shortbread"],["las campanadas","los 12 golpes del reloj a medianoche","the chimes"],["el roscón","pastel redondo del Día de Reyes","Kings' cake"],["la carta a los Reyes","la lista de regalos que escriben los niños","the letter to the Three Kings"],["el décimo","el billete de lotería que se compra y se comparte","lottery ticket (a tenth share)"],["la inocentada","la broma del 28 de diciembre","the prank"],["el haba","la judía seca escondida en el roscón: ¡quien la encuentra, paga!","the dried bean"],["la cabalgata","el desfile de los Reyes Magos","the parade"],["Nochevieja","la noche del 31 de diciembre","New Year's Eve"]];
+const f=document.getElementById('fcgrid');
+voc.forEach(v=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="w">${v[0]}</div><div class="d">${v[1]}<span class="en">${v[2]}</span></div>`;c.onclick=()=>c.classList.toggle('open');f.appendChild(c)});
+const pairs=[["Nochevieja","12 uvas con las campanadas"],["Día de Reyes","abrir regalos y comer roscón"],["22 de diciembre","los niños cantan la lotería"],["28 de diciembre","gastar bromas"],["Nochebuena","gran cena en familia"],["5 de enero","la cabalgata y los caramelos"]];
+let selL=null,done=0;
+function buildMatch(){const m=document.getElementById('match');m.innerHTML='';selL=null;done=0;document.getElementById('mfb').textContent='';
+ const L=[...pairs].sort(()=>Math.random()-.5),R=[...pairs].sort(()=>Math.random()-.5);
+ for(let i=0;i<pairs.length;i++){const a=document.createElement('button');a.textContent=L[i][0];a.dataset.k=L[i][0];a.dataset.side='L';const b=document.createElement('button');b.textContent=R[i][1];b.dataset.k=R[i][0];b.dataset.side='R';m.append(a,b)}
+ m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+  if(b.dataset.side==='L'){m.querySelectorAll('[data-side=L]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b;return}
+  if(!selL){document.getElementById('mfb').textContent='Primero elige una fiesta (izquierda).';return}
+  if(b.dataset.k===selL.dataset.k){b.classList.add('done');selL.classList.add('done');selL.classList.remove('sel');selL=null;done++;
+   document.getElementById('mfb').textContent=done===pairs.length?'🎉 ¡Perfecto! Has relacionado todas.':'✅ ¡Muy bien!'}
+  else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),350);document.getElementById('mfb').textContent='❌ Casi… inténtalo otra vez.'}}}
+buildMatch();document.getElementById('mreset').onclick=buildMatch;
+const Q=[["En España, los regalos de Navidad los traen tradicionalmente los Reyes Magos.",1,"Verdad: los Reyes Magos traen los regalos la noche del 5 al 6 de enero.","True: the Three Kings bring presents on the night of 5–6 January."],
+["En Nochevieja se comen 10 uvas.",0,"Mentira: se comen 12 uvas, una por cada campanada.","False: people eat 12 grapes, one per chime."],
+["Las campanadas más famosas son las del reloj de la Puerta del Sol, en Madrid.",1,"Verdad: millones de personas las ven en la tele.","True: millions of people watch them on TV."],
+["El 28 de diciembre es un día para gastar bromas.",1,"Verdad: es el Día de los Santos Inocentes y la broma se llama «inocentada».","True: it is Holy Innocents' Day."],
+["Si te toca el haba del roscón, te toca pagar el roscón.",1,"Verdad: la figurita da suerte, pero el haba… ¡paga!","True: the figurine brings luck, but the bean means you pay!"],
+["En la Lotería de Navidad, los números los cantan unos cantantes famosos.",0,"Mentira: los cantan los niños del colegio de San Ildefonso, desde 1771.","False: the children of San Ildefonso school sing them, since 1771."],
+["La tradición de las uvas se hizo popular en 1909, después de una gran cosecha.",1,"Verdad: los agricultores de Alicante y Murcia tenían muchísimas uvas.","True: farmers in Alicante and Murcia had a huge harvest."],
+["En Nochebuena se cena en familia.",1,"Verdad: es la cena más importante de la Navidad.","True: it is the most important Christmas dinner."],
+["El roscón se come el 25 de diciembre.",0,"Mentira: se come el 6 de enero, el Día de Reyes.","False: it is eaten on 6 January."],
+["En la Cabalgata, los Reyes Magos tiran caramelos a los niños.",1,"Verdad: ¡y los niños llevan bolsas para cogerlos!","True: and children bring bags to catch them!"]];
+let qi=0,sc=0;const qb=document.getElementById('qbox');
+function showQ(){if(qi>=Q.length){qb.innerHTML=`<div class="score"><div class="big">${sc}/${Q.length}</div><p>${sc>=8?'¡Eres un experto en la Navidad española! 🎄':'¡Muy bien! Repasa el calendario y vuelve a intentarlo.'}</p><button class="next" onclick="qi=0;sc=0;showQ()">Empezar otra vez</button></div>`;return}
+ const q=Q[qi];qb.innerHTML=`<div class="qtop"><span>Pregunta ${qi+1} de ${Q.length}</span><span>✅ ${sc}</span></div><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="qq">${q[0]}</div><div class="opts"><button data-v="1">✔️ Verdad</button><button data-v="0">✖️ Mentira</button></div><div class="fb"></div><button class="next" disabled>Siguiente →</button>`;
+ const fb=qb.querySelector('.fb'),nx=qb.querySelector('.next');
+ qb.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||nx.disabled===false)return;const ok=+b.dataset.v===q[1];if(ok)sc++;
+  b.classList.add(ok?'ok':'ko');if(!ok)qb.querySelector(`[data-v="${q[1]}"]`).classList.add('ok');
+  fb.innerHTML=(ok?'✅ ':'❌ ')+q[2]+`<span class="en">${q[3]}</span>`;nx.disabled=false};
+ nx.onclick=()=>{qi++;showQ()}}
+showQ();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));scrollTo({top:0,behavior:'smooth'})});
+const t=document.getElementById('entog');t.onclick=()=>{const on=document.body.classList.toggle('showen');t.setAttribute('aria-pressed',on);t.textContent=on?'🇬🇧 Ocultar inglés':'🇬🇧 Subtítulos en inglés'};
+</script>
+</body></html>
