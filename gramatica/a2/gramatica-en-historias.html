@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gramática en historias</title>
+<meta name="claude:search" content="Plataforma de clase de español con historias cortas: primero se elige un tema de gramática (reflexivos, gustar, ser y estar, hay y estar) y después un tiempo verbal (presente, pretérito perfecto, indefinido, imperfecto, ir a + infinitivo). En cada lección se elige el verbo correcto dentro del texto, con subtítulos en inglés y preguntas para hablar. Guarda un registro de las lecciones hechas para no repetirlas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a story book with two dials — grammar, then tense. Brand red + gold from the logo, white ground, light only. */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2430;--soft:#5b6472;--line:#e6e2dc;--card:#fbf8f3;--red:#b5060e;--redbg:#fdeceb;--gold:#e9a800;--goldbg:#fff6dc;--bronze:#a87422;--ok:#1f8a57;--okbg:#e7f5ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;line-height:1.1}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{display:none;color:var(--soft);font-style:italic;font-size:15px}
+body.subs .en{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-block:18px 10px;border-bottom:4px solid var(--red)}
+.id{display:flex;gap:16px;align-items:center}
+.id img{width:92px;height:auto}
+header h1{font-size:clamp(30px,5vw,46px);color:var(--red)}
+.lead{margin:4px 0 0;color:var(--soft);max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;cursor:pointer;min-height:44px}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.total{font-weight:800;color:var(--bronze);font-size:15px}
+</style>
+<div class="wrap">
+<header>
+  <div class="id">
+    <img src="logo.webp" alt="Spanish with Miriam" width="360" height="305">
+    <div>
+      <h1>Gramática en historias</h1>
+      <p class="lead">1. Elige la gramática. 2. Elige el tiempo. 3. Lee y elige el verbo correcto.</p>
+      <p class="lead en">1. Choose the grammar. 2. Choose the tense. 3. Read and choose the right verb.</p>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="total" id="total"></span>
+    <button class="pill" id="subs" aria-pressed="false" type="button">English subtitles</button>
+  </div>
+</header>
+
+<style>
+.step{margin-top:26px}
+.step h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:800 17px Nunito,sans-serif;flex:none}
+.gram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;cursor:pointer;color:var(--ink);min-height:44px}
+.g:hover{border-color:var(--gold)}
+.g[aria-pressed=true]{border-color:var(--red);background:var(--redbg)}
+.g b{display:block;font:700 21px/1.15 Fraunces,Georgia,serif}
+.g small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.meter{height:8px;background:#ece7df;border-radius:9px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.g .c{font-size:13px;font-weight:800;color:var(--bronze);margin-top:4px}
+.tenses{display:flex;flex-wrap:wrap;gap:10px}
+.t{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;cursor:pointer;text-align:left;min-height:44px;color:var(--ink)}
+.t b{display:block;font-size:16px}
+.t small{display:block;font-size:13px;color:var(--soft)}
+.t:hover{border-color:var(--gold)}
+.t[aria-pressed=true]{border-color:var(--red);background:var(--redbg)}
+.t.done{border-color:var(--ok)}
+.t.done small{color:var(--ok);font-weight:800}
+@media(max-width:820px){.gram{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="step">
+  <h2><span class="n">1</span>¿Qué gramática?</h2>
+  <div class="gram" id="gram"></div>
+</section>
+<section class="step">
+  <h2><span class="n">2</span>¿Qué tiempo?</h2>
+  <div class="tenses" id="tenses"></div>
+</section>
+
+<style>
+.lesson{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.rule{background:var(--goldbg);border-radius:18px;padding:18px 20px}
+.rule h3{font-size:22px;margin-bottom:6px}
+.rule p{margin:0 0 10px;font-size:15px}
+.rule table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.rule td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rule td:first-child{font-weight:800;color:var(--red)}
+.rule .tense{margin-top:14px;border-top:2px dashed #e8cf86;padding-top:12px}
+.story{border:2px solid var(--line);border-radius:18px;padding:20px 22px}
+.story h3{font-size:28px;color:var(--ink)}
+.story .tag{font-weight:800;color:var(--bronze);font-size:14px;margin:4px 0 12px}
+.txt{font-size:19px;line-height:2}
+.ch{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:baseline}
+.ch button{font:700 17px Nunito,sans-serif;border:1.5px dashed #b9ae9c;background:var(--card);color:var(--ink);border-radius:8px;padding:1px 10px;cursor:pointer;min-height:36px;line-height:1.5}
+.ch button:hover{border-color:var(--ink)}
+.ch.done button{display:none}
+.ch .ok{display:none;font-weight:800;color:var(--red);background:var(--redbg);border-radius:6px;padding:0 6px}
+.ch.done .ok{display:inline}
+.ch button.bad{border:1.5px solid #c0392b;color:#c0392b;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.why{min-height:1.5em;font-size:15px;color:var(--soft);margin:8px 0}
+.why b{color:var(--ink)}
+.talk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.talk p{margin:0 0 4px;font-weight:800;color:var(--soft);font-size:14px}
+.talk ol{margin:0;padding-left:22px}
+.talk li{margin-bottom:6px}
+.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card)}
+.status.ok{background:var(--okbg)}
+.status span{font-weight:800}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button{border:none;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;min-height:44px;background:var(--red);color:#fff}
+.act button.sec{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.empty{color:var(--soft);margin-top:26px}
+@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="lesson"></div>
+
+<style>
+.reg{margin:34px 0 40px;background:var(--ink);color:#fff;border-radius:18px;padding:20px 22px}
+.reg h2{font-size:24px;margin-bottom:4px}
+.reg .note{color:#c9cfda;font-size:14px;margin:0 0 12px}
+.reg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.reg li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:15px}
+.reg li b{color:var(--gold)}
+.reg .none{color:#c9cfda}
+footer{color:var(--soft);font-size:14px;padding-bottom:28px}
+</style>
+<section class="reg">
+  <h2>Registro de lecciones</h2>
+  <p class="note" id="where">Cargando el registro…</p>
+  <ul id="reg"></ul>
+</section>
+<footer>Spanish with Miriam · material de clase</footer>
+</div>
+
+<script>
+{
+const G=[
+ {k:'refl',n:'Verbos reflexivos',d:'levantarse, ducharse, vestirse…',
+  r:'El pronombre cambia con la persona y va antes del verbo conjugado.',
+  rows:[['me','yo: me levanto'],['te','tú: te levantas'],['se','él / ella / usted: se levanta'],['nos','nosotros: nos levantamos'],['se','ellos / ustedes: se levantan']]},
+ {k:'gus',n:'Gustar y encantar',d:'me gusta, le encanta…',
+  r:'La persona va en el pronombre. El verbo concuerda con lo que gusta.',
+  rows:[['gusta','una cosa o un verbo: me gusta el café / leer'],['gustan','varias cosas: me gustan los libros'],['me / te / le','a mí / a ti / a él, a ella'],['nos / os / les','a nosotros / a vosotros / a ellos']]},
+ {k:'ser',n:'Ser y estar',d:'cómo es / cómo está',
+  r:'Ser: lo que algo es. Estar: cómo está ahora y dónde está.',
+  rows:[['ser','origen, profesión, carácter, descripción, eventos'],['estar','estado (cansada, enferma), lugar (está en casa)'],['ser','valorar algo: fue fantástico, ha sido útil']]},
+ {k:'hay',n:'Hay y estar',d:'qué hay / dónde está',
+  r:'Hay presenta algo nuevo. Estar dice dónde está algo que ya conocemos.',
+  rows:[['hay','+ un / una / muchos / números / nada'],['está(n)','+ el / la / mi / los: el mercado está…'],['haber','siempre en singular: hay, había, hubo, ha habido']]}
+];
+const T=[
+ {k:'pres',n:'Presente',d:'ahora, normalmente',f:'Normalmente, todos los días, siempre.'},
+ {k:'perf',n:'Pretérito perfecto',d:'hoy, esta semana',f:'he / has / ha / hemos / habéis / han + -ado / -ido. Hoy, esta mañana, este año, alguna vez.'},
+ {k:'ind',n:'Indefinido',d:'ayer, el sábado',f:'Acción terminada en un momento: ayer, anoche, el sábado, el año pasado.'},
+ {k:'imp',n:'Imperfecto',d:'antes, de pequeña',f:'-aba / -ía. Costumbres y descripciones: antes, de pequeña, siempre.'},
+ {k:'fut',n:'Futuro: ir a',d:'mañana, el sábado que viene',f:'voy / vas / va / vamos / vais / van + a + infinitivo.'}
+];
+// lesson: t title, k tag, s segments [before, right, wrong, reason], en, q [[es,en]]
+const L={
+'refl-pres':{t:'Un día normal',k:'Rutina con reflexivos',s:[['Todos los días ','me levanto','levanto','yo → me levanto'],[' a las siete. Primero ','me ducho','se ducho','yo → me'],[' y después ','me visto','me vesto','vestirse cambia e → i: me visto'],[' rápido. Mi marido ','se levanta','te levantas','él → se levanta'],[' más tarde. Por la noche ','nos acostamos','nos acuestamos','nosotros: acostamos, sin ue'],[' a las once.']],
+ en:'Every day I get up at seven. First I shower and then I get dressed quickly. My husband gets up later. At night we go to bed at eleven.',
+ q:[['¿A qué hora te levantas normalmente?','What time do you usually get up?'],['¿Te duchas por la mañana o por la noche?','Do you shower in the morning or at night?'],['¿A qué hora te acuestas los fines de semana?','What time do you go to bed at weekends?']]},
+'refl-perf':{t:'¡Qué mañana!',k:'Hoy, con reflexivos',s:[['Hoy ','me he levantado','he me levantado','el pronombre va antes de «he»'],[' tarde porque no ha sonado el despertador. No ','me he duchado','he duchado','reflexivo: me he duchado'],[' y ','me he vestido','me he vistido','participio: vestido'],[' en cinco minutos. Mis hijos tampoco ','se han peinado','se han peinando','han + participio en -ado'],['. ¡Qué mañana!']],
+ en:'Today I got up late because the alarm didn\'t go off. I didn\'t shower and I got dressed in five minutes. My children didn\'t comb their hair either. What a morning!',
+ q:[['¿A qué hora te has levantado hoy?','What time did you get up today?'],['¿Qué has hecho esta mañana antes de la clase?','What have you done this morning before class?'],['¿Te has acostado tarde esta semana?','Have you gone to bed late this week?']]},
+'refl-ind':{t:'El viaje del sábado',k:'Un día concreto',s:[['El sábado pasado ','me desperté','desperté','reflexivo: me desperté'],[' a las cinco. ','Me vestí','Me vistí','vestirse en pasado: me vestí'],[' rápido y fui al aeropuerto. En el avión ','me dormí','se dormí','yo → me'],[' enseguida. Mi amiga no ','se durmió','se dormió','dormir: él / ella durmió'],[' en todo el viaje.']],
+ en:'Last Saturday I woke up at five. I got dressed quickly and went to the airport. On the plane I fell asleep straight away. My friend didn\'t sleep the whole trip.',
+ q:[['¿A qué hora te despertaste ayer?','What time did you wake up yesterday?'],['¿Te dormiste en tu último viaje en avión o en tren?','Did you fall asleep on your last plane or train trip?'],['¿A qué hora te acostaste el sábado?','What time did you go to bed on Saturday?']]},
+'refl-imp':{t:'Cuando era estudiante',k:'Costumbres de antes',s:[['Cuando era estudiante, ','me levantaba','me levanté','costumbre: -aba'],[' muy tarde. Nunca ','me peinaba','peinaba','reflexivo: me peinaba'],[' y ','me ponía','me ponió','ponerse: me ponía'],[' siempre la misma ropa. Mis compañeros de piso ','se acostaban','se acostábamos','ellos → se acostaban'],[' a las tres de la mañana.']],
+ en:'When I was a student, I got up very late. I never combed my hair and I always wore the same clothes. My flatmates went to bed at three in the morning.',
+ q:[['¿A qué hora te levantabas cuando eras estudiante?','What time did you get up when you were a student?'],['¿Qué ropa te ponías para ir a clase?','What clothes did you wear to go to class?'],['¿Te acostabas tarde de joven?','Did you go to bed late when you were young?']]},
+'refl-fut':{t:'Mañana',k:'Planes con reflexivos',s:[['Mañana ','voy a levantarme','voy a levanto','ir a + infinitivo: levantarme'],[' pronto porque tengo una reunión. ','Me voy a duchar','Voy me a duchar','el pronombre va antes de «voy» o al final: voy a ducharme'],[' por la noche para tener más tiempo. Mi hermana ','va a quedarse','va a quedarme','ella → quedarse'],[' en casa conmigo y ','vamos a relajarnos','vamos a relajarse','nosotros → relajarnos'],[' después del trabajo.']],
+ en:'Tomorrow I\'m going to get up early because I have a meeting. I\'m going to shower at night to have more time. My sister is going to stay at home with me and we\'re going to relax after work.',
+ q:[['¿A qué hora vas a levantarte mañana?','What time are you going to get up tomorrow?'],['¿Qué vas a ponerte el fin de semana?','What are you going to wear at the weekend?'],['¿Cómo vas a relajarte esta noche?','How are you going to relax tonight?']]},
+'gus-pres':{t:'Gustos en casa',k:'Gusta o gustan',s:[['A mí ','me gusta','me gustan','el café: una cosa'],[' mucho el café, pero no ','me gustan','me gusta','los dulces: varias cosas'],[' los dulces. A mi marido ','le encanta','me encanta','a mi marido → le'],[' cocinar. A nosotros ','nos gustan','nos gusta','las películas: varias cosas'],[' las películas de miedo.']],
+ en:'I really like coffee, but I don\'t like sweets. My husband loves cooking. We like horror films.',
+ q:[['¿Qué comida te gusta mucho?','What food do you really like?'],['¿Qué no te gusta hacer en casa?','What don\'t you like doing at home?'],['¿Qué le gusta hacer a tu familia el fin de semana?','What does your family like doing at the weekend?']]},
+'gus-perf':{t:'Este viaje',k:'Ha gustado o han gustado',s:[['Este viaje ','me ha gustado','me han gustado','el viaje: una cosa'],[' mucho. ','Me han encantado','Me ha encantado','las playas: varias cosas'],[' las playas, pero no ','me ha gustado','me han gustado','la comida: una cosa'],[' la comida del hotel. A mi amiga ','le ha gustado','me ha gustado','a mi amiga → le'],[' todo.']],
+ en:'I have really liked this trip. I loved the beaches, but I didn\'t like the hotel food. My friend has liked everything.',
+ q:[['¿Qué es lo que más te ha gustado esta semana?','What have you liked most this week?'],['¿Qué libro o serie te ha encantado este año?','What book or series have you loved this year?'],['¿Hay algo que no te ha gustado hoy?','Is there anything you haven\'t liked today?']]},
+'gus-ind':{t:'La cena de anoche',k:'Gustó o gustaron',s:[['Anoche fuimos a un restaurante nuevo. A mí ','me gustó','me gustaron','la sopa: una cosa'],[' la sopa, pero no ','me gustaron','me gustó','los postres: varias cosas'],[' los postres. A mis padres ','les encantó','le encantó','a mis padres → les'],[' el restaurante. Y a ti, ¿','te gustó','te gustaste','a ti → te gustó'],[' la película del sábado?']],
+ en:'Last night we went to a new restaurant. I liked the soup, but I didn\'t like the desserts. My parents loved the restaurant. And did you like Saturday\'s film?',
+ q:[['¿Qué película te gustó mucho el año pasado?','What film did you really like last year?'],['¿Te gustó lo último que comiste fuera?','Did you like the last thing you ate out?'],['¿Qué regalo te encantó de pequeña?','What present did you love as a child?']]},
+'gus-imp':{t:'De pequeña',k:'Gustaba o gustaban',s:[['De pequeña ','me gustaba','me gustaban','jugar: un verbo → singular'],[' jugar en la calle. No ','me gustaban','me gustaba','las verduras: varias cosas'],[' las verduras. A mi hermano ','le encantaba','les encantaba','a mi hermano → le'],[' leer cómics. A nosotros ','nos gustaban','nos gustaba','los domingos: varios'],[' los domingos en casa de los abuelos.']],
+ en:'As a child I liked playing in the street. I didn\'t like vegetables. My brother loved reading comics. We liked Sundays at our grandparents\' house.',
+ q:[['¿Qué te gustaba hacer de pequeña?','What did you like doing as a child?'],['¿Qué comida no te gustaba?','What food didn\'t you like?'],['¿Qué le gustaba hacer a tu familia los domingos?','What did your family like doing on Sundays?']]},
+'gus-fut':{t:'Un regalo',k:'Va a gustar o van a gustar',s:[['Este libro ','te va a gustar','te vas a gustar','el libro: va (singular)'],[' mucho, es muy divertido. Seguro que ','te van a encantar','te va a encantar','los personajes: varios'],[' los personajes. A mi madre también ','le va a gustar','me va a gustar','a mi madre → le'],['. Y a mis amigas ','les va a encantar','les van a encantar','el final: una cosa'],[' el final.']],
+ en:'You\'re going to like this book a lot, it\'s very funny. I\'m sure you\'re going to love the characters. My mother is going to like it too. And my friends are going to love the ending.',
+ q:[['¿Qué crees que te va a gustar de tu próximo viaje?','What do you think you\'re going to like about your next trip?'],['¿Qué regalo le va a encantar a alguien de tu familia?','What present is someone in your family going to love?'],['¿Qué no te va a gustar hacer la semana que viene?','What aren\'t you going to like doing next week?']]},
+'ser-pres':{t:'Mi amiga Ana',k:'Cómo es y cómo está',s:[['Mi amiga Ana ','es','está','origen: ser de'],[' de Sevilla y ','es','está','profesión: ser'],[' profesora. ','Es','Está','carácter: ser simpática'],[' muy simpática. Hoy ','está','es','cómo está hoy: estar'],[' cansada porque tiene mucho trabajo. Su colegio ','está','es','dónde: estar'],[' cerca de su casa.']],
+ en:'My friend Ana is from Seville and she is a teacher. She is very nice. Today she is tired because she has a lot of work. Her school is near her house.',
+ q:[['¿De dónde eres? ¿Cómo es tu ciudad?','Where are you from? What is your city like?'],['¿Cómo estás hoy?','How are you today?'],['¿Dónde está tu casa?','Where is your house?']]},
+'ser-perf':{t:'Una semana intensa',k:'Ha sido o ha estado',s:[['Esta semana ','ha sido','ha estado','valorar la semana: ser'],[' muy intensa. ','He estado','He sido','dónde: estar en'],[' en Madrid por trabajo. La reunión ','ha sido','ha estado','valorar: ha sido útil'],[' muy útil, pero ahora ','estoy','soy','cómo estoy ahora: estar'],[' muy cansada. ¿Tú ','has estado','has sido','visitar un lugar: has estado en'],[' alguna vez en Madrid?']],
+ en:'This week has been very intense. I have been in Madrid for work. The meeting was very useful, but now I\'m very tired. Have you ever been to Madrid?',
+ q:[['¿Cómo ha sido tu semana?','How has your week been?'],['¿Has estado alguna vez en España?','Have you ever been to Spain?'],['¿Dónde has estado hoy?','Where have you been today?']]},
+'ser-ind':{t:'Lisboa',k:'Fue o estuvo',s:[['El año pasado ','estuve','fui','lugar: estar en'],[' en Lisboa con mi familia. El viaje ','fue','estuvo','valorar el viaje: ser'],[' fantástico. ','Estuvimos','Fuimos','lugar: estar en un hotel'],[' en un hotel pequeño. La última noche ','fue','estuvo','valorar: fue especial'],[' muy especial: cenamos en el puerto.']],
+ en:'Last year I was in Lisbon with my family. The trip was fantastic. We stayed in a small hotel. The last night was very special: we had dinner by the harbour.',
+ q:[['¿Dónde estuviste en tus últimas vacaciones?','Where were you on your last holiday?'],['¿Cómo fue tu último cumpleaños?','How was your last birthday?'],['¿Cuál fue el mejor viaje de tu vida?','What was the best trip of your life?']]},
+'ser-imp':{t:'La casa del río',k:'Era o estaba',s:[['Cuando ','era','estaba','etapa de la vida: ser pequeña'],[' pequeña, mi casa ','estaba','era','lugar: estar al lado de'],[' al lado de un río. ','Era','Estaba','descripción: era una casa vieja'],[' una casa vieja, pero muy bonita. Mi abuela siempre ','estaba','era','lugar: estar en la cocina'],[' en la cocina. ','Era','Estaba','carácter: ser alegre'],[' una mujer muy alegre.']],
+ en:'When I was little, my house was next to a river. It was an old house, but very pretty. My grandmother was always in the kitchen. She was a very cheerful woman.',
+ q:[['¿Cómo era tu casa de pequeña?','What was your house like as a child?'],['¿Dónde estaba tu colegio?','Where was your school?'],['¿Cómo era tu mejor amiga de pequeña?','What was your best friend like as a child?']]},
+'ser-fut':{t:'La fiesta',k:'Va a ser o va a estar',s:[['La fiesta de cumpleaños ','va a ser','va a estar','un evento: ser (la fiesta es el sábado)'],[' el sábado. Mis amigos ','van a estar','van a ser','lugar: estar aquí'],[' todos aquí. Creo que ','va a ser','va a estar','valorar: va a ser divertido'],[' muy divertido. El domingo seguro que ','voy a estar','voy a ser','estado: estar cansada'],[' muy cansada.']],
+ en:'The birthday party is going to be on Saturday. My friends are all going to be here. I think it\'s going to be great fun. On Sunday I\'m sure I\'m going to be very tired.',
+ q:[['¿Dónde vas a estar el fin de semana que viene?','Where are you going to be next weekend?'],['¿Cómo va a ser tu próxima semana?','What is your next week going to be like?'],['¿Cómo vas a estar después de la clase?','How are you going to feel after class?']]},
+'hay-pres':{t:'Mi barrio',k:'Hay o está',s:[['En mi barrio ','hay','está','hay + un / una'],[' un mercado muy grande. El mercado ','está','hay','el mercado → ya sabemos cuál: está'],[' al lado de la estación. También ','hay','están','hay + muchas cosas'],[' muchas tiendas pequeñas. Mis tiendas favoritas ','están','hay','mis tiendas → están'],[' en la calle principal.']],
+ en:'In my neighbourhood there is a very big market. The market is next to the station. There are also lots of small shops. My favourite shops are on the main street.',
+ q:[['¿Qué hay en tu barrio?','What is there in your neighbourhood?'],['¿Dónde está tu tienda favorita?','Where is your favourite shop?'],['¿Hay un parque cerca de tu casa?','Is there a park near your house?']]},
+'hay-perf':{t:'Un día movido',k:'Ha habido o ha estado',s:[['Esta semana ','ha habido','han habido','haber siempre en singular'],[' mucho tráfico en mi calle. Hoy ','ha habido','ha estado','algo nuevo: ha habido un accidente'],[' un accidente cerca de casa. La policía ','ha estado','ha habido','la policía → dónde: ha estado'],[' allí toda la mañana. Por suerte, mis hijos ','han estado','ha habido','mis hijos → han estado'],[' en casa todo el día.']],
+ en:'This week there has been a lot of traffic on my street. Today there was an accident near my house. The police have been there all morning. Luckily, my children have been at home all day.',
+ q:[['¿Ha habido algo especial en tu ciudad esta semana?','Has there been anything special in your city this week?'],['¿Dónde has estado hoy?','Where have you been today?'],['¿Ha habido mucho trabajo este mes?','Has there been a lot of work this month?']]},
+'hay-ind':{t:'El concierto',k:'Hubo o estuvo',s:[['El sábado ','hubo','estuvo','algo que pasó: hubo un concierto'],[' un concierto en la plaza. ','Hubo','Estuvieron','hubo + mucha gente'],[' mucha gente. Mis amigos ','estuvieron','hubo','mis amigos → estuvieron'],[' allí hasta las doce. Yo no ','estuve','hubo','yo → estuve'],[' porque trabajé.']],
+ en:'On Saturday there was a concert in the square. There were lots of people. My friends were there until twelve. I wasn\'t there because I was working.',
+ q:[['¿Hubo alguna fiesta en tu ciudad el mes pasado?','Was there a party in your city last month?'],['¿Dónde estuviste el sábado?','Where were you on Saturday?'],['¿Qué hubo de cena ayer en tu casa?','What was there for dinner at your house yesterday?']]},
+'hay-imp':{t:'Casa de los abuelos',k:'Había o estaba',s:[['En la casa de mis abuelos ','había','estaba','algo nuevo: había un jardín'],[' un jardín enorme. En el jardín ','había','estaban','había + muchos árboles'],[' muchos árboles. La cocina ','estaba','había','la cocina → estaba'],[' al fondo y siempre ','había','estaba','había + pan'],[' pan recién hecho en la mesa.']],
+ en:'At my grandparents\' house there was a huge garden. In the garden there were lots of trees. The kitchen was at the back and there was always freshly baked bread on the table.',
+ q:[['¿Qué había en tu habitación de pequeña?','What was there in your bedroom as a child?'],['¿Dónde estaba tu colegio?','Where was your school?'],['¿Había un parque cerca de tu casa?','Was there a park near your house?']]},
+'hay-fut':{t:'Mercado de Navidad',k:'Va a haber o va a estar',s:[['Mañana ','va a haber','van a haber','haber siempre en singular'],[' un mercado de Navidad en el centro. ','Va a haber','Va a estar','algo nuevo: va a haber puestos'],[' puestos de comida y música. El mercado ','va a estar','va a haber','el mercado → va a estar'],[' en la plaza mayor. Mis amigas y yo ','vamos a estar','va a haber','nosotras → vamos a estar'],[' allí por la tarde.']],
+ en:'Tomorrow there\'s going to be a Christmas market in the centre. There are going to be food stalls and music. The market is going to be in the main square. My friends and I are going to be there in the afternoon.',
+ q:[['¿Qué va a haber en tu ciudad estas fiestas?','What is there going to be in your city this holiday season?'],['¿Dónde vas a estar en Nochevieja?','Where are you going to be on New Year\'s Eve?'],['¿Va a haber mucha gente en el centro este fin de semana?','Are there going to be many people in the centre this weekend?']]}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]}/${+m[2]}/${m[1]}`:''};
+const LS='swm-gramatica-registro';
+
+let reg={};          // id -> {fecha, fallos}
+let db=null;
+let gSel=null,tSel=null,fallos=0;
+
+const loadLocal=()=>{try{reg=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(_){reg={}}};
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(reg))}catch(_){}};
+
+function renderGram(){
+  $('gram').innerHTML=G.map(g=>{
+    const n=T.filter(t=>reg[g.k+'-'+t.k]).length;
+    return `<button class="g" type="button" data-g="${g.k}" aria-pressed="${gSel===g.k}"><b>${esc(g.n)}</b><small>${esc(g.d)}</small><div class="meter"><i style="width:${n/T.length*100}%"></i></div><div class="c">${n} de ${T.length} hechas</div></button>`;
+  }).join('');
+  const all=Object.keys(L).filter(k=>reg[k]).length;
+  $('total').textContent=`${all} de ${Object.keys(L).length} lecciones hechas`;
+}
+function renderTenses(){
+  if(!gSel){$('tenses').innerHTML='<p class="empty" style="margin:0">Primero elige la gramática.</p>';return;}
+  $('tenses').innerHTML=T.map(t=>{
+    const r=reg[gSel+'-'+t.k];
+    return `<button class="t${r?' done':''}" type="button" data-t="${t.k}" aria-pressed="${tSel===t.k}"><b>${esc(t.n)}</b><small>${r?'✓ hecha el '+esc(fmt(r.fecha)):esc(t.d)}</small></button>`;
+  }).join('');
+}
+function renderLesson(){
+  const box=$('lesson');
+  if(!gSel||!tSel){box.innerHTML='';return;}
+  const id=gSel+'-'+tSel,c=L[id],g=G.find(x=>x.k===gSel),t=T.find(x=>x.k===tSel);
+  fallos=0;
+  let i=0;
+  const txt=c.s.map((p,pi)=>{
+    let h=esc(p[0]);
+    if(p[1]){const o=(pi%2)?[p[2],p[1]]:[p[1],p[2]];
+      h+=`<span class="ch" data-p="${pi}">${o.map(v=>`<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join('')}<span class="ok">${esc(p[1])}</span></span>`;i++;}
+    return h;}).join('');
+  box.innerHTML=`<div class="lesson">
+    <aside class="rule"><h3>${esc(g.n)}</h3><p>${esc(g.r)}</p>
+      <table><tbody>${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+      <div class="tense"><h3 style="font-size:19px">${esc(t.n)}</h3><p style="margin:4px 0 0">${esc(t.f)}</p></div>
+    </aside>
+    <article class="story"><h3>${esc(c.t)}</h3><p class="tag">${esc(c.k)}</p>
+      <p class="txt" id="txt">${txt}</p>
+      <p class="en">${esc(c.en)}</p>
+      <div class="why" id="why"></div>
+      <div class="talk"><p>Ahora tú</p><ol>${c.q.map(q=>`<li>${esc(q[0])}<span class="en">${esc(q[1])}</span></li>`).join('')}</ol></div>
+      <div class="status" id="st"></div>
+    </article></div>`;
+  renderStatus();
+}
+function renderStatus(){
+  const st=$('st');if(!st)return;
+  const id=gSel+'-'+tSel,r=reg[id];
+  const left=document.querySelectorAll('#txt .ch:not(.done)').length;
+  st.className='status'+(r?' ok':'');
+  const msg=r?`✓ Lección hecha el ${fmt(r.fecha)}`:(left?`Quedan ${left} verbos`:'¡Todo correcto!');
+  const btns=r?`<button class="sec" type="button" data-a="undo">Quitar del registro</button>`:`<button type="button" data-a="mark">Marcar como hecha</button>`;
+  st.innerHTML=`<span>${esc(msg)}</span><div class="act">${btns}<button class="sec" type="button" data-a="again">Empezar otra vez</button><button class="sec" type="button" data-a="next">Siguiente sin hacer</button></div>`;
+}
+function renderReg(){
+  const items=[];
+  for(const g of G)for(const t of T){const r=reg[g.k+'-'+t.k];if(r)items.push([r.fecha||'',g.n,t.n,L[g.k+'-'+t.k].t,r.fallos]);}
+  items.sort((a,b)=>b[0].localeCompare(a[0]));
+  $('reg').innerHTML=items.length?items.map(x=>`<li><b>${esc(fmt(x[0]))}</b> · ${esc(x[1])} · ${esc(x[2])}<br>«${esc(x[3])}»${Number.isFinite(x[4])?` · ${x[4]} fallos`:''}</li>`).join(''):'<li class="none">Todavía no hay lecciones hechas.</li>';
+}
+const renderAll=()=>{renderGram();renderTenses();renderReg();renderStatus();};
+
+async function setDone(id,val){
+  if(val)reg[id]=val;else delete reg[id];
+  saveLocal();renderAll();
+  if(db){try{const d=db.doc('registro/'+id);val?await d.set(val):await d.delete();}catch(_){ $('where').textContent='No se ha podido guardar en el registro compartido. Se ha guardado solo en este navegador.'; }}
+}
+function nextUndone(){
+  const order=gSel?[G.find(g=>g.k===gSel),...G.filter(g=>g.k!==gSel)]:G;
+  for(const g of order)for(const t of T)if(!reg[g.k+'-'+t.k]){gSel=g.k;tSel=t.k;renderGram();renderTenses();renderLesson();$('lesson').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  $('why').textContent='¡Todas las lecciones están hechas!';
+}
+
+$('gram').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gSel=b.dataset.g;tSel=null;renderGram();renderTenses();renderLesson();});
+$('tenses').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tSel=b.dataset.t;renderTenses();renderLesson();});
+$('lesson').addEventListener('click',e=>{
+  const b=e.target.closest('.ch button');
+  if(b){const ch=b.parentElement,p=L[gSel+'-'+tSel].s[+ch.dataset.p],why=$('why');
+    if(b.dataset.v===p[1]){ch.classList.add('done');why.innerHTML=`<b>${esc(p[1])}</b> · ${esc(p[3])}`;
+      const id=gSel+'-'+tSel;
+      if(!document.querySelector('#txt .ch:not(.done)')&&!reg[id])setDone(id,{fecha:today(),fallos});else renderStatus();}
+    else{fallos++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');why.innerHTML=`<b>${esc(p[2])}</b> no. Pista: ${esc(p[3])}`;}
+    return;}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  const id=gSel+'-'+tSel;
+  if(a.dataset.a==='mark')setDone(id,{fecha:today(),fallos});
+  if(a.dataset.a==='undo')setDone(id,null);
+  if(a.dataset.a==='again')renderLesson();
+  if(a.dataset.a==='next')nextUndone();
+});
+
+const sb=$('subs');
+sb.addEventListener('click',()=>{const on=document.body.classList.toggle('subs');sb.setAttribute('aria-pressed',on);try{localStorage.setItem('subs',on?'1':'0')}catch(_){}});
+try{if(localStorage.getItem('subs')==='1'){document.body.classList.add('subs');sb.setAttribute('aria-pressed','true')}}catch(_){}
+
+loadLocal();renderAll();renderTenses();
+$('where').textContent='Registro guardado en este navegador.';
+(async()=>{
+  try{
+    db=await window.claude?.use?.('db');
+    if(!db)return;
+    const timer=setTimeout(()=>{$('where').textContent='El registro compartido no responde. Se usa el de este navegador.';},10000);
+    db.collection('registro').onSnapshot(s=>{
+      clearTimeout(timer);
+      if(s.metadata?.fromCache&&!s.docs.length)return;
+      const r={};s.docs.forEach(d=>{r[d.id]=d.data();});
+      reg=r;saveLocal();renderAll();
+      $('where').textContent='Registro compartido: se guarda solo y se ve desde cualquier dispositivo.';
+    },()=>{clearTimeout(timer);$('where').textContent='No se puede leer el registro compartido. Se usa el de este navegador.';});
+  }catch(_){}
+})();
+}
+</script>
+</body>
+</html>
