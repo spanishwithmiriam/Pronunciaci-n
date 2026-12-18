@@ -8,6 +8,8 @@ Se abre en `https://spanishwithmiriam.github.io/Pronunciaci-n/biblioteca/`.
 - `index.html`: el índice con filtros por nivel (Primeros pasos · A1, A2, B1, B2 · C1) y por tema
   (pronunciación, vocabulario, gramática, conversación, cultura, exámenes).
 - `catalogo.js`: la lista de clases. Para añadir una clase, se añade un bloque aquí.
+- `recursos-extra.js`: webs de otros autores que salen al final de cada nivel como «Recursos extra».
+  Mínimo 3 por nivel.
 - `clases/<nombre-de-la-clase>/`: clases generales nuevas o adaptadas de material de alumnos.
 - Las páginas generales que ya estaban en la raíz del repositorio (vocabulario, verbos, sonidos, etc.)
   se quedan donde están, para no romper ningún enlace, y el índice las enlaza.

@@ -32,6 +32,10 @@ h2{color:var(--red);font-size:22px;margin:30px 0 4px;padding-bottom:6px;border-b
 .lvdesc{margin:0 0 12px;color:#555;font-size:14.5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 a.card{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+a.card.ext{border-style:dashed;background:#fffdf7}
+.card .web{font-size:12px;color:#B00000;font-weight:600}
+h3.xh{font-size:17px;margin:22px 0 4px;color:#B00000}
+p.xnote{font-size:13px;color:#666;margin:0 0 10px}
 a.card:hover{transform:translateY(-2px);border-color:var(--gold)}
 .card .top{display:flex;gap:10px;align-items:flex-start}
 .card .ic{font-size:30px;line-height:1}
@@ -65,6 +69,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:#777;fo
 </main>
 <footer>© Spanish with Miriam</footer>
 <script src="catalogo.js"></script>
+<script src="recursos-extra.js"></script>
 <script>
 const NIVELES=[
  ["A1","Primeros pasos · A1","First steps · A1","Sonidos, palabras básicas y frases para presentarte y tu día a día.","Sounds, basic words and phrases to introduce yourself and talk about your day."],
@@ -88,13 +93,19 @@ function card(c){
   const tl=c.temas.map(t=>{const x=TEMAS.find(y=>y[0]===t);return '<span class="pill">'+esc(x?x[1]:t)+'</span>'}).join("");
   return '<a class="card" href="'+esc(c.url)+'"><div class="top"><span class="ic" aria-hidden="true">'+esc(c.icono)+'</span><div><div class="tt">'+esc(c.titulo)+'<span class="en">'+esc(c.en)+'</span></div></div></div><div class="ds">'+esc(c.desc)+'<span class="en">'+esc(c.descEn)+'</span></div><div class="tags">'+tl+'</div></a>';
 }
+function cardX(c){
+  const tl=c.temas.map(t=>{const x=TEMAS.find(y=>y[0]===t);return '<span class="pill">'+esc(x?x[1]:t)+'</span>'}).join("");
+  return '<a class="card ext" href="'+esc(c.url)+'" target="_blank" rel="noopener"><div class="top"><span class="ic" aria-hidden="true">'+esc(c.icono)+'</span><div><div class="tt">'+esc(c.titulo)+'<span class="en">'+esc(c.en)+'</span></div><div class="web">↗ '+esc(c.web)+'</div></div></div><div class="ds">'+esc(c.desc)+'<span class="en">'+esc(c.descEn)+'</span></div><div class="tags">'+tl+'</div></a>';
+}
+const EXTRA=window.RECURSOS_EXTRA||[];
 function render(){
   const q=norm(st.q);let n=0;let html="";
   NIVELES.forEach(([k,es,en,d,dEn])=>{
     if(st.lv&&st.lv!==k)return;
     const items=CATALOGO.filter(c=>c.niveles.includes(k)&&(!st.tm||c.temas.includes(st.tm))&&(!q||norm(c.titulo+" "+c.en+" "+c.desc+" "+c.descEn).includes(q)));
-    if(!items.length)return;n+=items.length;
-    html+='<section><h2>'+esc(es)+(en!==es?' <span class="en">'+esc(en)+'</span>':'')+'</h2><p class="lvdesc">'+esc(d)+'<span class="en">'+esc(dEn)+'</span></p><div class="grid">'+items.map(card).join("")+'</div></section>';
+    const extras=EXTRA.filter(c=>c.niveles.includes(k)&&(!st.tm||c.temas.includes(st.tm))&&(!q||norm(c.titulo+" "+c.en+" "+c.desc+" "+c.descEn).includes(q)));
+    if(!items.length&&!extras.length)return;n+=items.length;
+    html+='<section><h2>'+esc(es)+(en!==es?' <span class="en">'+esc(en)+'</span>':'')+'</h2><p class="lvdesc">'+esc(d)+'<span class="en">'+esc(dEn)+'</span></p>'+(items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'')+(extras.length?'<h3 class="xh">Recursos extra <span class="en">Extra resources</span></h3><p class="xnote">Webs de otros autores para practicar más. Se abren en otra pestaña; algunas tienen una parte de pago.<span class="en">Websites by other authors for extra practice. They open in a new tab; some have a paid part.</span></p><div class="grid">'+extras.map(cardX).join("")+'</div>':'')+'</section>';
   });
   document.getElementById("out").innerHTML=html||'<p class="empty">No hay clases con estos filtros todavía.<span class="en">No lessons with these filters yet.</span></p>';
   const total=new Set(CATALOGO.filter(c=>(!st.lv||c.niveles.includes(st.lv))&&(!st.tm||c.temas.includes(st.tm))&&(!q||norm(c.titulo+" "+c.en+" "+c.desc+" "+c.descEn).includes(q)))).size;
