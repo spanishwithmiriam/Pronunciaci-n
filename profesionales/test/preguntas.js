@@ -1,0 +1,53 @@
+// Tres tests de orientación. Pregunta: [área, frase con ___, opciones o null, respuesta(s), explicación, explicación en inglés]
+// Con opciones, la respuesta es el número de la opción correcta. Sin opciones, se escribe: lista de respuestas válidas.
+const P='../practica/#';
+const TESTS=[
+{n:'Test 1',t:'Día a día',d:'Rutina, planes y primeras historias en pasado',c:'#1a7a4c',
+ a:{pres:['Presente y rutina','Verbos que cambian: empiezo, puedo, salgo.'],pas:['Contar algo en pasado','Ayer fui, tuve, hablé.','small-talk'],ser:['Ser, estar y hay','Describir, localizar y decir qué existe.','presentaciones'],gus:['Gustar y pronombres','Me gustan, lo tomo, le digo.','comida'],plan:['Planes y obligaciones','Voy a…, tengo que…, hay que…'],voc:['Vocabulario del trabajo','Informes, reuniones y correos.','reuniones']},
+ q:[
+ ['pres','Normalmente ___ a trabajar a las nueve.',['empezo','empiezo','empieza'],1,'«Empezar» cambia en el presente: yo empiezo, tú empiezas. «Empieza» es él o ella.','‘Empezar’ changes in the present: yo empiezo. ‘Empieza’ is he or she.'],
+ ['ser','En mi oficina ___ una cocina pequeña.',['está','es','hay'],2,'«Hay» dice que algo existe y va con «un» o «una».','‘Hay’ says that something exists and goes with ‘un’ or ‘una’.'],
+ ['gus','A mi compañera le ___ los viernes.',['gustan','gusta','gusto'],0,'Lo que gusta son «los viernes». Es plural: gustan.','What she likes is ‘los viernes’, which is plural: gustan.'],
+ ['pas','Ayer ___ una reunión muy larga.',['tengo','tuve','tenía que'],1,'«Ayer» es un momento terminado: indefinido. «Tener» es irregular: tuve.','‘Ayer’ is a finished moment: preterite. ‘Tener’ is irregular: tuve.'],
+ ['plan','Mañana voy ___ cenar con mis compañeros.',null,['a'],'Para hablar de planes: ir + a + infinitivo.','To talk about plans: ir + a + infinitive.'],
+ ['voc','¿Me envías el ___ por correo? Necesito los datos de ventas.',['despacho','informe','jefe'],1,'Un informe es un documento con datos. El despacho es una oficina para una persona.','An ‘informe’ is a report. A ‘despacho’ is a private office.'],
+ ['pres','¿A qué hora ___ (salir, tú) del trabajo?',null,['sales'],'Solo cambia la forma «yo»: yo salgo, tú sales.','Only the ‘yo’ form changes: yo salgo, tú sales.'],
+ ['ser','Hoy mi jefa ___ enferma y trabaja desde casa.',['está','es','hay'],0,'Estar enfermo es un estado, por eso se usa «estar».','Being ill is a state, so it takes ‘estar’.'],
+ ['pas','El sábado pasado ___ (ir, yo) a la playa con unos amigos.',null,['fui'],'«El sábado pasado» pide indefinido. «Ir» es irregular: fui.','‘El sábado pasado’ takes the preterite. ‘Ir’ is irregular: fui.'],
+ ['plan','Para entrar en el edificio ___ llevar la tarjeta.',['tienes','vas','hay que'],2,'«Hay que» + infinitivo expresa una obligación general. «Tienes» necesita «que»: tienes que llevar.','‘Hay que’ + infinitive is a general obligation. ‘Tienes’ needs ‘que’.'],
+ ['gus','¿El café? ___ tomo sin azúcar.',['Le','Lo','La'],1,'«Lo» sustituye a «el café»: masculino y singular.','‘Lo’ replaces ‘el café’: masculine and singular.'],
+ ['voc','¿Podemos ___ la reunión al jueves?',['cambiar','quedar','llegar'],0,'Cambiar una reunión a otro día es moverla a ese día.','‘Cambiar’ a meeting to another day means moving it.']],
+ h:[['Cuéntame cómo es un día normal de trabajo.','Tell me what a normal working day is like.'],['¿Qué hiciste el fin de semana pasado?','What did you do last weekend?']]},
+{n:'Test 2',t:'Trabajo y opiniones',d:'Contar experiencias, opinar y pedir con tacto',c:'#B00000',
+ a:{pas:['Los tres pasados','Elegir entre hice, hacía y he hecho.','small-talk'],sub:['Subjuntivo','Busco a alguien que…, cuando tenga…','talento'],con:['Condicional','Consejos, cortesía y situaciones imaginadas.','entrevistas'],ser:['Ser, estar y llevar','Eventos, estados y tiempo transcurrido.','presentaciones'],pro:['Pronombres','Se lo digo, les encanta.','comida'],exp:['Expresiones de España','Frases naturales en el trabajo.','small-talk']},
+ q:[
+ ['pas','Cuando ___ a la oficina, todos estaban en una reunión.',['llegaba','llegué','he llegado'],1,'Llegar es la acción concreta. «Estaban» describe la situación en ese momento.','Arriving is the specific action. ‘Estaban’ describes the situation at that moment.'],
+ ['ser','___ tres años viviendo en esta ciudad.',['Llevo','Estoy','Soy'],0,'Empezaste hace tres años y continúas: llevar + tiempo + gerundio.','You started three years ago and it continues: llevar + time + gerund.'],
+ ['con','Yo, en tu lugar, ___ con tu jefa antes de decidir.',['hablé','hable','hablaría'],2,'«En tu lugar» imagina una situación y da un consejo: condicional.','‘En tu lugar’ imagines a situation and gives advice: conditional.'],
+ ['sub','Buscamos a alguien que ___ alemán.',['hable','habla','hablar'],0,'Todavía no conoces a esa persona: subjuntivo.','You do not know that person yet: subjunctive.'],
+ ['pro','—¿Le has enviado el contrato a Marta? —Sí, ya ___ he enviado.',['le lo','se lo','lo le'],1,'«Le» cambia a «se» delante de «lo»: se lo he enviado.','‘Le’ becomes ‘se’ before ‘lo’: se lo he enviado.'],
+ ['exp','—Me interesa, pero necesito pensarlo. —Claro, ___ y me dices algo.',['da un paseo','vuelve','dale una vuelta'],2,'«Darle una vuelta a algo» es pensarlo con calma.','‘Darle una vuelta a algo’ means thinking it over.'],
+ ['pas','Este mes ___ (hacer, yo) más entrevistas que nunca.',null,['he hecho'],'«Este mes» todavía no ha terminado: pretérito perfecto.','‘Este mes’ is not over yet: present perfect.'],
+ ['sub','Cuando ___ (tener, tú) un momento, llámame.',null,['tengas'],'«Cuando» + una acción futura pide subjuntivo.','‘Cuando’ + a future action takes the subjunctive.'],
+ ['ser','La reunión ___ en la sala grande.',['está','es','hay'],1,'Una reunión es un evento. Para decir dónde se celebra se usa «ser».','A meeting is an event. To say where it takes place, use ‘ser’.'],
+ ['con','¿Te ___ (gustar) tomar un café conmigo mañana?',null,['gustaría'],'«¿Te gustaría…?» es una invitación amable: condicional.','‘¿Te gustaría…?’ is a polite invitation: conditional.'],
+ ['pro','A mis compañeros ___ encanta la comida española.',['los','se','les'],2,'«Encantar» funciona como «gustar»: a ellos les encanta.','‘Encantar’ works like ‘gustar’: a ellos les encanta.'],
+ ['exp','El jueves es fiesta y el viernes no trabajamos: hacemos ___.',['puente','descanso','vacación'],0,'«Hacer puente» es unir un día festivo con el fin de semana.','‘Hacer puente’ means taking a long weekend by bridging a public holiday.']],
+ h:[['Cuéntame una situación difícil en el trabajo y cómo la resolviste.','Tell me about a difficult situation at work and how you solved it.'],['¿Es mejor trabajar en casa o en la oficina? Defiende tu opinión.','Is it better to work from home or at the office? Defend your opinion.']]},
+{n:'Test 3',t:'Matices',d:'Hipótesis, conectores y registro profesional',c:'#23407a',
+ a:{hip:['Hipótesis','Si tuviera…, si lo hubiera sabido…','entrevistas'],sub:['Subjuntivo con conectores','Aunque, para que, en cuanto.','talento'],pas:['Relatos y estilo indirecto','Ya había aceptado, me dijo que…','small-talk'],con:['Conectores','Unir ideas: en cambio, así que, sin embargo.','reuniones'],per:['Cambios y perífrasis','Volverse, ponerse a, dejar de.'],exp:['Expresiones y registro','Decir lo mismo en un correo o en un pasillo.','presentaciones']},
+ q:[
+ ['pas','Cuando llamé al candidato, ya ___ otra oferta.',['ha aceptado','había aceptado','aceptaba'],1,'Aceptó antes de tu llamada. Un pasado anterior a otro pasado va en pluscuamperfecto.','He accepted before your call. A past before another past takes the pluperfect.'],
+ ['hip','Si lo ___ antes, habríamos cambiado el plan.',['hubiéramos sabido','habríamos sabido','sabíamos'],0,'Es una condición que no ocurrió: si + pluscuamperfecto de subjuntivo.','A condition that did not happen: si + pluperfect subjunctive.'],
+ ['sub','Aunque mañana ___ mucho trabajo, iré a la comida.',['tendré','tuve','tenga'],2,'No sabes si tendrás trabajo, pero no cambia tu decisión: aunque + subjuntivo.','You do not know whether you will have work, but it does not change your decision: aunque + subjunctive.'],
+ ['con','El sueldo no es muy alto; ___, el ambiente es excelente.',['por lo tanto','en cambio','es decir'],1,'«En cambio» contrasta dos ideas. «Por lo tanto» introduce una consecuencia.','‘En cambio’ contrasts two ideas. ‘Por lo tanto’ introduces a consequence.'],
+ ['per','Con los años ___ una persona mucho más segura.',['se ha vuelto','se ha puesto','se ha quedado'],0,'«Volverse» expresa un cambio duradero de carácter. «Ponerse» es un cambio momentáneo: ponerse nervioso.','‘Volverse’ is a lasting change of character. ‘Ponerse’ is a momentary one.'],
+ ['exp','El proyecto era un caos, pero Laura cogió el ___ por los cuernos.',['tren','barco','toro'],2,'«Coger el toro por los cuernos» es enfrentarse a un problema directamente.','‘Coger el toro por los cuernos’ means tackling a problem head-on.'],
+ ['pas','Ayer me dijo que hoy no ___ (poder) venir.',null,['podía','podría'],'Cuentas lo que otra persona dijo. El presente «no puedo» pasa a «no podía». También es posible «podría».','You report what someone said. The present ‘no puedo’ becomes ‘no podía’. ‘Podría’ is also possible.'],
+ ['hip','Si ___ (tener, yo) más tiempo, aprendería otro idioma.',null,['tuviera','tuviese'],'Condición poco probable en el presente: si + imperfecto de subjuntivo.','An unlikely condition in the present: si + imperfect subjunctive.'],
+ ['sub','Os aviso ahora para que ___ organizaros.',['podéis','podáis','poder'],1,'«Para que» siempre va con subjuntivo.','‘Para que’ always takes the subjunctive.'],
+ ['con','No vino casi nadie, ___ tuvimos que aplazar la reunión.',['así que','sin embargo','aunque'],0,'La segunda idea es la consecuencia de la primera: así que.','The second idea is the consequence of the first: así que.'],
+ ['per','Estábamos en silencio y, de repente, Pablo ___ reír.',['se volvió a','se quedó a','se puso a'],2,'«Ponerse a» + infinitivo expresa el inicio repentino de una acción.','‘Ponerse a’ + infinitive expresses the sudden start of an action.'],
+ ['exp','En un correo formal: «___, en esta ocasión no podemos aceptar su propuesta».',['Va a ser que no','Lamentablemente','Qué pena'],1,'«Lamentablemente» es formal. Las otras opciones son para una conversación informal.','‘Lamentablemente’ is formal. The other options are for informal conversation.']],
+ h:[['Un candidato tiene dudas. Convéncelo para que acepte la oferta.','A candidate has doubts. Persuade them to accept the offer.'],['¿Qué habrías hecho de otra manera en tu carrera profesional? ¿Por qué?','What would you have done differently in your career? Why?']]}
+];

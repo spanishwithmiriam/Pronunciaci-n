@@ -150,4 +150,14 @@ window.CATALOGO = [
     desc: "Del trabajo diario a negociar: presentarte, reuniones, correos, llamadas y proyectos.", descEn: "From daily work to negotiating: introductions, meetings, emails, calls and projects.",
     niveles: ["A2", "B1", "B2"], temas: ["conversacion", "vocabulario"], url: "../profesionales/"
   },
+  {
+    icono: "🗂️", titulo: "Español para tu trabajo en España · Práctica por temas", en: "Spanish for work in Spain · Practice by topic",
+    desc: "Small talk, presentaciones, entrevistas, selección, reuniones y comidas: gramática, vocabulario y expresiones con práctica.", descEn: "Small talk, presentations, interviews, recruitment, meetings and lunches: grammar, vocabulary and expressions through practice.",
+    niveles: ["B1", "B2"], temas: ["gramatica", "vocabulario", "conversacion"], url: "../profesionales/practica/"
+  },
+  {
+    icono: "🎯", titulo: "¿Dónde ponemos el foco? · Tests de orientación", en: "Where do we focus? · Orientation tests",
+    desc: "Tres tests de diez minutos para hacer en clase y decidir qué trabajar primero.", descEn: "Three ten-minute tests to do in class and decide what to work on first.",
+    niveles: ["A2", "B1", "B2"], temas: ["gramatica", "conversacion"], url: "../profesionales/test/"
+  },
 ];
