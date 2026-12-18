@@ -114,5 +114,40 @@ window.CATALOGO = [
     icono: "🧩", titulo: "Subjuntivo y condicional para la prueba oral", en: "Subjunctive and conditional for the speaking test",
     desc: "Cómo se forman, cuándo se usan y errores típicos, con test.", descEn: "How they are formed, when to use them and typical mistakes, with a test.",
     niveles: ["B2"], temas: ["gramatica", "examenes"], url: "clases/dele-prueba-oral/subjuntivo-condicional.html"
-  }
+  },
+  {
+    icono: "🧭", titulo: "Español desde cero", en: "Spanish from zero",
+    desc: "Una ruta paso a paso para empezar: sonidos, alfabeto y primeras frases.", descEn: "A step-by-step route to begin: sounds, alphabet and first phrases.",
+    niveles: ["A1"], temas: ["pronunciacion", "vocabulario"], url: "../espanol-desde-cero/"
+  },
+  {
+    icono: "🪜", titulo: "Practica tu español", en: "Practise your Spanish",
+    desc: "Unidades por nivel con vocabulario, gramática y ejercicios. Guarda tu progreso.", descEn: "Units by level with vocabulary, grammar and exercises. Your progress is saved.",
+    niveles: ["A1", "A2", "B1", "B2"], temas: ["gramatica", "vocabulario"], url: "../niveles/practica/"
+  },
+  {
+    icono: "🍳", titulo: "Cocinar y salir a cenar", en: "Cooking and eating out",
+    desc: "Vocabulario de comida, cómo explicar una receta y frases para el restaurante.", descEn: "Food vocabulary, how to explain a recipe and phrases for the restaurant.",
+    niveles: ["A2"], temas: ["vocabulario", "conversacion"], url: "../cocinar-y-salir-a-cenar.html"
+  },
+  {
+    icono: "📖", titulo: "Gramática en historias", en: "Grammar in stories",
+    desc: "Elige la gramática y el tiempo, lee la historia y elige el verbo correcto.", descEn: "Choose the grammar and the tense, read the story and pick the right verb.",
+    niveles: ["A2"], temas: ["gramatica"], url: "../gramatica/a2/gramatica-en-historias.html"
+  },
+  {
+    icono: "💭", titulo: "¿Qué harías tú? · El condicional", en: "What would you do? · The conditional",
+    desc: "El condicional en un minuto, para qué sirve y frases con «si».", descEn: "The conditional in one minute, what it is for and sentences with «si».",
+    niveles: ["B1"], temas: ["gramatica"], url: "../gramatica/condicional.html"
+  },
+  {
+    icono: "🏠", titulo: "Busco un piso que tenga terraza · El subjuntivo", en: "I'm looking for a flat with a terrace · The subjunctive",
+    desc: "¿Lo conozco o lo busco? El subjuntivo para hablar de casa, trabajo y gente.", descEn: "Do I know it or am I looking for it? The subjunctive for home, work and people.",
+    niveles: ["B1", "B2"], temas: ["gramatica"], url: "clases/subjuntivo-busco-un-piso/"
+  },
+  {
+    icono: "💼", titulo: "Español para profesionales", en: "Spanish for professionals",
+    desc: "Del trabajo diario a negociar: presentarte, reuniones, correos, llamadas y proyectos.", descEn: "From daily work to negotiating: introductions, meetings, emails, calls and projects.",
+    niveles: ["A2", "B1", "B2"], temas: ["conversacion", "vocabulario"], url: "../profesionales/"
+  },
 ];

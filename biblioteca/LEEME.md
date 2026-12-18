@@ -17,4 +17,6 @@ Se abre en `https://spanishwithmiriam.github.io/Pronunciaci-n/biblioteca/`.
 - Nada de nombres de alumnos, datos personales ni detalles de su vida (ciudades, viajes, trabajo).
 - Dentro de cada clase no se pone el nivel: el nivel solo se usa en el índice para ordenar.
 - Fondo claro, logo, Poppins, rojo #B00000 y dorado #E3A51A, con subtítulos en inglés opcionales.
-- Las páginas de cada alumno (`<alumno>/<fecha>/`) no se enlazan desde aquí.
+- Las páginas de cada alumno no se enlazan desde aquí. Las antiguas siguen en `<alumno>/<fecha>/`;
+  las nuevas van en `alumnos/<código>/<fecha>/`, con un código en lugar del nombre.
+  La tabla alumno → código no está en este repositorio (es público).
