@@ -83,7 +83,7 @@ header h1{font-size:clamp(30px,5vw,46px);color:var(--red)}
 </section>
 
 <style>
-.lesson{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.lesson{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px;align-items:start}
 .rule{background:var(--goldbg);border-radius:18px;padding:18px 20px}
 .rule h3{font-size:22px;margin-bottom:6px}
 .rule p{margin:0 0 10px;font-size:15px}
@@ -94,16 +94,21 @@ header h1{font-size:clamp(30px,5vw,46px);color:var(--red)}
 .story{border:2px solid var(--line);border-radius:18px;padding:20px 22px}
 .story h3{font-size:28px;color:var(--ink)}
 .story .tag{font-weight:800;color:var(--bronze);font-size:14px;margin:4px 0 12px}
-.txt{font-size:19px;line-height:2}
-.ch{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:baseline}
-.ch button{font:700 17px Nunito,sans-serif;border:1.5px dashed #b9ae9c;background:var(--card);color:var(--ink);border-radius:8px;padding:1px 10px;cursor:pointer;min-height:36px;line-height:1.5}
-.ch button:hover{border-color:var(--ink)}
-.ch.done button{display:none}
-.ch .ok{display:none;font-weight:800;color:var(--red);background:var(--redbg);border-radius:6px;padding:0 6px}
+.txt{font-size:19px;line-height:2.05}
+.txt p{margin:0 0 14px}
+.txt p.en{line-height:1.5;margin-top:-8px}
+.nw{white-space:nowrap}
+.op{font-weight:800;color:var(--red)}
+.ch button{font:inherit;color:inherit;border:0;background:none;border-radius:6px;padding:4px 3px;cursor:pointer;text-decoration:underline;text-decoration-color:#e3a7a4;text-underline-offset:5px}
+.ch button:hover{background:var(--redbg)}
+.ch.done .op{display:none}
+.ch .ok{display:none;font-weight:800;color:var(--ok);background:var(--okbg);border-radius:6px;padding:0 6px}
 .ch.done .ok{display:inline}
-.ch button.bad{border:1.5px solid #c0392b;color:#c0392b;animation:sh .3s}
+.ch button.bad{text-decoration:line-through;color:#8a8f98;animation:sh .3s}
+.ch button.bad{display:inline-block}
 @keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.why{min-height:1.5em;font-size:15px;color:var(--soft);margin:8px 0}
+.why{position:sticky;bottom:10px;font-size:16px;color:var(--ink);background:var(--goldbg);border:1px solid #e8cf86;border-radius:10px;padding:8px 14px;margin:8px 0}
+.why:empty{display:none}
 .why b{color:var(--ink)}
 .talk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .talk p{margin:0 0 4px;font-weight:800;color:var(--soft);font-size:14px}
@@ -161,69 +166,290 @@ const T=[
  {k:'imp',n:'Imperfecto',d:'antes, de pequeña',f:'-aba / -ía. Costumbres y descripciones: antes, de pequeña, siempre.'},
  {k:'fut',n:'Futuro: ir a',d:'mañana, el sábado que viene',f:'voy / vas / va / vamos / vais / van + a + infinitivo.'}
 ];
-// lesson: t title, k tag, s segments [before, right, wrong, reason], en, q [[es,en]]
+// lesson: t title, k tag, x paragraphs with {right|wrong|reason}, en paragraphs, q [[es,en]]
 const L={
-'refl-pres':{t:'Un día normal',k:'Rutina con reflexivos',s:[['Todos los días ','me levanto','levanto','yo → me levanto'],[' a las siete. Primero ','me ducho','se ducho','yo → me'],[' y después ','me visto','me vesto','vestirse cambia e → i: me visto'],[' rápido. Mi marido ','se levanta','te levantas','él → se levanta'],[' más tarde. Por la noche ','nos acostamos','nos acuestamos','nosotros: acostamos, sin ue'],[' a las once.']],
- en:'Every day I get up at seven. First I shower and then I get dressed quickly. My husband gets up later. At night we go to bed at eleven.',
- q:[['¿A qué hora te levantas normalmente?','What time do you usually get up?'],['¿Te duchas por la mañana o por la noche?','Do you shower in the morning or at night?'],['¿A qué hora te acuestas los fines de semana?','What time do you go to bed at weekends?']]},
-'refl-perf':{t:'¡Qué mañana!',k:'Hoy, con reflexivos',s:[['Hoy ','me he levantado','he me levantado','el pronombre va antes de «he»'],[' tarde porque no ha sonado el despertador. No ','me he duchado','he duchado','reflexivo: me he duchado'],[' y ','me he vestido','me he vistido','participio: vestido'],[' en cinco minutos. Mis hijos tampoco ','se han peinado','se han peinando','han + participio en -ado'],['. ¡Qué mañana!']],
- en:'Today I got up late because the alarm didn\'t go off. I didn\'t shower and I got dressed in five minutes. My children didn\'t comb their hair either. What a morning!',
- q:[['¿A qué hora te has levantado hoy?','What time did you get up today?'],['¿Qué has hecho esta mañana antes de la clase?','What have you done this morning before class?'],['¿Te has acostado tarde esta semana?','Have you gone to bed late this week?']]},
-'refl-ind':{t:'El viaje del sábado',k:'Un día concreto',s:[['El sábado pasado ','me desperté','desperté','reflexivo: me desperté'],[' a las cinco. ','Me vestí','Me vistí','vestirse en pasado: me vestí'],[' rápido y fui al aeropuerto. En el avión ','me dormí','se dormí','yo → me'],[' enseguida. Mi amiga no ','se durmió','se dormió','dormir: él / ella durmió'],[' en todo el viaje.']],
- en:'Last Saturday I woke up at five. I got dressed quickly and went to the airport. On the plane I fell asleep straight away. My friend didn\'t sleep the whole trip.',
- q:[['¿A qué hora te despertaste ayer?','What time did you wake up yesterday?'],['¿Te dormiste en tu último viaje en avión o en tren?','Did you fall asleep on your last plane or train trip?'],['¿A qué hora te acostaste el sábado?','What time did you go to bed on Saturday?']]},
-'refl-imp':{t:'Cuando era estudiante',k:'Costumbres de antes',s:[['Cuando era estudiante, ','me levantaba','me levanté','costumbre: -aba'],[' muy tarde. Nunca ','me peinaba','peinaba','reflexivo: me peinaba'],[' y ','me ponía','me ponió','ponerse: me ponía'],[' siempre la misma ropa. Mis compañeros de piso ','se acostaban','se acostábamos','ellos → se acostaban'],[' a las tres de la mañana.']],
- en:'When I was a student, I got up very late. I never combed my hair and I always wore the same clothes. My flatmates went to bed at three in the morning.',
- q:[['¿A qué hora te levantabas cuando eras estudiante?','What time did you get up when you were a student?'],['¿Qué ropa te ponías para ir a clase?','What clothes did you wear to go to class?'],['¿Te acostabas tarde de joven?','Did you go to bed late when you were young?']]},
-'refl-fut':{t:'Mañana',k:'Planes con reflexivos',s:[['Mañana ','voy a levantarme','voy a levanto','ir a + infinitivo: levantarme'],[' pronto porque tengo una reunión. ','Me voy a duchar','Voy me a duchar','el pronombre va antes de «voy» o al final: voy a ducharme'],[' por la noche para tener más tiempo. Mi hermana ','va a quedarse','va a quedarme','ella → quedarse'],[' en casa conmigo y ','vamos a relajarnos','vamos a relajarse','nosotros → relajarnos'],[' después del trabajo.']],
- en:'Tomorrow I\'m going to get up early because I have a meeting. I\'m going to shower at night to have more time. My sister is going to stay at home with me and we\'re going to relax after work.',
- q:[['¿A qué hora vas a levantarte mañana?','What time are you going to get up tomorrow?'],['¿Qué vas a ponerte el fin de semana?','What are you going to wear at the weekend?'],['¿Cómo vas a relajarte esta noche?','How are you going to relax tonight?']]},
-'gus-pres':{t:'Gustos en casa',k:'Gusta o gustan',s:[['A mí ','me gusta','me gustan','el café: una cosa'],[' mucho el café, pero no ','me gustan','me gusta','los dulces: varias cosas'],[' los dulces. A mi marido ','le encanta','me encanta','a mi marido → le'],[' cocinar. A nosotros ','nos gustan','nos gusta','las películas: varias cosas'],[' las películas de miedo.']],
- en:'I really like coffee, but I don\'t like sweets. My husband loves cooking. We like horror films.',
- q:[['¿Qué comida te gusta mucho?','What food do you really like?'],['¿Qué no te gusta hacer en casa?','What don\'t you like doing at home?'],['¿Qué le gusta hacer a tu familia el fin de semana?','What does your family like doing at the weekend?']]},
-'gus-perf':{t:'Este viaje',k:'Ha gustado o han gustado',s:[['Este viaje ','me ha gustado','me han gustado','el viaje: una cosa'],[' mucho. ','Me han encantado','Me ha encantado','las playas: varias cosas'],[' las playas, pero no ','me ha gustado','me han gustado','la comida: una cosa'],[' la comida del hotel. A mi amiga ','le ha gustado','me ha gustado','a mi amiga → le'],[' todo.']],
- en:'I have really liked this trip. I loved the beaches, but I didn\'t like the hotel food. My friend has liked everything.',
- q:[['¿Qué es lo que más te ha gustado esta semana?','What have you liked most this week?'],['¿Qué libro o serie te ha encantado este año?','What book or series have you loved this year?'],['¿Hay algo que no te ha gustado hoy?','Is there anything you haven\'t liked today?']]},
-'gus-ind':{t:'La cena de anoche',k:'Gustó o gustaron',s:[['Anoche fuimos a un restaurante nuevo. A mí ','me gustó','me gustaron','la sopa: una cosa'],[' la sopa, pero no ','me gustaron','me gustó','los postres: varias cosas'],[' los postres. A mis padres ','les encantó','le encantó','a mis padres → les'],[' el restaurante. Y a ti, ¿','te gustó','te gustaste','a ti → te gustó'],[' la película del sábado?']],
- en:'Last night we went to a new restaurant. I liked the soup, but I didn\'t like the desserts. My parents loved the restaurant. And did you like Saturday\'s film?',
- q:[['¿Qué película te gustó mucho el año pasado?','What film did you really like last year?'],['¿Te gustó lo último que comiste fuera?','Did you like the last thing you ate out?'],['¿Qué regalo te encantó de pequeña?','What present did you love as a child?']]},
-'gus-imp':{t:'De pequeña',k:'Gustaba o gustaban',s:[['De pequeña ','me gustaba','me gustaban','jugar: un verbo → singular'],[' jugar en la calle. No ','me gustaban','me gustaba','las verduras: varias cosas'],[' las verduras. A mi hermano ','le encantaba','les encantaba','a mi hermano → le'],[' leer cómics. A nosotros ','nos gustaban','nos gustaba','los domingos: varios'],[' los domingos en casa de los abuelos.']],
- en:'As a child I liked playing in the street. I didn\'t like vegetables. My brother loved reading comics. We liked Sundays at our grandparents\' house.',
- q:[['¿Qué te gustaba hacer de pequeña?','What did you like doing as a child?'],['¿Qué comida no te gustaba?','What food didn\'t you like?'],['¿Qué le gustaba hacer a tu familia los domingos?','What did your family like doing on Sundays?']]},
-'gus-fut':{t:'Un regalo',k:'Va a gustar o van a gustar',s:[['Este libro ','te va a gustar','te vas a gustar','el libro: va (singular)'],[' mucho, es muy divertido. Seguro que ','te van a encantar','te va a encantar','los personajes: varios'],[' los personajes. A mi madre también ','le va a gustar','me va a gustar','a mi madre → le'],['. Y a mis amigas ','les va a encantar','les van a encantar','el final: una cosa'],[' el final.']],
- en:'You\'re going to like this book a lot, it\'s very funny. I\'m sure you\'re going to love the characters. My mother is going to like it too. And my friends are going to love the ending.',
- q:[['¿Qué crees que te va a gustar de tu próximo viaje?','What do you think you\'re going to like about your next trip?'],['¿Qué regalo le va a encantar a alguien de tu familia?','What present is someone in your family going to love?'],['¿Qué no te va a gustar hacer la semana que viene?','What aren\'t you going to like doing next week?']]},
-'ser-pres':{t:'Mi amiga Ana',k:'Cómo es y cómo está',s:[['Mi amiga Ana ','es','está','origen: ser de'],[' de Sevilla y ','es','está','profesión: ser'],[' profesora. ','Es','Está','carácter: ser simpática'],[' muy simpática. Hoy ','está','es','cómo está hoy: estar'],[' cansada porque tiene mucho trabajo. Su colegio ','está','es','dónde: estar'],[' cerca de su casa.']],
- en:'My friend Ana is from Seville and she is a teacher. She is very nice. Today she is tired because she has a lot of work. Her school is near her house.',
- q:[['¿De dónde eres? ¿Cómo es tu ciudad?','Where are you from? What is your city like?'],['¿Cómo estás hoy?','How are you today?'],['¿Dónde está tu casa?','Where is your house?']]},
-'ser-perf':{t:'Una semana intensa',k:'Ha sido o ha estado',s:[['Esta semana ','ha sido','ha estado','valorar la semana: ser'],[' muy intensa. ','He estado','He sido','dónde: estar en'],[' en Madrid por trabajo. La reunión ','ha sido','ha estado','valorar: ha sido útil'],[' muy útil, pero ahora ','estoy','soy','cómo estoy ahora: estar'],[' muy cansada. ¿Tú ','has estado','has sido','visitar un lugar: has estado en'],[' alguna vez en Madrid?']],
- en:'This week has been very intense. I have been in Madrid for work. The meeting was very useful, but now I\'m very tired. Have you ever been to Madrid?',
- q:[['¿Cómo ha sido tu semana?','How has your week been?'],['¿Has estado alguna vez en España?','Have you ever been to Spain?'],['¿Dónde has estado hoy?','Where have you been today?']]},
-'ser-ind':{t:'Lisboa',k:'Fue o estuvo',s:[['El año pasado ','estuve','fui','lugar: estar en'],[' en Lisboa con mi familia. El viaje ','fue','estuvo','valorar el viaje: ser'],[' fantástico. ','Estuvimos','Fuimos','lugar: estar en un hotel'],[' en un hotel pequeño. La última noche ','fue','estuvo','valorar: fue especial'],[' muy especial: cenamos en el puerto.']],
- en:'Last year I was in Lisbon with my family. The trip was fantastic. We stayed in a small hotel. The last night was very special: we had dinner by the harbour.',
- q:[['¿Dónde estuviste en tus últimas vacaciones?','Where were you on your last holiday?'],['¿Cómo fue tu último cumpleaños?','How was your last birthday?'],['¿Cuál fue el mejor viaje de tu vida?','What was the best trip of your life?']]},
-'ser-imp':{t:'La casa del río',k:'Era o estaba',s:[['Cuando ','era','estaba','etapa de la vida: ser pequeña'],[' pequeña, mi casa ','estaba','era','lugar: estar al lado de'],[' al lado de un río. ','Era','Estaba','descripción: era una casa vieja'],[' una casa vieja, pero muy bonita. Mi abuela siempre ','estaba','era','lugar: estar en la cocina'],[' en la cocina. ','Era','Estaba','carácter: ser alegre'],[' una mujer muy alegre.']],
- en:'When I was little, my house was next to a river. It was an old house, but very pretty. My grandmother was always in the kitchen. She was a very cheerful woman.',
- q:[['¿Cómo era tu casa de pequeña?','What was your house like as a child?'],['¿Dónde estaba tu colegio?','Where was your school?'],['¿Cómo era tu mejor amiga de pequeña?','What was your best friend like as a child?']]},
-'ser-fut':{t:'La fiesta',k:'Va a ser o va a estar',s:[['La fiesta de cumpleaños ','va a ser','va a estar','un evento: ser (la fiesta es el sábado)'],[' el sábado. Mis amigos ','van a estar','van a ser','lugar: estar aquí'],[' todos aquí. Creo que ','va a ser','va a estar','valorar: va a ser divertido'],[' muy divertido. El domingo seguro que ','voy a estar','voy a ser','estado: estar cansada'],[' muy cansada.']],
- en:'The birthday party is going to be on Saturday. My friends are all going to be here. I think it\'s going to be great fun. On Sunday I\'m sure I\'m going to be very tired.',
- q:[['¿Dónde vas a estar el fin de semana que viene?','Where are you going to be next weekend?'],['¿Cómo va a ser tu próxima semana?','What is your next week going to be like?'],['¿Cómo vas a estar después de la clase?','How are you going to feel after class?']]},
-'hay-pres':{t:'Mi barrio',k:'Hay o está',s:[['En mi barrio ','hay','está','hay + un / una'],[' un mercado muy grande. El mercado ','está','hay','el mercado → ya sabemos cuál: está'],[' al lado de la estación. También ','hay','están','hay + muchas cosas'],[' muchas tiendas pequeñas. Mis tiendas favoritas ','están','hay','mis tiendas → están'],[' en la calle principal.']],
- en:'In my neighbourhood there is a very big market. The market is next to the station. There are also lots of small shops. My favourite shops are on the main street.',
- q:[['¿Qué hay en tu barrio?','What is there in your neighbourhood?'],['¿Dónde está tu tienda favorita?','Where is your favourite shop?'],['¿Hay un parque cerca de tu casa?','Is there a park near your house?']]},
-'hay-perf':{t:'Un día movido',k:'Ha habido o ha estado',s:[['Esta semana ','ha habido','han habido','haber siempre en singular'],[' mucho tráfico en mi calle. Hoy ','ha habido','ha estado','algo nuevo: ha habido un accidente'],[' un accidente cerca de casa. La policía ','ha estado','ha habido','la policía → dónde: ha estado'],[' allí toda la mañana. Por suerte, mis hijos ','han estado','ha habido','mis hijos → han estado'],[' en casa todo el día.']],
- en:'This week there has been a lot of traffic on my street. Today there was an accident near my house. The police have been there all morning. Luckily, my children have been at home all day.',
- q:[['¿Ha habido algo especial en tu ciudad esta semana?','Has there been anything special in your city this week?'],['¿Dónde has estado hoy?','Where have you been today?'],['¿Ha habido mucho trabajo este mes?','Has there been a lot of work this month?']]},
-'hay-ind':{t:'El concierto',k:'Hubo o estuvo',s:[['El sábado ','hubo','estuvo','algo que pasó: hubo un concierto'],[' un concierto en la plaza. ','Hubo','Estuvieron','hubo + mucha gente'],[' mucha gente. Mis amigos ','estuvieron','hubo','mis amigos → estuvieron'],[' allí hasta las doce. Yo no ','estuve','hubo','yo → estuve'],[' porque trabajé.']],
- en:'On Saturday there was a concert in the square. There were lots of people. My friends were there until twelve. I wasn\'t there because I was working.',
- q:[['¿Hubo alguna fiesta en tu ciudad el mes pasado?','Was there a party in your city last month?'],['¿Dónde estuviste el sábado?','Where were you on Saturday?'],['¿Qué hubo de cena ayer en tu casa?','What was there for dinner at your house yesterday?']]},
-'hay-imp':{t:'Casa de los abuelos',k:'Había o estaba',s:[['En la casa de mis abuelos ','había','estaba','algo nuevo: había un jardín'],[' un jardín enorme. En el jardín ','había','estaban','había + muchos árboles'],[' muchos árboles. La cocina ','estaba','había','la cocina → estaba'],[' al fondo y siempre ','había','estaba','había + pan'],[' pan recién hecho en la mesa.']],
- en:'At my grandparents\' house there was a huge garden. In the garden there were lots of trees. The kitchen was at the back and there was always freshly baked bread on the table.',
- q:[['¿Qué había en tu habitación de pequeña?','What was there in your bedroom as a child?'],['¿Dónde estaba tu colegio?','Where was your school?'],['¿Había un parque cerca de tu casa?','Was there a park near your house?']]},
-'hay-fut':{t:'Mercado de Navidad',k:'Va a haber o va a estar',s:[['Mañana ','va a haber','van a haber','haber siempre en singular'],[' un mercado de Navidad en el centro. ','Va a haber','Va a estar','algo nuevo: va a haber puestos'],[' puestos de comida y música. El mercado ','va a estar','va a haber','el mercado → va a estar'],[' en la plaza mayor. Mis amigas y yo ','vamos a estar','va a haber','nosotras → vamos a estar'],[' allí por la tarde.']],
- en:'Tomorrow there\'s going to be a Christmas market in the centre. There are going to be food stalls and music. The market is going to be in the main square. My friends and I are going to be there in the afternoon.',
- q:[['¿Qué va a haber en tu ciudad estas fiestas?','What is there going to be in your city this holiday season?'],['¿Dónde vas a estar en Nochevieja?','Where are you going to be on New Year\'s Eve?'],['¿Va a haber mucha gente en el centro este fin de semana?','Are there going to be many people in the centre this weekend?']]}
+'refl-pres':{t:"Un día normal",k:"Rutina con reflexivos",
+ x:[
+ "Me llamo Clara y vivo en Valencia con mi marido y mis dos hijos. De lunes a viernes {me levanto|levanto|yo → me levanto} a las siete menos cuarto. No {me despierto|me desperto|despertarse cambia e → ie} de buen humor: primero necesito un café. Después {me ducho|se ducho|yo → me}, {me visto|me vesto|vestirse cambia e → i} rápido y preparo el desayuno para todos.",
+ "Mi marido {se levanta|te levantas|él → se levanta} más tarde porque trabaja desde casa. Él {se afeita|me afeita|él → se}, hace la cama y despierta a los niños. Los niños nunca quieren salir de la cama. El pequeño {se viste|se veste|vestirse cambia e → i} solo, pero muchas veces {se pone|te pone|él → se pone} los zapatos al revés.",
+ "A las ocho y media salimos de casa. Yo voy a la oficina en autobús y siempre {me siento|me sento|sentarse cambia e → ie} al lado de la ventana. Por la tarde, los niños hacen los deberes y {se bañan|se baña|los niños: ellos → se bañan} antes de cenar.",
+ "Después de cenar, mi marido y yo {nos sentamos|se sentamos|nosotros → nos} en el sofá y vemos una serie. Casi siempre yo {me duermo|me dormo|dormirse cambia o → ue} a los diez minutos. Al final {nos acostamos|nos acuestamos|nosotros: acostamos, sin ue} a las once y media. ¿Y tú? ¿A qué hora {te acuestas|se acuestas|tú → te}?"
+],
+ en:[
+ "My name is Clara and I live in Valencia with my husband and my two children. From Monday to Friday I get up at quarter to seven. I don't wake up in a good mood: first I need a coffee. Then I shower, get dressed quickly and make breakfast for everyone.",
+ "My husband gets up later because he works from home. He shaves, makes the bed and wakes the children up. The children never want to get out of bed. The little one gets dressed on his own, but he often puts his shoes on the wrong feet.",
+ "At half past eight we leave home. I go to the office by bus and I always sit next to the window. In the afternoon the children do their homework and have a bath before dinner.",
+ "After dinner, my husband and I sit on the sofa and watch a series. I almost always fall asleep after ten minutes. In the end we go to bed at half past eleven. And you? What time do you go to bed?"
+],
+ q:[["¿A qué hora te levantas normalmente?","What time do you usually get up?"],["¿Te duchas por la mañana o por la noche?","Do you shower in the morning or at night?"],["¿A qué hora te acuestas los fines de semana?","What time do you go to bed at weekends?"]]},
+'refl-perf':{t:"¡Qué mañana!",k:"Hoy, con reflexivos",
+ x:[
+ "Hoy {me he levantado|he me levantado|el pronombre va antes de «he»} tarde. El despertador no ha sonado y {me he despertado|me he despertido|-ar → -ado} a las ocho y cuarto. ¡Y entro a trabajar a las nueve! No {me he duchado|he duchado|reflexivo: me he duchado} y no he desayunado. {Me he vestido|Me he vistido|participio: vestido} en cinco minutos y {me he puesto|me he ponido|ponerse: participio irregular, puesto} una camisa sin planchar.",
+ "Mis hijos tampoco han tenido una buena mañana. La mayor {se ha enfadado|se ha enfadada|con «haber», el participio no cambia: enfadado} con su hermano por el baño. Él {se ha lavado|se han lavado|él → ha} los dientes en la cocina. Ninguno de los dos {se ha peinado|se ha peinando|ha + participio en -ado}.",
+ "Hemos salido de casa corriendo y {nos hemos olvidado|nos habéis olvidado|nosotros → hemos} del paraguas. Por supuesto, ha llovido. {Nos hemos mojado|Nos hemos mojados|con «haber», el participio no cambia: mojado} mucho.",
+ "En la oficina, mi compañera me ha mirado y {se ha reído|me ha reído|ella → se ha reído}. Entonces he mirado mis pies y {me he dado|me he dada|con «haber», el participio no cambia: dado} cuenta: ¡llevo un zapato negro y otro azul! ¿Y tú? ¿A qué hora {te has levantado|has te levantado|el pronombre va antes de «has»} hoy?"
+],
+ en:[
+ "Today I got up late. The alarm didn't go off and I woke up at quarter past eight. And I start work at nine! I haven't showered and I haven't had breakfast. I got dressed in five minutes and put on an unironed shirt.",
+ "My children haven't had a good morning either. The older one got angry with her brother about the bathroom. He brushed his teeth in the kitchen. Neither of them combed their hair.",
+ "We ran out of the house and forgot the umbrella. Of course, it rained. We got very wet.",
+ "At the office, my colleague looked at me and laughed. Then I looked at my feet and realised: I'm wearing one black shoe and one blue one! And you? What time did you get up today?"
+],
+ q:[["¿A qué hora te has levantado hoy?","What time did you get up today?"],["¿Qué has hecho esta mañana antes de la clase?","What have you done this morning before class?"],["¿Te has acostado tarde esta semana?","Have you gone to bed late this week?"]]},
+'refl-ind':{t:"El viaje del sábado",k:"Un día concreto",
+ x:[
+ "El sábado pasado {me desperté|desperté|reflexivo: me desperté} a las cinco de la mañana para ir a Roma con mi amiga Lucía. {Me duché|Me duchó|yo → -é} con agua fría, {me vestí|me vistí|vestirse en pasado, yo: me vestí} sin hacer ruido y {me puse|me poní|ponerse es irregular: me puse} los zapatos más cómodos. Mi marido no {se despertó|se desperté|él → -ó}.",
+ "Lucía y yo {nos encontramos|se encontramos|nosotras → nos} en el aeropuerto a las seis y media. Tomamos un café y {nos sentamos|nos sentaron|nosotras → -amos} cerca de la puerta de embarque. En el avión yo {me dormí|se dormí|yo → me} enseguida. Lucía no {se durmió|se dormió|dormirse: ella se durmió (o → u)} en todo el viaje, porque le dan miedo los aviones.",
+ "En Roma caminamos todo el día. Vimos el Coliseo, comimos pasta y {nos perdimos|nos perdemos|en pasado: -imos} dos veces. Por la tarde {me quité|me quitó|yo → -é} los zapatos en una plaza, porque me dolían mucho los pies. Lucía {se rio|se reyó|reírse: ella se rio} y me compró un helado.",
+ "Por la noche volvimos al hotel y {nos acostamos|nos acostimos|-ar, nosotras → -amos} a las diez. ¡A las diez, un sábado! El domingo {nos levantamos|se levantamos|nosotras → nos} tarde y desayunamos en una terraza. Fue un fin de semana corto, pero perfecto. ¿Y tú? ¿A qué hora {te acostaste|te acostó|tú → -aste} el sábado?"
+],
+ en:[
+ "Last Saturday I woke up at five in the morning to go to Rome with my friend Lucía. I showered in cold water, got dressed quietly and put on my most comfortable shoes. My husband didn't wake up.",
+ "Lucía and I met at the airport at half past six. We had a coffee and sat near the boarding gate. On the plane I fell asleep straight away. Lucía didn't fall asleep during the whole trip, because she is afraid of planes.",
+ "In Rome we walked all day. We saw the Colosseum, ate pasta and got lost twice. In the afternoon I took my shoes off in a square, because my feet hurt a lot. Lucía laughed and bought me an ice cream.",
+ "At night we went back to the hotel and went to bed at ten. At ten, on a Saturday! On Sunday we got up late and had breakfast on a terrace. It was a short weekend, but perfect. And you? What time did you go to bed on Saturday?"
+],
+ q:[["¿A qué hora te despertaste ayer?","What time did you wake up yesterday?"],["¿Te dormiste en tu último viaje en avión o en tren?","Did you fall asleep on your last plane or train trip?"],["¿A qué hora te acostaste el sábado?","What time did you go to bed on Saturday?"]]},
+'refl-imp':{t:"Cuando era estudiante",k:"Costumbres de antes",
+ x:[
+ "Cuando era estudiante, vivía en Granada con tres compañeros de piso. Entre semana {me levantaba|me levanté|costumbre: -aba} muy tarde, casi siempre a las once. {Me duchaba|Me duchía|-ar → -aba} con agua fría, porque éramos cuatro y el agua caliente se acababa pronto. Nunca {me peinaba|peinaba|reflexivo: me peinaba} y siempre {me ponía|me ponió|ponerse: me ponía} la misma chaqueta negra.",
+ "Mis compañeros eran muy diferentes. Pablo {se despertaba|se despertaban|él → se despertaba} a las seis para estudiar. Inés {se quejaba|me quejaba|ella → se} siempre del ruido. Y Andrés {se acostaba|se acostía|-ar → -aba} a las cuatro de la mañana y después {se dormía|se dormaba|-ir → -ía} en clase.",
+ "Los viernes hacíamos una cena en casa. {Nos sentábamos|Se sentábamos|nosotros → nos} en el suelo, porque no teníamos sillas para todos, y hablábamos durante horas. Los vecinos {se enfadaban|se enfadaba|ellos → se enfadaban} un poco, pero después también venían a cenar.",
+ "No teníamos dinero, pero {nos reíamos|nos reíbamos|-ír → -íamos} mucho. A veces pienso en aquella casa y sonrío. ¿Y tú? ¿A qué hora {te levantabas|se levantabas|tú → te} cuando eras estudiante?"
+],
+ en:[
+ "When I was a student, I lived in Granada with three flatmates. During the week I got up very late, almost always at eleven. I showered in cold water, because there were four of us and the hot water soon ran out. I never combed my hair and I always wore the same black jacket.",
+ "My flatmates were very different. Pablo woke up at six to study. Inés always complained about the noise. And Andrés went to bed at four in the morning and then fell asleep in class.",
+ "On Fridays we had a dinner at home. We sat on the floor, because we didn't have chairs for everyone, and we talked for hours. The neighbours got a bit angry, but then they came to dinner too.",
+ "We didn't have any money, but we laughed a lot. Sometimes I think about that house and smile. And you? What time did you get up when you were a student?"
+],
+ q:[["¿A qué hora te levantabas cuando eras estudiante?","What time did you get up when you were a student?"],["¿Qué ropa te ponías para ir a clase?","What clothes did you wear to go to class?"],["¿Te acostabas tarde de joven?","Did you go to bed late when you were young?"]]},
+'refl-fut':{t:"Mañana",k:"Planes con reflexivos",
+ x:[
+ "Mañana tengo un día muy importante: una entrevista de trabajo. {Voy a levantarme|Voy a levanto|ir a + infinitivo: levantarme} a las seis y media. {Me voy a duchar|Voy me a duchar|el pronombre va antes de «voy» o al final: voy a ducharme} con calma y {voy a ponerme|voy a ponerse|yo → ponerme} el traje azul. Mi hermana dice que me da suerte.",
+ "Mi hermana {va a quedarse|va a quedarme|ella → quedarse} en mi casa esta noche. Ella {se va a despertar|va se a despertar|el pronombre va antes de «va» o al final: va a despertarse} antes que yo para preparar el desayuno. Dice que con hambre nadie piensa bien. Yo creo que las dos {vamos a ponernos|vamos a ponerse|nosotras → ponernos} un poco nerviosas.",
+ "La entrevista es a las diez. {Me voy a sentar|Me voy a siento|ir a + infinitivo: sentar}, voy a respirar y voy a sonreír. No {voy a preocuparme|voy preocuparme|falta la «a»: voy a…} por los errores. Si no sé una respuesta, {voy a tomarme|voy a tomarte|yo → tomarme} un momento para pensar.",
+ "Después {vamos a relajarnos|vamos a relajarse|nosotras → relajarnos}. Vamos a comer en un restaurante japonés y por la tarde {nos vamos a quedar|nos vamos a quedamos|ir a + infinitivo: quedar} en el sofá con una película. Por la noche {me voy a acostar|me voy a acuesto|ir a + infinitivo: acostar} muy pronto. ¿Y tú? ¿A qué hora {te vas a levantar|se vas a levantar|tú → te} mañana?"
+],
+ en:[
+ "Tomorrow I have a very important day: a job interview. I'm going to get up at half past six. I'm going to shower calmly and put on my blue suit. My sister says it brings me luck.",
+ "My sister is going to stay at my house tonight. She is going to wake up before me to make breakfast. She says nobody thinks well when they're hungry. I think we're both going to get a bit nervous.",
+ "The interview is at ten. I'm going to sit down, breathe and smile. I'm not going to worry about mistakes. If I don't know an answer, I'm going to take a moment to think.",
+ "Afterwards we're going to relax. We're going to eat at a Japanese restaurant and in the afternoon we're going to stay on the sofa with a film. At night I'm going to go to bed very early. And you? What time are you going to get up tomorrow?"
+],
+ q:[["¿A qué hora vas a levantarte mañana?","What time are you going to get up tomorrow?"],["¿Qué vas a ponerte el fin de semana?","What are you going to wear at the weekend?"],["¿Cómo vas a relajarte esta noche?","How are you going to relax tonight?"]]},
+'gus-pres':{t:"Gustos en casa",k:"Gusta o gustan",
+ x:[
+ "En mi casa somos cuatro y tenemos gustos muy diferentes. A mí {me gusta|me gustan|el café: una cosa} mucho el café, pero no {me gustan|me gusta|los dulces: varias cosas} los dulces. A mi marido {le encanta|me encanta|a mi marido → le} cocinar, sobre todo los domingos. El problema es que {le gustan|le gusta|los platos: varias cosas} los platos muy picantes, y a los niños no.",
+ "A mi hija {le gustan|les gustan|a mi hija → le} las verduras, algo bastante raro a los nueve años. A mi hijo solo {le gusta|le gustan|la pasta: una cosa} la pasta. ¡Pasta para comer y pasta para cenar! A los dos {les encanta|les encantan|el helado: una cosa} el helado, claro.",
+ "El fin de semana también es complicado. A mí {me gusta|me gustan|pasear: un verbo → singular} pasear por la playa, a mi marido {le gustan|le gusta|los museos: varias cosas} los museos y a los niños {les gusta|les gustan|jugar: un verbo → singular} jugar en el parque. Al final, casi siempre vamos a la playa.",
+ "Pero hay una cosa que nos une: a todos {nos gustan|nos gusta|las películas: varias cosas} las películas de miedo. Los viernes hacemos palomitas, apagamos la luz y nos sentamos juntos en el sofá. A nuestra perra no {le gusta|se gusta|a nuestra perra → le} nada el ruido y siempre se esconde debajo de la mesa. ¿Y a ti? ¿Qué {te gusta|te gustas|a ti → te gusta} hacer los viernes?"
+],
+ en:[
+ "There are four of us at home and we have very different tastes. I really like coffee, but I don't like sweets. My husband loves cooking, especially on Sundays. The problem is that he likes very spicy dishes, and the children don't.",
+ "My daughter likes vegetables, which is quite unusual at nine years old. My son only likes pasta. Pasta for lunch and pasta for dinner! They both love ice cream, of course.",
+ "The weekend is complicated too. I like walking on the beach, my husband likes museums and the children like playing in the park. In the end, we almost always go to the beach.",
+ "But there is one thing that unites us: we all like horror films. On Fridays we make popcorn, turn off the light and sit together on the sofa. Our dog doesn't like the noise at all and always hides under the table. And you? What do you like doing on Fridays?"
+],
+ q:[["¿Qué comida te gusta mucho?","What food do you really like?"],["¿Qué no te gusta hacer en casa?","What don't you like doing at home?"],["¿Qué le gusta hacer a tu familia el fin de semana?","What does your family like doing at the weekend?"]]},
+'gus-perf':{t:"Este viaje",k:"Ha gustado o han gustado",
+ x:[
+ "Hoy vuelvo a casa después de una semana en Mallorca. {Me ha gustado|Me han gustado|este viaje: una cosa} mucho este viaje. {Me han encantado|Me ha encantado|las playas: varias cosas} las playas del norte, con el agua tan clara, y también {me ha gustado|me he gustado|pasear: un verbo → me ha gustado} pasear por Palma por la noche.",
+ "No todo ha sido perfecto. No {me ha gustado|me han gustado|la comida: una cosa} la comida del hotel y tampoco {me han gustado|me ha gustado|las habitaciones: varias cosas} las habitaciones, porque son muy pequeñas. Pero hemos comido fuera casi todos los días. A las dos {nos ha encantado|nos han encantado|un restaurante: una cosa} un restaurante pequeño al lado del puerto.",
+ "A mi amiga {le ha gustado|me ha gustado|a mi amiga → le} todo. Ella es así, siempre está contenta. {Le han encantado|Le ha encantado|los mercados: varias cosas} los mercados, {le ha gustado|le han gustado|el hotel: una cosa} el hotel ¡y también la lluvia del martes!",
+ "A los otros turistas del grupo no {les han gustado|les ha gustado|las excursiones: varias cosas} las excursiones a las siete de la mañana. Pero a todos {nos ha gustado|nos hemos gustado|conocer: un verbo → nos ha gustado} conocer gente nueva. ¿Y a ti? ¿Qué viaje {te ha gustado|has gustado|a ti → te ha gustado} más este año?"
+],
+ en:[
+ "Today I'm going home after a week in Mallorca. I have really liked this trip. I loved the beaches in the north, with such clear water, and I also liked walking around Palma at night.",
+ "Not everything has been perfect. I didn't like the hotel food and I didn't like the rooms either, because they are very small. But we have eaten out almost every day. We both loved a small restaurant next to the harbour.",
+ "My friend has liked everything. She's like that, always happy. She loved the markets, she liked the hotel and even Tuesday's rain!",
+ "The other tourists in the group didn't like the excursions at seven in the morning. But we all liked meeting new people. And you? Which trip have you liked most this year?"
+],
+ q:[["¿Qué es lo que más te ha gustado esta semana?","What have you liked most this week?"],["¿Qué libro o serie te ha encantado este año?","What book or series have you loved this year?"],["¿Hay algo que no te ha gustado hoy?","Is there anything you haven't liked today?"]]},
+'gus-ind':{t:"La cena de anoche",k:"Gustó o gustaron",
+ x:[
+ "Anoche fuimos a un restaurante nuevo para celebrar el cumpleaños de mi madre. A mí {me gustó|me gustaron|la sopa: una cosa} mucho la sopa de pescado, pero no {me gustaron|me gustó|los postres: varias cosas} los postres, porque tenían demasiado azúcar.",
+ "A mis padres {les encantó|le encantó|a mis padres → les} el restaurante. A mi padre {le gustaron|le gustó|las croquetas: varias cosas} las croquetas y pidió dos platos. A mi madre {le gustó|le gusté|la música: una cosa → gustó} la música, un piano muy suave. También {le encantaron|le encantó|las flores: varias cosas} las flores de la mesa. A mi hermano, en cambio, no {le gustó|le gustaron|el precio: una cosa} el precio.",
+ "Después de la cena le dimos los regalos. A mi madre {le encantó|le encantaron|el libro: una cosa} el libro de fotos de la familia. Lo miró tres veces y lloró un poco. A nosotros {nos gustó|nos gustamos|ver: un verbo → nos gustó} verla tan feliz. Pero no {le gustaron|le gustó|las velas: varias cosas} las velas del pastel: ¡eran setenta!",
+ "Volvimos a casa a la una, cansados y contentos. ¿Y a ti? ¿{Te gustó|Te gustaste|a ti → te gustó} la última cena que tuviste fuera? ¿{Te gustaron|Te gustó|los platos: varias cosas} los platos?"
+],
+ en:[
+ "Last night we went to a new restaurant to celebrate my mother's birthday. I really liked the fish soup, but I didn't like the desserts, because they had too much sugar.",
+ "My parents loved the restaurant. My father liked the croquettes and ordered two plates. My mother liked the music, a very soft piano. She also loved the flowers on the table. My brother, on the other hand, didn't like the price.",
+ "After dinner we gave her the presents. My mother loved the family photo book. She looked at it three times and cried a little. We liked seeing her so happy. But she didn't like the candles on the cake: there were seventy!",
+ "We got home at one, tired and happy. And you? Did you like the last dinner you had out? Did you like the dishes?"
+],
+ q:[["¿Qué película te gustó mucho el año pasado?","What film did you really like last year?"],["¿Te gustó lo último que comiste fuera?","Did you like the last thing you ate out?"],["¿Qué regalo te encantó de pequeña?","What present did you love as a child?"]]},
+'gus-imp':{t:"De pequeña",k:"Gustaba o gustaban",
+ x:[
+ "De pequeña vivía en un pueblo de montaña. {Me gustaba|Me gustaban|jugar: un verbo → singular} jugar en la calle con los vecinos hasta la hora de cenar. También {me gustaban|me gustaba|los animales: varios} los animales: teníamos dos gatos, un perro y seis gallinas. Pero no {me gustaban|me gustaba|las verduras: varias cosas} las verduras, y mi madre hacía sopa de verduras todos los lunes. ¡Qué horror!",
+ "A mi hermano {le encantaba|les encantaba|a mi hermano → le} leer. {Le gustaban|Le gustaba|los cómics: varias cosas} sobre todo los cómics de aventuras. No {le gustaba|le gustaban|salir: un verbo → singular} salir, así que yo jugaba sin él.",
+ "A mis padres {les gustaba|le gustaba|a mis padres → les} bailar. Los sábados ponían música en la cocina y bailaban mientras hacían la cena. A mi hermano y a mí {nos encantaba|nos encantábamos|mirar: un verbo → nos encantaba} mirarlos desde la puerta.",
+ "A todos {nos gustaban|nos gustaba|los domingos: varios} los domingos en casa de los abuelos. A mi abuela {le gustaba|se gustaba|a mi abuela → le} cocinar para mucha gente y a mi abuelo {le encantaban|le encantaba|los juegos: varias cosas} los juegos de cartas. Jugaba con nosotros y siempre hacía trampas. ¿Y a ti? ¿Qué {te gustaba|te gustabas|a ti → te gustaba} hacer los domingos?"
+],
+ en:[
+ "As a child I lived in a mountain village. I liked playing in the street with the neighbours until dinner time. I also liked animals: we had two cats, a dog and six hens. But I didn't like vegetables, and my mother made vegetable soup every Monday. How awful!",
+ "My brother loved reading. He especially liked adventure comics. He didn't like going out, so I played without him.",
+ "My parents liked dancing. On Saturdays they put music on in the kitchen and danced while they made dinner. My brother and I loved watching them from the door.",
+ "We all liked Sundays at our grandparents' house. My grandmother liked cooking for lots of people and my grandfather loved card games. He played with us and always cheated. And you? What did you like doing on Sundays?"
+],
+ q:[["¿Qué te gustaba hacer de pequeña?","What did you like doing as a child?"],["¿Qué comida no te gustaba?","What food didn't you like?"],["¿Qué le gustaba hacer a tu familia los domingos?","What did your family like doing on Sundays?"]]},
+'gus-fut':{t:"Un regalo",k:"Va a gustar o van a gustar",
+ x:[
+ "La semana que viene es el cumpleaños de mi amiga Elena y tengo tres regalos para ella. El primero es un libro. Creo que {le va a gustar|le va a gusta|ir a + infinitivo: gustar} mucho, porque es muy divertido. Seguro que {le van a encantar|le va a encantar|los personajes: varios} los personajes. Pero no {le va a gustar|le van a gustar|el final: una cosa} el final, porque es un poco triste.",
+ "El segundo regalo son unos pendientes verdes. {Le van a gustar|Le va a gustar|los pendientes: varios} porque el verde es su color favorito. A su hermana también {le van a encantar|les van a encantar|a su hermana → le}, y seguro que se los pide.",
+ "El tercer regalo es una cena sorpresa. A sus amigos {les va a encantar|le va a encantar|a sus amigos → les} la idea. Vamos a ir a un restaurante mexicano. A mí {me van a gustar|me va a gustar|los tacos: varios} los tacos, eso seguro. A su marido no {le va a gustar|le van a gustar|la salsa: una cosa} la salsa picante, pero hay otras cosas en la carta.",
+ "Solo hay un problema: a Elena no {le va a gustar|se va a gustar|a Elena → le} esperar hasta el sábado. ¡Ya me ha preguntado cinco veces! Pero al final a todos {nos va a gustar|nos vamos a gustar|la fiesta: una cosa → va} la fiesta y {nos van a encantar|nos va a encantar|las fotos: varias cosas} las fotos. ¿Y a ti? ¿Qué regalo {te va a gustar|te vas a gustar|el regalo: una cosa → va} más este año?"
+],
+ en:[
+ "Next week is my friend Elena's birthday and I have three presents for her. The first is a book. I think she's going to like it a lot, because it's very funny. I'm sure she's going to love the characters. But she isn't going to like the ending, because it's a bit sad.",
+ "The second present is a pair of green earrings. She's going to like them because green is her favourite colour. Her sister is going to love them too, and I'm sure she'll ask to borrow them.",
+ "The third present is a surprise dinner. Her friends are going to love the idea. We're going to go to a Mexican restaurant. I'm going to like the tacos, that's for sure. Her husband isn't going to like the spicy sauce, but there are other things on the menu.",
+ "There's only one problem: Elena isn't going to like waiting until Saturday. She has already asked me five times! But in the end we're all going to like the party and love the photos. And you? Which present are you going to like most this year?"
+],
+ q:[["¿Qué crees que te va a gustar de tu próximo viaje?","What do you think you're going to like about your next trip?"],["¿Qué regalo le va a encantar a alguien de tu familia?","What present is someone in your family going to love?"],["¿Qué no te va a gustar hacer la semana que viene?","What aren't you going to like doing next week?"]]},
+'ser-pres':{t:"Mi amiga Ana",k:"Cómo es y cómo está",
+ x:[
+ "Mi amiga Ana {es|está|origen: ser de} de Sevilla, pero ahora vive en Bilbao. {Es|Está|profesión: ser} profesora de Historia en un instituto. {Es|Está|descripción y carácter: ser} alta, morena y muy simpática. Siempre llega a clase con una sonrisa.",
+ "Su instituto {está|es|dónde: estar} cerca de su casa, al lado del río. {Es|Está|descripción: es un edificio…} un edificio antiguo, pero con mucha luz. Sus alumnos {son|están|qué son: ser} adolescentes, y eso no siempre es fácil.",
+ "Hoy es viernes y Ana {está|es|cómo está hoy: estar} cansada, porque tiene muchos exámenes. Además, su marido {está|es|estado: estar enfermo} enfermo y la nevera {está|es|estado: estar vacía} vacía.",
+ "La llamo por teléfono. «¿Dónde {estás|eres|dónde: estar}?», le pregunto. «{Estoy|Soy|dónde: estar} en el sofá. ¿Vienes? La puerta {está|es|estado: estar abierta} abierta», me dice. Compro una pizza y voy a su casa. Ahora Ana {está|es|cómo está ahora: estar} contenta. Para mí, esto {es|está|qué es: ser} la amistad. ¿Y tú? ¿De dónde {eres|estás|origen: ser de}?"
+],
+ en:[
+ "My friend Ana is from Seville, but now she lives in Bilbao. She is a History teacher in a secondary school. She is tall, dark-haired and very nice. She always arrives in class with a smile.",
+ "Her school is near her house, next to the river. It is an old building, but with lots of light. Her students are teenagers, and that isn't always easy.",
+ "Today is Friday and Ana is tired, because she has a lot of exams. Also, her husband is ill and the fridge is empty.",
+ "I phone her. \"Where are you?\" I ask. \"I'm on the sofa. Are you coming? The door is open,\" she says. I buy a pizza and go to her house. Now Ana is happy. For me, this is friendship. And you? Where are you from?"
+],
+ q:[["¿De dónde eres? ¿Cómo es tu ciudad?","Where are you from? What is your city like?"],["¿Cómo estás hoy?","How are you today?"],["¿Dónde está tu casa?","Where is your house?"]]},
+'ser-perf':{t:"Una semana intensa",k:"Ha sido o ha estado",
+ x:[
+ "Esta semana {ha sido|ha estado|valorar la semana: ser} muy intensa. {He estado|He sido|dónde: estar en} tres días en Madrid por trabajo. El viaje en tren {ha sido|ha estado|valorar el viaje: ser} largo, pero cómodo.",
+ "La reunión {ha sido|ha estado|valorar: ser útil} muy útil. Mis compañeras y yo {hemos estado|hemos sido|dónde: estar en} seis horas en una sala sin ventanas. {Ha sido|Ha estado|valorar: ser difícil} difícil, pero ahora tenemos un buen plan. Mi jefa {ha estado|ha sido|estado: estar nerviosa} muy nerviosa toda la semana, pero hoy ya {está|es|cómo está hoy: estar} tranquila.",
+ "Una tarde no hemos trabajado y {he estado|he sido|dónde: estar en} en el Museo del Prado. {Ha sido|Ha estado|qué ha sido: ser} mi momento favorito de la semana. He visto los cuadros de Goya y he comprado un libro para mi madre.",
+ "Ahora {estoy|soy|dónde: estar} en casa y {estoy|soy|cómo estoy ahora: estar} muy cansada. Mi gato {ha estado|ha sido|estado: estar solo} solo tres días y no quiere mirarme. ¿Y tú? ¿{Has estado|Has sido|visitar un lugar: has estado en} alguna vez en Madrid?"
+],
+ en:[
+ "This week has been very intense. I have been in Madrid for work for three days. The train journey was long, but comfortable.",
+ "The meeting was very useful. My colleagues and I were in a room without windows for six hours. It was difficult, but now we have a good plan. My boss has been very nervous all week, but today she is calm.",
+ "One afternoon we didn't work and I went to the Prado Museum. It was my favourite moment of the week. I saw Goya's paintings and bought a book for my mother.",
+ "Now I'm at home and I'm very tired. My cat has been alone for three days and doesn't want to look at me. And you? Have you ever been to Madrid?"
+],
+ q:[["¿Cómo ha sido tu semana?","How has your week been?"],["¿Has estado alguna vez en España?","Have you ever been to Spain?"],["¿Dónde has estado hoy?","Where have you been today?"]]},
+'ser-ind':{t:"Lisboa",k:"Fue o estuvo",
+ x:[
+ "El año pasado {estuve|fui|lugar: estar en} en Lisboa con mi familia. {Fue|Estuvo|qué fue: ser} nuestro primer viaje a Portugal. {Estuvimos|Fuimos|lugar: estar en un hotel} cinco días en un hotel pequeño del centro.",
+ "El primer día {fue|estuvo|valorar: fue un desastre} un desastre. Perdimos una maleta y mi hijo {estuvo|fue|estado: estar enfermo} enfermo toda la tarde. Mi marido y él {estuvieron|fueron|lugar: estar en} en el hotel y yo {estuve|fui|lugar: estar en} una hora en la farmacia.",
+ "Los otros días {fueron|estuvieron|qué fueron: ser} los mejores del año. Subimos al tranvía, comimos pasteles y {estuvimos|fuimos|lugar: estar en} en un castillo. La visita al castillo {fue|estuvo|qué fue: ser} la parte favorita de los niños.",
+ "La última noche cenamos en el puerto y un señor cantó un fado. {Fue|Estuvo|descripción: fue una canción…} una canción triste, pero muy bonita. Todos {estuvimos|fuimos|estado: estar en silencio} en silencio hasta el final. {Fue|Estuvo|qué fue: ser} un momento muy especial. ¿Y tú? ¿Cuándo {estuviste|fuiste|lugar: estar en} en otro país por última vez?"
+],
+ en:[
+ "Last year I was in Lisbon with my family. It was our first trip to Portugal. We were in a small hotel in the centre for five days.",
+ "The first day was a disaster. We lost a suitcase and my son was ill all afternoon. My husband and he were at the hotel and I was at the chemist's for an hour.",
+ "The other days were the best of the year. We went on the tram, ate pastries and visited a castle. The visit to the castle was the children's favourite part.",
+ "On the last night we had dinner by the harbour and a man sang a fado. It was a sad song, but very beautiful. We were all silent until the end. It was a very special moment. And you? When were you last in another country?"
+],
+ q:[["¿Dónde estuviste en tus últimas vacaciones?","Where were you on your last holiday?"],["¿Cómo fue tu último cumpleaños?","How was your last birthday?"],["¿Cuál fue el mejor viaje de tu vida?","What was the best trip of your life?"]]},
+'ser-imp':{t:"La casa del río",k:"Era o estaba",
+ x:[
+ "Cuando {era|estaba|etapa de la vida: ser pequeña} pequeña, vivía con mis padres y mi abuela. Nuestra casa {estaba|era|lugar: estar al lado de} al lado de un río. {Era|Estaba|descripción: era una casa…} una casa vieja, pero muy bonita, con las ventanas azules.",
+ "Mi abuela siempre {estaba|era|lugar: estar en la cocina} en la cocina. {Era|Estaba|descripción: era una mujer…} una mujer muy alegre y cantaba todo el día. Cuando yo {estaba|era|estado: estar triste} triste, me daba chocolate. Cuando {estaba|era|estado: estar contenta} contenta, ¡también!",
+ "Mi padre {era|estaba|profesión: ser} carpintero. Su taller {estaba|era|lugar: estar detrás de} detrás de la casa y olía a madera. Las mesas y las sillas de casa {eran|estaban|material: ser de madera} de madera, y todas las hacía él.",
+ "En verano, la puerta {estaba|era|estado: estar abierta} siempre abierta. Mis primos y yo {estábamos|éramos|lugar: estar en el río} en el río todo el día. Por la noche {estábamos|éramos|estado: estar cansados} muy cansados y nos dormíamos en la mesa. ¿Y tú? ¿Dónde {estaba|era|lugar: estar} tu casa?"
+],
+ en:[
+ "When I was little, I lived with my parents and my grandmother. Our house was next to a river. It was an old house, but very pretty, with blue windows.",
+ "My grandmother was always in the kitchen. She was a very cheerful woman and sang all day. When I was sad, she gave me chocolate. When I was happy, she did too!",
+ "My father was a carpenter. His workshop was behind the house and smelled of wood. The tables and chairs at home were made of wood, and he made them all.",
+ "In summer, the door was always open. My cousins and I were in the river all day. At night we were very tired and fell asleep at the table. And you? Where was your house?"
+],
+ q:[["¿Cómo era tu casa de pequeña?","What was your house like as a child?"],["¿Dónde estaba tu colegio?","Where was your school?"],["¿Cómo era tu mejor amiga de pequeña?","What was your best friend like as a child?"]]},
+'ser-fut':{t:"La fiesta",k:"Va a ser o va a estar",
+ x:[
+ "El sábado {va a ser|va a estar|fechas: ser} el cumpleaños de mi mejor amiga. La fiesta {va a ser|va a estar|un evento: ser (la fiesta es en mi casa)} en mi casa. {Va a ser|Va a estar|qué va a ser: ser} una sorpresa: ella no sabe nada.",
+ "Todos sus amigos {van a estar|van a ser|lugar: estar aquí} aquí a las ocho. Su hermana {va a estar|va a ser|compañía: estar con alguien} con ella toda la tarde y después la va a traer a casa. Nosotros {vamos a estar|vamos a ser|lugar: estar en el salón} en el salón, en silencio y sin luz. La puerta {va a estar|va a ser|estado: estar abierta} abierta.",
+ "La cena {va a ser|va a estar|un evento: ser (la cena es en el jardín)} en el jardín. Las bebidas {van a estar|van a ser|lugar: estar en la nevera} en la nevera. El pastel {va a ser|va a estar|material: ser de chocolate} de chocolate, porque es su favorito. Mis hijos {van a ser|van a estar|función: ser los camareros} los camareros.",
+ "Creo que {va a ser|va a estar|qué va a ser: ser} una noche inolvidable. El domingo {voy a estar|voy a ser|estado: estar cansada} muy cansada, pero no importa. ¿Y tú? ¿Dónde {vas a estar|vas a ser|lugar: estar} el sábado?"
+],
+ en:[
+ "Saturday is going to be my best friend's birthday. The party is going to be at my house. It's going to be a surprise: she doesn't know anything.",
+ "All her friends are going to be here at eight. Her sister is going to be with her all afternoon and then she's going to bring her home. We're going to be in the living room, in silence and without any lights. The door is going to be open.",
+ "Dinner is going to be in the garden. The drinks are going to be in the fridge. The cake is going to be chocolate, because it's her favourite. My children are going to be the waiters.",
+ "I think it's going to be an unforgettable night. On Sunday I'm going to be very tired, but it doesn't matter. And you? Where are you going to be on Saturday?"
+],
+ q:[["¿Dónde vas a estar el fin de semana que viene?","Where are you going to be next weekend?"],["¿Cómo va a ser tu próxima semana?","What is your next week going to be like?"],["¿Cómo vas a estar después de la clase?","How are you going to feel after class?"]]},
+'hay-pres':{t:"Mi barrio",k:"Hay o está",
+ x:[
+ "Vivo en un barrio tranquilo de Málaga. Cerca de mi casa {hay|está|hay + un / una} un mercado muy grande. El mercado {está|hay|el mercado → ya sabemos cuál: está} al lado de la estación. Dentro {hay|están|hay + muchos} muchos puestos de fruta, de pescado y de queso. Mi puesto favorito {está|hay|mi puesto → está} al fondo, a la derecha.",
+ "También {hay|están|hay + número} tres cafeterías. La cafetería de Paco {está|hay|la cafetería → está} en la esquina y siempre {hay|está|hay + gente} gente en la barra. Las mesas {están|hay|las mesas → están} fuera, al sol.",
+ "En mi calle {hay|están|hay + un / una} una farmacia, una panadería y un banco. La farmacia {está|hay|la farmacia → está} enfrente de mi casa. A cinco minutos {hay|está|hay + un / una} un parque muy bonito. Mis hijos {están|hay|mis hijos → están} allí casi todas las tardes.",
+ "El mar {está|hay|el mar → está} a diez minutos a pie. Cuando no {hay|están|hay + muchos} muchos turistas, voy a la playa con un libro. ¿Y en tu barrio? ¿Qué {hay|está|preguntar qué existe: hay} cerca de tu casa?"
+],
+ en:[
+ "I live in a quiet neighbourhood in Málaga. Near my house there is a very big market. The market is next to the station. Inside there are lots of fruit, fish and cheese stalls. My favourite stall is at the back, on the right.",
+ "There are also three cafés. Paco's café is on the corner and there are always people at the bar. The tables are outside, in the sun.",
+ "On my street there is a chemist's, a bakery and a bank. The chemist's is opposite my house. Five minutes away there is a very nice park. My children are there almost every afternoon.",
+ "The sea is a ten-minute walk away. When there aren't many tourists, I go to the beach with a book. And in your neighbourhood? What is there near your house?"
+],
+ q:[["¿Qué hay en tu barrio?","What is there in your neighbourhood?"],["¿Dónde está tu tienda favorita?","Where is your favourite shop?"],["¿Hay un parque cerca de tu casa?","Is there a park near your house?"]]},
+'hay-perf':{t:"Un día movido",k:"Ha habido o ha estado",
+ x:[
+ "Esta semana {ha habido|han habido|haber siempre en singular} muchos problemas en mi calle. Hoy {ha habido|ha estado|algo nuevo: ha habido un accidente} un accidente cerca de casa. Por suerte, no {ha habido|han habido|haber siempre en singular} heridos. La policía {ha estado|ha habido|la policía → dónde: ha estado} allí toda la mañana y {ha habido|ha estado|ha habido + mucho} mucho tráfico.",
+ "Mis hijos {han estado|ha habido|mis hijos → han estado} en casa todo el día, porque hoy no {ha habido|ha estado|no existe: no ha habido clase} clase. Mi vecina {ha estado|ha habido|mi vecina → ha estado} con ellos hasta las dos. Yo {he estado|he habido|yo → he estado} en la oficina, pero no he trabajado mucho: {ha habido|ha estado|algo nuevo: ha habido una reunión} una reunión muy larga.",
+ "Esta tarde {hemos estado|hemos habido|nosotros → hemos estado} en el supermercado. Esta semana {ha habido|han habido|haber siempre en singular} muchas ofertas y ya no queda nada. ¡Ni leche! En casa solo {hay|está|hay + un / una} una pizza en el congelador.",
+ "Pero por fin {estamos|hay|nosotros → estamos} todos juntos en el sofá. ¿Y tú? ¿Dónde {has estado|has habido|tú → has estado} hoy?"
+],
+ en:[
+ "This week there have been a lot of problems on my street. Today there was an accident near my house. Luckily, nobody was injured. The police were there all morning and there was a lot of traffic.",
+ "My children have been at home all day, because there was no school today. My neighbour was with them until two. I was at the office, but I didn't work much: there was a very long meeting.",
+ "This afternoon we were at the supermarket. This week there have been lots of special offers and there's nothing left. Not even milk! At home there's only a pizza in the freezer.",
+ "But at last we're all together on the sofa. And you? Where have you been today?"
+],
+ q:[["¿Ha habido algo especial en tu ciudad esta semana?","Has there been anything special in your city this week?"],["¿Dónde has estado hoy?","Where have you been today?"],["¿Ha habido mucho trabajo este mes?","Has there been a lot of work this month?"]]},
+'hay-ind':{t:"El concierto",k:"Hubo o estuvo",
+ x:[
+ "El sábado {hubo|estuvo|algo que pasó: hubo un concierto} un concierto en la plaza de mi pueblo. {Hubo|Hubieron|haber siempre en singular} más de mil personas. Mis amigos {estuvieron|hubo|mis amigos → estuvieron} allí desde las siete. Yo {estuve|hubo|yo → estuve} en el trabajo hasta las nueve y llegué tarde.",
+ "Al principio {hubo|estuvo|algo que pasó: hubo un problema} un problema con el sonido. El cantante {estuvo|hubo|el cantante → estuvo} veinte minutos en el escenario sin micrófono, pero contó chistes y nadie se enfadó. Después {hubo|hubieron|haber siempre en singular} dos horas de música.",
+ "A las once {hubo|estuvo|algo que pasó: hubo una tormenta} una tormenta. ¡Qué mala suerte! Nosotros {estuvimos|hubimos|nosotros → estuvimos} en un bar casi una hora. En la plaza no {hubo|estuvo|no pasó: no hubo} más música, pero en el bar {hubo|estuvo|algo que pasó: hubo una fiesta} una fiesta con guitarras.",
+ "Mis amigos {estuvieron|hubieron|mis amigos → estuvieron} allí hasta las tres de la mañana. Yo {estuve|hube|yo → estuve} solo hasta la una, porque el domingo trabajé. ¿Y tú? ¿Dónde {estuviste|hubiste|tú → estuviste} el sábado?"
+],
+ en:[
+ "On Saturday there was a concert in the square in my village. There were more than a thousand people. My friends were there from seven. I was at work until nine and arrived late.",
+ "At the beginning there was a problem with the sound. The singer was on stage for twenty minutes without a microphone, but he told jokes and nobody got angry. Then there were two hours of music.",
+ "At eleven there was a storm. What bad luck! We were in a bar for almost an hour. In the square there was no more music, but in the bar there was a party with guitars.",
+ "My friends were there until three in the morning. I was only there until one, because I worked on Sunday. And you? Where were you on Saturday?"
+],
+ q:[["¿Hubo alguna fiesta en tu ciudad el mes pasado?","Was there a party in your city last month?"],["¿Dónde estuviste el sábado?","Where were you on Saturday?"],["¿Qué hubo de cena ayer en tu casa?","What was there for dinner at your house yesterday?"]]},
+'hay-imp':{t:"Casa de los abuelos",k:"Había o estaba",
+ x:[
+ "Cuando era niña, pasaba los veranos en casa de mis abuelos. La casa {estaba|había|la casa → estaba} en un pueblo pequeño, lejos del mar. En el pueblo {había|estaba|había + un / una} una tienda muy pequeña y no {había|estaban|no existían: no había} semáforos.",
+ "Detrás de la casa {había|estaba|algo nuevo: había un jardín} un jardín enorme. En el jardín {había|habían|haber siempre en singular} muchos árboles y una mesa de piedra. Mi abuelo siempre {estaba|había|mi abuelo → estaba} allí con su periódico. Sus dos gatos {estaban|había|sus gatos → estaban} a su lado.",
+ "La cocina {estaba|había|la cocina → estaba} al fondo del pasillo. Siempre {había|estaba|había + pan} pan recién hecho en la mesa. Las galletas {estaban|habían|las galletas → estaban} en una caja azul, encima del armario. Era un secreto, pero nosotros lo sabíamos.",
+ "Por la noche no {había|estaba|no existía: no había} televisión, pero en el cielo {había|habían|haber siempre en singular} miles de estrellas. Mis primos y yo {estábamos|habíamos|nosotros → estábamos} en el jardín hasta muy tarde. ¿Y tú? ¿Qué {había|estaba|preguntar qué existía: había} en la casa de tus abuelos?"
+],
+ en:[
+ "When I was a child, I spent the summers at my grandparents' house. The house was in a small village, far from the sea. In the village there was a very small shop and there were no traffic lights.",
+ "Behind the house there was a huge garden. In the garden there were lots of trees and a stone table. My grandfather was always there with his newspaper. His two cats were by his side.",
+ "The kitchen was at the end of the corridor. There was always freshly baked bread on the table. The biscuits were in a blue box, on top of the cupboard. It was a secret, but we knew it.",
+ "At night there was no television, but in the sky there were thousands of stars. My cousins and I were in the garden until very late. And you? What was there in your grandparents' house?"
+],
+ q:[["¿Qué había en tu habitación de pequeña?","What was there in your bedroom as a child?"],["¿Dónde estaba tu colegio?","Where was your school?"],["¿Había un parque cerca de tu casa?","Was there a park near your house?"]]},
+'hay-fut':{t:"Mercado de Navidad",k:"Va a haber o va a estar",
+ x:[
+ "Mañana {va a haber|va a estar|algo nuevo: va a haber un mercado} un mercado de Navidad en el centro. {Va a haber|Van a haber|haber siempre en singular} más de cincuenta puestos de comida, ropa y juguetes. El mercado {va a estar|va a haber|el mercado → va a estar} en la plaza mayor, delante del ayuntamiento.",
+ "Mis amigas y yo {vamos a estar|vamos a haber|nosotras → vamos a estar} allí a las cinco. A las seis {va a haber|va a estar|algo nuevo: va a haber un concierto} un concierto de villancicos. Los músicos {van a estar|van a haber|los músicos → van a estar} en las escaleras de la iglesia. Seguro que {va a haber|va a estar|va a haber + mucha gente} mucha gente, así que queremos llegar pronto.",
+ "También {va a haber|van a haber|haber siempre en singular} talleres para los niños. Mis sobrinos {van a estar|va a haber|mis sobrinos → van a estar} en el taller de galletas y yo {voy a estar|voy a haber|yo → voy a estar} al lado, con un chocolate caliente. El puesto del chocolate {va a estar|va a haber|el puesto → va a estar} cerca de la fuente, como todos los años.",
+ "Después de las diez no {va a haber|van a haber|haber siempre en singular} autobuses, así que vamos a volver a pie. El domingo {vamos a estar|va a haber|nosotros → vamos a estar} en casa, tranquilos. ¿Y en tu ciudad? ¿Qué {va a haber|va a estar|preguntar qué va a existir: va a haber} estas fiestas?"
+],
+ en:[
+ "Tomorrow there's going to be a Christmas market in the centre. There are going to be more than fifty food, clothes and toy stalls. The market is going to be in the main square, in front of the town hall.",
+ "My friends and I are going to be there at five. At six there's going to be a carol concert. The musicians are going to be on the church steps. I'm sure there are going to be lots of people, so we want to arrive early.",
+ "There are also going to be workshops for children. My nephews are going to be in the biscuit workshop and I'm going to be next to it, with a hot chocolate. The chocolate stall is going to be near the fountain, like every year.",
+ "After ten there aren't going to be any buses, so we're going to walk back. On Sunday we're going to be at home, relaxing. And in your city? What is there going to be this holiday season?"
+],
+ q:[["¿Qué va a haber en tu ciudad estas fiestas?","What is there going to be in your city this holiday season?"],["¿Dónde vas a estar en Nochevieja?","Where are you going to be on New Year's Eve?"],["¿Va a haber mucha gente en el centro este fin de semana?","Are there going to be many people in the centre this weekend?"]]}
 };
+for(const id in L){const c=L[id];c.p=[];c.x=c.x.map(t=>t.split(/\{([^}]*)\}/).map((s,i)=>{if(i%2===0)return s;c.p.push(s.split('|'));return c.p.length-1;}));}
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -258,20 +484,17 @@ function renderLesson(){
   if(!gSel||!tSel){box.innerHTML='';return;}
   const id=gSel+'-'+tSel,c=L[id],g=G.find(x=>x.k===gSel),t=T.find(x=>x.k===tSel);
   fallos=0;
-  let i=0;
-  const txt=c.s.map((p,pi)=>{
-    let h=esc(p[0]);
-    if(p[1]){const o=(pi%2)?[p[2],p[1]]:[p[1],p[2]];
-      h+=`<span class="ch" data-p="${pi}">${o.map(v=>`<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join('')}<span class="ok">${esc(p[1])}</span></span>`;i++;}
-    return h;}).join('');
+  // (opción1/opción2) dentro del texto; el orden varía sin patrón fijo
+  const gap=pi=>{const p=c.p[pi],flip=(pi*7+id.length*3+p[0].length)%5<2,o=flip?[p[1],p[0]]:[p[0],p[1]],b=v=>`<button type="button" data-v="${esc(v)}">${esc(v)}</button>`;
+    return `<span class="ch" data-p="${pi}"><span class="op"><span class="nw">(${b(o[0])}/</span><wbr><span class="nw">${b(o[1])})</span></span><span class="ok">${esc(p[0])}</span></span>`;};
+  const txt=c.x.map((par,n)=>`<p>${par.map(v=>typeof v==='number'?gap(v):esc(v)).join('')}</p><p class="en">${esc(c.en[n])}</p>`).join('');
   box.innerHTML=`<div class="lesson">
     <aside class="rule"><h3>${esc(g.n)}</h3><p>${esc(g.r)}</p>
       <table><tbody>${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
       <div class="tense"><h3 style="font-size:19px">${esc(t.n)}</h3><p style="margin:4px 0 0">${esc(t.f)}</p></div>
     </aside>
     <article class="story"><h3>${esc(c.t)}</h3><p class="tag">${esc(c.k)}</p>
-      <p class="txt" id="txt">${txt}</p>
-      <p class="en">${esc(c.en)}</p>
+      <div class="txt" id="txt">${txt}</div>
       <div class="why" id="why"></div>
       <div class="talk"><p>Ahora tú</p><ol>${c.q.map(q=>`<li>${esc(q[0])}<span class="en">${esc(q[1])}</span></li>`).join('')}</ol></div>
       <div class="status" id="st"></div>
@@ -310,11 +533,11 @@ $('gram').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!
 $('tenses').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tSel=b.dataset.t;renderTenses();renderLesson();});
 $('lesson').addEventListener('click',e=>{
   const b=e.target.closest('.ch button');
-  if(b){const ch=b.parentElement,p=L[gSel+'-'+tSel].s[+ch.dataset.p],why=$('why');
-    if(b.dataset.v===p[1]){ch.classList.add('done');why.innerHTML=`<b>${esc(p[1])}</b> · ${esc(p[3])}`;
+  if(b){const ch=b.closest('.ch'),p=L[gSel+'-'+tSel].p[+ch.dataset.p],why=$('why');
+    if(b.dataset.v===p[0]){ch.classList.add('done');why.innerHTML=`<b>${esc(p[0])}</b> · ${esc(p[2])}`;
       const id=gSel+'-'+tSel;
       if(!document.querySelector('#txt .ch:not(.done)')&&!reg[id])setDone(id,{fecha:today(),fallos});else renderStatus();}
-    else{fallos++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');why.innerHTML=`<b>${esc(p[2])}</b> no. Pista: ${esc(p[3])}`;}
+    else{fallos++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');why.innerHTML=`<b>${esc(p[1])}</b> no. Pista: ${esc(p[2])}`;}
     return;}
   const a=e.target.closest('[data-a]');if(!a)return;
   const id=gSel+'-'+tSel;
