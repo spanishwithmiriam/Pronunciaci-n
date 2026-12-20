@@ -2,43 +2,51 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Practica ser y estar</title>
 <meta name="description" content="Plataforma para practicar ser y estar en 20 minutos: rondas de práctica, vocabulario, textos, situaciones cotidianas y conversación. Spanish with Miriam.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1d2430;--soft:#5b6472;--line:#e3e6ec;--card:#f7f8fa;--red:#B00000;--gold:#E3A51A;--ser:#2b5fd9;--serb:#eaf0fd;--est:#1a7a4c;--estb:#e7f5ee}
+:root{color-scheme:light;--ink:#33170f;--soft:#6d5046;--line:#ecdcc4;--red:#B00000;--sun:#FFC933;--gold:#C28420;--redb:#fdecea;--sunb:#fff4d2}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;line-height:1.2;margin:0}h1{font-size:clamp(30px,5vw,44px);color:var(--red)}h2{font-size:29px;color:var(--red)}h3{font-size:21px;margin:30px 0 10px}p{margin:0 0 10px}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ser);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+h1,h2,.col h3{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(46px,8.5vw,96px);color:var(--red)}h2{font-size:clamp(36px,5vw,50px);color:var(--red);margin-bottom:6px}h3{font-size:22px;font-weight:700;line-height:1.25;margin:36px 0 12px}p{margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
 .en{display:none;color:var(--soft);font-style:italic;font-size:15px;font-weight:400}body.subs .en{display:block}.soft{color:var(--soft)}
-header{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:16px 0}header img{height:88px}header div{flex:1 1 320px}header p{margin:6px 0 0;color:var(--soft)}
-.pill{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:8px 20px;font-weight:700;min-height:46px}.pill[aria-pressed=true],.pill.main{border-color:var(--red);background:var(--red);color:#fff}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--gold);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:28px}
-nav button{border:0;background:none;padding:10px 6px;text-align:left;font-weight:700;line-height:1.3;border-radius:10px 10px 0 0}nav small{display:block;font-weight:400;color:var(--soft);font-size:14px}nav button[aria-current=step]{background:var(--red);color:#fff}nav button[aria-current=step] small{color:#fff}
+header{background:var(--sun);position:relative;padding:26px 0 64px}header .wrap{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center}
+.badge{flex:0 0 auto;width:270px;height:270px;position:relative;display:grid;place-items:center}.badge svg{position:absolute;inset:0}.badge img{position:relative;width:72%}
+.ti{flex:1 1 340px}.ti p{margin:10px 0 0;font-size:18px;max-width:32em}.ti .en{color:var(--ink);font-size:16px}.ti .pill{margin-top:16px}.edge{position:absolute;left:0;bottom:-1px;width:100%;height:38px;display:block}
+.pill{border:2px solid var(--red);background:#fff;color:var(--red);border-radius:99px;padding:8px 20px;font-weight:700;min-height:46px}.pill:hover{background:var(--redb)}.pill[aria-pressed=true],.pill.main{background:var(--red);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 0;margin-bottom:26px}
+nav button{border:0;background:var(--sunb);padding:9px 12px;text-align:left;font-weight:700;line-height:1.3;border-radius:14px}nav button:hover{background:var(--sun)}nav small{display:block;font-weight:400;font-size:14px}nav button[aria-current=step]{background:var(--red);color:#fff}
 .step{display:none}.step.on{display:block}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.col{border-radius:18px;padding:20px 22px}.col h3{margin:0 0 2px;font-size:26px}.ser{--c:var(--ser);--b:var(--serb)}.est{--c:var(--est);--b:var(--estb)}.col{background:var(--b)}.col h3{color:var(--c)}
-.col dl{margin:12px 0 0}.col dt{font-weight:700;color:var(--c)}.col dd{margin:0 0 9px}
-.note{border-left:5px solid var(--gold);padding:4px 0 4px 16px;margin:20px 0}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink)}
-.s{color:var(--ser);font-weight:700}.e{color:var(--est);font-weight:700}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px 22px}.card h3{margin:0 0 8px}
-.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.q p{margin:0}
-.ch{white-space:nowrap}.ch button{font-weight:700;border:1.5px dashed #8f97a5;background:var(--card);border-radius:8px;padding:2px 11px;min-height:40px;margin:2px;line-height:1.4}.ch button:hover{border-color:var(--ink)}.ch .bad{border:1.5px solid #b3261e;color:#b3261e;text-decoration:line-through}
-.ok{font-weight:700;border-radius:6px;padding:1px 8px;background:#f1f2f5}.ok.s{background:var(--serb)}.ok.e{background:var(--estb)}
-.why{min-height:1.6em;margin:8px 0 0!important;color:var(--soft);font-size:15.5px}.why b{color:var(--ink)}
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.word{display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;line-height:1.4}.word:hover{border-color:var(--ink)}.word b{display:block;font-size:18px}.word .en{margin-top:4px}.word.open .en{display:block}.word span{font-size:15.5px}
-.read{font-size:20px;line-height:1.95;max-width:40em}.read p{margin-bottom:14px}.w{border:0;border-bottom:2px dotted var(--gold);background:none;padding:0;line-height:1.3}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.col{padding:26px 28px}.col h3{font-size:62px;margin:0 0 4px}.col.ser{background:var(--red);color:#fff;border-radius:34px 34px 8px 34px}.col.est{background:var(--sun);border-radius:34px 34px 34px 8px}.col .en{color:inherit}.col dl{margin:16px 0 0}.col dt{font-weight:700}.col.ser dt{color:#ffdc7a}.col.est dt{color:var(--red)}.col dd{margin:0 0 10px}
+.note{border:2px dashed var(--gold);border-radius:18px;padding:14px 20px;margin:18px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--sun)}
+.s{color:var(--red);font-weight:700}.e{font-weight:700;background:linear-gradient(transparent 52%,var(--sun) 52%,var(--sun) 94%,transparent 94%);padding:0 2px}
+td.e,th.e{background:none;padding:9px 12px}td.e{background:var(--sunb)}
+.card{border:2px solid var(--line);border-radius:22px;padding:20px 24px}.card h3{margin:0 0 8px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.q{border:2px solid var(--line);border-radius:18px;padding:14px 18px}.q p{margin:0}
+.ch{white-space:nowrap;font-weight:700}.ch button{font-weight:700;border:0;background:none;color:var(--red);padding:5px 3px;line-height:1.4;text-decoration:underline dotted 2px var(--gold);text-underline-offset:5px;border-radius:6px}.ch button:hover{background:var(--sun)}.ch .bad,.ch .bad:hover{color:var(--soft);font-weight:400;background:none;text-decoration:line-through}
+.ok{font-weight:700;border-radius:8px;padding:1px 9px;background:var(--sunb)}.ok.s{background:var(--red);color:#fff}.ok.e{background:var(--sun)}
+.why{min-height:1.6em;margin:8px 0 0!important;color:var(--soft);font-size:15.5px}
+.grp{border-radius:28px;padding:20px 22px 22px;margin-top:16px}.grp.ser{background:var(--redb)}.grp.est{background:var(--sunb)}.grp h3{margin:0 0 12px}.grp h3 span{font-size:16px;font-weight:600}.grp h3 .en{font-weight:400}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.word{display:block;text-align:left;border:0;background:#fff;border-radius:18px;padding:14px;line-height:1.35;transition:transform .15s}.word:hover{transform:translateY(-3px)}.word i{font-style:normal;font-size:34px;line-height:1.2;display:block}.word b{display:block;font-size:17px;margin:4px 0}.word .en{margin-top:4px}.word.open .en{display:block}.word span{font-size:15px}
+.read{font-size:20px;line-height:1.95;max-width:40em}.read p{margin-bottom:14px}.read .why{font-size:16px}.w{border:0;border-bottom:2px dotted var(--gold);background:none;padding:0;line-height:1.3}
 #tip{position:fixed;z-index:9;background:var(--ink);color:#fff;border-radius:8px;padding:5px 12px;font-size:15px;max-width:260px;pointer-events:none}#tip[hidden]{display:none}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.line{font-size:19px;line-height:1.9;margin:0}
-.say{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:10px 0;font-weight:600;width:100%}.say::before{content:"🔊 ";font-weight:400}
-.talk{background:var(--red);color:#fff;border-radius:18px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:22px}.talk>div:first-child{flex:1 1 380px}.talk h3{margin:0 0 8px}.talk .en{color:#fff}.clock{font-size:56px;font-weight:700;line-height:1.1}.talk .pill{border-color:#fff;color:var(--ink)}
-textarea{width:100%;min-height:130px;border:1px solid #8f97a5;border-radius:12px;padding:12px 14px;font:inherit;color:inherit;background:#fff}
-.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:34px}.lk{border:0;background:none;text-decoration:underline;color:var(--soft);font-weight:600;min-height:44px;padding:0}
-@media(max-width:760px){.two,.qs{grid-template-columns:minmax(0,1fr)}nav button{font-size:13px;padding:8px 4px;text-align:center;overflow-wrap:anywhere}nav small{font-size:12px}.card{padding:16px}.read{font-size:18px}th,td{padding:8px 5px;font-size:15px}header img{height:70px}}
-#drill{padding:24px}.big{font-size:clamp(21px,3vw,28px);line-height:1.7;font-weight:600;margin:14px 0 4px!important}.big .ch button{padding:4px 18px}.bar{display:flex;gap:5px}.bar i{flex:1;height:9px;border-radius:9px;background:var(--line)}.bar .g{background:var(--est)}.bar .b{background:var(--gold)}
-.big input{font:inherit;width:6.2em;border:0;border-bottom:3px solid var(--ink);padding:0 6px;background:var(--card);color:inherit}#mode .pill{border-width:1px;font-weight:600}#mode .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
-@media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{border-radius:8px}}
-</style></head><body><div class="wrap">
-<header><img src="logo.png" alt="Spanish with Miriam"><div><h1>Practica ser y estar</h1><p>Seis secciones, unos 20 minutos. Puedes repetir la práctica siempre que quieras.</p><p class="en">Six sections, about 20 minutes. Repeat the practice as often as you like.</p></div><button class="pill" id="subs" aria-pressed="false">English subtitles</button></header>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chat{background:var(--sunb);border-radius:28px;padding:22px}.chat h3{margin:0 0 14px}.line{font-size:19px;line-height:1.7;margin:0 0 10px;width:fit-content;max-width:88%;background:#fff;border-radius:20px 20px 20px 4px;padding:9px 18px}.line.b{margin-left:auto;background:var(--sun);border-radius:20px 20px 4px 20px}.line.b .ok.e{background:#fff}.line.b .ch button:hover{background:#fff}
+.say{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:11px 0;font-weight:600;width:100%}.say:hover{color:var(--red)}.say::before{content:"🔊 ";font-weight:400}
+.talk{background:var(--red);color:#fff;border-radius:34px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:22px}.talk>div:first-child{flex:1 1 380px}.talk h3{margin:0 0 8px;font-size:26px}.talk p{font-size:19px}.talk .en{color:#fff}.tim{text-align:center}.clock{width:150px;height:150px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:44px;font-weight:700;margin-bottom:12px}
+textarea{width:100%;min-height:130px;border:2px solid var(--gold);border-radius:18px;padding:12px 16px;font:inherit;color:inherit;background:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:36px}.lk{border:0;background:none;text-decoration:underline;color:var(--soft);font-weight:600;min-height:44px;padding:0}
+#mode .pill{border-color:var(--gold);color:var(--ink);font-weight:600}#mode .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#drill{background:var(--sun);border-radius:34px;padding:26px 30px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px 34px;align-items:center}#drill .soft,#drill .why,#drill .en{color:var(--ink)}#drill .s{color:var(--red)}#drill .e{background:#fff;border-radius:6px;padding:0 5px}#drill .ok{padding:1px 12px}#drill .ok.s{color:#fff}#drill .ch button:hover{background:#fff}
+.sun{width:100%;display:block}.sun path{fill:#e9ab0c;transition:fill .3s}.sun .g{fill:var(--red)}.sun .b{fill:#fff}.sun text{font:700 25px Poppins,sans-serif;fill:var(--ink);text-anchor:middle}.sun.full g{animation:spin 14s linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
+.big{font-size:clamp(22px,3vw,31px);line-height:1.6;font-weight:600;margin:0 0 4px!important}.big input{font:inherit;width:6.2em;border:0;border-bottom:3px solid var(--red);border-radius:8px 8px 0 0;padding:0 8px;background:#fff;color:inherit}
+@media(max-width:900px){.words{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.two,.qs{grid-template-columns:minmax(0,1fr)}header{padding:14px 0 50px}header .wrap{justify-content:center}.badge{width:210px;height:210px}.ti{text-align:center}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:13px;padding:6px 4px;text-align:center}nav small{font-size:12px}.read{font-size:18px}th,td{padding:8px 6px;font-size:15px}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.grp{padding:16px 14px}.word{padding:12px}#drill{grid-template-columns:minmax(0,1fr);padding:18px}.sun{width:170px;margin:0 auto}.chat{padding:16px 12px}.line{font-size:17px;max-width:94%;padding:8px 14px}.col{padding:22px}.tim{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><div class="wrap"><div class="badge"><svg viewBox="-8 -8 216 216" aria-hidden="true"><path d="M100.0 8.0A22 22 0 0 1 139.9 17.1A22 22 0 0 1 171.9 42.6A22 22 0 0 1 189.7 79.5A22 22 0 0 1 189.7 120.5A22 22 0 0 1 171.9 157.4A22 22 0 0 1 139.9 182.9A22 22 0 0 1 100.0 192.0A22 22 0 0 1 60.1 182.9A22 22 0 0 1 28.1 157.4A22 22 0 0 1 10.3 120.5A22 22 0 0 1 10.3 79.5A22 22 0 0 1 28.1 42.6A22 22 0 0 1 60.1 17.1A22 22 0 0 1 100.0 8.0Z" fill="#fff"/></svg><img src="logo.png" alt="Spanish with Miriam"></div><div class="ti"><h1>Ser y estar</h1><p>Practica los dos verbos con frases, textos y situaciones de cada día. Unos 20 minutos, y puedes repetir siempre que quieras.</p><p class="en">Practise both verbs with sentences, texts and everyday situations. About 20 minutes, and you can repeat it as often as you like.</p><button class="pill" id="subs" aria-pressed="false">English subtitles</button></div></div><svg class="edge" viewBox="0 0 1200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C100 0 200 0 300 18S500 38 600 20S800 0 900 18S1100 38 1200 16V38H0Z" fill="#fff"/></svg></header>
+<div class="wrap">
 <nav id="nav" aria-label="Secciones"></nav>
 <main>
 <section class="step"><h2>La idea</h2><p class="soft">Lee los usos en voz alta y después elige.</p><p class="en">Read the uses out loud, then choose.</p>
@@ -66,8 +74,8 @@ textarea{width:100%;min-height:130px;border:1px solid #8f97a5;border-radius:12px
 <tr><th>malo</th><td>El malo de la película es él.<span class="en">the bad guy</span></td><td>Hoy no trabajo: estoy malo.<span class="en">ill</span></td></tr></tbody></table><br>
 <div class="qs" data-set="cambia"></div></section>
 
-<section class="step"><h2>Práctica</h2><p class="soft">Rondas de diez frases. Cada ronda es diferente y al final puedes repetir tus errores.</p><p class="en">Rounds of ten sentences. Every round is different and you can retry your mistakes.</p>
-<div class="tabs" id="filt"></div><div class="tabs" id="mode"></div><div class="card" id="drill"></div></section>
+<section class="step"><h2>Práctica</h2><p class="soft">Rondas de diez frases. Cada acierto a la primera enciende un rayo rojo del sol.</p><p class="en">Rounds of ten sentences. Each first-time right answer lights up a red ray of the sun.</p>
+<div class="tabs" id="filt"></div><div class="tabs" id="mode"></div><div id="drill"></div></section>
 
 <section class="step"><h2>Textos</h2><p class="soft">Las palabras con puntos tienen traducción: pasa el cursor o toca.</p><p class="en">Dotted words have a translation: hover or tap.</p>
 <h3>Para leer: Dos hermanas, dos vidas</h3><div class="read" id="t1"></div><button class="pill" id="hear">🔊 Escuchar el texto</button>
@@ -80,7 +88,7 @@ textarea{width:100%;min-height:130px;border:1px solid #8f97a5;border-radius:12px
 
 <section class="step"><h2>Ahora tú</h2><p class="soft">Elige un tema y habla. Usa los dos verbos.</p><p class="en">Choose a topic and talk. Use both verbs.</p>
 <div class="two" id="temas"></div>
-<div class="talk"><div><h3>Un minuto sin parar</h3><p>Es… y es de… Es muy… Está en… Ahora está… porque…</p><p class="en">Talk for one minute using these sentence starters.</p></div><div><div class="clock" id="clock" role="timer">1:00</div><button class="pill" id="go">Empezar</button></div></div>
+<div class="talk"><div><h3>Un minuto sin parar</h3><p>Es… y es de… Es muy… Está en… Ahora está… porque…</p><p class="en">Talk for one minute using these sentence starters.</p></div><div class="tim"><div class="clock" id="clock" role="timer">1:00</div><button class="pill" id="go">Empezar</button></div></div>
 <h3>Tu repaso</h3><div id="rev" class="card"></div>
 <h3><label for="notes">Mis notas</label></h3><textarea id="notes" placeholder="Escribe aquí palabras nuevas y correcciones"></textarea><p class="soft">Las notas se guardan solo en este navegador.<span class="en">Notes are saved in this browser only.</span></p>
 <button class="lk" id="reset">Borrar mis respuestas y empezar otra vez</button></section>
@@ -144,26 +152,26 @@ const BANK=[["Yo ", "soy", "estoy", " de Argentina.", "ident", "I am from Argent
 ["El bar ", "está", "es", " lleno de gente.", "res", "The bar is full of people."],
 ["Las ventanas ", "están", "son", " abiertas.", "res", "The windows are open."]];
 const FIL=[['Mezcla',null],['Lugar o evento',['lug','ev']],['Cómo es o cómo está',['desc','sent','com','res']],['Origen, hora y material',['ident','hora','mat']]];
-const VOC=[['Cómo soy','Mi carácter: con ser','My personality: with ser','ser',[['tranquilo, tranquila','Mi padre es muy tranquilo.','calm'],['organizado, organizada','Eres muy organizada.','organised'],['despistado, despistada','Soy un poco despistado.','absent-minded'],['trabajador, trabajadora','Mis compañeros son trabajadores.','hard-working'],['simpático, simpática','La vecina es simpática.','nice, friendly']]],
-['Cómo estoy','Hoy o ahora: con estar','Today or now: with estar','est',[['cansado, cansada','Hoy estoy cansada.','tired'],['contento, contenta','Estamos contentos con el piso.','happy'],['nervioso, nerviosa','Estoy nervioso por la entrevista.','nervous'],['ocupado, ocupada','¿Estás ocupado?','busy'],['preocupado, preocupada','Mi madre está preocupada.','worried']]],
-['Cómo están las cosas','El resultado: con estar','The result: with estar','est',[['abierto, abierta','La farmacia está abierta.','open'],['cerrado, cerrada','El banco está cerrado.','closed'],['lleno, llena','El autobús está lleno.','full'],['vacío, vacía','La nevera está vacía.','empty'],['roto, rota','Mi móvil está roto.','broken']]],
-['Dónde está','El lugar: con estar','The place: with estar','est',[['cerca de','Estoy cerca de tu casa.','near'],['lejos de','El aeropuerto está lejos de aquí.','far from'],['al lado de','El bar está al lado del banco.','next to'],['encima de','El móvil está encima de la mesa.','on top of'],['a cinco minutos de','Estamos a cinco minutos del centro.','five minutes from']]]];
+const VOC=[['Cómo soy','Mi carácter: con ser','My personality: with ser','ser',[['tranquilo, tranquila','Mi padre es muy tranquilo.','calm','😌'],['organizado, organizada','Eres muy organizada.','organised','🗂️'],['despistado, despistada','Soy un poco despistado.','absent-minded','🤷'],['trabajador, trabajadora','Mis compañeros son trabajadores.','hard-working','💪'],['simpático, simpática','La vecina es simpática.','nice, friendly','😊']]],
+['Cómo estoy','Hoy o ahora: con estar','Today or now: with estar','est',[['cansado, cansada','Hoy estoy cansada.','tired','😴'],['contento, contenta','Estamos contentos con el piso.','happy','😄'],['nervioso, nerviosa','Estoy nervioso por la entrevista.','nervous','😬'],['ocupado, ocupada','¿Estás ocupado?','busy','⏰'],['preocupado, preocupada','Mi madre está preocupada.','worried','😟']]],
+['Cómo están las cosas','El resultado: con estar','The result: with estar','est',[['abierto, abierta','La farmacia está abierta.','open','🔓'],['cerrado, cerrada','El banco está cerrado.','closed','🔒'],['lleno, llena','El autobús está lleno.','full','🚌'],['vacío, vacía','La nevera está vacía.','empty','🫙'],['roto, rota','Mi móvil está roto.','broken','💔']]],
+['Dónde está','El lugar: con estar','The place: with estar','est',[['cerca de','Estoy cerca de tu casa.','near','📍'],['lejos de','El aeropuerto está lejos de aquí.','far from','✈️'],['al lado de','El bar está al lado del banco.','next to','🏦'],['encima de','El móvil está encima de la mesa.','on top of','📱'],['a cinco minutos de','Estamos a cinco minutos del centro.','five minutes from','🚶']]]];
 const T1=['Mi hermana Lucía y yo {somos} muy diferentes. Ella {es} [abogada|lawyer] y yo {soy} [diseñadora|designer]. Lucía {es} organizada y muy trabajadora. Yo {soy} más tranquila y un poco [despistada|absent-minded].',
 'Lucía vive en Bilbao. Su oficina {está} en el centro, cerca del río. Esta semana {está} muy cansada porque tiene mucho trabajo. Cuando hablamos por teléfono, siempre {está} [ocupada|busy].',
 'Yo vivo en Valencia. Mi piso {es} pequeño, pero {es} bonito y {está} [al lado del|next to the] mercado. Ahora {estoy} contenta porque tengo un trabajo nuevo, pero también {estoy} un poco nerviosa.',
 '{Somos} diferentes, pero {estamos} muy [unidas|close (as a family)]. El sábado {es} el cumpleaños de nuestra madre. La fiesta {es} en su casa y vamos a comer todos juntos.'];
 const T1EN=['My sister Lucía and I are very different. She is a lawyer and I am a designer. Lucía is organised and very hard-working. I am calmer and a bit absent-minded.','Lucía lives in Bilbao. Her office is in the centre, near the river. This week she is very tired because she has a lot of work. When we talk on the phone, she is always busy.','I live in Valencia. My flat is small, but it is pretty and it is next to the market. I am happy now because I have a new job, but I am also a little nervous.','We are different, but we are very close. Saturday is our mother’s birthday. The party is at her house and we are all going to eat together.'];
-const SIT=[['En el mercado','Good morning. Are the tomatoes fresh? / Yes, they are from a village near here. / And the bread? Where is it? / Over there, on the right.',
+const SIT=[['🍅 En el mercado','Good morning. Are the tomatoes fresh? / Yes, they are from a village near here. / And the bread? Where is it? / Over there, on the right.',
 [['— Buenos días. ¿','Están','Son','','res'],[' frescos los tomates?¶— Sí, ','son','están','','ident'],[' de un pueblo de aquí cerca.¶— ¿Y el pan? ¿Dónde ','está','es','','lug'],['?¶— Allí, a la derecha.']]],
-['En el restaurante','How is the soup? / It is very tasty, thank you. / And the meat? / It is a bit cold. / Sorry! And would you like dessert? / What is the cake made of? / Chocolate.',
+['🍲 En el restaurante','How is the soup? / It is very tasty, thank you. / And the meat? / It is a bit cold. / Sorry! And would you like dessert? / What is the cake made of? / Chocolate.',
 [['— ¿Qué tal la sopa?¶— ','Está','Es','','com'],[' muy rica, gracias.¶— ¿Y la carne?¶— ','Está','Es','','res'],[' un poco fría.¶— ¡Perdón! ¿Y quiere postre?¶— ¿De qué ','es','está','','mat'],[' la tarta?¶— De chocolate.']]],
-['En la calle','Excuse me, is the pharmacy far? / No, it is five minutes away. It is a white building. / Do you know if it is open? / Yes, until nine.',
+['🗺️ En la calle','Excuse me, is the pharmacy far? / No, it is five minutes away. It is a white building. / Do you know if it is open? / Yes, until nine.',
 [['— Perdona, ¿la farmacia ','está','es','','lug'],[' lejos?¶— No, ','está','es','','lug'],[' a cinco minutos. ','Es','Está','','desc'],[' un edificio blanco.¶— ¿Sabes si ','está','es','','res'],[' abierta?¶— Sí, hasta las nueve.']]],
-['Por teléfono','Hi! Are you busy? / A bit. I am at work. / One question: what time is dinner? / It is at nine, at my place.',
+['📱 Por teléfono','Hi! Are you busy? / A bit. I am at work. / One question: what time is dinner? / It is at nine, at my place.',
 [['— ¡Hola! ¿','Estás','Eres','','sent'],[' ocupada?¶— Un poco. ','Estoy','Soy','','lug'],[' en el trabajo.¶— Una pregunta: ¿a qué hora ','es','está','','ev'],[' la cena?¶— ','Es','Está','','ev'],[' a las nueve, en mi casa.']]],
-['En casa','Where are my keys? / They are on the table. / What time is it? / It is eight o’clock. We are late! Are you ready? / Yes, let’s go.',
+['🏠 En casa','Where are my keys? / They are on the table. / What time is it? / It is eight o’clock. We are late! Are you ready? / Yes, let’s go.',
 [['— ¿Dónde ','están','son','','lug'],[' mis llaves?¶— Encima de la mesa.¶— ¿Qué hora ','es','está','','hora'],['?¶— ','Son','Están','','hora'],[' las ocho. ¡Vamos tarde! ¿','Estás','Eres','','sent'],[' listo?¶— Sí, vamos.']]],
-['En el médico','Good morning. How are you? / I am not well. I am very tired. / What is your job? / I am a waitress and I work at night.',
+['🩺 En el médico','Good morning. How are you? / I am not well. I am very tired. / What is your job? / I am a waitress and I work at night.',
 [['— Buenos días. ¿Cómo ','está','es','','sent'],[' usted?¶— No ','estoy','soy','','sent'],[' bien. Siempre tengo sueño.¶— ¿Cuál ','es','está','','ident'],[' su profesión?¶— ','Soy','Estoy','','ident'],[' camarera y trabajo por la noche.']]]];
 SIT[5][1]='Good morning. How are you? / I am not well. I am always sleepy. / What is your job? / I am a waitress and I work at night.';
 const FR=[['¿Cómo estás?','How are you?'],['¿De dónde eres?','Where are you from?'],['¿Dónde está el baño?','Where is the toilet?'],['¿Está abierto?','Is it open?'],['Está muy rico.','It is very tasty.'],['¿A qué hora es la clase?','What time is the class?'],['Estoy cerca, a cinco minutos.','I am close, five minutes away.'],['¿Cómo es tu barrio?','What is your neighbourhood like?']];
@@ -175,20 +183,20 @@ const save=()=>{try{localStorage.setItem('swm-ser-estar',JSON.stringify(st))}cat
 const en=s=>`<span class="en" lang="en">${s}</span>`,SER=['soy','eres','es','somos','sois','son'];
 const cls=f=>{const w=f.toLowerCase().split(' ').pop();return SER.includes(w)?'s':/^est/.test(w)?'e':''};
 const rich=s=>s.replace(/\{(.+?)\}/g,(_,v)=>`<b class="${cls(v)}">${v}</b>`).replace(/\[(.+?)\|(.+?)\]/g,(_,a,b)=>`<button class="w" data-tip="${b}">${a}</button>`);
-const gap=(set,i)=>{const q=Q[set][i],k=set+'-'+i;if(!q[1])return'';return st.done[k]?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:`<span class="ch">${(set==='vf'?['Verdadero','Falso']:(i*7+set.length)%3?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-k="${k}" data-v="${x}">${x}</button>`).join('')}</span>`};
+const gap=(set,i)=>{const q=Q[set][i],k=set+'-'+i;if(!q[1])return'';return st.done[k]?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:`<span class="ch">(${(set==='vf'?['Verdadero','Falso']:(i*7+set.length)%3?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-k="${k}" data-v="${x}">${x}</button>`).join(' / ')})</span>`};
 const why=q=>R[q[4]]?`<b class="${R[q[4]][0]==='ser'?'s':'e'}">${R[q[4]][0]}</b>: ${R[q[4]][1]}.`:q[4]+(/[.!?]$/.test(q[4])?'':'.');
 function draw(set){const el=$(`[data-set="${set}"]`);
  if(el)el.innerHTML=Q[set].map((q,i)=>`<div class="q"><p>${q[0]}${gap(set,i)}${q[3]}</p>${en(q[5])}<p class="why" role="status" id="w-${set}-${i}">${st.done[set+'-'+i]?why(q):''}</p></div>`).join('');
  const f=$(`[data-flow="${set}"]`);
- if(f){const L=set.startsWith('sit');f.innerHTML=Q[set].map((q,i)=>rich(q[0])+gap(set,i)).join('').split('¶').map(p=>`<p class="${L?'line':''}">${p}</p>`).join('')+`<p class="why" role="status" id="w-${set}"></p>`}}
+ if(f){const L=set.startsWith('sit');f.innerHTML=Q[set].map((q,i)=>rich(q[0])+gap(set,i)).join('').split('¶').map((p,i)=>`<p class="${L?'line'+(i%2?' b':''):''}">${L?p.replace(/^— /,''):p}</p>`).join('')+`<p class="why" role="status" id="w-${set}"></p>`}}
 function sit(){$('#tabs').innerHTML=SIT.map((s,i)=>`<button class="pill" data-s="${i}" aria-pressed="${i===st.sit}">${s[0]}${s[2].every((q,j)=>!q[1]||st.done['sit'+i+'-'+j])?' ✓':''}</button>`).join('')}
-function sitBox(){const s=SIT[st.sit];$('#sit').innerHTML=`<div class="card"><h3>${s[0]}</h3><div data-flow="sit${st.sit}"></div>${en(s[1])}</div>`;draw('sit'+st.sit)}
+function sitBox(){const s=SIT[st.sit];$('#sit').innerHTML=`<div class="chat"><h3>${s[0]}</h3><div data-flow="sit${st.sit}"></div>${en(s[1])}</div>`;draw('sit'+st.sit)}
 function rev(){const n=Object.keys(st.done).length,bad=Object.keys(st.err),first=Object.keys(st.done).filter(k=>!st.err[k]).length;
  const rules=[...new Set(bad.map(k=>{const[a,b]=k.split('-');return Q[a][b][4]}).filter(r=>R[r]))];
  $('#rev').innerHTML=!n?'<p>Aquí ves tus resultados cuando completas los ejercicios.</p>'+en('Your results appear here when you do the exercises.'):`<p><b>${first} de ${n}</b> respuestas correctas a la primera.</p>${en(first+' of '+n+' answers right first time.')}${rules.length?`<p>Para repasar:</p><ul>${rules.map(r=>`<li><b class="${R[r][0]==='ser'?'s':'e'}">${R[r][0]}</b>: ${R[r][1]}</li>`).join('')}</ul>`:''}`}
 function go(i,top){st.step=Math.max(0,Math.min(5,i));save();$$('.step').forEach((s,j)=>s.classList.toggle('on',j===st.step));
  $('#nav').innerHTML=STEPS.map((s,j)=>`<button data-go="${j}" ${j===st.step?'aria-current="step"':''}>${s[0]}<small>${s[1]} min</small></button>`).join('');
- $('#prev').style.visibility=st.step?'':'hidden';$('#next').style.visibility=st.step<5?'':'hidden';if(st.step===5)rev();hush();if(top)scrollTo(0,0)}
+ $('#prev').style.visibility=st.step?'':'hidden';$('#next').style.visibility=st.step<5?'':'hidden';if(st.step===5)rev();hush();if(top)scrollTo(0,$('main').offsetTop-$('#nav').offsetHeight-12)}
 function subs(){document.body.classList.toggle('subs',st.subs);$('#subs').setAttribute('aria-pressed',st.subs)}
 // rondas de práctica
 let dr=null;const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -196,11 +204,11 @@ function round(list){const f=FIL[st.fil||0][1];dr={q:list||mix(BANK.filter(q=>!f
 function drill(msg){
  $('#filt').innerHTML=FIL.map((f,i)=>`<button class="pill" data-f="${i}" aria-pressed="${i===(st.fil||0)}">${f[0]}</button>`).join('');
  $('#mode').innerHTML=['Elegir','Escribir'].map((m,i)=>`<button class="pill" data-m="${i}" aria-pressed="${i===(st.mode||0)}">${m}</button>`).join('');
- const d=dr,bar=`<div class="bar" aria-hidden="true">${d.q.map((_,i)=>`<i class="${d.r[i]===undefined?'':d.r[i]?'g':'b'}"></i>`).join('')}</div>`,el=$('#drill');
+ const d=dr,n=d.q.length,bar=`<svg class="sun ${d.i>=n&&d.r.every(Boolean)?'full':''}" viewBox="-100 -100 200 200" role="img" aria-label="Frase ${Math.min(d.i+1,n)} de ${n}"><g>${d.q.map((_,i)=>`<path transform="rotate(${i*360/n})" class="${d.r[i]===undefined?'':d.r[i]?'g':'b'}" d="M-11-50C-22-66 8-72-6-97C20-82 8-66 13-50Z"/>`).join('')}</g><circle r="42" fill="#fff"/><text y="9">${Math.min(d.i+1,n)}/${n}</text></svg><div>`,el=$('#drill');
  if(d.i>=d.q.length){const ok=d.r.filter(Boolean).length,bad=d.q.filter((_,i)=>!d.r[i]);
-  el.innerHTML=bar+`<p class="big">${ok} de ${d.q.length} a la primera</p>${en(ok+' of '+d.q.length+' right first time')}${bad.length?'<p>Lee otra vez estas frases:</p><ul>'+bad.map(q=>`<li>${q[0]}<b class="${cls(q[1])}">${q[1]}</b>${q[3]} <span class="soft">(${R[q[4]][1]})</span></li>`).join('')+'</ul>':'<p>¡Ronda perfecta!</p>'}<div class="tabs" style="margin:16px 0 0"><button class="pill main" data-d="new">Otra ronda</button>${bad.length?'<button class="pill" data-d="bad">Repetir mis errores</button>':''}</div>`;return}
+  el.innerHTML=bar+`<p class="big">${ok} de ${d.q.length} a la primera</p>${en(ok+' of '+d.q.length+' right first time')}${bad.length?'<p>Lee otra vez estas frases:</p><ul>'+bad.map(q=>`<li>${q[0]}<b class="${cls(q[1])}">${q[1]}</b>${q[3]} <span class="soft">(${R[q[4]][1]})</span></li>`).join('')+'</ul>':'<p>¡Ronda perfecta!</p>'}<div class="tabs" style="margin:16px 0 0"><button class="pill main" data-d="new">Otra ronda</button>${bad.length?'<button class="pill" data-d="bad">Repetir mis errores</button>':''}</div></div>`;return}
  const q=d.q[d.i],w=st.mode===1;
- el.innerHTML=bar+`<p class="big">${q[0]}${d.ok?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:w?'<input id="ans" aria-label="Escribe el verbo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">':`<span class="ch">${(SER.includes(q[1].toLowerCase())?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-a="${x}">${x}</button>`).join('')}</span>`}${q[3]}</p>${en(q[5])}<p class="why" role="status">${msg||(w&&!d.ok?'Escribe la forma correcta de ser o estar.':'')}</p><div class="tabs" style="margin:14px 0 0">${d.ok?'<button class="pill main" data-d="next" id="dn">Siguiente frase →</button>':w?'<button class="pill main" data-d="check">Comprobar</button>':''}</div>`;
+ el.innerHTML=bar+`<p class="big">${q[0]}${d.ok?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:w?'<input id="ans" aria-label="Escribe el verbo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">':`<span class="ch">(${(SER.includes(q[1].toLowerCase())?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-a="${x}">${x}</button>`).join(' / ')})</span>`}${q[3]}</p>${en(q[5])}<p class="why" role="status">${msg||(w&&!d.ok?'Escribe la forma correcta de ser o estar.':'')}</p><div class="tabs" style="margin:14px 0 0">${d.ok?'<button class="pill main" data-d="next" id="dn">Siguiente frase →</button>':w?'<button class="pill main" data-d="check">Comprobar</button>':''}</div></div>`;
  const f=d.ok?$('#dn'):$('#ans');if(f&&st.step===2)f.focus({preventScroll:true})}
 function answer(v){const d=dr,q=d.q[d.i],n=x=>x.trim().toLowerCase(),na=x=>n(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(!n(v))return;
  if(n(v)===n(q[1])){if(d.r[d.i]===undefined)d.r[d.i]=true;d.ok=true;drill('<b>¡Correcto!</b> '+why(q));return}
@@ -213,7 +221,7 @@ const syn=window.speechSynthesis;const hush=()=>{if(syn)syn.cancel();$('#hear').
 function say(t,end){if(!syn)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;const v=syn.getVoices().find(v=>/^es[-_]ES/i.test(v.lang));if(v)u.voice=v;if(end)u.onend=end;syn.speak(u)}
 if(syn)syn.getVoices();
 $('#forms').innerHTML=FORMS.map(f=>`<tr><th scope="row">${f[0]}</th><td class="s">${f[1]}</td><td class="e">${f[2]}</td></tr>`).join('');
-$('#vocab').innerHTML=VOC.map(g=>`<h3>${g[0]} <span class="${g[3][0]}" style="font-size:16px">${g[1]}</span>${en(g[2])}</h3><div class="words">${g[4].map(w=>`<button class="word" data-say="${w[0]}. ${w[1]}"><b>${w[0]}</b><span>${w[1]}</span>${en(w[2])}</button>`).join('')}</div>`).join('');
+$('#vocab').innerHTML=VOC.map(g=>`<div class="grp ${g[3]}"><h3>${g[0]} <span>· ${g[1]}</span>${en(g[2])}</h3><div class="words">${g[4].map(w=>`<button class="word" data-say="${w[0]}. ${w[1]}"><i aria-hidden="true">${w[3]}</i><b>${w[0]}</b><span>${w[1]}</span>${en(w[2])}</button>`).join('')}</div></div>`).join('');
 $('#t1').innerHTML=T1.map((p,i)=>`<p>${rich(p)}${en(T1EN[i])}</p>`).join('');
 $('#frases').innerHTML=FR.map(f=>`<button class="say" data-say="${f[0]}">${f[0]}${en(f[1])}</button>`).join('');
 $('#temas').innerHTML=TEMAS.map(t=>`<div class="card"><h3>${t[0]}</h3>${en(t[1])}${t[2].map(q=>`<p>${q[0]}${en(q[1])}</p>`).join('')}</div>`).join('');
