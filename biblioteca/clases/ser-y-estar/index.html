@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practica ser y estar</title>
+<meta name="description" content="Plataforma para practicar ser y estar en 20 minutos: rondas de práctica, vocabulario, textos, situaciones cotidianas y conversación. Spanish with Miriam.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2430;--soft:#5b6472;--line:#e3e6ec;--card:#f7f8fa;--red:#B00000;--gold:#E3A51A;--ser:#2b5fd9;--serb:#eaf0fd;--est:#1a7a4c;--estb:#e7f5ee}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0}h1{font-size:clamp(30px,5vw,44px);color:var(--red)}h2{font-size:29px;color:var(--red)}h3{font-size:21px;margin:30px 0 10px}p{margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ser);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.en{display:none;color:var(--soft);font-style:italic;font-size:15px;font-weight:400}body.subs .en{display:block}.soft{color:var(--soft)}
+header{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:16px 0}header img{height:88px}header div{flex:1 1 320px}header p{margin:6px 0 0;color:var(--soft)}
+.pill{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:8px 20px;font-weight:700;min-height:46px}.pill[aria-pressed=true],.pill.main{border-color:var(--red);background:var(--red);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--gold);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:28px}
+nav button{border:0;background:none;padding:10px 6px;text-align:left;font-weight:700;line-height:1.3;border-radius:10px 10px 0 0}nav small{display:block;font-weight:400;color:var(--soft);font-size:14px}nav button[aria-current=step]{background:var(--red);color:#fff}nav button[aria-current=step] small{color:#fff}
+.step{display:none}.step.on{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.col{border-radius:18px;padding:20px 22px}.col h3{margin:0 0 2px;font-size:26px}.ser{--c:var(--ser);--b:var(--serb)}.est{--c:var(--est);--b:var(--estb)}.col{background:var(--b)}.col h3{color:var(--c)}
+.col dl{margin:12px 0 0}.col dt{font-weight:700;color:var(--c)}.col dd{margin:0 0 9px}
+.note{border-left:5px solid var(--gold);padding:4px 0 4px 16px;margin:20px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink)}
+.s{color:var(--ser);font-weight:700}.e{color:var(--est);font-weight:700}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 22px}.card h3{margin:0 0 8px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.q p{margin:0}
+.ch{white-space:nowrap}.ch button{font-weight:700;border:1.5px dashed #8f97a5;background:var(--card);border-radius:8px;padding:2px 11px;min-height:40px;margin:2px;line-height:1.4}.ch button:hover{border-color:var(--ink)}.ch .bad{border:1.5px solid #b3261e;color:#b3261e;text-decoration:line-through}
+.ok{font-weight:700;border-radius:6px;padding:1px 8px;background:#f1f2f5}.ok.s{background:var(--serb)}.ok.e{background:var(--estb)}
+.why{min-height:1.6em;margin:8px 0 0!important;color:var(--soft);font-size:15.5px}.why b{color:var(--ink)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.word{display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;line-height:1.4}.word:hover{border-color:var(--ink)}.word b{display:block;font-size:18px}.word .en{margin-top:4px}.word.open .en{display:block}.word span{font-size:15.5px}
+.read{font-size:20px;line-height:1.95;max-width:40em}.read p{margin-bottom:14px}.w{border:0;border-bottom:2px dotted var(--gold);background:none;padding:0;line-height:1.3}
+#tip{position:fixed;z-index:9;background:var(--ink);color:#fff;border-radius:8px;padding:5px 12px;font-size:15px;max-width:260px;pointer-events:none}#tip[hidden]{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.line{font-size:19px;line-height:1.9;margin:0}
+.say{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:10px 0;font-weight:600;width:100%}.say::before{content:"🔊 ";font-weight:400}
+.talk{background:var(--red);color:#fff;border-radius:18px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:22px}.talk>div:first-child{flex:1 1 380px}.talk h3{margin:0 0 8px}.talk .en{color:#fff}.clock{font-size:56px;font-weight:700;line-height:1.1}.talk .pill{border-color:#fff;color:var(--ink)}
+textarea{width:100%;min-height:130px;border:1px solid #8f97a5;border-radius:12px;padding:12px 14px;font:inherit;color:inherit;background:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:34px}.lk{border:0;background:none;text-decoration:underline;color:var(--soft);font-weight:600;min-height:44px;padding:0}
+@media(max-width:760px){.two,.qs{grid-template-columns:minmax(0,1fr)}nav button{font-size:13px;padding:8px 4px;text-align:center;overflow-wrap:anywhere}nav small{font-size:12px}.card{padding:16px}.read{font-size:18px}th,td{padding:8px 5px;font-size:15px}header img{height:70px}}
+#drill{padding:24px}.big{font-size:clamp(21px,3vw,28px);line-height:1.7;font-weight:600;margin:14px 0 4px!important}.big .ch button{padding:4px 18px}.bar{display:flex;gap:5px}.bar i{flex:1;height:9px;border-radius:9px;background:var(--line)}.bar .g{background:var(--est)}.bar .b{background:var(--gold)}
+.big input{font:inherit;width:6.2em;border:0;border-bottom:3px solid var(--ink);padding:0 6px;background:var(--card);color:inherit}#mode .pill{border-width:1px;font-weight:600}#mode .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{border-radius:8px}}
+</style></head><body><div class="wrap">
+<header><img src="logo.png" alt="Spanish with Miriam"><div><h1>Practica ser y estar</h1><p>Seis secciones, unos 20 minutos. Puedes repetir la práctica siempre que quieras.</p><p class="en">Six sections, about 20 minutes. Repeat the practice as often as you like.</p></div><button class="pill" id="subs" aria-pressed="false">English subtitles</button></header>
+<nav id="nav" aria-label="Secciones"></nav>
+<main>
+<section class="step"><h2>La idea</h2><p class="soft">Lee los usos en voz alta y después elige.</p><p class="en">Read the uses out loud, then choose.</p>
+<div class="two"><div class="col ser"><h3>Ser</h3><b>Qué es y cómo es</b><span class="en">What something is and what it is like</span><dl>
+<dt>Nombre, origen y profesión</dt><dd>Soy Ana. Soy de Italia. Soy médica.<span class="en">Name, origin and job</span></dd>
+<dt>Descripción y carácter</dt><dd>Mi casa es grande. Pablo es simpático.<span class="en">Description and personality</span></dd>
+<dt>Hora y fecha</dt><dd>Son las tres. Hoy es lunes.<span class="en">Time and date</span></dd>
+<dt>Material</dt><dd>La mesa es de madera.<span class="en">What it is made of</span></dd>
+<dt>Dónde y cuándo es un evento</dt><dd>La fiesta es en mi casa.<span class="en">Where and when an event takes place</span></dd></dl></div>
+<div class="col est"><h3>Estar</h3><b>Dónde está y cómo está ahora</b><span class="en">Where something is and how it is right now</span><dl>
+<dt>Lugar de personas y cosas</dt><dd>Estoy en casa. El baño está allí.<span class="en">Location of people and things</span></dd>
+<dt>Cómo te sientes</dt><dd>Estoy cansada. Estamos contentos.<span class="en">How you feel</span></dd>
+<dt>La comida, cuando la pruebas</dt><dd>La sopa está muy rica.<span class="en">Food, when you taste it</span></dd>
+<dt>El resultado de una acción</dt><dd>La puerta está abierta.<span class="en">The result of an action</span></dd></dl></div></div>
+<div class="note"><b>Ojo:</b> la fiesta <span class="s">es</span> en el bar (un evento), pero el bar <span class="e">está</span> en el centro (un lugar).<span class="en">Careful: events use ser, but people, things and places use estar.</span></div>
+<h3>Las formas</h3><table><thead><tr><th></th><th class="s">ser</th><th class="e">estar</th></tr></thead><tbody id="forms"></tbody></table>
+<h3>Elige: ¿ser o estar?</h3><div class="qs" data-set="idea"></div></section>
+
+<section class="step"><h2>Vocabulario</h2><p class="soft">Toca una palabra para escucharla y ver la traducción.</p><p class="en">Tap a word to hear it and see the translation.</p><div id="vocab"></div>
+<h3>¿Qué palabra falta?</h3><div class="qs" data-set="falta"></div>
+<h3>Misma palabra, otro significado</h3><table><thead><tr><th></th><th class="s">con ser</th><th class="e">con estar</th></tr></thead><tbody>
+<tr><th>aburrido</th><td>La película es aburrida.<span class="en">boring</span></td><td>Estoy aburrido.<span class="en">bored</span></td></tr>
+<tr><th>listo</th><td>Mi hija es muy lista.<span class="en">clever</span></td><td>¿Estás lista? ¡Vamos!<span class="en">ready</span></td></tr>
+<tr><th>rico</th><td>Ese actor es rico.<span class="en">rich</span></td><td>La paella está rica.<span class="en">tasty</span></td></tr>
+<tr><th>malo</th><td>El malo de la película es él.<span class="en">the bad guy</span></td><td>Hoy no trabajo: estoy malo.<span class="en">ill</span></td></tr></tbody></table><br>
+<div class="qs" data-set="cambia"></div></section>
+
+<section class="step"><h2>Práctica</h2><p class="soft">Rondas de diez frases. Cada ronda es diferente y al final puedes repetir tus errores.</p><p class="en">Rounds of ten sentences. Every round is different and you can retry your mistakes.</p>
+<div class="tabs" id="filt"></div><div class="tabs" id="mode"></div><div class="card" id="drill"></div></section>
+
+<section class="step"><h2>Textos</h2><p class="soft">Las palabras con puntos tienen traducción: pasa el cursor o toca.</p><p class="en">Dotted words have a translation: hover or tap.</p>
+<h3>Para leer: Dos hermanas, dos vidas</h3><div class="read" id="t1"></div><button class="pill" id="hear">🔊 Escuchar el texto</button>
+<h3>¿Verdadero o falso?</h3><div class="qs" data-set="vf"></div>
+<h3>Para completar: Una boda en Sevilla</h3><div class="read" data-flow="boda"></div></section>
+
+<section class="step"><h2>En el día a día</h2><p class="soft">Elige una situación, completa el diálogo y léelo en voz alta.</p><p class="en">Choose a situation, complete the dialogue and read it aloud.</p>
+<div class="tabs" id="tabs"></div><div id="sit"></div>
+<h3>Frases para usar hoy</h3><p class="soft">Toca para escuchar y repite.</p><div class="two" id="frases" style="gap:0 28px"></div></section>
+
+<section class="step"><h2>Ahora tú</h2><p class="soft">Elige un tema y habla. Usa los dos verbos.</p><p class="en">Choose a topic and talk. Use both verbs.</p>
+<div class="two" id="temas"></div>
+<div class="talk"><div><h3>Un minuto sin parar</h3><p>Es… y es de… Es muy… Está en… Ahora está… porque…</p><p class="en">Talk for one minute using these sentence starters.</p></div><div><div class="clock" id="clock" role="timer">1:00</div><button class="pill" id="go">Empezar</button></div></div>
+<h3>Tu repaso</h3><div id="rev" class="card"></div>
+<h3><label for="notes">Mis notas</label></h3><textarea id="notes" placeholder="Escribe aquí palabras nuevas y correcciones"></textarea><p class="soft">Las notas se guardan solo en este navegador.<span class="en">Notes are saved in this browser only.</span></p>
+<button class="lk" id="reset">Borrar mis respuestas y empezar otra vez</button></section>
+</main>
+<div class="foot"><button class="pill" id="prev">← Anterior</button><button class="pill main" id="next">Siguiente →</button></div>
+<p class="soft" style="margin-top:30px">Spanish with Miriam · <a href="../../" style="color:inherit">Más clases</a></p></div><div id="tip" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const STEPS=[['La idea',2],['Vocabulario',3],['Práctica',5],['Textos',4],['Día a día',4],['Ahora tú',2]];
+const R={ident:['ser','nombre, origen o profesión'],desc:['ser','descripción o carácter'],hora:['ser','hora o fecha'],mat:['ser','material o ingrediente'],ev:['ser','dónde o cuándo es un evento'],
+lug:['estar','lugar de una persona o cosa'],sent:['estar','cómo te sientes o cómo estás ahora'],com:['estar','la comida cuando la pruebas'],res:['estar','cómo está una cosa ahora o resultado de una acción']};
+const FORMS=[['yo','soy','estoy'],['tú','eres','estás'],['él, ella, usted','es','está'],['nosotros/as','somos','estamos'],['vosotros/as','sois','estáis'],['ellos, ellas, ustedes','son','están']];
+// [antes, correcta, incorrecta, después, regla o explicación, inglés]
+const Q={
+idea:[['Ahora ','estoy','soy',' en casa.','lug','I am at home now.'],['Mi hermano ','es','está',' profesor.','ident','My brother is a teacher.'],['Hoy ','es','está',' lunes.','hora','Today is Monday.'],['La ventana ','está','es',' abierta.','res','The window is open.'],['La reunión ','es','está',' en la oficina.','ev','The meeting is in the office.'],['Mis amigos ','están','son',' en la playa.','lug','My friends are at the beach.']],
+falta:[['No puedo hablar ahora: estoy ','ocupada','abierta','.','ocupada = tienes cosas que hacer','I cannot talk now: I am busy.'],['Siempre pierdo las llaves: soy muy ','despistado','organizado','.','despistado = olvidas y pierdes cosas','I always lose my keys: I am very absent-minded.'],['No hay mesas libres: el bar está ','lleno','vacío','.','lleno = con mucha gente','There are no free tables: the bar is full.'],['Son las ocho y la tienda abre a las diez: está ','cerrada','rota','.','cerrada = no puedes entrar','It is eight and the shop opens at ten: it is closed.'],['Mañana tengo un examen y estoy ','nerviosa','vacía','.','nerviosa = no estás tranquila','I have an exam tomorrow and I am nervous.'],['El metro está a dos minutos: está muy ','cerca','lejos','.','dos minutos es poco: cerca','The metro is two minutes away: it is very close.']],
+cambia:[['Esta serie no me gusta: ','es','está',' muy aburrida.','ser aburrido = la serie no es interesante','I do not like this series: it is very boring.'],['¿','Estás','Eres',' listo? El taxi está aquí.','estar listo = preparado','Are you ready? The taxi is here.'],['¡Qué ','rica está','rica es',' esta tarta!','estar rico = tiene buen sabor','This cake is so tasty!'],['Aprende muy rápido: ','es','está',' muy lista.','ser listo = inteligente','She learns very fast: she is very clever.']],
+vf:[['Lucía es abogada. ','Verdadero','Falso','','«Ella es abogada»','Lucía is a lawyer.'],['La oficina de Lucía está lejos del río. ','Falso','Verdadero','','Está cerca del río.','Lucía’s office is far from the river.'],['La hermana de Lucía está un poco nerviosa. ','Verdadero','Falso','','Tiene un trabajo nuevo.','Lucía’s sister is a little nervous.'],['La fiesta es en un restaurante. ','Falso','Verdadero','','Es en casa de su madre.','The party is in a restaurant.']],
+boda:[['El sábado ','es','está','','ev'],[' la boda de mis amigos Elena y Javier. La boda ','es','está','','ev'],[' en una [iglesia|church] de Sevilla. La iglesia ','está','es','','lug'],[' en el centro. Después, la cena ','es','está','','ev'],[' en un restaurante que ','está','es','','lug'],[' cerca del río.¶Elena ','es','está','','ident'],[' médica y Javier ','es','está','','ident'],[' profesor. Hoy Elena ','está','es','','sent'],[' muy nerviosa, pero Javier no. Él ','es','está','','desc'],[' una persona muy tranquila.¶Yo ','estoy','soy','','lug'],[' en casa, [delante del armario|in front of the wardrobe]. Mi [vestido|dress] ','es','está','','desc'],[' azul y muy bonito, pero mis zapatos ','están','son','','res'],[' rotos. ¡Tengo que ir de compras!']]};
+const BANK=[["Yo ", "soy", "estoy", " de Argentina.", "ident", "I am from Argentina."],
+["Mi madre ", "es", "está", " enfermera.", "ident", "My mother is a nurse."],
+["Nosotros ", "somos", "estamos", " estudiantes de español.", "ident", "We are Spanish students."],
+["¿Tú ", "eres", "estás", " la hermana de Pablo?", "ident", "Are you Pablo’s sister?"],
+["Estos zapatos ", "son", "están", " de Italia.", "ident", "These shoes are from Italy."],
+["Mi barrio ", "es", "está", " muy tranquilo y bonito.", "desc", "My neighbourhood is very quiet and pretty."],
+["Mis vecinos ", "son", "están", " muy simpáticos.", "desc", "My neighbours are very nice."],
+["El coche de Ana ", "es", "está", " rojo.", "desc", "Ana’s car is red."],
+["Vosotros ", "sois", "estáis", " altos.", "desc", "You are tall."],
+["Mi piso ", "es", "está", " pequeño, pero tiene mucha luz.", "desc", "My flat is small, but it has a lot of light."],
+["Tú ", "eres", "estás", " una persona muy organizada.", "desc", "You are a very organised person."],
+["Hoy ", "es", "está", " martes.", "hora", "Today is Tuesday."],
+["Ya ", "son", "están", " las diez de la noche.", "hora", "It is already ten at night."],
+["", "Es", "Está", " la una y media.", "hora", "It is half past one."],
+["Mañana ", "es", "está", " el 3 de mayo.", "hora", "Tomorrow is the 3rd of May."],
+["La mesa ", "es", "está", " de madera.", "mat", "The table is made of wood."],
+["Este jersey ", "es", "está", " de lana.", "mat", "This jumper is made of wool."],
+["Las botellas ", "son", "están", " de plástico.", "mat", "The bottles are made of plastic."],
+["La clase ", "es", "está", " en el aula 3.", "ev", "The class is in room 3."],
+["El concierto ", "es", "está", " en la plaza.", "ev", "The concert is in the square."],
+["Las reuniones ", "son", "están", " los lunes.", "ev", "The meetings are on Mondays."],
+["La cena de Navidad ", "es", "está", " en casa de mis padres.", "ev", "Christmas dinner is at my parents’ house."],
+["El examen ", "es", "está", " a las nueve.", "ev", "The exam is at nine."],
+["Yo ", "estoy", "soy", " en el autobús.", "lug", "I am on the bus."],
+["El supermercado ", "está", "es", " al lado del banco.", "lug", "The supermarket is next to the bank."],
+["¿Dónde ", "están", "son", " mis gafas?", "lug", "Where are my glasses?"],
+["Nosotros ", "estamos", "somos", " en la cola del cine.", "lug", "We are in the cinema queue."],
+["Madrid ", "está", "es", " en el centro de España.", "lug", "Madrid is in the centre of Spain."],
+["¿Vosotros ", "estáis", "sois", " en casa?", "lug", "Are you at home?"],
+["Hoy yo ", "estoy", "soy", " muy cansado.", "sent", "I am very tired today."],
+["Laura ", "está", "es", " preocupada por el examen.", "sent", "Laura is worried about the exam."],
+["¿Tú ", "estás", "eres", " enfermo?", "sent", "Are you ill?"],
+["Nosotras ", "estamos", "somos", " contentas con el hotel.", "sent", "We are happy with the hotel."],
+["Los niños ", "están", "son", " nerviosos: mañana viajan.", "sent", "The children are nervous: they travel tomorrow."],
+["¡Mmm! El café ", "está", "es", " muy bueno.", "com", "Mmm! The coffee is very good."],
+["Estas patatas ", "están", "son", " un poco saladas.", "com", "These potatoes are a bit salty."],
+["¡Qué rico ", "está", "es", " el pescado!", "com", "The fish is so tasty!"],
+["Las tiendas ", "están", "son", " cerradas los domingos.", "res", "The shops are closed on Sundays."],
+["El ascensor ", "está", "es", " roto.", "res", "The lift is broken."],
+["La cocina ya ", "está", "es", " limpia.", "res", "The kitchen is clean now."],
+["El bar ", "está", "es", " lleno de gente.", "res", "The bar is full of people."],
+["Las ventanas ", "están", "son", " abiertas.", "res", "The windows are open."]];
+const FIL=[['Mezcla',null],['Lugar o evento',['lug','ev']],['Cómo es o cómo está',['desc','sent','com','res']],['Origen, hora y material',['ident','hora','mat']]];
+const VOC=[['Cómo soy','Mi carácter: con ser','My personality: with ser','ser',[['tranquilo, tranquila','Mi padre es muy tranquilo.','calm'],['organizado, organizada','Eres muy organizada.','organised'],['despistado, despistada','Soy un poco despistado.','absent-minded'],['trabajador, trabajadora','Mis compañeros son trabajadores.','hard-working'],['simpático, simpática','La vecina es simpática.','nice, friendly']]],
+['Cómo estoy','Hoy o ahora: con estar','Today or now: with estar','est',[['cansado, cansada','Hoy estoy cansada.','tired'],['contento, contenta','Estamos contentos con el piso.','happy'],['nervioso, nerviosa','Estoy nervioso por la entrevista.','nervous'],['ocupado, ocupada','¿Estás ocupado?','busy'],['preocupado, preocupada','Mi madre está preocupada.','worried']]],
+['Cómo están las cosas','El resultado: con estar','The result: with estar','est',[['abierto, abierta','La farmacia está abierta.','open'],['cerrado, cerrada','El banco está cerrado.','closed'],['lleno, llena','El autobús está lleno.','full'],['vacío, vacía','La nevera está vacía.','empty'],['roto, rota','Mi móvil está roto.','broken']]],
+['Dónde está','El lugar: con estar','The place: with estar','est',[['cerca de','Estoy cerca de tu casa.','near'],['lejos de','El aeropuerto está lejos de aquí.','far from'],['al lado de','El bar está al lado del banco.','next to'],['encima de','El móvil está encima de la mesa.','on top of'],['a cinco minutos de','Estamos a cinco minutos del centro.','five minutes from']]]];
+const T1=['Mi hermana Lucía y yo {somos} muy diferentes. Ella {es} [abogada|lawyer] y yo {soy} [diseñadora|designer]. Lucía {es} organizada y muy trabajadora. Yo {soy} más tranquila y un poco [despistada|absent-minded].',
+'Lucía vive en Bilbao. Su oficina {está} en el centro, cerca del río. Esta semana {está} muy cansada porque tiene mucho trabajo. Cuando hablamos por teléfono, siempre {está} [ocupada|busy].',
+'Yo vivo en Valencia. Mi piso {es} pequeño, pero {es} bonito y {está} [al lado del|next to the] mercado. Ahora {estoy} contenta porque tengo un trabajo nuevo, pero también {estoy} un poco nerviosa.',
+'{Somos} diferentes, pero {estamos} muy [unidas|close (as a family)]. El sábado {es} el cumpleaños de nuestra madre. La fiesta {es} en su casa y vamos a comer todos juntos.'];
+const T1EN=['My sister Lucía and I are very different. She is a lawyer and I am a designer. Lucía is organised and very hard-working. I am calmer and a bit absent-minded.','Lucía lives in Bilbao. Her office is in the centre, near the river. This week she is very tired because she has a lot of work. When we talk on the phone, she is always busy.','I live in Valencia. My flat is small, but it is pretty and it is next to the market. I am happy now because I have a new job, but I am also a little nervous.','We are different, but we are very close. Saturday is our mother’s birthday. The party is at her house and we are all going to eat together.'];
+const SIT=[['En el mercado','Good morning. Are the tomatoes fresh? / Yes, they are from a village near here. / And the bread? Where is it? / Over there, on the right.',
+[['— Buenos días. ¿','Están','Son','','res'],[' frescos los tomates?¶— Sí, ','son','están','','ident'],[' de un pueblo de aquí cerca.¶— ¿Y el pan? ¿Dónde ','está','es','','lug'],['?¶— Allí, a la derecha.']]],
+['En el restaurante','How is the soup? / It is very tasty, thank you. / And the meat? / It is a bit cold. / Sorry! And would you like dessert? / What is the cake made of? / Chocolate.',
+[['— ¿Qué tal la sopa?¶— ','Está','Es','','com'],[' muy rica, gracias.¶— ¿Y la carne?¶— ','Está','Es','','res'],[' un poco fría.¶— ¡Perdón! ¿Y quiere postre?¶— ¿De qué ','es','está','','mat'],[' la tarta?¶— De chocolate.']]],
+['En la calle','Excuse me, is the pharmacy far? / No, it is five minutes away. It is a white building. / Do you know if it is open? / Yes, until nine.',
+[['— Perdona, ¿la farmacia ','está','es','','lug'],[' lejos?¶— No, ','está','es','','lug'],[' a cinco minutos. ','Es','Está','','desc'],[' un edificio blanco.¶— ¿Sabes si ','está','es','','res'],[' abierta?¶— Sí, hasta las nueve.']]],
+['Por teléfono','Hi! Are you busy? / A bit. I am at work. / One question: what time is dinner? / It is at nine, at my place.',
+[['— ¡Hola! ¿','Estás','Eres','','sent'],[' ocupada?¶— Un poco. ','Estoy','Soy','','lug'],[' en el trabajo.¶— Una pregunta: ¿a qué hora ','es','está','','ev'],[' la cena?¶— ','Es','Está','','ev'],[' a las nueve, en mi casa.']]],
+['En casa','Where are my keys? / They are on the table. / What time is it? / It is eight o’clock. We are late! Are you ready? / Yes, let’s go.',
+[['— ¿Dónde ','están','son','','lug'],[' mis llaves?¶— Encima de la mesa.¶— ¿Qué hora ','es','está','','hora'],['?¶— ','Son','Están','','hora'],[' las ocho. ¡Vamos tarde! ¿','Estás','Eres','','sent'],[' listo?¶— Sí, vamos.']]],
+['En el médico','Good morning. How are you? / I am not well. I am very tired. / What is your job? / I am a waitress and I work at night.',
+[['— Buenos días. ¿Cómo ','está','es','','sent'],[' usted?¶— No ','estoy','soy','','sent'],[' bien. Siempre tengo sueño.¶— ¿Cuál ','es','está','','ident'],[' su profesión?¶— ','Soy','Estoy','','ident'],[' camarera y trabajo por la noche.']]]];
+SIT[5][1]='Good morning. How are you? / I am not well. I am always sleepy. / What is your job? / I am a waitress and I work at night.';
+const FR=[['¿Cómo estás?','How are you?'],['¿De dónde eres?','Where are you from?'],['¿Dónde está el baño?','Where is the toilet?'],['¿Está abierto?','Is it open?'],['Está muy rico.','It is very tasty.'],['¿A qué hora es la clase?','What time is the class?'],['Estoy cerca, a cinco minutos.','I am close, five minutes away.'],['¿Cómo es tu barrio?','What is your neighbourhood like?']];
+const TEMAS=[['Una persona importante','Someone important',[['¿Quién es? ¿De dónde es?','Who is it? Where are they from?'],['¿Cómo es su carácter?','What is their personality like?'],['¿Dónde está y cómo está ahora?','Where are they and how are they now?']]],['Tu casa y tu barrio','Your home and neighbourhood',[['¿Cómo es tu casa?','What is your home like?'],['¿Dónde está? ¿Qué está cerca?','Where is it? What is nearby?'],['¿Qué lugar del barrio está siempre lleno?','Which place is always full?']]],['Tu mercado o supermercado','Your market or supermarket',[['¿Dónde está? ¿Cómo es?','Where is it? What is it like?'],['¿A qué hora está abierto?','When is it open?'],['¿Qué comida está muy rica allí?','Which food is very tasty there?']]],['La próxima fiesta','The next party',[['¿De quién es la fiesta?','Whose party is it?'],['¿Cuándo y dónde es?','When and where is it?'],['¿Cómo estás tú antes de una fiesta?','How do you feel before a party?']]]];
+for(const i in SIT)Q['sit'+i]=SIT[i][2];
+let st={step:0,sit:0,done:{},err:{},subs:false,notes:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('swm-ser-estar')||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem('swm-ser-estar',JSON.stringify(st))}catch(_){}};
+const en=s=>`<span class="en" lang="en">${s}</span>`,SER=['soy','eres','es','somos','sois','son'];
+const cls=f=>{const w=f.toLowerCase().split(' ').pop();return SER.includes(w)?'s':/^est/.test(w)?'e':''};
+const rich=s=>s.replace(/\{(.+?)\}/g,(_,v)=>`<b class="${cls(v)}">${v}</b>`).replace(/\[(.+?)\|(.+?)\]/g,(_,a,b)=>`<button class="w" data-tip="${b}">${a}</button>`);
+const gap=(set,i)=>{const q=Q[set][i],k=set+'-'+i;if(!q[1])return'';return st.done[k]?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:`<span class="ch">${(set==='vf'?['Verdadero','Falso']:(i*7+set.length)%3?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-k="${k}" data-v="${x}">${x}</button>`).join('')}</span>`};
+const why=q=>R[q[4]]?`<b class="${R[q[4]][0]==='ser'?'s':'e'}">${R[q[4]][0]}</b>: ${R[q[4]][1]}.`:q[4]+(/[.!?]$/.test(q[4])?'':'.');
+function draw(set){const el=$(`[data-set="${set}"]`);
+ if(el)el.innerHTML=Q[set].map((q,i)=>`<div class="q"><p>${q[0]}${gap(set,i)}${q[3]}</p>${en(q[5])}<p class="why" role="status" id="w-${set}-${i}">${st.done[set+'-'+i]?why(q):''}</p></div>`).join('');
+ const f=$(`[data-flow="${set}"]`);
+ if(f){const L=set.startsWith('sit');f.innerHTML=Q[set].map((q,i)=>rich(q[0])+gap(set,i)).join('').split('¶').map(p=>`<p class="${L?'line':''}">${p}</p>`).join('')+`<p class="why" role="status" id="w-${set}"></p>`}}
+function sit(){$('#tabs').innerHTML=SIT.map((s,i)=>`<button class="pill" data-s="${i}" aria-pressed="${i===st.sit}">${s[0]}${s[2].every((q,j)=>!q[1]||st.done['sit'+i+'-'+j])?' ✓':''}</button>`).join('')}
+function sitBox(){const s=SIT[st.sit];$('#sit').innerHTML=`<div class="card"><h3>${s[0]}</h3><div data-flow="sit${st.sit}"></div>${en(s[1])}</div>`;draw('sit'+st.sit)}
+function rev(){const n=Object.keys(st.done).length,bad=Object.keys(st.err),first=Object.keys(st.done).filter(k=>!st.err[k]).length;
+ const rules=[...new Set(bad.map(k=>{const[a,b]=k.split('-');return Q[a][b][4]}).filter(r=>R[r]))];
+ $('#rev').innerHTML=!n?'<p>Aquí ves tus resultados cuando completas los ejercicios.</p>'+en('Your results appear here when you do the exercises.'):`<p><b>${first} de ${n}</b> respuestas correctas a la primera.</p>${en(first+' of '+n+' answers right first time.')}${rules.length?`<p>Para repasar:</p><ul>${rules.map(r=>`<li><b class="${R[r][0]==='ser'?'s':'e'}">${R[r][0]}</b>: ${R[r][1]}</li>`).join('')}</ul>`:''}`}
+function go(i,top){st.step=Math.max(0,Math.min(5,i));save();$$('.step').forEach((s,j)=>s.classList.toggle('on',j===st.step));
+ $('#nav').innerHTML=STEPS.map((s,j)=>`<button data-go="${j}" ${j===st.step?'aria-current="step"':''}>${s[0]}<small>${s[1]} min</small></button>`).join('');
+ $('#prev').style.visibility=st.step?'':'hidden';$('#next').style.visibility=st.step<5?'':'hidden';if(st.step===5)rev();hush();if(top)scrollTo(0,0)}
+function subs(){document.body.classList.toggle('subs',st.subs);$('#subs').setAttribute('aria-pressed',st.subs)}
+// rondas de práctica
+let dr=null;const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+function round(list){const f=FIL[st.fil||0][1];dr={q:list||mix(BANK.filter(q=>!f||f.includes(q[4]))).slice(0,10),i:0,r:[],miss:false,ok:false};drill()}
+function drill(msg){
+ $('#filt').innerHTML=FIL.map((f,i)=>`<button class="pill" data-f="${i}" aria-pressed="${i===(st.fil||0)}">${f[0]}</button>`).join('');
+ $('#mode').innerHTML=['Elegir','Escribir'].map((m,i)=>`<button class="pill" data-m="${i}" aria-pressed="${i===(st.mode||0)}">${m}</button>`).join('');
+ const d=dr,bar=`<div class="bar" aria-hidden="true">${d.q.map((_,i)=>`<i class="${d.r[i]===undefined?'':d.r[i]?'g':'b'}"></i>`).join('')}</div>`,el=$('#drill');
+ if(d.i>=d.q.length){const ok=d.r.filter(Boolean).length,bad=d.q.filter((_,i)=>!d.r[i]);
+  el.innerHTML=bar+`<p class="big">${ok} de ${d.q.length} a la primera</p>${en(ok+' of '+d.q.length+' right first time')}${bad.length?'<p>Lee otra vez estas frases:</p><ul>'+bad.map(q=>`<li>${q[0]}<b class="${cls(q[1])}">${q[1]}</b>${q[3]} <span class="soft">(${R[q[4]][1]})</span></li>`).join('')+'</ul>':'<p>¡Ronda perfecta!</p>'}<div class="tabs" style="margin:16px 0 0"><button class="pill main" data-d="new">Otra ronda</button>${bad.length?'<button class="pill" data-d="bad">Repetir mis errores</button>':''}</div>`;return}
+ const q=d.q[d.i],w=st.mode===1;
+ el.innerHTML=bar+`<p class="big">${q[0]}${d.ok?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:w?'<input id="ans" aria-label="Escribe el verbo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">':`<span class="ch">${(SER.includes(q[1].toLowerCase())?[q[1],q[2]]:[q[2],q[1]]).map(x=>`<button data-a="${x}">${x}</button>`).join('')}</span>`}${q[3]}</p>${en(q[5])}<p class="why" role="status">${msg||(w&&!d.ok?'Escribe la forma correcta de ser o estar.':'')}</p><div class="tabs" style="margin:14px 0 0">${d.ok?'<button class="pill main" data-d="next" id="dn">Siguiente frase →</button>':w?'<button class="pill main" data-d="check">Comprobar</button>':''}</div>`;
+ const f=d.ok?$('#dn'):$('#ans');if(f&&st.step===2)f.focus({preventScroll:true})}
+function answer(v){const d=dr,q=d.q[d.i],n=x=>x.trim().toLowerCase(),na=x=>n(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(!n(v))return;
+ if(n(v)===n(q[1])){if(d.r[d.i]===undefined)d.r[d.i]=true;d.ok=true;drill('<b>¡Correcto!</b> '+why(q));return}
+ if(na(v)===na(q[1])){$('#drill .why').innerHTML='<b>Casi.</b> Mira la tilde.';return}
+ d.r[d.i]=false;const sv=SER.includes(n(q[1]))?'ser':'estar',same=(SER.includes(n(v))?'ser':/^est/.test(n(v))?'estar':'')===sv;
+ const m='<b>Todavía no.</b> '+(same?'El verbo es correcto, pero mira la persona.':why(q));
+ if(st.mode===1)$('#drill .why').innerHTML=m;else{const b=$(`#drill [data-a="${v}"]`);b.className='bad';$('#drill .why').innerHTML=m}}
+// voz: español de España
+const syn=window.speechSynthesis;const hush=()=>{if(syn)syn.cancel();$('#hear').textContent='🔊 Escuchar el texto'};
+function say(t,end){if(!syn)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;const v=syn.getVoices().find(v=>/^es[-_]ES/i.test(v.lang));if(v)u.voice=v;if(end)u.onend=end;syn.speak(u)}
+if(syn)syn.getVoices();
+$('#forms').innerHTML=FORMS.map(f=>`<tr><th scope="row">${f[0]}</th><td class="s">${f[1]}</td><td class="e">${f[2]}</td></tr>`).join('');
+$('#vocab').innerHTML=VOC.map(g=>`<h3>${g[0]} <span class="${g[3][0]}" style="font-size:16px">${g[1]}</span>${en(g[2])}</h3><div class="words">${g[4].map(w=>`<button class="word" data-say="${w[0]}. ${w[1]}"><b>${w[0]}</b><span>${w[1]}</span>${en(w[2])}</button>`).join('')}</div>`).join('');
+$('#t1').innerHTML=T1.map((p,i)=>`<p>${rich(p)}${en(T1EN[i])}</p>`).join('');
+$('#frases').innerHTML=FR.map(f=>`<button class="say" data-say="${f[0]}">${f[0]}${en(f[1])}</button>`).join('');
+$('#temas').innerHTML=TEMAS.map(t=>`<div class="card"><h3>${t[0]}</h3>${en(t[1])}${t[2].map(q=>`<p>${q[0]}${en(q[1])}</p>`).join('')}</div>`).join('');
+$('#notes').value=st.notes;$('#notes').oninput=e=>{st.notes=e.target.value;save()};
+const tip=$('#tip');function showTip(b){tip.textContent=b.dataset.tip;tip.hidden=false;const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';tip.style.top=(r.top>50?r.top-tip.offsetHeight-6:r.bottom+6)+'px'}
+document.addEventListener('mouseover',e=>{const b=e.target.closest('.w');b?showTip(b):tip.hidden=true});document.addEventListener('focusin',e=>{const b=e.target.closest('.w');b?showTip(b):tip.hidden=true});addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+let iv=0;function timer(){const c=$('#clock'),g=$('#go');if(iv){clearInterval(iv);iv=0;c.textContent='1:00';g.textContent='Empezar';return}const t=Date.now()+60000;g.textContent='Parar';iv=setInterval(()=>{const s=Math.max(0,Math.ceil((t-Date.now())/1000));c.textContent=s===60?'1:00':'0:'+String(s).padStart(2,'0');if(!s){clearInterval(iv);iv=0;c.textContent='¡Bien!';g.textContent='Otra vez'}},200)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){const[set,i]=d.k.split('-'),q=Q[set][i],ok=d.v===q[1],flow=!!$(`[data-flow="${set}"]`);
+  if(ok){st.done[d.k]=1;draw(set);if(set.startsWith('sit'))sit()}else{st.err[d.k]=1;b.className='bad'}save();
+  $('#w-'+(flow?set:d.k)).innerHTML=`<b>${ok?'¡Correcto!':'Todavía no.'}</b> ${why(q)}`}
+ else if(d.f){st.fil=+d.f;save();round()}else if(d.m){st.mode=+d.m;save();dr.i<dr.q.length?drill():round()}
+ else if(d.a)answer(d.a);
+ else if(d.d){if(d.d==='next'){dr.i++;dr.ok=false;drill()}else if(d.d==='check')answer($('#ans').value);else round(d.d==='bad'?mix(dr.q.filter((_,i)=>!dr.r[i])):null)}
+ else if(d.go)go(+d.go,1);else if(d.s){st.sit=+d.s;save();sit();sitBox()}
+ else if(d.say){b.classList.toggle('open');say(d.say)}
+ else if(d.tip)showTip(b);
+ else if(b.id==='hear'){if(syn&&syn.speaking)hush();else{say(T1.join(' ').replace(/[{}]/g,'').replace(/\[(.+?)\|.+?\]/g,'$1'),hush);b.textContent='⏹ Parar'}}
+ else if(b.id==='next')go(st.step+1,1);else if(b.id==='prev')go(st.step-1,1);
+ else if(b.id==='subs'){st.subs=!st.subs;subs();save()}
+ else if(b.id==='go')timer();
+ else if(b.id==='reset'){st.done={};st.err={};st.sit=0;all();go(0,1)}});
+function all(){['idea','falta','cambia','vf','boda'].forEach(draw);sit();sitBox()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();answer(e.target.value)}});
+round();all();subs();go(st.step);
+}
+</script></body></html>

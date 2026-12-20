@@ -46,6 +46,11 @@ window.CATALOGO = [
     niveles: ["A2"], temas: ["gramatica"], url: "clases/tres-pasados-dia-a-dia/"
   },
   {
+    icono: "🏡", titulo: "Practica ser y estar", en: "Practise ser and estar",
+    desc: "Rondas de práctica, vocabulario, textos y situaciones cotidianas en unos 20 minutos.", descEn: "Practice rounds, vocabulary, texts and everyday situations in about 20 minutes.",
+    niveles: ["A2"], temas: ["gramatica", "vocabulario", "conversacion"], url: "clases/ser-y-estar/"
+  },
+  {
     icono: "📅", titulo: "Ayer, hoy y mañana", en: "Yesterday, today and tomorrow",
     desc: "Seis temas para hablar en pasado, presente y futuro, con gramática y un reto de un minuto.", descEn: "Six topics to talk about in the past, present and future, with grammar and a one-minute challenge.",
     niveles: ["A2", "B1"], temas: ["gramatica", "conversacion"], url: "clases/ayer-hoy-y-manana/"
