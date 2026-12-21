@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temas para hablar · Spanish with Miriam</title>
-<meta name="claude:search" content="Interactive Spanish learning platform with a home screen of themed lessons about daily life, Christmas customs around the world, winter adventures, fun facts about the world, animals, inventions and Spanish, the end of the year, New Year wishes and resolutions, with per-student tracking of lessons already taught. Each lesson has tabs for grammar, vocabulary with English on hover, a reading with choices, a gap-fill text, a quiz, conversation cards and homework. Light red, gold and cream design with an English subtitles switch.">
+<meta name="claude:search" content="Interactive Spanish learning platform with a home screen of themed lessons about adult life (money, starting a business, hobbies, technology, living abroad), Christmas customs around the world, winter adventures, fun facts about the world, animals, inventions and Spanish, the end of the year, New Year wishes and resolutions, with per-student tracking of lessons already taught. Each lesson has tabs for grammar, vocabulary with English on hover, a reading with choices, a gap-fill text, a quiz, conversation cards and homework. Light red, gold and cream design with an English subtitles switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Estilo Spanish with Miriam: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins; siempre fondo claro
@@ -138,6 +138,26 @@ footer{padding-bottom:80px}
 .card.given{background:#f2f2f2;border-color:#d6d6d6;color:#8a8a8a}
 .card.given .num,.card.given .ob{color:#9a9a9a}.card.given .tt{color:#7a7a7a}
 .card .gv{font-size:13px;font-weight:600;color:#6f6f6f;background:#e4e4e4;border-radius:99px;padding:1px 10px;align-self:flex-start}
+/* Portada compacta: todo en una pantalla, con un icono grande por tema */
+.intro.compact{padding:10px 16px;margin-bottom:12px;font-size:14.5px;line-height:1.55}
+.seg{margin-bottom:10px;padding:8px 12px}
+h2.gh{font-size:16px;margin:10px 0 7px;padding-bottom:3px;border-bottom-width:2px}
+h2.gh .en{font-size:13px;margin-left:6px}
+main.wide{max-width:1240px;padding-top:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;padding:7px 6px 8px;min-height:0;border:2px solid var(--line);border-radius:14px;background:#fff;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--gold);background:#fff}
+.tile .pic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;margin-bottom:1px}
+.g-vida .pic{background:var(--cream)}.g-findeano .pic{background:#fdeacb}.g-navidad .pic{background:var(--pink)}.g-curiosidades .pic{background:#e3f1ea}
+.tile .tn{font-size:11.5px;font-weight:700;color:var(--red);letter-spacing:.3px}
+.tile .tt{font-size:13px;font-weight:600;line-height:1.25;text-wrap:balance}
+.tile .tt .en{font-size:12px;font-weight:400}
+.tile.given{background:#f2f2f2;border-color:#d6d6d6}
+.tile.given .pic{background:#e2e2e2;filter:grayscale(1);opacity:.6}
+.tile.given .tn{color:#6f6f6f}.tile.given .tt{color:#8a8a8a}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}.tile .pic{width:46px;height:46px;font-size:26px}.tile .tt{font-size:12.5px}}
 #given.on{background:#e9e9e9;border-color:#bdbdbd;color:#555}
 
 @media(max-width:600px){.tabs{flex-wrap:nowrap}.logo{width:84px}.hbtns{margin-left:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0}.stack td{border:0;padding:2px 0}.stack td:first-child{font-size:15.5px}.w::after{white-space:normal;width:max-content;max-width:200px}}
@@ -159,6 +179,7 @@ footer{padding-bottom:80px}
 <script src="textos-canva.js"></script>
 <script src="temas-navidad.js"></script>
 <script src="temas-curiosidades.js"></script>
+<script src="temas-vida-adulta.js"></script>
 <script>
 {
 const FIN = [
@@ -284,13 +305,17 @@ const FIN = [
  tareaEn:"Write your list: 2 kept, 2 pending and 3 new resolutions."}
 ];
 
-const C = (window.TEMAS_VIDA || []).concat(FIN, window.TEMAS_NAVIDAD || [], window.TEMAS_CURIOSIDADES || []).map((t, i) => Object.assign(t, {n: i + 1}));
+const OLD = (window.TEMAS_VIDA || []).concat(FIN, window.TEMAS_NAVIDAD || [], window.TEMAS_CURIOSIDADES || []);
+const C = (window.TEMAS_VIDA || []).concat(window.TEMAS_VIDA2 || [], FIN, window.TEMAS_NAVIDAD || [], window.TEMAS_CURIOSIDADES || []).map((t, i) => Object.assign(t, {n: i + 1}));
 const GRUPOS = [['vida', 'Mi vida', 'My life'], ['findeano', 'Fin de año', 'End of the year'], ['navidad', 'Navidad: costumbres y aventuras', 'Christmas: customs and adventures'], ['curiosidades', 'Curiosidades', 'Fun facts']];
 const $ = s => document.querySelector(s), app = $('#app');
 const store = {
   get(k, d) { try { const v = localStorage.getItem('swm-temas-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
   set(k, v) { try { localStorage.setItem('swm-temas-' + k, JSON.stringify(v)) } catch (e) {} }
 };
+/* Lo guardado (notas, frases, tarea) va por nombre de tema; se copian las claves antiguas por número */
+const tk = c => 't-' + c.tema;
+try { if (!store.get('migr-v2', false)) { OLD.forEach((t, i) => { ['mine-', 'wr-', 'notas-tema-'].forEach(p => { const v = store.get(p + (i + 1), null); if (v !== null && store.get(p + 't-' + t.tema, null) === null) store.set(p + 't-' + t.tema, v) }) }); store.set('migr-v2', true) } } catch (e) {}
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const en = (t, tag = 'div') => t ? `<${tag} class="en">${esc(t)}</${tag}>` : '';
 const norm = s => s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!¡?¿]/g, '');
@@ -327,6 +352,7 @@ const seg = {
 };
 
 function home() {
+  app.classList.add('wide');
   setNotes('inicio', 'Notas generales');
   const al = seg.cur(), G = al ? seg.of(al) : {};
   const segHTML = () => `<div class="seg"><b>👩‍🏫 Seguimiento:</b>
@@ -335,20 +361,19 @@ function home() {
     ${al ? `<button id="sdel">Quitar a ${esc(al)}</button>` : ''}
     <span class="cnt">${al ? `Dados con ${esc(al)}: ${C.filter(c => G[c.tema]).length} de ${C.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>`;
   app.innerHTML = `
-  <div class="intro">
+  <div class="intro compact">
     <p><b>¿Cómo funciona?</b> Elige un <b>tema</b>. En cada una estudias la <b>gramática</b>, aprendes <b>vocabulario</b>, lees un <b>texto</b> y después <b>completas</b> otro texto del mismo tema. Al final, hablas con las <b>cartas de conversación</b>.</p>
     ${en('Choose a topic. In each one you study grammar, learn vocabulary, read a text and then complete another text on the same theme. At the end you talk with the conversation cards.')}
   </div>
   ${segHTML()}
-  ${GRUPOS.map(g => `<h2 style="margin-top:26px">${g[1]}${en(g[2], 'span')}</h2>
-  <div class="grid">${C.filter(c => c.grupo === g[0]).map(c => `
-    <button class="card ${G[c.tema] ? 'given' : ''}" data-n="${c.n}">
-      <span class="num">${c.icono} Tema ${c.n}</span>
-      ${G[c.tema] ? `<span class="gv">✓ Dado con ${esc(al)}</span>` : ''}
+  <div class="cols">${[['vida', 'findeano'], ['navidad', 'curiosidades']].map(col => `<div class="col">${GRUPOS.filter(g => col.includes(g[0])).map(g => `<h2 class="gh">${g[1]}${en(g[2], 'span')}</h2>
+  <div class="tiles">${C.filter(c => c.grupo === g[0]).map(c => `
+    <button class="tile g-${g[0]} ${G[c.tema] ? 'given' : ''}" data-n="${c.n}" title="${esc(c.objetivo)}">
+      <span class="pic" aria-hidden="true">${c.icono}</span>
+      <span class="tn">Tema ${c.n}${G[c.tema] ? ' · ✓ Dado' : ''}</span>
       <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
-      <span class="ob">${esc(c.objetivo)}</span>
-    </button>`).join('')}</div>`).join('')}`;
-  app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
+    </button>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
+  app.querySelectorAll('.tile').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
   $('#salum').onchange = e => { store.set('alumno', e.target.value); home() };
   const add = () => { const v = $('#snew').value.trim(); if (!v) return; const L = seg.list(); if (!L.includes(v)) store.set('alumnos', L.concat(v)); store.set('alumno', v); home() };
   $('#sadd').onclick = add; $('#snew').onkeydown = e => { if (e.key === 'Enter') add() };
@@ -381,7 +406,7 @@ function pGramatica(c) {
   <div class="box rec"><b class="t">Para recordar:</b> ${esc(c.rec)}${en(c.recEn)}</div>
   <div class="box ojo"><b class="t">Ojo:</b> ${esc(c.ojo)}${en(c.ojoEn)}</div>
   <h3>Tu ejemplo</h3><p>Escribe una frase con cada estructura sobre ti.</p>
-  ${c.estructuras.map((e, k) => `<div class="q"><div class="qt">${esc(e.e)}</div><input style="width:100%" data-mine="${k}" value="${esc((store.get('mine-' + c.n, {}))[k] || '')}" placeholder="Tu frase…"></div>`).join('')}`;
+  ${c.estructuras.map((e, k) => `<div class="q"><div class="qt">${esc(e.e)}</div><input style="width:100%" data-mine="${k}" value="${esc((store.get('mine-' + tk(c), {}))[k] || '')}" placeholder="Tu frase…"></div>`).join('')}`;
 }
 function pVocab(c) {
   return `<p class="hint">Pasa el cursor por encima de una palabra (o tócala en el móvil) para ver la traducción en inglés.</p>
@@ -416,7 +441,7 @@ function pCartas(c) {
 }
 function pTarea(c) {
   return `<div class="task"><h3 style="margin-top:0">Para la próxima clase</h3>${esc(c.tarea)}${en(c.tareaEn)}</div>
-  <textarea id="wr" placeholder="Escribe aquí tu texto (se guarda en este navegador)…">${esc(store.get('wr-' + c.n, ''))}</textarea>
+  <textarea id="wr" placeholder="Escribe aquí tu texto (se guarda en este navegador)…">${esc(store.get('wr-' + tk(c), ''))}</textarea>
   <p><button id="wcopy">Copiar texto para enviárselo a tu profesora</button></p>
   <h3>Antes de terminar, comprueba</h3>
   <ul class="list"><li>☐ Puedo usar las ${c.estructuras.length} estructuras de hoy sin mirar.</li><li>☐ Recuerdo al menos 8 palabras nuevas.</li><li>☐ He hablado con al menos tres cartas.</li></ul>`;
@@ -447,7 +472,8 @@ const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática',
 
 function clase(n) {
   const c = C.find(x => x.n === n); if (!c) return home();
-  setNotes('tema-' + n, 'Notas · Tema ' + n + ': ' + c.tema);
+  app.classList.remove('wide');
+  setNotes('tema-' + tk(c), 'Notas · Tema ' + n + ': ' + c.tema);
   app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
   <div class="chead"><div class="ic">${c.icono}</div><div><span class="pill red">Tema ${c.n}</span><h2>${esc(c.tema)}</h2>${en(c.temaEn)}</div></div>
   <div class="goal"><b>🎯 Objetivo:</b> ${esc(c.objetivo)}${en(c.objetivoEn)}</div>
@@ -466,7 +492,7 @@ function clase(n) {
   $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length) location.hash = 'clase-' + (n + 1) };
   const gb = $('#given'), al = seg.cur();
   if (gb) { const paint = () => { const d = seg.of(al)[c.tema]; gb.classList.toggle('on', !!d); gb.textContent = d ? `✓ Dado con ${al}` : `Marcar como dado con ${al}` }; paint(); gb.onclick = () => { seg.toggle(al, c.tema); paint() } }
-  app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + n, {}); s[t.dataset.mine] = t.value; store.set('mine-' + n, s) });
+  app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + tk(c), {}); s[t.dataset.mine] = t.value; store.set('mine-' + tk(c), s) });
 
   /* Vocabulario: tocar en el móvil */
   app.querySelectorAll('.w').forEach(w => w.onclick = () => { app.querySelectorAll('.w.show').forEach(x => x !== w && x.classList.remove('show')); w.classList.toggle('show') });
@@ -504,7 +530,7 @@ function clase(n) {
   showC();
 
   /* Tarea */
-  const wr = $('#wr'); wr.oninput = () => store.set('wr-' + n, wr.value);
+  const wr = $('#wr'); wr.oninput = () => store.set('wr-' + tk(c), wr.value);
   $('#wcopy').onclick = async () => { try { await navigator.clipboard.writeText(wr.value); $('#wcopy').textContent = '✓ Copiado' } catch (e) { wr.select(); $('#wcopy').textContent = 'Selecciona y copia con Ctrl/Cmd + C' } };
 
   /* Texto para el Canva */
