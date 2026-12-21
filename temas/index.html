@@ -130,6 +130,19 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 .notes .nf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 12px}
 .notes .nf span{font-size:13px;color:var(--soft);margin-right:auto}
 .notes .nf button{min-height:36px;padding:2px 12px;font-size:14px}
+/* Notas que se mueven o se ponen a un lado (como una segunda pestaña) */
+.notes .nh{cursor:move;user-select:none;touch-action:none}
+.notes .nbs{display:flex;gap:6px;flex:none}
+.notes .grip{display:none}
+.notes.docked{top:0;right:0;bottom:0;left:auto!important;width:var(--nw,380px);border-radius:0;border-width:0 0 0 3px;box-shadow:-6px 0 18px rgba(0,0,0,.06)}
+.notes.docked .nh{border-radius:0;cursor:default}
+.notes.docked textarea{flex:1;min-height:0;resize:none}
+.notes.docked .grip{display:block;position:absolute;left:-7px;top:0;bottom:0;width:12px;cursor:col-resize;z-index:2}
+.notes.docked .grip::after{content:"";position:absolute;left:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--gold)}
+#ndock[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+body.ndocked{padding-right:var(--nw,380px)}
+body.ndocked .nbtn{display:none}
+@media(max-width:760px){#ndock{display:none}.notes.docked{top:auto;bottom:76px;right:18px;width:calc(100vw - 36px);border-width:2px;border-radius:14px}.notes.docked textarea{min-height:40vh}body.ndocked{padding-right:0}body.ndocked .nbtn{display:block}}
 footer{padding-bottom:80px}
 /* Seguimiento por alumno: temas dados en gris */
 .seg{border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -158,6 +171,17 @@ main.wide{max-width:1240px;padding-top:14px}
 .tile.given .tn{color:#6f6f6f}.tile.given .tt{color:#8a8a8a}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}.tile .pic{width:46px;height:46px;font-size:26px}.tile .tt{font-size:12.5px}}
+/* Tablas de conjugación */
+.ctabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start;margin:6px 0 10px}
+.ctab{margin:0;border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:#fff;min-width:0}
+.ctab figcaption{background:var(--red);color:#fff;font-weight:600;padding:6px 12px;font-size:15px}
+table.conj{table-layout:fixed;width:100%;margin:0;font-size:clamp(12.5px,1.6vw,15px)}
+table.conj th,table.conj td{padding:6px 8px;line-height:1.35;overflow-wrap:anywhere;hyphens:auto;border-bottom:1px solid var(--line);vertical-align:middle}
+table.conj thead th{background:var(--cream);color:#7a5a00;font-weight:700;font-size:.92em}
+table.conj tbody th{background:#fffaf0;color:var(--soft);font-weight:600;text-align:left;font-size:.9em}
+table.conj tbody tr:nth-child(even) td{background:#fff}
+table.conj b.term{color:var(--red);font-weight:700}
+.ctab .cnote{margin:0;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#5a4a2a;background:#fffaf0}
 #given.on{background:#e9e9e9;border-color:#bdbdbd;color:#555}
 
 @media(max-width:600px){.tabs{flex-wrap:nowrap}.logo{width:84px}.hbtns{margin-left:0}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0}.stack td{border:0;padding:2px 0}.stack td:first-child{font-size:15.5px}.w::after{white-space:normal;width:max-content;max-width:200px}}
@@ -170,7 +194,8 @@ main.wide{max-width:1240px;padding-top:14px}
 <main id="app"></main>
 <button class="nbtn" id="nbtn" aria-expanded="false" aria-controls="notes">📝 Notas</button>
 <aside class="notes" id="notes" hidden aria-label="Notas de clase">
-  <div class="nh"><b id="ntitle">Notas</b><button id="nclose" aria-label="Cerrar notas">✕</button></div>
+  <div class="grip" id="ngrip" title="Arrastra para cambiar el ancho" aria-hidden="true"></div>
+  <div class="nh" id="nhead" title="Arrastra para mover"><b id="ntitle">Notas</b><span class="nbs"><button id="ndock" aria-pressed="false" title="Poner las notas a un lado de la página">◫ A un lado</button><button id="nclose" aria-label="Cerrar notas">✕</button></span></div>
   <textarea id="ntext" placeholder="Escribe aquí durante la clase: palabras nuevas, correcciones, ideas… (se guarda en este navegador)"></textarea>
   <div class="nf"><span id="nsaved"></span><button id="ncopy">Copiar</button><button id="nclear">Borrar</button></div>
 </aside>
@@ -180,6 +205,7 @@ main.wide{max-width:1240px;padding-top:14px}
 <script src="temas-navidad.js"></script>
 <script src="temas-curiosidades.js"></script>
 <script src="temas-vida-adulta.js"></script>
+<script src="tablas-gramatica.js"></script>
 <script>
 {
 const FIN = [
@@ -333,7 +359,41 @@ $('#home').onclick = () => location.hash = '';
 /* Notas de clase: una por tema y otras para la portada */
 const nb = $('#nbtn'), np = $('#notes'), nt = $('#ntext'), ns = $('#nsaved'), nclr = $('#nclear');
 let nKey = 'inicio', nTimer = null, clearArm = false;
-function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); if (on) nt.focus() }
+function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); applyDock(); if (on) nt.focus() }
+/* A un lado: la página se estrecha y las notas ocupan una columna con el ancho ajustable */
+const nd = $('#ndock'), root = document.documentElement;
+const wide = () => window.innerWidth > 760;
+function applyDock() {
+  const d = store.get('notas-lado', false);
+  np.classList.toggle('docked', d); nd.setAttribute('aria-pressed', d); nd.textContent = d ? '◫ Flotante' : '◫ A un lado';
+  nd.title = d ? 'Volver a la ventana flotante que se puede mover' : 'Poner las notas a un lado de la página';
+  document.body.classList.toggle('ndocked', d && !np.hidden && wide());
+  root.style.setProperty('--nw', Math.min(Math.max(store.get('notas-ancho', 380), 280), Math.round(window.innerWidth * 0.6)) + 'px');
+  if (d) { np.style.left = np.style.top = ''; np.style.right = np.style.bottom = '' } else placeFloat();
+}
+function placeFloat() {
+  const pos = store.get('notas-pos', null);
+  if (!pos || !wide()) { np.style.left = np.style.top = ''; np.style.right = np.style.bottom = ''; return }
+  const w = np.offsetWidth || 400, h = np.offsetHeight || 460;
+  np.style.left = Math.min(Math.max(pos.x, 0), window.innerWidth - w) + 'px'; np.style.top = Math.min(Math.max(pos.y, 0), window.innerHeight - Math.min(h, 120)) + 'px';
+  np.style.right = 'auto'; np.style.bottom = 'auto';
+}
+nd.onclick = () => { store.set('notas-lado', !store.get('notas-lado', false)); applyDock() };
+/* Mover la ventana flotante arrastrando la barra de arriba */
+$('#nhead').addEventListener('pointerdown', e => {
+  if (np.classList.contains('docked') || e.target.closest('button') || !wide()) return;
+  const r = np.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+  const mv = ev => { const x = Math.min(Math.max(ev.clientX - dx, 0), window.innerWidth - r.width), y = Math.min(Math.max(ev.clientY - dy, 0), window.innerHeight - 60); np.style.left = x + 'px'; np.style.top = y + 'px'; np.style.right = 'auto'; np.style.bottom = 'auto' };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); const q = np.getBoundingClientRect(); store.set('notas-pos', {x: Math.round(q.left), y: Math.round(q.top)}) };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); e.preventDefault();
+});
+/* Cambiar el ancho de la columna arrastrando el borde izquierdo */
+$('#ngrip').addEventListener('pointerdown', e => {
+  const mv = ev => { const w = Math.min(Math.max(window.innerWidth - ev.clientX, 280), Math.round(window.innerWidth * 0.6)); root.style.setProperty('--nw', w + 'px') };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); store.set('notas-ancho', parseInt(getComputedStyle(root).getPropertyValue('--nw'))) };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); e.preventDefault();
+});
+addEventListener('resize', applyDock);
 function setNotes(key, title) { nKey = key; $('#ntitle').textContent = title; nt.value = store.get('notas-' + key, ''); ns.textContent = nt.value ? 'Guardado' : ''; clearArm = false; nclr.textContent = 'Borrar' }
 nb.onclick = () => openNotes(np.hidden);
 $('#nclose').onclick = () => openNotes(false);
@@ -400,9 +460,18 @@ function pInicio(c) {
   <ul class="list"><li><b>Temática:</b> ${esc(c.tema)} ${en(c.temaEn, 'span')}</li><li><b>Objetivo:</b> ${esc(c.objetivo)} ${en(c.objetivoEn)}</li></ul>
   <h3>Para empezar</h3>${c.calentamiento.map(q => `<div class="q"><div class="qt">${esc(q[0])}</div>${en(q[1])}</div>`).join('')}`;
 }
+/* Tablas de conjugación para explicar (caben siempre en el ancho de la página) */
+function tablasHTML(c) {
+  const ks = ((window.TABLAS_TEMA || {})[c.tema] || []).filter(k => (window.TABLAS || {})[k]); if (!ks.length) return '';
+  const cell = v => { v = esc(v); const i = v.indexOf('|'); return i < 0 ? v : v.slice(0, i) + '<b class="term">' + v.slice(i + 1) + '</b>' };
+  return `<h3>Tablas para explicar</h3><div class="ctabs">${ks.map(k => { const T = window.TABLAS[k]; return `<figure class="ctab"><figcaption>${esc(T.t)}</figcaption>
+    <table class="conj"><thead><tr>${T.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.r.map(r => `<tr>${r.map((v, i) => i === 0 ? `<th scope="row">${esc(v)}</th>` : `<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${T.n ? `<p class="cnote">${esc(T.n)}</p>` : ''}</figure>` }).join('')}</div>`;
+}
 function pGramatica(c) {
   return `<div class="scroll"><table class="stack"><thead><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
   ${c.estructuras.map(e => `<tr><td><b>${esc(e.e)}</b></td><td>${esc(e.uso)}</td><td>${esc(e.ej)}${en(e.en)}</td></tr>`).join('')}</tbody></table></div>
+  ${tablasHTML(c)}
   <div class="box rec"><b class="t">Para recordar:</b> ${esc(c.rec)}${en(c.recEn)}</div>
   <div class="box ojo"><b class="t">Ojo:</b> ${esc(c.ojo)}${en(c.ojoEn)}</div>
   <h3>Tu ejemplo</h3><p>Escribe una frase con cada estructura sobre ti.</p>
