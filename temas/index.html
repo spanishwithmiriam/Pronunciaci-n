@@ -180,7 +180,9 @@ table.conj th,table.conj td{padding:6px 8px;line-height:1.35;overflow-wrap:anywh
 table.conj thead th{background:var(--cream);color:#7a5a00;font-weight:700;font-size:.92em}
 table.conj tbody th{background:#fffaf0;color:var(--soft);font-weight:600;text-align:left;font-size:.9em}
 table.conj tbody tr:nth-child(even) td{background:#fff}
-table.conj b.term{color:var(--red);font-weight:700}
+table.conj b.term{color:var(--red);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+b.est{color:var(--red);font-weight:700}
+u.term{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700;color:var(--red)}
 .ctab .cnote{margin:0;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#5a4a2a;background:#fffaf0}
 #given.on{background:#e9e9e9;border-color:#bdbdbd;color:#555}
 
@@ -206,6 +208,7 @@ table.conj b.term{color:var(--red);font-weight:700}
 <script src="temas-curiosidades.js"></script>
 <script src="temas-vida-adulta.js"></script>
 <script src="tablas-gramatica.js"></script>
+<script src="ejemplos-marcados.js"></script>
 <script>
 {
 const FIN = [
@@ -468,9 +471,11 @@ function tablasHTML(c) {
     <table class="conj"><thead><tr>${T.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.r.map(r => `<tr>${r.map((v, i) => i === 0 ? `<th scope="row">${esc(v)}</th>` : `<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
     ${T.n ? `<p class="cnote">${esc(T.n)}</p>` : ''}</figure>` }).join('')}</div>`;
 }
+/* Ejemplo con la estructura en negrita y la terminación subrayada */
+const marcaEj = ej => esc((window.EJ_MARCADOS || {})[ej] || ej).replace(/\[\[/g, '<b class="est">').replace(/\]\]/g, '</b>').replace(/\{\{/g, '<u class="term">').replace(/\}\}/g, '</u>');
 function pGramatica(c) {
   return `<div class="scroll"><table class="stack"><thead><tr><th>Estructura</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
-  ${c.estructuras.map(e => `<tr><td><b>${esc(e.e)}</b></td><td>${esc(e.uso)}</td><td>${esc(e.ej)}${en(e.en)}</td></tr>`).join('')}</tbody></table></div>
+  ${c.estructuras.map(e => `<tr><td><b>${esc(e.e)}</b></td><td>${esc(e.uso)}</td><td>${marcaEj(e.ej)}${en(e.en)}</td></tr>`).join('')}</tbody></table></div>
   ${tablasHTML(c)}
   <div class="box rec"><b class="t">Para recordar:</b> ${esc(c.rec)}${en(c.recEn)}</div>
   <div class="box ojo"><b class="t">Ojo:</b> ${esc(c.ojo)}${en(c.ojoEn)}</div>
