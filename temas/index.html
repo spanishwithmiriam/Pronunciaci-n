@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temas para hablar · Spanish with Miriam</title>
-<meta name="claude:search" content="Interactive Spanish learning platform with a home screen of themed lessons about daily life, Christmas customs around the world, winter adventures, the end of the year, New Year wishes and resolutions, with per-student tracking of lessons already taught. Each lesson has tabs for grammar, vocabulary with English on hover, a reading with choices, a gap-fill text, a quiz, conversation cards and homework. Light red, gold and cream design with an English subtitles switch.">
+<meta name="claude:search" content="Interactive Spanish learning platform with a home screen of themed lessons about daily life, Christmas customs around the world, winter adventures, fun facts about the world, animals, inventions and Spanish, the end of the year, New Year wishes and resolutions, with per-student tracking of lessons already taught. Each lesson has tabs for grammar, vocabulary with English on hover, a reading with choices, a gap-fill text, a quiz, conversation cards and homework. Light red, gold and cream design with an English subtitles switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Estilo Spanish with Miriam: rojo #B00000, dorado #E3A51A, crema #FFF2C9; Poppins; siempre fondo claro
@@ -158,6 +158,7 @@ footer{padding-bottom:80px}
 <script src="temas-nuevos.js"></script>
 <script src="textos-canva.js"></script>
 <script src="temas-navidad.js"></script>
+<script src="temas-curiosidades.js"></script>
 <script>
 {
 const FIN = [
@@ -283,8 +284,8 @@ const FIN = [
  tareaEn:"Write your list: 2 kept, 2 pending and 3 new resolutions."}
 ];
 
-const C = (window.TEMAS_VIDA || []).concat(FIN, window.TEMAS_NAVIDAD || []).map((t, i) => Object.assign(t, {n: i + 1}));
-const GRUPOS = [['vida', 'Mi vida', 'My life'], ['findeano', 'Fin de año', 'End of the year'], ['navidad', 'Navidad: costumbres y aventuras', 'Christmas: customs and adventures']];
+const C = (window.TEMAS_VIDA || []).concat(FIN, window.TEMAS_NAVIDAD || [], window.TEMAS_CURIOSIDADES || []).map((t, i) => Object.assign(t, {n: i + 1}));
+const GRUPOS = [['vida', 'Mi vida', 'My life'], ['findeano', 'Fin de año', 'End of the year'], ['navidad', 'Navidad: costumbres y aventuras', 'Christmas: customs and adventures'], ['curiosidades', 'Curiosidades', 'Fun facts']];
 const $ = s => document.querySelector(s), app = $('#app');
 const store = {
   get(k, d) { try { const v = localStorage.getItem('swm-temas-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
@@ -316,19 +317,17 @@ $('#ncopy').onclick = async () => { try { await navigator.clipboard.writeText(nt
 nclr.onclick = () => { if (!clearArm) { clearArm = true; nclr.textContent = '¿Seguro? Pulsa otra vez'; return } nt.value = ''; store.set('notas-' + nKey, ''); ns.textContent = 'Borrado'; clearArm = false; nclr.textContent = 'Borrar' };
 openNotes(store.get('notas-abiertas', false));
 
-/* Seguimiento por alumno (se guarda en este navegador): { alumno: { tema: fecha } } */
+/* Seguimiento por alumno (se guarda en este navegador): { alumno: { tema: true } } — cada alumno tiene el suyo */
 const seg = {
   list() { return store.get('alumnos', []) },
   cur() { const a = store.get('alumno', ''); return this.list().includes(a) ? a : '' },
   all() { return store.get('seg', {}) },
   of(a) { return (this.all()[a]) || {} },
-  toggle(a, tema) { const S = this.all(); S[a] = S[a] || {}; if (S[a][tema]) delete S[a][tema]; else S[a][tema] = new Date().toISOString().slice(0, 10); store.set('seg', S) }
+  toggle(a, tema) { const S = this.all(); S[a] = S[a] || {}; if (S[a][tema]) delete S[a][tema]; else S[a][tema] = true; store.set('seg', S) }
 };
-const fecha = d => { const [y, m, dd] = d.split('-'); return dd + '/' + m + '/' + y };
 
 function home() {
   setNotes('inicio', 'Notas generales');
-  const done = store.get('done', []);
   const al = seg.cur(), G = al ? seg.of(al) : {};
   const segHTML = () => `<div class="seg"><b>👩‍🏫 Seguimiento:</b>
     <select id="salum" aria-label="Alumno"><option value="">Sin alumno</option>${seg.list().map(a => `<option ${a === al ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
@@ -339,15 +338,13 @@ function home() {
   <div class="intro">
     <p><b>¿Cómo funciona?</b> Elige un <b>tema</b>. En cada una estudias la <b>gramática</b>, aprendes <b>vocabulario</b>, lees un <b>texto</b> y después <b>completas</b> otro texto del mismo tema. Al final, hablas con las <b>cartas de conversación</b>.</p>
     ${en('Choose a topic. In each one you study grammar, learn vocabulary, read a text and then complete another text on the same theme. At the end you talk with the conversation cards.')}
-    <p style="margin-top:10px"><b>Tu progreso:</b> ${done.length} de ${C.length} temas</p>
-    <div class="progress"><i style="width:${done.length / C.length * 100}%"></i></div>
   </div>
   ${segHTML()}
   ${GRUPOS.map(g => `<h2 style="margin-top:26px">${g[1]}${en(g[2], 'span')}</h2>
   <div class="grid">${C.filter(c => c.grupo === g[0]).map(c => `
-    <button class="card ${done.includes(c.n) ? 'done' : ''} ${G[c.tema] ? 'given' : ''}" data-n="${c.n}">
+    <button class="card ${G[c.tema] ? 'given' : ''}" data-n="${c.n}">
       <span class="num">${c.icono} Tema ${c.n}</span>
-      ${G[c.tema] ? `<span class="gv">✓ Dado con ${esc(al)} · ${fecha(G[c.tema])}</span>` : ''}
+      ${G[c.tema] ? `<span class="gv">✓ Dado con ${esc(al)}</span>` : ''}
       <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
       <span class="ob">${esc(c.objetivo)}</span>
     </button>`).join('')}</div>`).join('')}`;
@@ -451,15 +448,13 @@ const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática',
 function clase(n) {
   const c = C.find(x => x.n === n); if (!c) return home();
   setNotes('tema-' + n, 'Notas · Tema ' + n + ': ' + c.tema);
-  const done = store.get('done', []);
   app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
   <div class="chead"><div class="ic">${c.icono}</div><div><span class="pill red">Tema ${c.n}</span><h2>${esc(c.tema)}</h2>${en(c.temaEn)}</div></div>
   <div class="goal"><b>🎯 Objetivo:</b> ${esc(c.objetivo)}${en(c.objetivoEn)}</div>
   <div class="tabs" role="tablist">${PARTES.map((p, i) => `<button role="tab" data-t="${p[0]}" aria-selected="${i === 0}">${i + 1}. ${p[1]}</button>`).join('')}</div>
   ${PARTES.map((p, i) => `<section class="panel" id="p-${p[0]}" ${i ? 'hidden' : ''}>${p[2](c)}</section>`).join('')}
   <div class="donebar"><button id="prev">← Anterior</button>
-    <button class="btn-red" id="mark">${done.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho'}</button>
-    ${seg.cur() ? `<button id="given"></button>` : ''}
+    ${seg.cur() ? `<button class="btn-red" id="given"></button>` : ''}
     <button id="next">Siguiente →</button></div>`;
   window.scrollTo(0, 0);
   $('#bk').onclick = () => location.hash = '';
@@ -469,9 +464,8 @@ function clase(n) {
   const cur = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
   $('#prev').onclick = () => { const i = cur(); if (i > 0) { go(tabs[i - 1].dataset.t); window.scrollTo(0, 0) } else if (n > 1) location.hash = 'clase-' + (n - 1) };
   $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length) location.hash = 'clase-' + (n + 1) };
-  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); $('#mark').textContent = d.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho' };
   const gb = $('#given'), al = seg.cur();
-  if (gb) { const paint = () => { const d = seg.of(al)[c.tema]; gb.classList.toggle('on', !!d); gb.textContent = d ? `✓ Dado con ${al} (${fecha(d)})` : `Marcar como dado con ${al}` }; paint(); gb.onclick = () => { seg.toggle(al, c.tema); paint() } }
+  if (gb) { const paint = () => { const d = seg.of(al)[c.tema]; gb.classList.toggle('on', !!d); gb.textContent = d ? `✓ Dado con ${al}` : `Marcar como dado con ${al}` }; paint(); gb.onclick = () => { seg.toggle(al, c.tema); paint() } }
   app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + n, {}); s[t.dataset.mine] = t.value; store.set('mine-' + n, s) });
 
   /* Vocabulario: tocar en el móvil */
