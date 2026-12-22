@@ -85,3 +85,238 @@ e:"Coming back after the holidays is hard. As soon as you open your computer, tw
 v:[["ponerse al día","to catch up"],["madrugar","to get up early"],["la cuesta de enero","January money squeeze"],["la agenda","diary"],["sobrante","leftover"],["arrancar","to get going"]],
 c:[["¿Qué es lo primero que haces al volver?","What do you do first when you're back?"],["¿Cómo han ido tus fiestas?","How were your holidays?"],["¿Qué consejo darías para volver sin estrés?","How do you come back stress-free?"],["¿Vacaciones largas o varias cortas?","One long holiday or several short ones?"]],
 r:["Es lunes y un colega quiere una reunión urgente. Negocia otro día.","It's Monday and a colleague wants an urgent meeting. Negotiate another day."]}]]];
+
+S.push(["Vida cotidiana","#b5472f","☕",[
+ {
+  "t": "En el médico",
+  "g": "Pedir cita y explicar qué te pasa",
+  "x": "Llevo tres días con dolor de garganta, así que llamo al centro de salud para pedir cita. En la consulta, la médica me pregunta desde cuándo {me encuentro|Encontrarse bien / mal: cómo se siente una persona} mal. Le explico que {me duele|Me duele + singular / me duelen + plural} la garganta y que anoche tuve fiebre. Ella me recomienda {que descanse|Recomendar que + subjuntivo} y que beba mucha agua. {Si no mejoro|Si + presente: condición posible}, tengo que volver la semana que viene.",
+  "e": "I've had a sore throat for three days, so I call the health centre to make an appointment. The doctor asks how long I've been feeling unwell. I explain that my throat hurts and I had a fever last night. She recommends I rest and drink plenty of water. If I don't get better, I have to come back next week.",
+  "v": [
+   [
+    "pedir cita",
+    "to make an appointment"
+   ],
+   [
+    "el centro de salud",
+    "health centre"
+   ],
+   [
+    "la receta",
+    "prescription"
+   ],
+   [
+    "la fiebre",
+    "fever"
+   ],
+   [
+    "el dolor",
+    "pain"
+   ],
+   [
+    "marearse",
+    "to feel dizzy"
+   ]
+  ],
+  "c": [
+   [
+    "¿Cómo se pide cita médica en tu país?",
+    "How do you book a doctor in your country?"
+   ],
+   [
+    "¿Vas al médico enseguida o esperas?",
+    "Do you go straight away or wait?"
+   ],
+   [
+    "¿Qué haces cuando estás resfriado?",
+    "What do you do when you have a cold?"
+   ],
+   [
+    "¿Has tenido que ir al médico en otro país?",
+    "Have you seen a doctor abroad?"
+   ]
+  ],
+  "r": [
+   "Llama para pedir cita: te duele el estómago y no puedes ir por la mañana.",
+   "Call to book: you have a stomach ache and can't go in the morning."
+  ],
+  "f": [
+   "Perdone, ¿me lo puede repetir? · ¿Me podría ayudar, por favor? · ¿Qué tengo que hacer ahora? · Muchas gracias, muy amable.",
+   "Sorry, could you repeat that? · Could you help me, please? · What do I have to do now? · Thank you very much, very kind."
+  ]
+ },
+ {
+  "t": "En el restaurante",
+  "g": "Reservar, pedir y pagar",
+  "x": "El viernes queremos cenar fuera, así que llamo para reservar una mesa para cuatro. Cuando llegamos, el camarero nos pregunta qué {vamos a tomar|Ir a tomar: la forma habitual de pedir}. {Para mí|Para mí…: para pedir tu plato}, una ensalada; de segundo, pescado. Mi amigo es alérgico a los frutos secos, así que pregunta si la tarta {lleva|Llevar: tener un ingrediente} nueces. Al final {¿nos trae|¿Me / nos trae…?: petición educada en presente} la cuenta, por favor?",
+  "e": "On Friday we want to eat out, so I call to book a table for four. When we arrive, the waiter asks what we're going to have. A salad for me; then fish. My friend is allergic to nuts, so he asks whether the cake has walnuts. At the end: could you bring us the bill, please?",
+  "v": [
+   [
+    "reservar mesa",
+    "to book a table"
+   ],
+   [
+    "la carta",
+    "menu"
+   ],
+   [
+    "de primero",
+    "as a starter"
+   ],
+   [
+    "la cuenta",
+    "bill"
+   ],
+   [
+    "la propina",
+    "tip"
+   ],
+   [
+    "para llevar",
+    "to take away"
+   ]
+  ],
+  "c": [
+   [
+    "¿Cuál es tu restaurante favorito y por qué?",
+    "What's your favourite restaurant and why?"
+   ],
+   [
+    "¿Dejas propina? ¿Cuánto?",
+    "Do you tip? How much?"
+   ],
+   [
+    "¿Prefieres cocinar o comer fuera?",
+    "Cook or eat out?"
+   ],
+   [
+    "¿Qué plato de tu país recomiendas?",
+    "Which dish from your country do you recommend?"
+   ]
+  ],
+  "r": [
+   "Tu plato llega frío y no es lo que pediste. Habla con el camarero.",
+   "Your dish is cold and not what you ordered. Talk to the waiter."
+  ],
+  "f": [
+   "Perdone, ¿me lo puede repetir? · ¿Me podría ayudar, por favor? · ¿Qué tengo que hacer ahora? · Muchas gracias, muy amable.",
+   "Sorry, could you repeat that? · Could you help me, please? · What do I have to do now? · Thank you very much, very kind."
+  ]
+ },
+ {
+  "t": "En el banco",
+  "g": "Cuentas, tarjetas y comisiones",
+  "x": "He perdido la tarjeta y voy a la oficina del banco. {Quería|Quería…: imperfecto de cortesía} bloquearla y pedir una nueva. La empleada me dice que puedo hacerlo desde la aplicación, pero prefiero que me {lo explique|Preferir que + subjuntivo} ella. También le pregunto por una comisión que no entiendo. {¿Podría|¿Podría + infinitivo?: petición muy educada} revisarla? Me contesta que la tarjeta nueva llegará {dentro de|Dentro de + tiempo: en el futuro} una semana.",
+  "e": "I've lost my card and I go to the bank branch. I'd like to block it and ask for a new one. The clerk says I can do it in the app, but I'd rather she explained it. I also ask about a charge I don't understand. Could you check it? She says the new card will arrive within a week.",
+  "v": [
+   [
+    "la cuenta corriente",
+    "current account"
+   ],
+   [
+    "la comisión",
+    "bank charge"
+   ],
+   [
+    "el cajero",
+    "cash machine"
+   ],
+   [
+    "ingresar",
+    "to pay in"
+   ],
+   [
+    "sacar dinero",
+    "to take out money"
+   ],
+   [
+    "la transferencia",
+    "bank transfer"
+   ]
+  ],
+  "c": [
+   [
+    "¿Pagas con tarjeta o en efectivo?",
+    "Card or cash?"
+   ],
+   [
+    "¿Vas a la oficina o lo haces todo por el móvil?",
+    "Branch or phone?"
+   ],
+   [
+    "¿Te ha pasado algo con una tarjeta?",
+    "Has anything happened with your card?"
+   ],
+   [
+    "¿Qué pedirías a un banco ideal?",
+    "What would your ideal bank offer?"
+   ]
+  ],
+  "r": [
+   "Te han cobrado dos veces la misma compra. Explícaselo al banco.",
+   "You were charged twice. Explain it to the bank."
+  ],
+  "f": [
+   "Perdone, ¿me lo puede repetir? · ¿Me podría ayudar, por favor? · ¿Qué tengo que hacer ahora? · Muchas gracias, muy amable.",
+   "Sorry, could you repeat that? · Could you help me, please? · What do I have to do now? · Thank you very much, very kind."
+  ]
+ },
+ {
+  "t": "Reclamaciones",
+  "g": "Quejarse con educación",
+  "x": "Compré una cafetera hace dos semanas y ya no funciona. Vuelvo a la tienda con el tique. {Me gustaría|Me gustaría + infinitivo: petición educada} presentar una reclamación. El dependiente propone repararla, pero yo quiero {que me devuelvan|Querer que + subjuntivo} el dinero. {Como|Como + indicativo al principio: causa} no llegamos a un acuerdo, pido la hoja de reclamaciones. {Es la segunda vez que|Es la primera / segunda vez que + indicativo} me pasa, así que no pienso rendirme.",
+  "e": "I bought a coffee machine two weeks ago and it no longer works. I go back with the receipt. I'd like to make a complaint. The assistant offers to repair it, but I want my money back. As we can't agree, I ask for the official complaints form. It's the second time this has happened, so I won't give up.",
+  "v": [
+   [
+    "la reclamación",
+    "complaint"
+   ],
+   [
+    "el tique",
+    "receipt"
+   ],
+   [
+    "la garantía",
+    "guarantee"
+   ],
+   [
+    "devolver",
+    "to return, to refund"
+   ],
+   [
+    "estropeado",
+    "broken"
+   ],
+   [
+    "la hoja de reclamaciones",
+    "complaints form"
+   ]
+  ],
+  "c": [
+   [
+    "¿Te cuesta quejarte?",
+    "Do you find it hard to complain?"
+   ],
+   [
+    "Cuenta tu última reclamación.",
+    "Tell about your last complaint."
+   ],
+   [
+    "¿Es mejor quejarse en persona o por escrito?",
+    "In person or in writing?"
+   ],
+   [
+    "¿Cómo se reclama en tu país?",
+    "How do people complain in your country?"
+   ]
+  ],
+  "r": [
+   "Tu internet no funciona desde hace una semana. Llama y reclama.",
+   "Your internet has been down for a week. Call and complain."
+  ],
+  "f": [
+   "Perdone, ¿me lo puede repetir? · ¿Me podría ayudar, por favor? · ¿Qué tengo que hacer ahora? · Muchas gracias, muy amable.",
+   "Sorry, could you repeat that? · Could you help me, please? · What do I have to do now? · Thank you very much, very kind."
+  ]
+ }
+]]);
