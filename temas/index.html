@@ -48,6 +48,9 @@ body.en-on .en{display:block}body.en-on span.en{display:inline}
 .goal{background:var(--cream);border-left:6px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 16px}
 .goal b{color:var(--red)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;background:#fff;z-index:4;border-bottom:1px solid #eee;margin-bottom:18px}
+.tabs{transition:transform .25s ease}
+.tabs.oculta{transform:translateY(-100%)}
+.tabs.oculta:focus-within{transform:none}
 .tabs button{flex:none;border-radius:99px;font-weight:600;color:var(--red);padding:4px 14px;min-height:38px;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .panel[hidden]{display:none}
@@ -616,5 +619,16 @@ function clase(n) {
 function route() { const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
 window.addEventListener('hashchange', route); route();
 }
+
+// La barra de secciones se esconde al bajar y vuelve al subir (o al acercar el ratón arriba)
+let yAntes = window.scrollY;
+const verBarra = ver => { const t = document.querySelector('.tabs'); if (t) t.classList.toggle('oculta', !ver) };
+window.addEventListener('scroll', () => {
+  const y = window.scrollY, t = document.querySelector('.tabs');
+  if (!t || t.getBoundingClientRect().top > 0) { verBarra(true); yAntes = y; return }
+  if (Math.abs(y - yAntes) < 8) return;
+  verBarra(y < yAntes); yAntes = y;
+}, { passive: true });
+window.addEventListener('mousemove', e => { if (e.clientY < 50) verBarra(true) }, { passive: true });
 </script>
 </body></html>
