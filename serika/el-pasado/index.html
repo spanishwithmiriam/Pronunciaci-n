@@ -131,6 +131,26 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 .notes .nf span{font-size:13px;color:var(--soft);margin-right:auto}
 .notes .nf button{min-height:36px;padding:2px 12px;font-size:14px}
 footer{padding-bottom:80px}
+/* Notas que se mueven o se ponen a un lado (como una segunda pestaña) */
+.notes .nh{cursor:move;user-select:none;touch-action:none}
+.notes .nbs{display:flex;gap:6px;flex:none}
+.notes .grip{display:none}
+.notes.docked{top:0;right:0;bottom:0;left:auto!important;width:var(--nw,380px);border-radius:0;border-width:0 0 0 3px;box-shadow:-6px 0 18px rgba(0,0,0,.06)}
+.notes.docked .nh{border-radius:0;cursor:default}
+.notes.docked textarea{flex:1;min-height:0;resize:none}
+.notes.docked .grip{display:block;position:absolute;left:-7px;top:0;bottom:0;width:12px;cursor:col-resize;z-index:2}
+.notes.docked .grip::after{content:"";position:absolute;left:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--gold)}
+#ndock[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+body.ndocked{padding-right:var(--nw,380px)}
+body.ndocked .nbtn{display:none}
+@media(max-width:760px){#ndock{display:none}.notes.docked{top:auto;bottom:76px;right:18px;width:calc(100vw - 36px);border-width:2px;border-radius:14px}.notes.docked textarea{min-height:40vh}body.ndocked{padding-right:0}body.ndocked .nbtn{display:block}}
+/* Seguimiento por alumno: temas dados en gris */
+.seg{border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg b{color:var(--red)}.seg select{font:inherit;font-size:15px;min-height:42px;padding:4px 10px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.seg input{width:min(180px,100%)}.seg .cnt{margin-left:auto;font-weight:600;color:var(--soft)}
+.card.given{background:#f2f2f2;border-color:#d6d6d6;color:#8a8a8a}
+.card.given .num,.card.given .ob{color:#9a9a9a}.card.given .tt{color:#7a7a7a}
+.card .gv{font-size:13px;font-weight:600;color:#6f6f6f;background:#e4e4e4;border-radius:99px;padding:1px 10px;align-self:flex-start}
 .gcard{width:100%;display:flex;gap:16px;align-items:center;text-align:left;border:2px solid var(--red);border-radius:14px;padding:16px 20px;background:#fff;margin:0 0 8px;cursor:pointer}
 .gcard:hover{background:#fff7f7}.gcard .gi{font-size:44px;line-height:1}.gcard .tt{display:block;font-weight:700;font-size:19px;color:var(--red)}.gcard .ob{display:block;font-size:14.5px;color:#555;line-height:1.5}
 .film{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 18px}
@@ -151,7 +171,8 @@ footer{padding-bottom:80px}
 <main id="app"></main>
 <button class="nbtn" id="nbtn" aria-expanded="false" aria-controls="notes">📝 Notas</button>
 <aside class="notes" id="notes" hidden aria-label="Notas de clase">
-  <div class="nh"><b id="ntitle">Notas</b><button id="nclose" aria-label="Cerrar notas">✕</button></div>
+  <div class="grip" id="ngrip" title="Arrastra para cambiar el ancho" aria-hidden="true"></div>
+  <div class="nh" id="nhead" title="Arrastra para mover"><b id="ntitle">Notas</b><span class="nbs"><button id="ndock" aria-pressed="false" title="Poner las notas a un lado de la página">◫ A un lado</button><button id="nclose" aria-label="Cerrar notas">✕</button></span></div>
   <textarea id="ntext" placeholder="Escribe aquí durante la clase: palabras nuevas, correcciones, ideas… (se guarda en este navegador)"></textarea>
   <div class="nf"><span id="nsaved"></span><button id="ncopy">Copiar</button><button id="nclear">Borrar</button></div>
 </aside>
@@ -184,7 +205,41 @@ $('#home').onclick = () => location.hash = '';
 /* Notas de clase: una por tema y otras para la portada */
 const nb = $('#nbtn'), np = $('#notes'), nt = $('#ntext'), ns = $('#nsaved'), nclr = $('#nclear');
 let nKey = 'inicio', nTimer = null, clearArm = false;
-function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); if (on) nt.focus() }
+function openNotes(on) { np.hidden = !on; nb.setAttribute('aria-expanded', on); nb.textContent = on ? '📝 Cerrar notas' : '📝 Notas'; store.set('notas-abiertas', on); applyDock(); if (on) nt.focus() }
+/* A un lado: la página se estrecha y las notas ocupan una columna con el ancho ajustable */
+const nd = $('#ndock'), root = document.documentElement;
+const wide = () => window.innerWidth > 760;
+function applyDock() {
+  const d = store.get('notas-lado', false);
+  np.classList.toggle('docked', d); nd.setAttribute('aria-pressed', d); nd.textContent = d ? '◫ Flotante' : '◫ A un lado';
+  nd.title = d ? 'Volver a la ventana flotante que se puede mover' : 'Poner las notas a un lado de la página';
+  document.body.classList.toggle('ndocked', d && !np.hidden && wide());
+  root.style.setProperty('--nw', Math.min(Math.max(store.get('notas-ancho', 380), 280), Math.round(window.innerWidth * 0.6)) + 'px');
+  if (d) { np.style.left = np.style.top = ''; np.style.right = np.style.bottom = '' } else placeFloat();
+}
+function placeFloat() {
+  const pos = store.get('notas-pos', null);
+  if (!pos || !wide()) { np.style.left = np.style.top = ''; np.style.right = np.style.bottom = ''; return }
+  const w = np.offsetWidth || 400, h = np.offsetHeight || 460;
+  np.style.left = Math.min(Math.max(pos.x, 0), window.innerWidth - w) + 'px'; np.style.top = Math.min(Math.max(pos.y, 0), window.innerHeight - Math.min(h, 120)) + 'px';
+  np.style.right = 'auto'; np.style.bottom = 'auto';
+}
+nd.onclick = () => { store.set('notas-lado', !store.get('notas-lado', false)); applyDock() };
+/* Mover la ventana flotante arrastrando la barra de arriba */
+$('#nhead').addEventListener('pointerdown', e => {
+  if (np.classList.contains('docked') || e.target.closest('button') || !wide()) return;
+  const r = np.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+  const mv = ev => { const x = Math.min(Math.max(ev.clientX - dx, 0), window.innerWidth - r.width), y = Math.min(Math.max(ev.clientY - dy, 0), window.innerHeight - 60); np.style.left = x + 'px'; np.style.top = y + 'px'; np.style.right = 'auto'; np.style.bottom = 'auto' };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); const q = np.getBoundingClientRect(); store.set('notas-pos', {x: Math.round(q.left), y: Math.round(q.top)}) };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); e.preventDefault();
+});
+/* Cambiar el ancho de la columna arrastrando el borde izquierdo */
+$('#ngrip').addEventListener('pointerdown', e => {
+  const mv = ev => { const w = Math.min(Math.max(window.innerWidth - ev.clientX, 280), Math.round(window.innerWidth * 0.6)); root.style.setProperty('--nw', w + 'px') };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); store.set('notas-ancho', parseInt(getComputedStyle(root).getPropertyValue('--nw'))) };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); e.preventDefault();
+});
+addEventListener('resize', applyDock);
 function setNotes(key, title) { nKey = key; $('#ntitle').textContent = title; nt.value = store.get('notas-' + key, ''); ns.textContent = nt.value ? 'Guardado' : ''; clearArm = false; nclr.textContent = 'Borrar' }
 nb.onclick = () => openNotes(np.hidden);
 $('#nclose').onclick = () => openNotes(false);
@@ -193,26 +248,46 @@ $('#ncopy').onclick = async () => { try { await navigator.clipboard.writeText(nt
 nclr.onclick = () => { if (!clearArm) { clearArm = true; nclr.textContent = '¿Seguro? Pulsa otra vez'; return } nt.value = ''; store.set('notas-' + nKey, ''); ns.textContent = 'Borrado'; clearArm = false; nclr.textContent = 'Borrar' };
 openNotes(store.get('notas-abiertas', false));
 
+/* Seguimiento por alumno (se guarda en este navegador): { alumno: { tema: true } } — cada alumno tiene el suyo */
+const seg = {
+  list() { return store.get('alumnos', []) },
+  cur() { const a = store.get('alumno', ''); return this.list().includes(a) ? a : '' },
+  all() { return store.get('seg', {}) },
+  of(a) { return (this.all()[a]) || {} },
+  toggle(a, tema) { const S = this.all(); S[a] = S[a] || {}; if (S[a][tema]) delete S[a][tema]; else S[a][tema] = true; store.set('seg', S) }
+};
+
+/* Lo que ya estaba marcado como hecho pasa a ser de Serika */
+try { const old = store.get('done', []); if (old.length && !store.get('alumnos', []).length) { const o = {}; C.forEach(c => { if (old.includes(c.n)) o[c.tema] = true }); store.set('seg', {Serika: o}); store.set('alumnos', ['Serika']); store.set('alumno', 'Serika') } } catch (e) {}
+
 function home() {
   setNotes('inicio', 'Notas generales');
-  const done = store.get('done', []);
+  const al = seg.cur(), G = al ? seg.of(al) : {};
+  const dados = C.filter(c => G[c.tema]).length;
   app.innerHTML = `
   <div class="intro">
     <p><b>¿Cómo funciona?</b> Empieza por la <b>gramática</b> si quieres repasar cómo se forman los verbos. Después elige un <b>tema</b> de tu vida. En cada uno estudias la <b>gramática</b>, aprendes <b>vocabulario</b>, lees un <b>texto</b> y después <b>completas</b> otro texto del mismo tema. Al final, hablas con las <b>cartas de conversación</b>.</p>
     ${en('Choose a topic. In each one you study grammar, learn vocabulary, read a text and then complete another text on the same theme. At the end you talk with the conversation cards.')}
-    <p style="margin-top:10px"><b>Tu progreso:</b> ${done.length} de ${C.length} temas</p>
-    <div class="progress"><i style="width:${done.length / C.length * 100}%"></i></div>
   </div>
+  <div class="seg"><b>👩‍🏫 Seguimiento:</b>
+    <select id="salum" aria-label="Alumno"><option value="">Sin alumno</option>${seg.list().map(a => `<option ${a === al ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+    <input id="snew" placeholder="Nombre del alumno" aria-label="Nuevo alumno"><button id="sadd">+ Añadir</button>
+    ${al ? `<button id="sdel">Quitar a ${esc(al)}</button>` : ''}
+    <span class="cnt">${al ? `Dados con ${esc(al)}: ${C.filter(c => G[c.tema]).length} de ${C.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>
   <button class="gcard" id="ggo"><span class="gi">📘</span><span><span class="tt">Gramática: los tres pasados</span>${en('Grammar: the three past tenses', 'span')}<span class="ob">Cuándo usar el imperfecto, el indefinido y el pretérito perfecto, cómo se forman los verbos y un entrenador para practicar.</span></span></button>
   ${GRUPOS.map(g => `<h2 style="margin-top:26px">${g[1]}${en(g[2], 'span')}</h2>
   <div class="grid">${C.filter(c => c.grupo === g[0]).map(c => `
-    <button class="card ${done.includes(c.n) ? 'done' : ''}" data-n="${c.n}">
-      <span class="num">${c.icono} Tema ${c.n}</span>
+    <button class="card ${G[c.tema] ? 'given' : ''}" data-n="${c.n}">
+      <span class="num">${c.icono} Tema ${c.n}</span>${G[c.tema] ? '<span class="gv">✓ Dado</span>' : ''}
       <span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span>
       <span class="ob">${esc(c.objetivo)}</span>
     </button>`).join('')}</div>`).join('')}`;
   app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = 'clase-' + b.dataset.n);
   $('#ggo').onclick = () => location.hash = 'gramatica';
+  $('#salum').onchange = e => { store.set('alumno', e.target.value); home() };
+  const add = () => { const v = $('#snew').value.trim(); if (!v) return; const L = seg.list(); if (!L.includes(v)) store.set('alumnos', L.concat(v)); store.set('alumno', v); home() };
+  $('#sadd').onclick = add; $('#snew').onkeydown = e => { if (e.key === 'Enter') add() };
+  const del = $('#sdel'); if (del) { let arm = false; del.onclick = () => { if (!arm) { arm = true; del.textContent = '¿Seguro? Pulsa otra vez'; return } store.set('alumnos', seg.list().filter(a => a !== al)); const S = seg.all(); delete S[al]; store.set('seg', S); store.set('alumno', ''); home() } }
 }
 
 function timerHTML(presets) {
@@ -307,14 +382,13 @@ const PARTES = [['inicio', 'Para empezar', pInicio], ['gramatica', 'Gramática',
 function clase(n) {
   const c = C.find(x => x.n === n); if (!c) return home();
   setNotes('tema-' + n, 'Notas · Tema ' + n + ': ' + c.tema);
-  const done = store.get('done', []);
   app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
   <div class="chead"><div class="ic">${c.icono}</div><div><span class="pill red">Tema ${c.n}</span><h2>${esc(c.tema)}</h2>${en(c.temaEn)}</div></div>
   <div class="goal"><b>🎯 Objetivo:</b> ${esc(c.objetivo)}${en(c.objetivoEn)}</div>
   <div class="tabs" role="tablist">${PARTES.map((p, i) => `<button role="tab" data-t="${p[0]}" aria-selected="${i === 0}">${i + 1}. ${p[1]}</button>`).join('')}</div>
   ${PARTES.map((p, i) => `<section class="panel" id="p-${p[0]}" ${i ? 'hidden' : ''}>${p[2](c)}</section>`).join('')}
   <div class="donebar"><button id="prev">← Anterior</button>
-    <button class="btn-red" id="mark">${done.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho'}</button>
+    ${seg.cur() ? '<button class="btn-red" id="given"></button>' : ''}
     <button id="next">Siguiente →</button></div>`;
   window.scrollTo(0, 0);
   $('#bk').onclick = () => location.hash = '';
@@ -324,7 +398,8 @@ function clase(n) {
   const cur = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
   $('#prev').onclick = () => { const i = cur(); if (i > 0) { go(tabs[i - 1].dataset.t); window.scrollTo(0, 0) } else if (n > 1) location.hash = 'clase-' + (n - 1) };
   $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length) location.hash = 'clase-' + (n + 1) };
-  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); $('#mark').textContent = d.includes(n) ? '✓ Tema hecho' : 'Marcar tema como hecho' };
+  const gb = $('#given'), al = seg.cur();
+  if (gb) { const paint = () => { const d = seg.of(al)[c.tema]; gb.classList.toggle('on', !!d); gb.textContent = d ? `✓ Dado con ${al}` : `Marcar como dado con ${al}` }; paint(); gb.onclick = () => { seg.toggle(al, c.tema); paint() } }
   app.querySelectorAll('[data-mine]').forEach(t => t.oninput = () => { const s = store.get('mine-' + n, {}); s[t.dataset.mine] = t.value; store.set('mine-' + n, s) });
 
   /* Vocabulario: tocar en el móvil */
