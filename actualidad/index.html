@@ -40,6 +40,7 @@ h3{display:table;border-bottom:3px solid var(--acc);border-radius:0 0 60% 40%/0 
 .dato{background:#fff3c9;border:2px solid var(--ink);border-radius:var(--w2);padding:14px 20px;margin:18px 0}.dato b{display:block}
 .rp .quien{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}.rp .quien div{background:#fff;border:2px solid var(--ink);border-radius:var(--w2);padding:10px 14px}
 .msg{background:#fff;border:2px solid var(--ink);border-radius:18px 18px 18px 4px;padding:10px 16px;margin:12px 0 6px;max-width:85%}.tu{background:var(--soft);border:2px dashed var(--ink);border-radius:18px 18px 4px 18px;padding:10px 16px;margin:0 0 0 auto;max-width:85%}[hidden]{display:none!important}
+.lit{margin:18px 0;padding:18px 22px;background:#fff;border-left:6px solid var(--acc);border-radius:4px 18px 18px 4px;font:italic 20px/1.7 Georgia,serif}.lit cite{display:block;margin-top:10px;font:600 14px/1.5 system-ui,sans-serif;color:var(--acc)}.lit .en{margin-top:10px;font-family:system-ui,sans-serif}
 .al{background:#fff;border:2px solid var(--ink);border-radius:var(--w1);padding:14px 18px;margin:12px 0}.al ul{padding-left:20px}
 </style></head><body><div class="w">
 <header><img src="logo.jpg" alt="Spanish with Miriam"><span class="top"><button id="rg">Mis alumnos</button><button id="s" aria-pressed="false">English subtitles</button></span></header>
@@ -72,6 +73,7 @@ function render(){
  if(!t){app.innerHTML=`<button data-go="">← Temas</button><div class="band"><i>${dib(I[a])}</i><h2>${sec[0]}</h2></div><div class="subs">${sec[3].map((x,i)=>`<button class="sub" data-go="${a}-${i}">${x.t} ${R.badge(x.t)}<span>${x.g}</span>${chips(x.v.slice(0,3))}</button>`).join('')}</div>`;return}
  let why=[];const txt=t.x.replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,e)=>`<button class="st" data-w="${why.push(e)-1}">${w}</button>`);
  app.innerHTML=`<button data-go="${a}">← ${sec[0]}</button><div class="band"><i>${dib(I[a])}</i><div><h2>${t.t}</h2><p>${t.g}</p></div></div>${R.bar(t.t)}
+ ${t.lit?t.lit.map(l=>`<blockquote class="lit">${l.es}<cite>${l.src}</cite>${en(l.en)}</blockquote>`).join(''):''}
  <article class="art"><p>${txt}</p><div id="why" role="status">Toca una estructura subrayada para ver cómo funciona.</div><div class="en" lang="en">${t.e}</div></article>
  ${t.d?`<div class="dato"><b>💡 Dato curioso</b>${t.d[0]}${en(t.d[1])}</div>`:''}
  <h3>Vocabulario</h3><div class="voc">${t.v.map((v,i)=>`<div>${v[0]}${en(v[1])}</div>`).join('')}</div>
@@ -93,5 +95,7 @@ const click=e=>{const b=e.target.closest('button');if(!b)return;const d=b.datase
  else if('w' in d){document.getElementById('why').textContent='«'+b.textContent+'» → '+app.why[d.w]}};
 app.onclick=click;document.getElementById('rg').onclick=click;
 document.getElementById('s').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('s'));
-onhashchange=()=>{render();scrollTo(0,0)};render();
-</script></body></html>
+onhashchange=()=>{render();scrollTo(0,0)};
+</script>
+<script src="historias.js"></script>
+<script>render();</script></body></html>
