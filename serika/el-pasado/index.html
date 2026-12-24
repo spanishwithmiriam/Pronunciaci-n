@@ -116,6 +116,7 @@ input.right{border-color:var(--ok);background:#f1faf3}input.wrong{border-color:v
 @keyframes blink{50%{opacity:.2}}
 .task{border:2px solid var(--red);border-radius:14px;padding:16px 20px;margin:10px 0}
 .donebar{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:2px solid var(--gold);padding-top:16px}
+h2.bloque{margin-top:40px;font-size:25px;border-bottom-width:4px}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 /* Notas de clase */
 .nbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--red);color:#fff;border-color:var(--red);border-radius:99px;font-weight:600;padding:10px 20px;box-shadow:0 6px 18px rgba(176,0,0,.25)}
@@ -268,13 +269,17 @@ if (!store.get('dados-cuaderno', false)) {
   store.set('seg', S); if (!L.includes('Serika')) store.set('alumnos', L.concat('Serika')); store.set('alumno', 'Serika'); store.set('dados-cuaderno', true);
 }
 
+if (!store.get('dados-navidad', false)) {
+  const S = seg.all(); S.Serika = S.Serika || {}; S.Serika['Nochebuena y Navidad'] = true; store.set('seg', S); store.set('dados-navidad', true);
+}
+
 function home() {
   setNotes('inicio', 'Notas generales');
   const al = seg.cur(), G = al ? seg.of(al) : {};
   const dados = C.filter(c => G[c.tema]).length;
   const tCharla = c => `<button class="card ${G[c.t] ? 'given' : ''}" data-c="${c.id}"><span class="num">${c.i}</span>${G[c.t] ? '<span class="gv">✓ Lección dada</span>' : ''}<span class="tt">${esc(c.t)}${en(c.en, 'span')}</span><span class="ob">${esc(c.q[0][0])}</span></button>`;
   const tTema = c => `<button class="card ${G[c.tema] ? 'given' : ''}" data-n="${c.n}"><span class="num">${c.icono} Tema ${c.n}</span>${G[c.tema] ? '<span class="gv">✓ Lección dada</span>' : ''}<span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span><span class="ob">${esc(c.objetivo)}</span></button>`;
-  const seccion = (t, e, cards) => cards.length ? `<h2 style="margin-top:26px">${t}${en(e, 'span')}</h2><div class="grid">${cards.join('')}</div>` : '';
+  const seccion = (t, e, cards) => cards.length ? `<h3>${t}${en(e, 'span')}</h3><div class="grid">${cards.join('')}</div>` : '';
   app.innerHTML = `
   <div class="intro">
     <p><b>¿Cómo funciona?</b> Empieza por la <b>gramática</b> si quieres repasar cómo se forman los verbos. Después elige un <b>tema</b> de tu vida. En cada uno estudias la <b>gramática</b>, aprendes <b>vocabulario</b>, lees un <b>texto</b> y después <b>completas</b> otro texto del mismo tema. Al final, hablas con las <b>cartas de conversación</b>.</p>
@@ -284,10 +289,13 @@ function home() {
     <select id="salum" aria-label="Alumno"><option value="">Sin alumno</option>${seg.list().map(a => `<option ${a === al ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
     <input id="snew" placeholder="Nombre del alumno" aria-label="Nuevo alumno"><button id="sadd">+ Añadir</button>
     ${al ? `<button id="sdel">Quitar a ${esc(al)}</button>` : ''}
-    <span class="cnt">${al ? `Dados con ${esc(al)}: ${C.filter(c => G[c.tema]).length} de ${C.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>
+    <span class="cnt">${al ? `Ya hablados con ${esc(al)}: ${C.filter(c => G[c.tema]).length + window.CHARLAS.filter(c => G[c.t]).length} de ${C.length + window.CHARLAS.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>
   <button class="gcard" id="ggo"><span class="gi">📘</span><span><span class="tt">Gramática: los tres pasados</span>${en('Grammar: the three past tenses', 'span')}<span class="ob">Cuándo usar el imperfecto, el indefinido y el pretérito perfecto, cómo se forman los verbos y un entrenador para practicar.</span></span></button>
-  ${[['navidad', '🎄 Para hablar: Navidad y Año Nuevo', 'Talk: Christmas and New Year'], ['charla', '💬 Más temas para hablar', 'More topics to talk about']].map(g => seccion(g[1], g[2], window.CHARLAS.filter(c => c.g === g[0]).map(tCharla))).join('')}
-  ${GRUPOS.map(g => seccion(g[1], g[2], C.filter(c => c.grupo === g[0]).map(tTema))).join('')}`;
+  <h2 class="bloque">⏪ Seguimos con el pasado${en('Still practising the past', 'span')}</h2>
+  ${GRUPOS.map(g => seccion(g[1], g[2], C.filter(c => c.grupo === g[0]).map(tTema))).join('')}
+  ${seccion('Para hablar del pasado', 'Talk about the past', window.CHARLAS.filter(c => c.g === 'pasado').map(tCharla))}
+  <h2 class="bloque">💬 Otros temas${en('Other topics', 'span')}</h2>
+  ${seccion('Para hablar de otras cosas', 'Talk about other things', window.CHARLAS.filter(c => c.g === 'otros').map(tCharla))}`;
   app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = b.dataset.c ? 'charla-' + b.dataset.c : 'clase-' + b.dataset.n);
   $('#ggo').onclick = () => location.hash = 'gramatica';
   $('#salum').onchange = e => { store.set('alumno', e.target.value); home() };
