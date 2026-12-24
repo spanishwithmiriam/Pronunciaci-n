@@ -122,15 +122,18 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 <main id="app"></main>
 <footer>Spanish with Miriam · Material de clase</footer>
 <script src="clases.js"></script>
+<script src="config.js"></script>
+<script src="panel.js"></script>
 <script>
 const C = window.CLASES, $ = s => document.querySelector(s), app = $('#app');
 /* Modo profesora: abrir con ?profe en la URL para ver todas las clases (?alumna para volver) */
 (() => { const q = location.search; try { if (q.includes('profe')) localStorage.setItem('swm-dele-profe', '1'); if (q.includes('alumna')) localStorage.removeItem('swm-dele-profe') } catch (e) {} })();
-const PROFE = (() => { try { return localStorage.getItem('swm-dele-profe') === '1' } catch (e) { return false } })();
-const abierta = n => PROFE || n <= (window.ABIERTAS || 1);
+const PROFE = (() => { try { return !SWM.activo && localStorage.getItem('swm-dele-profe') === '1' } catch (e) { return false } })();
+const abierta = n => PROFE || (SWM.abiertas() ? SWM.abiertas().includes(n) : n <= (window.ABIERTAS || 1));
+const clavePara = k => (k === 'en' ? 'swm-dele-' : SWM.pre()) + k;
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('swm-dele-' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
-  set(k, v) { try { localStorage.setItem('swm-dele-' + k, JSON.stringify(v)) } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem(clavePara(k)); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(clavePara(k), JSON.stringify(v)) } catch (e) {} }
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const en = (t, tag = 'div') => t ? `<${tag} class="en">${esc(t)}</${tag}>` : '';
@@ -146,6 +149,7 @@ $('#home').onclick = () => location.hash = '';
 
 /* ───── Portada ───── */
 function home() {
+  SWM.notas(null);
   const done = store.get('done', []);
   app.innerHTML = `
   <div class="intro">
@@ -292,6 +296,7 @@ function clase(n) {
     <button class="btn-red" id="mark">${done.includes(n) ? '✓ Clase hecha' : 'Marcar clase como hecha'}</button>
     <button id="next">Siguiente →</button></div>`;
   window.scrollTo(0, 0);
+  SWM.notas(n);
   $('#bk').onclick = () => location.hash = '';
   const tabs = [...app.querySelectorAll('[role=tab]')];
   const go = id => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === id)); app.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + id) };
@@ -299,7 +304,7 @@ function clase(n) {
   let cur = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
   $('#prev').onclick = () => { const i = cur(); if (i > 0) { go(tabs[i - 1].dataset.t); window.scrollTo(0, 0) } else if (n > 1) location.hash = 'clase-' + (n - 1) };
   $('#next').onclick = () => { const i = cur(); if (i < tabs.length - 1) { go(tabs[i + 1].dataset.t); window.scrollTo(0, 0) } else if (n < C.length && abierta(n + 1)) location.hash = 'clase-' + (n + 1) };
-  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); $('#mark').textContent = d.includes(n) ? '✓ Clase hecha' : 'Marcar clase como hecha' };
+  $('#mark').onclick = () => { let d = store.get('done', []); d = d.includes(n) ? d.filter(x => x !== n) : d.concat(n); store.set('done', d); SWM.guardar(); $('#mark').textContent = d.includes(n) ? '✓ Clase hecha' : 'Marcar clase como hecha' };
 
   /* Guardar notas */
   app.querySelectorAll('[data-idea]').forEach(t => t.oninput = () => { const s = store.get('ideas-' + n, {}); s[t.dataset.idea] = t.value; store.set('ideas-' + n, s) });
@@ -351,7 +356,7 @@ function clase(n) {
   wireTimers(app);
 }
 
-function route() { const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
-window.addEventListener('hashchange', route); route();
+function route() { if (location.hash === '#profe') return SWM.admin(); const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
+window.addEventListener('hashchange', route); route(); SWM.cargar();
 </script>
 </body></html>
