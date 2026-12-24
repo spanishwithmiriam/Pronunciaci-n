@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gramática para hablar · Spanish with Miriam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--red:#B00000;--gold:#E3A51A;--cream:#FFF2C9;--line:#f0dca0;--ok:#1f7a3a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#2b2b2b;font:16px/1.75 Poppins,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{border-bottom:4px solid var(--gold);padding:16px 5vw}.hin,main{max-width:980px;margin:auto}
+.hin{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header img{width:90px;cursor:pointer}
+h1{color:var(--red);margin:0;font-size:clamp(23px,4vw,34px);line-height:1.15}.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{padding:22px max(4vw,16px) 70px}h2{color:var(--red);border-bottom:2px solid var(--gold);padding-bottom:4px;margin:28px 0 12px;font-size:22px}h3{color:var(--red);margin:4px 0;font-size:17px}
+button,select,input{font:inherit;font-size:15px;min-height:42px;padding:6px 14px;border-radius:10px;border:2px solid var(--gold);background:#fff;color:#2b2b2b}
+button,select{cursor:pointer}button[aria-pressed=true],button[aria-selected=true],.red{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;text-align:left}
+button.card{transition:transform .15s,border-color .15s}button.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.ic{font-size:36px;display:block;line-height:1.3}.done{background:#f3fbf5;border-color:#9fd3ad}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{border-radius:99px;font-weight:600}
+.en{display:none;color:#6b6b6b;font-size:14px;font-style:italic;line-height:1.4}.subs .en{display:block}
+ruby rt{font-size:12px;color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.chips button[aria-pressed=true]{transform:scale(1.04)}
+.stage{background:var(--cream);border-radius:18px;padding:20px;min-height:190px}
+.ex{font-size:clamp(20px,3.6vw,28px);margin:14px 0 4px;animation:pop .35s}.ex b,.rule b{color:var(--red)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.txt{font-size:18px;line-height:2.5}
+.opt button{min-height:34px;padding:0 10px;margin:0 2px}.gap{display:inline-block;min-width:92px;min-height:36px;padding:0 10px;border-style:dashed;margin:0 3px}
+button.ok{background:#e3f4e8;border-color:var(--ok);color:var(--ok)}button.no{background:#fde3e3;border-color:#b3261e;color:#b3261e}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--cream);border-radius:14px;padding:12px;position:sticky;top:0;z-index:2}
+.bank button:disabled{opacity:.25}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+textarea{width:100%;min-height:100px;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px}
+.score{font-weight:600;margin-left:10px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+</style></head><body>
+<header><div class="hin"><img src="logo.jpg" alt="Spanish with Miriam" id="home"><div><h1>Gramática para hablar</h1><div>Elige un tema, practica y habla.</div><div class="en">Pick a topic, practise and speak.</div></div>
+<div class="hbtns"><select id="who" aria-label="Seguimiento"></select><button id="track">Seguimiento</button><button id="subs" aria-pressed="false">English</button></div></div></header>
+<main id="out"></main>
+<script src="datos.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let db=load('swm-gram',{who:'',people:{}});
+const rec=id=>{const p=db.people[db.who]??={};return p[id]??={}};
+const keep=()=>save('swm-gram',db);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bold=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const ruby=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function people(){$('#who').innerHTML='<option value="">Sin estudiante</option>'+Object.keys(db.people).filter(n=>n).map(n=>`<option${n===db.who?' selected':''}>${esc(n)}</option>`).join('')+'<option value="+">+ Añadir…</option>'}
+$('#who').onchange=e=>{let v=e.target.value;if(v==='+'){v=(prompt('Nombre o iniciales')||'').trim().replace(/^\+$/,'');if(v)db.people[v]??={}}db.who=v;keep();people();route()};
+const card=t=>{const r=(db.people[db.who]||{})[t.id]||{};return `<button class="card${r.done?' done':''}" data-go="${t.id}"><span class="ic">${t.ic}</span><h3>${t.t}</h3><div>${t.sit}</div>${r.done?'<div>✓ trabajado</div>':''}</button>`};
+function home(){const g=TEMAS.filter(t=>t.sec==='Gramática'),v=TEMAS.filter(t=>t.sec==='Verbos');
+ $('#out').innerHTML=`<h2>Gramática</h2><div class="grid">${g.map(card).join('')}</div><h2>Verbos</h2>${['Presente','Pasado','Futuro'].map(s=>`<h3>${s}</h3><div class="grid">${v.filter(t=>t.sub===s).map(card).join('')}</div>`).join('')}`;
+ $$('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go)}
+function topic(t,tab){const tabs=['1 · Descubre','2 · Texto fácil','3 · Texto reto','4 · Roleplay'];
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>${t.ic} ${t.t} · ${t.sit}</h2><div class="tabs">${tabs.map((n,i)=>`<button data-tab="${i}" aria-selected="${i===tab}">${n}</button>`).join('')}</div><div id="body"></div>
+ <h3>Notas</h3><textarea id="notes" aria-label="Notas"></textarea><p><button id="done" aria-pressed="${!!rec(t.id).done}">✓ Tema trabajado</button></p>`;
+ $('#back').onclick=()=>location.hash='';
+ $$('[data-tab]').forEach(b=>b.onclick=()=>topic(t,+b.dataset.tab));
+ $('#notes').value=rec(t.id).notes||'';$('#notes').oninput=e=>{rec(t.id).notes=e.target.value;keep()};
+ $('#done').onclick=()=>{rec(t.id).done=rec(t.id).done?'':new Date().toLocaleDateString('es-ES');keep();topic(t,tab)};
+ [discover,easy,hard,role][tab](t,$('#body'))}
+function discover(t,el){let c=0,n=0;const draw=()=>{const k=t.c[c],x=k[4][n%k[4].length];
+ el.innerHTML=`<p>Toca una ficha.</p><div class="chips">${t.c.map((k,i)=>`<button data-c="${i}" aria-pressed="${i===c}">${k[0]} ${k[1]}</button>`).join('')}</div>
+ <div class="stage"><div class="rule">${bold(k[2])}<div class="en">${k[3]}</div></div><div class="ex">${bold(x[0])}</div><div class="en">${x[1]}</div><p><button class="red" id="next">Otro ejemplo →</button> ${n%k[4].length+1} / ${k[4].length}</p></div>
+ <h3>Ahora tú: escribe tu ejemplo</h3><textarea id="mine" aria-label="Tu ejemplo"></textarea>`;
+ $$('[data-c]',el).forEach(b=>b.onclick=()=>{c=+b.dataset.c;n=0;draw()});$('#next',el).onclick=()=>{n++;draw()};
+ const m=$('#mine',el),key='ej'+c;m.value=rec(t.id)[key]||'';m.oninput=()=>{rec(t.id)[key]=m.value;keep()}};draw()}
+function easy(t,el){let total=0;const html=ruby(t.f).replace(/\[([^|\]]+)\|([^\]]+)\]/g,(m,a,b)=>{total++;return `<span class="opt">(${mix([[a,1],[b,0]]).map(o=>`<button data-ok="${o[1]}">${o[0]}</button>`).join(' / ')})</span>`});
+ el.innerHTML=`<p>Elige la opción correcta.</p><div class="card txt">${html}</div><p><span class="score"></span></p>`;
+ const first=new Map();
+ $$('.opt button',el).forEach(b=>b.onclick=()=>{const g=b.parentElement;if(!first.has(g))first.set(g,b.dataset.ok==='1');b.className=b.dataset.ok==='1'?'ok':'no';
+  const s=[...first.values()].filter(Boolean).length;$('.score',el).textContent=`${s} de ${total} a la primera`;if(first.size===total){rec(t.id).facil=s+'/'+total;keep()}})}
+function hard(t,el){const ans=[];const html=ruby(t.d).replace(/~([^~]+)~/g,(m,a)=>{ans.push(a);return `<button class="gap" data-i="${ans.length-1}"></button>`});
+ el.innerHTML=`<p>Toca una palabra y después un hueco.</p><div class="bank">${mix(ans).map(w=>`<button class="w">${w.toLowerCase()}</button>`).join('')}</div><div class="card txt">${html}</div><p><button class="red" id="check">Comprobar</button> <button id="again">Empezar otra vez</button><span class="score"></span></p>`;
+ let sel=null;$$('.w',el).forEach(b=>b.onclick=()=>{sel=b;$$('.w',el).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $$('.gap',el).forEach(g=>g.onclick=()=>{if(g._w){g._w.disabled=false;g._w=null;g.textContent='';g.classList.remove('ok','no')}if(sel){g._w=sel;g.textContent=sel.textContent;sel.disabled=true;sel.setAttribute('aria-pressed',false);sel=null}});
+ $('#check',el).onclick=()=>{let s=0;$$('.gap',el).forEach(g=>{const ok=g.textContent===ans[g.dataset.i].toLowerCase();s+=ok;g.classList.remove('ok','no');if(g.textContent)g.classList.add(ok?'ok':'no')});$('.score',el).textContent=`${s} de ${ans.length}`;rec(t.id).reto=s+'/'+ans.length;keep()};
+ $('#again',el).onclick=()=>hard(t,el)}
+function role(t,el){const r=t.r;el.innerHTML=`<div class="stage"><h3>La situación</h3>${r.e}</div><div class="roles">${[r.a,r.b].map((p,i)=>`<div class="card"><h3>Persona ${'AB'[i]}: ${p[0]}</h3>${p[1]}</div>`).join('')}</div>
+ <div class="card"><h3>Frases útiles</h3><ul>${r.fr.map(f=>`<li>${f}</li>`).join('')}</ul></div><p><button class="red" id="tw">🎲 Sorpresa</button></p><p class="ex" id="twist" aria-live="polite"></p><p>Después: cambiad los papeles.</p>`;
+ let k=Math.random()*r.tw.length|0;$('#tw',el).onclick=()=>{$('#twist',el).textContent=r.tw[k++%r.tw.length]}}
+function tracking(){const names=Object.keys(db.people).filter(n=>n);
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>Seguimiento</h2><p>Se guarda solo en este navegador.</p>${names.length?names.map(n=>{const p=db.people[n];return `<div class="card scroll"><h3>${esc(n)}</h3><table><tr><th>Tema</th><th>Trabajado</th><th>Fácil</th><th>Reto</th><th>Notas</th></tr>${TEMAS.filter(t=>p[t.id]&&Object.values(p[t.id]).some(v=>v)).map(t=>{const r=p[t.id];return `<tr><td>${t.t}</td><td>${r.done||'—'}</td><td>${r.facil||'—'}</td><td>${r.reto||'—'}</td><td>${esc(r.notes||'')}</td></tr>`}).join('')}</table></div>`}).join(''):'<p>Añade a alguien en el menú de arriba.</p>'}`;
+ $('#back').onclick=()=>location.hash=''}
+function route(){const h=location.hash.slice(1),t=TEMAS.find(t=>t.id===h);h==='seguimiento'?tracking():t?topic(t,0):home();scrollTo(0,0)}
+$('#track').onclick=()=>location.hash='seguimiento';$('#home').onclick=()=>location.hash='';
+$('#subs').onclick=e=>{const on=document.body.classList.toggle('subs');e.target.setAttribute('aria-pressed',on)};
+onhashchange=route;people();route();
+</script></body></html>
