@@ -116,8 +116,6 @@ input.right{border-color:var(--ok);background:#f1faf3}input.wrong{border-color:v
 @keyframes blink{50%{opacity:.2}}
 .task{border:2px solid var(--red);border-radius:14px;padding:16px 20px;margin:10px 0}
 .donebar{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:2px solid var(--gold);padding-top:16px}
-.reg{border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:0 0 12px;background:#fff}
-.reg h3{margin:0 0 4px}.reg ul{margin:4px 0;padding-left:20px}.reg u{text-decoration:underline 3px var(--gold);text-underline-offset:3px;font-weight:600}.reg a{color:var(--red);font-weight:600;font-size:14.5px}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:20px}
 /* Notas de clase */
 .nbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--red);color:#fff;border-color:var(--red);border-radius:99px;font-weight:600;padding:10px 20px;box-shadow:0 6px 18px rgba(176,0,0,.25)}
@@ -180,7 +178,7 @@ body.ndocked .nbtn{display:none}
 </aside>
 <footer>Spanish with Miriam · Hablar del pasado</footer>
 <script src="temas-pasado.js"></script>
-<script src="registro-charlas.js"></script>
+<script src="charlas.js"></script>
 <script>
 {
 const C = (window.TEMAS_PASADO || []).map((t, i) => Object.assign(t, {n: i + 1}));
@@ -288,11 +286,9 @@ function home() {
     ${al ? `<button id="sdel">Quitar a ${esc(al)}</button>` : ''}
     <span class="cnt">${al ? `Dados con ${esc(al)}: ${C.filter(c => G[c.tema]).length} de ${C.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>
   <button class="gcard" id="ggo"><span class="gi">📘</span><span><span class="tt">Gramática: los tres pasados</span>${en('Grammar: the three past tenses', 'span')}<span class="ob">Cuándo usar el imperfecto, el indefinido y el pretérito perfecto, cómo se forman los verbos y un entrenador para practicar.</span></span></button>
-  <button class="gcard" id="rgo"><span class="gi">🗂️</span><span><span class="tt">Registro de clases</span>${en('Class record', 'span')}<span class="ob">${window.REGISTRO.length} clases: lo que hemos trabajado cada día y el repaso.</span></span></button>
   ${[['navidad', '🎄 Para hablar: Navidad y Año Nuevo', 'Talk: Christmas and New Year'], ['charla', '💬 Más temas para hablar', 'More topics to talk about']].map(g => seccion(g[1], g[2], window.CHARLAS.filter(c => c.g === g[0]).map(tCharla))).join('')}
   ${GRUPOS.map(g => seccion(g[1], g[2], C.filter(c => c.grupo === g[0]).map(tTema))).join('')}`;
   app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = b.dataset.c ? 'charla-' + b.dataset.c : 'clase-' + b.dataset.n);
-  $('#rgo').onclick = () => location.hash = 'registro';
   $('#ggo').onclick = () => location.hash = 'gramatica';
   $('#salum').onchange = e => { store.set('alumno', e.target.value); home() };
   const add = () => { const v = $('#snew').value.trim(); if (!v) return; const L = seg.list(); if (!L.includes(v)) store.set('alumnos', L.concat(v)); store.set('alumno', v); home() };
@@ -571,16 +567,6 @@ function gramatica() {
   pick();
 }
 
-function registro() {
-  setNotes('registro', 'Notas · Registro');
-  const mark = t => esc(t).replace(/\*([^*]+)\*/g, '<u>$1</u>');
-  app.innerHTML = `<button class="back" id="bk">← Todos los temas</button>
-  <div class="chead"><div class="ic">🗂️</div><div><span class="pill red">Registro</span><h2>Lo que hemos trabajado</h2>${en('What we have worked on')}</div></div>
-  ${window.REGISTRO.map(r => `<div class="reg"><span class="pill">${r[0]}</span><h3>${esc(r[1])}</h3><ul>${r[2].map(x => `<li>${mark(x)}</li>`).join('')}</ul>${r[3] ? `<a href="../${r[3]}/">Ver el repaso de esta clase →</a>` : ''}</div>`).join('')}`;
-  window.scrollTo(0, 0);
-  $('#bk').onclick = () => location.hash = '';
-}
-
 function charla(id) {
   const c = window.CHARLAS.find(x => x.id === id); if (!c) return home();
   setNotes('charla-' + id, 'Notas · ' + c.t);
@@ -605,7 +591,6 @@ function charla(id) {
 }
 
 function route() {
-  if (location.hash === '#registro') return registro();
   const ch = location.hash.match(/charla-(\w+)/); if (ch) return charla(ch[1]); if (location.hash === '#gramatica') return gramatica(); const m = location.hash.match(/clase-(\d+)/); m ? clase(+m[1]) : home() }
 window.addEventListener('hashchange', route); route();
 }

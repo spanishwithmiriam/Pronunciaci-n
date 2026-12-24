@@ -1,30 +1,4 @@
-/* Registro de clases y temas para hablar · Spanish with Miriam */
-const BASE = '../';
-/* [fecha, título, lo trabajado (lo importante entre *asteriscos*), carpeta con el repaso] */
-window.REGISTRO = [
- ['22 dic','Irregulares · saber y poder',['Irregulares en indefinido: *fui, tuve, hice, estuve, vi, pude*','Participios irregulares: *hecho, visto, dicho, vuelto, escrito, puesto*','*Yo sé* (lo he aprendido) / *yo puedo* (es posible ahora)','Hablamos de la mudanza y los regalos'],'2026-12-22'],
- ['21 dic','Repaso: los tres pasados en singular',['*Yo, tú, él / ella* en los tres pasados','*Las 2 preguntas* para elegir el pasado','Suelo (ahora) / solía (antes)','Mis propósitos de otros años'],'2026-12-21'],
- ['17 dic','Las 2 preguntas: ¿qué pasado uso?',['Conjugación de memoria: bailar, viajar, beber, dormir','Ojo: yo bailé / él *bailó*','Irregulares: *vine, estuve, tuve, fui*','Lectura «¿Cómo nos conocimos?»'],'2026-12-17'],
- ['16 dic','Un viaje inolvidable',['Indefinido: *qué hiciste* · Imperfecto: *cómo era* · Perfecto: experiencias','Vocabulario de viajes: alojamiento, perder el tren, casco antiguo','Merece la pena · hace una semana'],'2026-12-16'],
- ['14 dic','El fin de semana y mi primer trabajo',['El tiempo: *estuvo nublado / hacía frío*','Costar: precio y *dificultad*','Vocabulario del trabajo · me arrepiento de…'],'2026-12-14'],
- ['11 dic','Los tres pasados en práctica',['*¿El tiempo ha terminado?* Sí: indefinido · No: perfecto','Costumbres y descripciones: *imperfecto*','Detective: encontrar errores'],'2026-12-11'],
- ['10 dic','Los tres pasados y mi infancia',['Imperfecto: *-aba / -ía* · era, iba, veía','*Estaba… cuando…* · mientras','Juegos, familia y comida de la infancia'],'2026-12-10'],
- ['07 dic','El imperfecto',['Costumbres (used to) frente a un día concreto','Participios irregulares','*Me da igual* · lectura: el reencuentro'],'2026-12-07'],
- ['02 dic','Cuando era pequeña',['Imperfecto + indefinido: *Todos dormían cuando oí un ruido*','Lectura: Navidad en Asturias','Vocabulario de las fiestas · repaso de *por / para*'],'2026-12-02'],
- ['30 nov','Fiestas y vacaciones',['Primer repaso de los *tres pasados*','Lectura: Nochebuena, Nochevieja y Reyes','Vocabulario: villancicos, cabalgata, roscón'],'2026-11-30'],
- ['27 nov','Muy y mucho · condicional',['*Muy* + cualidad · *mucho* + acción o cantidad','Faltar, sobrar, echar de menos','Condicional irregular: haría, tendría, vendría'],'2026-11-27'],
- ['25 nov','Yo, me, a mí · condicional',['*Yo / me / a mí* · conmigo','Quedar con alguien','Me gustaría, iría, comería'],'2026-11-25'],
- ['20 nov','Presente y vocabulario diario',['Repaso del presente y del día a día','Verbos irregulares']],
- ['19 nov','Casa y rutina',['Vocabulario de la casa y la rutina','Correcciones de frases']],
- ['18 nov','Rutinas y reflexivos',['Verbos reflexivos','Preposiciones para situar actividades']],
- ['16 nov','Ser y estar · hay / está',['Diferencia entre *ser y estar*','Hay / está con preposiciones de lugar']],
- ['13 nov','Presente y reflexivos',['*Despertarse, levantarse, ducharse*','Objeto directo e indirecto']],
- ['12 nov','Pasado, artículos y objetos',['Repaso del pasado','Pronombres *lo, la, le*']],
- ['11 nov','Preposiciones y artículos',['El, la, un, una · *al, del*','A, en, de, con, por, para']],
- ['09 nov','Futuro: ir a',['*Ir a* + infinitivo','La forma nosotros']],
- ['06 nov','Mi día a día',['Práctica de audio sobre la *rutina diaria*']]
-];
-
+/* Temas para hablar · Spanish with Miriam */
 /* Temas para hablar: {id, g, i(icono), t, en, frases:[...], v:[[es,en]], q:[[es,en]]} */
 window.CHARLAS = [
 {id:'nochebuena',g:'navidad',i:'🎄',t:'Nochebuena y Navidad',en:'Christmas Eve and Christmas',
