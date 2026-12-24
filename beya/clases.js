@@ -2442,7 +2442,246 @@ window.CLASES = [
   },
   "tareaFinal": "Repite el simulacro en casa y grábate. Escucha la grabación y apunta tres errores para comentarlos en clase.",
   "tareaFinalEn": "Repeat the mock at home, record yourself and note three mistakes."
- }
+ },
+ {
+ "n": 11,
+ "extra": true,
+ "icono": "🧧",
+ "tema": "Año Nuevo: en España y en China",
+ "temaEn": "New Year: in Spain and in China",
+ "objetivo": "Explicar costumbres, compararlas y expresar buenos deseos.",
+ "objetivoEn": "Explain customs, compare them and express good wishes.",
+ "examen": {
+  "prueba": "Prueba oral",
+  "tarea": "Tarea 2 · Describir una foto"
+ },
+ "calentamiento": [
+  [
+   "¿Cómo celebraste el último Año Nuevo?",
+   "How did you celebrate last New Year?"
+  ],
+  [
+   "¿Hay alguna costumbre que en tu casa no pueda faltar?",
+   "Is there a custom your family never skips?"
+  ],
+  [
+   "¿Sueles hacer propósitos de Año Nuevo? ¿Los cumples?",
+   "Do you usually make New Year's resolutions? Do you keep them?"
+  ]
+ ],
+ "lectura": {
+  "titulo": "Dos formas de empezar el año",
+  "texto": "En España, el año empieza la noche del 31 de diciembre, la Nochevieja. Después de cenar en familia, se toman doce uvas, una con cada campanada del reloj de la Puerta del Sol, en Madrid. Quien consigue terminarlas a tiempo, dicen, tendrá un año de suerte. Mucha gente lleva ropa interior roja, brinda con cava y sale de fiesta. En China, en cambio, el Año Nuevo sigue el calendario lunar y cae entre finales de enero y mediados de febrero. En 2027 se celebra el 6 de febrero y empieza el año de la Cabra. Antes se limpia la casa para echar la mala suerte, y millones de personas viajan para cenar con su familia. Se regalan sobres rojos con dinero, hay petardos y danzas del león, y las fiestas duran unos quince días, hasta el Festival de los Faroles. El Año Nuevo lunar no es solo chino: también se celebra en Vietnam (el Tet) y en Corea (el Seollal).",
+  "en": "In Spain the year begins on the night of 31 December, Nochevieja. After a family dinner, people eat twelve grapes, one on each stroke of the clock at Puerta del Sol in Madrid. They say whoever finishes in time will have a lucky year. Many people wear red underwear, toast with cava and go out. In China, by contrast, New Year follows the lunar calendar and falls between late January and mid-February. In 2027 it is on 6 February and the Year of the Goat begins. Beforehand the house is cleaned to sweep out bad luck, and millions of people travel to have dinner with their family. Red envelopes with money are given, there are firecrackers and lion dances, and the celebrations last about fifteen days, until the Lantern Festival. Lunar New Year is not only Chinese: it is also celebrated in Vietnam (Tet) and Korea (Seollal).",
+  "ideas": [
+   "Las tradiciones unen más a las familias que los regalos.",
+   "La Nochevieja está sobrevalorada: hay demasiada presión para pasarlo bien.",
+   "Con la globalización, las fiestas se parecen cada vez más en todo el mundo."
+  ]
+ },
+ "estructuras": [
+  {
+   "e": "Se + verbo en 3.ª persona",
+   "uso": "Explicar costumbres en general",
+   "ej": "En España se toman doce uvas. En China se limpia la casa.",
+   "en": "In Spain people eat twelve grapes. In China they clean the house."
+  },
+  {
+   "e": "Soler + infinitivo",
+   "uso": "Hablar de lo que se hace habitualmente",
+   "ej": "En mi familia solemos cenar juntos el día 31.",
+   "en": "My family usually has dinner together on the 31st."
+  },
+  {
+   "e": "Mientras que / en cambio",
+   "uso": "Comparar dos culturas",
+   "ej": "En España se comen uvas, mientras que en China se comen empanadillas.",
+   "en": "In Spain people eat grapes, whereas in China they eat dumplings."
+  },
+  {
+   "e": "Que + subjuntivo / Espero que / Ojalá",
+   "uso": "Expresar deseos",
+   "ej": "¡Que tengas un año lleno de salud! Ojalá podamos vernos pronto.",
+   "en": "May you have a year full of health! I hope we can see each other soon."
+  }
+ ],
+ "ojo": "<b>Se toma</b> una uva (singular), pero <b>se toman</b> doce uvas (plural). Y para desear algo a otra persona: <b>Espero que <u>tengas</u></b> (subjuntivo), no «espero que tienes».",
+ "ojoEn": "The verb agrees with the thing: “se toma una uva / se toman doce uvas”. Wishes for someone else take the subjunctive.",
+ "vocab": [
+  [
+   "la Nochevieja",
+   "New Year's Eve",
+   "En Nochevieja cenamos en casa de mis padres."
+  ],
+  [
+   "las campanadas",
+   "the midnight chimes",
+   "Vemos las campanadas por la tele."
+  ],
+  [
+   "las uvas de la suerte",
+   "lucky grapes",
+   "Me atraganté con las uvas de la suerte."
+  ],
+  [
+   "brindar",
+   "to make a toast",
+   "Brindamos por el año nuevo."
+  ],
+  [
+   "el cotillón",
+   "New Year's party / party bag",
+   "Fuimos a un cotillón después de cenar."
+  ],
+  [
+   "los propósitos",
+   "resolutions",
+   "Mi propósito es dormir más."
+  ],
+  [
+   "el sobre rojo",
+   "red envelope",
+   "Los niños reciben sobres rojos."
+  ],
+  [
+   "los petardos",
+   "firecrackers",
+   "No me gusta el ruido de los petardos."
+  ],
+  [
+   "el farol",
+   "lantern",
+   "Las calles se llenan de faroles rojos."
+  ],
+  [
+   "las empanadillas chinas",
+   "dumplings",
+   "Preparamos empanadillas chinas en familia."
+  ],
+  [
+   "traer buena suerte",
+   "to bring good luck",
+   "Dicen que el rojo trae buena suerte."
+  ],
+  [
+   "reunirse",
+   "to get together",
+   "Toda la familia se reúne una vez al año."
+  ]
+ ],
+ "practica": [
+  {
+   "t": "choice",
+   "q": "En España ___ doce uvas a medianoche.",
+   "o": [
+    "se toma",
+    "se toman"
+   ],
+   "a": "se toman",
+   "en": "In Spain people eat twelve grapes at midnight."
+  },
+  {
+   "t": "choice",
+   "q": "Espero que este año ___ muy feliz.",
+   "o": [
+    "seas",
+    "eres"
+   ],
+   "a": "seas",
+   "en": "I hope you are very happy this year."
+  },
+  {
+   "t": "fill",
+   "q": "En mi casa ___ (soler, nosotros) ver las campanadas por la tele.",
+   "a": [
+    "solemos"
+   ],
+   "en": "At home we usually watch the chimes on TV."
+  },
+  {
+   "t": "fill",
+   "q": "¡Que ___ (tener, tú) un próspero año nuevo!",
+   "a": [
+    "tengas"
+   ],
+   "en": "May you have a prosperous New Year!"
+  },
+  {
+   "t": "choice",
+   "q": "En China el año empieza según el calendario lunar, ___ en España empieza el 1 de enero.",
+   "o": [
+    "mientras que",
+    "porque"
+   ],
+   "a": "mientras que",
+   "en": "In China the year follows the lunar calendar, whereas in Spain it starts on 1 January."
+  },
+  {
+   "t": "choice",
+   "q": "El dinero que se regala en el Año Nuevo chino va en…",
+   "o": [
+    "un sobre rojo",
+    "un farol",
+    "un cotillón"
+   ],
+   "a": "un sobre rojo",
+   "en": "The money given at Chinese New Year comes in…"
+  }
+ ],
+ "conversacion": [
+  [
+   "¿Qué costumbre española o china te parece más curiosa? ¿Por qué?",
+   "Which Spanish or Chinese custom do you find most curious? Why?"
+  ],
+  [
+   "¿Cómo se celebra el Año Nuevo en tu país?",
+   "How is New Year celebrated in your country?"
+  ],
+  [
+   "¿Prefieres una fiesta grande o una cena tranquila en familia?",
+   "Do you prefer a big party or a quiet family dinner?"
+  ],
+  [
+   "¿Crees en la suerte o en el horóscopo chino?",
+   "Do you believe in luck or in the Chinese zodiac?"
+  ],
+  [
+   "¿Te parece bien que se tiren petardos y fuegos artificiales?",
+   "Do you think firecrackers and fireworks are OK?"
+  ],
+  [
+   "¿Qué deseas para el año que empieza?",
+   "What do you wish for the coming year?"
+  ]
+ ],
+ "examenTarea": {
+  "tipo": "foto",
+  "prep": 5,
+  "habla": 5,
+  "titulo": "Una noche de celebración",
+  "escena": "Una familia está de pie alrededor de una mesa. En la televisión se ve un reloj a punto de dar las doce. Todos tienen un cuenco con uvas; el abuelo ya se ha comido algunas antes de tiempo y la nieta se ríe. En la pared hay un farol rojo que alguien ha traído de un viaje.",
+  "instrucciones": [
+   "Describe quiénes son, dónde están y qué hacen (2-3 minutos).",
+   "Imagina qué ha pasado antes y qué va a pasar después.",
+   "Usa hipótesis: será, estarán, puede que…, parece que…",
+   "Después, cuenta una experiencia tuya de Año Nuevo y conversa con tu profesora."
+  ],
+  "preguntas": [
+   "¿Te has visto alguna vez en una situación parecida?",
+   "¿Cuál ha sido tu mejor Nochevieja?",
+   "¿Qué tradición de otro país te gustaría probar?"
+  ],
+  "frases": [
+   "En la foto se ve…",
+   "Me da la impresión de que…",
+   "Puede que estén…",
+   "Seguramente acaban de…",
+   "A mí me pasó algo parecido cuando…"
+  ]
+ },
+ "tareaFinal": "Graba un audio de un minuto comparando cómo se celebra el Año Nuevo en tu país y en España o China. Termina con tres deseos: espero que…, ojalá…, que…",
+ "tareaFinalEn": "Record a one-minute audio comparing New Year in your country with Spain or China. End with three wishes."
+}
 ];
 
 window.EXAMEN = [

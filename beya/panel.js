@@ -58,8 +58,8 @@
     app.innerHTML = `<button onclick="location.hash=''">← Volver</button><h2>Seguimiento de alumnos</h2>
     <form id="nf"><input id="nn" placeholder="Nombre del alumno" aria-label="Nombre del alumno" maxlength="40" required> <button class="btn-red">Añadir</button></form>
     <p>Toca una clase para marcarla como hecha. Se guarda en este navegador.</p>
-    ${alumnos.map((n, i) => { const h = get(de(n) + 'done', []); return `<div class="al" data-i="${i}"><h3>${esc(n)} · ${h.length} de ${C.length}</h3>
-      <div class="cl">${C.map(c => `<button data-n="${c.n}" aria-pressed="${h.includes(c.n)}" title="${esc(c.tema)}">${h.includes(c.n) ? '✓ ' : ''}${c.n}. ${esc(c.tema)}</button>`).join('')}</div>
+    ${alumnos.map((n, i) => { const h = get(de(n) + 'done', []); return `<div class="al" data-i="${i}"><h3>${esc(n)} · ${h.filter(x => C.some(c => c.n === x && !c.extra)).length} de ${C.filter(c => !c.extra).length}</h3>
+      <div class="cl">${C.map(c => `<button data-n="${c.n}" aria-pressed="${h.includes(c.n)}" title="${esc(c.tema)}">${h.includes(c.n) ? '✓ ' : ''}${c.extra ? 'Extra' : c.n}. ${esc(c.tema)}</button>`).join('')}</div>
       <button data-dar class="btn-red">Dar clase con este alumno</button></div>` }).join('')}`;
     $('#nf').onsubmit = e => {
       e.preventDefault(); const n = $('#nn').value.trim(); if (!n) return;
