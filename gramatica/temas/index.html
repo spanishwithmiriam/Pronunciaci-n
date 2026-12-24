@@ -32,36 +32,71 @@ button.ok{background:#e3f4e8;border-color:var(--ok);color:var(--ok)}button.no{ba
 textarea{width:100%;min-height:100px;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px}
 .score{font-weight:600;margin-left:10px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}
 .scroll{overflow-x:auto}
+.q{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed var(--line)}.q .f{font-size:18px;font-weight:500}
+.q button{margin:4px 4px 0 0}.q button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b2b2b;font-weight:600}
+.bad{color:#b3261e;text-decoration:line-through}.good{color:var(--ok);font-weight:600}
+.hero{background:var(--cream);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+input[type=text]{width:min(100%,320px)}.learn{list-style:none;padding:0}.learn li{margin:8px 0}input[type=checkbox]{min-height:0;padding:0;width:18px;height:18px;vertical-align:middle;accent-color:#B00000}.msg{font-weight:600;color:var(--ok)}
 </style></head><body>
 <header><div class="hin"><img src="logo.jpg" alt="Spanish with Miriam" id="home"><div><h1>Gramática para hablar</h1><div>Elige un tema, practica y habla.</div><div class="en">Pick a topic, practise and speak.</div></div>
-<div class="hbtns"><select id="who" aria-label="Seguimiento"></select><button id="track">Seguimiento</button><button id="subs" aria-pressed="false">English</button></div></div></header>
+<div class="hbtns"><select id="who" aria-label="Estudiante"></select><button id="track">Seguimiento</button><button id="subs" aria-pressed="false">English</button></div></div></header>
 <main id="out"></main>
-<script src="datos.js"></script>
+<script src="datos.js"></script><script src="datos2.js"></script>
 <script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdnvPAibI4gxWZuql-oTpj89X72jfH_oFEJwG0xkiqEup58ag/formResponse',E_RES='entry.2264872',E_TXT='entry.1040025731';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let db=load('swm-gram',{who:'',people:{}});
 const rec=id=>{const p=db.people[db.who]??={};return p[id]??={}};
 const keep=()=>save('swm-gram',db);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bold=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const ruby=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function people(){$('#who').innerHTML='<option value="">Sin estudiante</option>'+Object.keys(db.people).filter(n=>n).map(n=>`<option${n===db.who?' selected':''}>${esc(n)}</option>`).join('')+'<option value="+">+ Añadir…</option>'}
-$('#who').onchange=e=>{let v=e.target.value;if(v==='+'){v=(prompt('Nombre o iniciales')||'').trim().replace(/^\+$/,'');if(v)db.people[v]??={}}db.who=v;keep();people();route()};
+const today=()=>new Date().toLocaleDateString('es-ES');
+const NS='No lo sé';
+/* opciones en orden fijo (rotadas), para que la correcta no esté siempre primera */
+const options=(t,i)=>{const o=t.q[i].slice(1),k=(TEMAS.indexOf(t)+i)%3;return o.slice(k).concat(o.slice(0,k))};
+const preScore=t=>{const a=rec(t.id).pre||[];return t.q.filter((q,i)=>a[i]===q[1]).length};
+const preDone=t=>(rec(t.id).pre||[]).filter(x=>x).length===t.q.length;
+function send(kind,text,extra){const b=new URLSearchParams();b.append(E_RES,`${db.who||'Sin nombre'} · ${today()} · ${kind}\n${text}`);if(extra)b.append(E_TXT,extra);
+ return fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>true,()=>false)}
+const line=t=>{const a=rec(t.id).pre||[];return `${TEMAS.indexOf(t)+1}. ${t.t}: ${preScore(t)}/${t.q.length} · `+t.q.map((q,i)=>`${'abcd'[i]}) ${a[i]||'—'}${a[i]===q[1]?' ✓':' ✗ ('+q[1]+')'}`).join(' · ')};
+function people(){$('#who').innerHTML='<option value="">Sin nombre</option>'+Object.keys(db.people).filter(n=>n).map(n=>`<option${n===db.who?' selected':''}>${esc(n)}</option>`).join('')}
+$('#who').onchange=e=>{db.who=e.target.value;keep();route()};
+function setWho(n){n=n.trim();if(!n)return;if(!db.people[n]){db.people[n]=db.people['']&&!db.who?db.people['']:{};if(!db.who)delete db.people['']}db.who=n;keep();people()}
 const card=t=>{const r=(db.people[db.who]||{})[t.id]||{};return `<button class="card${r.done?' done':''}" data-go="${t.id}"><span class="ic">${t.ic}</span><h3>${t.t}</h3><div>${t.sit}</div>${r.done?'<div>✓ trabajado</div>':''}</button>`};
 function home(){const g=TEMAS.filter(t=>t.sec==='Gramática'),v=TEMAS.filter(t=>t.sec==='Verbos');
- $('#out').innerHTML=`<h2>Gramática</h2><div class="grid">${g.map(card).join('')}</div><h2>Verbos</h2>${['Presente','Pasado','Futuro'].map(s=>`<h3>${s}</h3><div class="grid">${v.filter(t=>t.sub===s).map(card).join('')}</div>`).join('')}`;
+ $('#out').innerHTML=`<div class="hero"><div><h3>📝 Test inicial</h3>Antes de empezar: elige una opción en cada frase. 15 minutos.<div class="en">Before we start: choose one option per sentence. 15 minutes.</div></div><button class="red" data-go="test">Hacer el test →</button></div>
+ <h2>Gramática</h2><div class="grid">${g.map(card).join('')}</div><h2>Verbos</h2>${['Presente','Pasado','Futuro'].map(s=>`<h3>${s}</h3><div class="grid">${v.filter(t=>t.sub===s).map(card).join('')}</div>`).join('')}`;
  $$('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go)}
-function topic(t,tab){const tabs=['1 · Descubre','2 · Texto fácil','3 · Texto reto','4 · Roleplay'];
- $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>${t.ic} ${t.t} · ${t.sit}</h2><div class="tabs">${tabs.map((n,i)=>`<button data-tab="${i}" aria-selected="${i===tab}">${n}</button>`).join('')}</div><div id="body"></div>
- <h3>Notas</h3><textarea id="notes" aria-label="Notas"></textarea><p><button id="done" aria-pressed="${!!rec(t.id).done}">✓ Tema trabajado</button></p>`;
+/* preguntas de elegir: se guardan, no se corrigen hasta después de la lección */
+function questions(t){const a=rec(t.id).pre||[];return t.q.map((q,i)=>`<div class="q"><div class="f">${'abcd'[i]}) ${esc(q[0])}</div>${options(t,i).concat(NS).map(o=>`<button data-t="${t.id}" data-i="${i}" aria-pressed="${a[i]===o}">${esc(o)}</button>`).join('')}</div>`).join('')}
+function bindQ(el,after){$$('.q button',el).forEach(b=>b.onclick=()=>{const t=TEMAS.find(x=>x.id===b.dataset.t),r=rec(t.id);(r.pre??=[])[+b.dataset.i]=b.textContent;r.preDate=today();keep();$$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after()})}
+const TABS=['Antes de clase','Descubre','Texto fácil','Texto reto','Roleplay','Después de clase'];
+function topic(t,tab){
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>${t.ic} ${t.t} · ${t.sit}</h2><div class="tabs">${TABS.map((n,i)=>`<button data-tab="${i}" aria-selected="${i===tab}">${n}</button>`).join('')}</div><div id="body"></div>
+ <h3>Notas</h3><textarea id="notes" aria-label="Notas"></textarea>`;
  $('#back').onclick=()=>location.hash='';
  $$('[data-tab]').forEach(b=>b.onclick=()=>topic(t,+b.dataset.tab));
  $('#notes').value=rec(t.id).notes||'';$('#notes').oninput=e=>{rec(t.id).notes=e.target.value;keep()};
- $('#done').onclick=()=>{rec(t.id).done=rec(t.id).done?'':new Date().toLocaleDateString('es-ES');keep();topic(t,tab)};
- [discover,easy,hard,role][tab](t,$('#body'))}
+ [before,discover,easy,hard,role,after][tab](t,$('#body'))}
+function before(t,el){el.innerHTML=`<p>Elige una opción. Hoy no se corrige: lo miramos juntos después de la lección.</p><div class="en">Choose one option. No correction now: we check it together after the lesson.</div><div class="card">${questions(t)}</div>
+ <p><button class="red" id="snd">Enviar mis respuestas</button> <span class="msg" aria-live="polite"></span></p>`;
+ bindQ(el);$('#snd',el).onclick=async()=>{$('.msg',el).textContent='Enviando…';const ok=await send('Antes de clase · '+t.t,line(t));$('.msg',el).textContent=ok?'✓ Enviado. ¡Gracias!':'No se ha podido enviar. Revisa tu conexión.'}}
+function after(t,el){const r=rec(t.id),a=r.pre||[],fails=t.q.filter((q,i)=>a[i]!==q[1]);
+ el.innerHTML=`<h3>1 · Autocorrección</h3>${a.length?`<p>Tu test de antes de clase${r.preDate?' ('+r.preDate+')':''}: <b>${preScore(t)} de ${t.q.length}</b></p>
+ <div class="card">${t.q.map((q,i)=>{const ok=a[i]===q[1],parts=q[0].split('___');return `<div class="q"><div class="f">${ok?'✅':'❌'} ${esc(parts[0])}${ok?'':`<span class="bad">${esc(a[i]||'—')}</span> `}<span class="good">${esc(q[1])}</span>${esc(parts[1]||'')}</div></div>`}).join('')}</div>`:'<p>Todavía no has hecho «Antes de clase».</p>'}
+ <h3>2 · Mis fallos</h3>${a.length?(fails.length?`<ul>${fails.map(q=>`<li>${esc(q[0]).replace('___','<b class="good">'+esc(q[1])+'</b>')}</li>`).join('')}</ul><p>Di cada frase en voz alta, ya corregida.</p>`:'<p>¡Sin fallos! 🎉</p>'):''}
+ <p>Texto fácil: <b>${r.facil||'—'}</b> · Texto reto: <b>${r.reto||'—'}</b></p>
+ <h3>3 · Lo que hemos aprendido</h3><ul class="learn">${t.ap.map((x,i)=>`<li><label><input type="checkbox" data-a="${i}"${(r.ok||[])[i]?' checked':''}> ${esc(x)}</label></li>`).join('')}</ul>
+ <h3>Con mis palabras</h3><div class="en">In my own words: what did I learn today?</div><textarea id="own" aria-label="Con mis palabras"></textarea>
+ <p><button id="done" aria-pressed="${!!r.done}">✓ Tema trabajado</button> <button class="red" id="snd">Enviar resumen</button> <span class="msg" aria-live="polite"></span></p>`;
+ $$('[data-a]',el).forEach(c=>c.onchange=()=>{(r.ok??=[])[+c.dataset.a]=c.checked;keep()});
+ $('#own',el).value=r.own||'';$('#own',el).oninput=e=>{r.own=e.target.value;keep()};
+ $('#done',el).onclick=()=>{r.done=r.done?'':today();keep();topic(t,5)};
+ $('#snd',el).onclick=async()=>{$('.msg',el).textContent='Enviando…';const ok=await send('Después de clase · '+t.t,`${line(t)}\nTexto fácil: ${r.facil||'—'} · Texto reto: ${r.reto||'—'}\nEntendido: ${t.ap.filter((x,i)=>(r.ok||[])[i]).length}/${t.ap.length}\nCon mis palabras: ${r.own||'—'}\nNotas: ${r.notes||'—'}`);$('.msg',el).textContent=ok?'✓ Enviado':'No se ha podido enviar.'}}
 function discover(t,el){let c=0,n=0;const draw=()=>{const k=t.c[c],x=k[4][n%k[4].length];
  el.innerHTML=`<p>Toca una ficha.</p><div class="chips">${t.c.map((k,i)=>`<button data-c="${i}" aria-pressed="${i===c}">${k[0]} ${k[1]}</button>`).join('')}</div>
  <div class="stage"><div class="rule">${bold(k[2])}<div class="en">${k[3]}</div></div><div class="ex">${bold(x[0])}</div><div class="en">${x[1]}</div><p><button class="red" id="next">Otro ejemplo →</button> ${n%k[4].length+1} / ${k[4].length}</p></div>
@@ -82,10 +117,31 @@ function hard(t,el){const ans=[];const html=ruby(t.d).replace(/~([^~]+)~/g,(m,a)
 function role(t,el){const r=t.r;el.innerHTML=`<div class="stage"><h3>La situación</h3>${r.e}</div><div class="roles">${[r.a,r.b].map((p,i)=>`<div class="card"><h3>Persona ${'AB'[i]}: ${p[0]}</h3>${p[1]}</div>`).join('')}</div>
  <div class="card"><h3>Frases útiles</h3><ul>${r.fr.map(f=>`<li>${f}</li>`).join('')}</ul></div><p><button class="red" id="tw">🎲 Sorpresa</button></p><p class="ex" id="twist" aria-live="polite"></p><p>Después: cambiad los papeles.</p>`;
  let k=Math.random()*r.tw.length|0;$('#tw',el).onclick=()=>{$('#twist',el).textContent=r.tw[k++%r.tw.length]}}
+function test(){const g=db.people[db.who]||{};
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>📝 Test inicial · ¿Qué recuerdo?</h2>
+ <div class="stage" style="min-height:0"><p>Esto no es un examen: sirve para saber qué repasar. Si no sabes una respuesta, marca «${NS}». No mires apuntes ni traductor.</p><div class="en">This is not an exam. If you don't know, choose «${NS}» (I don't know). No notes or translator.</div>
+ <p><label>Tu nombre: <input type="text" id="nm" value="${esc(db.who)}" autocomplete="given-name"></label></p></div>
+ ${TEMAS.map((t,i)=>`<h3>${i+1} · ${t.t}</h3><div class="card">${questions(t)}</div>`).join('')}
+ <h3>Escribe</h3><p>6 frases sobre tu semana: qué haces normalmente, qué hiciste el fin de semana, qué has hecho hoy y qué vas a hacer mañana.</p><div class="en">6 sentences about your week: what you usually do, what you did at the weekend, what you've done today, what you're going to do tomorrow.</div><textarea id="wr" style="min-height:170px" aria-label="Escribe"></textarea>
+ <h3>¿Cómo te sientes con cada tema?</h3><div class="card">${TEMAS.map((t,i)=>`<div class="q"><div class="f">${i+1} · ${t.t}</div>${['😀 Bien','😐 Más o menos','😓 Me cuesta'].map(o=>`<button data-feel="${t.id}" aria-pressed="${(g[t.id]||{}).feel===o}">${o}</button>`).join('')}</div>`).join('')}</div>
+ <p><button class="red" id="snd">Enviar el test</button> <span class="msg" aria-live="polite"></span></p>`;
+ $('#back').onclick=()=>location.hash='';
+ $('#nm').onchange=e=>setWho(e.target.value);
+ const pg=()=>{};bindQ($('#out'),pg);
+ $$('[data-feel]').forEach(b=>b.onclick=()=>{rec(b.dataset.feel).feel=b.textContent;keep();$$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#wr').value=rec('_test').wr||'';$('#wr').oninput=e=>{rec('_test').wr=e.target.value;keep()};
+ $('#snd').onclick=async()=>{const m=$('.msg');setWho($('#nm').value);if(!db.who){m.textContent='Escribe tu nombre arriba, por favor.';$('#nm').focus();return}
+  const left=TEMAS.reduce((n,t)=>n+t.q.length-(rec(t.id).pre||[]).filter(x=>x).length,0);
+  if(left&&!m.dataset.warn){m.dataset.warn=1;m.textContent=`Te faltan ${left} frases. Pulsa otra vez para enviar así.`;return}
+  m.textContent='Enviando…';const tot=TEMAS.reduce((n,t)=>n+preScore(t),0);
+  const ok=await send('TEST INICIAL · '+tot+'/40',TEMAS.map(line).join('\n')+'\nCómo se siente: '+TEMAS.map((t,i)=>`${i+1} ${(rec(t.id).feel||'—')}`).join(' · '),rec('_test').wr||'');
+  rec('_test').sent=today();keep();m.textContent=ok?'✓ Enviado. ¡Gracias! Lo corregimos juntos en clase.':'No se ha podido enviar. Revisa tu conexión y pulsa otra vez.'}}
 function tracking(){const names=Object.keys(db.people).filter(n=>n);
- $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>Seguimiento</h2><p>Se guarda solo en este navegador.</p>${names.length?names.map(n=>{const p=db.people[n];return `<div class="card scroll"><h3>${esc(n)}</h3><table><tr><th>Tema</th><th>Trabajado</th><th>Fácil</th><th>Reto</th><th>Notas</th></tr>${TEMAS.filter(t=>p[t.id]&&Object.values(p[t.id]).some(v=>v)).map(t=>{const r=p[t.id];return `<tr><td>${t.t}</td><td>${r.done||'—'}</td><td>${r.facil||'—'}</td><td>${r.reto||'—'}</td><td>${esc(r.notes||'')}</td></tr>`}).join('')}</table></div>`}).join(''):'<p>Añade a alguien en el menú de arriba.</p>'}`;
- $('#back').onclick=()=>location.hash=''}
-function route(){const h=location.hash.slice(1),t=TEMAS.find(t=>t.id===h);h==='seguimiento'?tracking():t?topic(t,0):home();scrollTo(0,0)}
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>Seguimiento</h2><p>Aquí se ve lo que se ha hecho en este navegador. Los tests enviados llegan además a tu formulario de Google.</p>
+ <p><input type="text" id="nn" placeholder="Nombre o iniciales" aria-label="Nombre nuevo"> <button id="add">Añadir estudiante</button></p>
+ ${names.map(n=>{const p=db.people[n];return `<div class="card scroll" style="margin-bottom:12px"><h3>${esc(n)}</h3><table><tr><th>Tema</th><th>Antes</th><th>Fallos</th><th>Fácil</th><th>Reto</th><th>Trabajado</th><th>Notas</th></tr>${TEMAS.filter(t=>p[t.id]&&Object.values(p[t.id]).some(v=>v&&v.length!==0)).map(t=>{const r=p[t.id],a=r.pre||[];return `<tr><td>${t.t}</td><td>${a.length?t.q.filter((q,i)=>a[i]===q[1]).length+'/'+t.q.length:'—'}</td><td>${a.length?t.q.map((q,i)=>a[i]===q[1]?'':'abcd'[i]+') '+esc(a[i]||'—')+' → '+esc(q[1])).filter(x=>x).join('<br>'):''}</td><td>${r.facil||'—'}</td><td>${r.reto||'—'}</td><td>${r.done||'—'}</td><td>${esc(r.notes||'')}${r.own?'<br><i>'+esc(r.own)+'</i>':''}</td></tr>`}).join('')}</table></div>`}).join('')}`;
+ $('#back').onclick=()=>location.hash='';$('#add').onclick=()=>{setWho($('#nn').value);tracking()}}
+function route(){const h=location.hash.slice(1),t=TEMAS.find(t=>t.id===h);h==='seguimiento'?tracking():h==='test'?test():t?topic(t,preDone(t)?1:0):home();scrollTo(0,0)}
 $('#track').onclick=()=>location.hash='seguimiento';$('#home').onclick=()=>location.hash='';
 $('#subs').onclick=e=>{const on=document.body.classList.toggle('subs');e.target.setAttribute('aria-pressed',on)};
 onhashchange=route;people();route();
