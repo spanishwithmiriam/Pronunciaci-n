@@ -42,6 +42,11 @@ textarea{width:100%;min-height:130px;border:2px solid var(--gold);border-radius:
 #drill{background:var(--sun);border-radius:34px;padding:26px 30px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px 34px;align-items:center}#drill .soft,#drill .why,#drill .en{color:var(--ink)}#drill .s{color:var(--red)}#drill .e{background:#fff;border-radius:6px;padding:0 5px}#drill .ok{padding:1px 12px}#drill .ok.s{color:#fff}#drill .ch button:hover{background:#fff}
 .sun{width:100%;display:block}.sun path{fill:#e9ab0c;transition:fill .3s}.sun .g{fill:var(--red)}.sun .b{fill:#fff}.sun text{font:700 25px Poppins,sans-serif;fill:var(--ink);text-anchor:middle}.sun.full g{animation:spin 14s linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
 .big{font-size:clamp(22px,3vw,31px);line-height:1.6;font-weight:600;margin:0 0 4px!important}.big input{font:inherit;width:6.2em;border:0;border-bottom:3px solid var(--red);border-radius:8px 8px 0 0;padding:0 8px;background:#fff;color:inherit}
+body{padding-bottom:80px}
+#nbtn{position:fixed;right:16px;bottom:16px;z-index:8;box-shadow:0 6px 20px rgba(51,23,15,.25)}
+#npanel{position:fixed;right:16px;bottom:74px;z-index:8;width:min(360px,calc(100vw - 32px));background:#fff;border:2px solid var(--gold);border-radius:22px;padding:14px 16px 16px;box-shadow:0 10px 34px rgba(51,23,15,.22)}#npanel[hidden]{display:none}
+#npanel label{display:block;font-weight:700;color:var(--red);font-size:19px}#npanel textarea{height:min(300px,40vh);min-height:120px;resize:vertical;margin:8px 0;font-size:16px}
+#npanel .row{display:flex;justify-content:space-between;align-items:center;gap:10px}#npanel .pill{min-height:40px;padding:4px 16px}
 @media(max-width:900px){.words{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.two,.qs{grid-template-columns:minmax(0,1fr)}header{padding:14px 0 50px}header .wrap{justify-content:center}.badge{width:210px;height:210px}.ti{text-align:center}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:13px;padding:6px 4px;text-align:center}nav small{font-size:12px}.read{font-size:18px}th,td{padding:8px 6px;font-size:15px}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.grp{padding:16px 14px}.word{padding:12px}#drill{grid-template-columns:minmax(0,1fr);padding:18px}.sun{width:170px;margin:0 auto}.chat{padding:16px 12px}.line{font-size:17px;max-width:94%;padding:8px 14px}.col{padding:22px}.tim{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -95,6 +100,8 @@ textarea{width:100%;min-height:130px;border:2px solid var(--gold);border-radius:
 </main>
 <div class="foot"><button class="pill" id="prev">← Anterior</button><button class="pill main" id="next">Siguiente →</button></div>
 <p class="soft" style="margin-top:30px">Spanish with Miriam · <a href="../../" style="color:inherit">Más clases</a></p></div><div id="tip" role="status" hidden></div>
+<button class="pill main" id="nbtn" aria-expanded="false" aria-controls="npanel">📝 Notas</button>
+<div id="npanel" hidden><label for="qnotes">Notas de clase<span class="en">Class notes</span></label><textarea id="qnotes" placeholder="Escribe aquí palabras nuevas y correcciones"></textarea><div class="row"><button class="pill" id="ncopy">Copiar</button><button class="lk" id="nclose">Cerrar</button></div></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -225,7 +232,11 @@ $('#vocab').innerHTML=VOC.map(g=>`<div class="grp ${g[3]}"><h3>${g[0]} <span>· 
 $('#t1').innerHTML=T1.map((p,i)=>`<p>${rich(p)}${en(T1EN[i])}</p>`).join('');
 $('#frases').innerHTML=FR.map(f=>`<button class="say" data-say="${f[0]}">${f[0]}${en(f[1])}</button>`).join('');
 $('#temas').innerHTML=TEMAS.map(t=>`<div class="card"><h3>${t[0]}</h3>${en(t[1])}${t[2].map(q=>`<p>${q[0]}${en(q[1])}</p>`).join('')}</div>`).join('');
-$('#notes').value=st.notes;$('#notes').oninput=e=>{st.notes=e.target.value;save()};
+const NB=[$('#notes'),$('#qnotes')];NB.forEach(t=>{t.value=st.notes;t.oninput=()=>{st.notes=t.value;NB.forEach(o=>{if(o!==t)o.value=t.value});save()}});
+const notesOpen=o=>{$('#npanel').hidden=!o;$('#nbtn').setAttribute('aria-expanded',o);(o?$('#qnotes'):$('#nbtn')).focus()};
+$('#nbtn').onclick=()=>notesOpen($('#npanel').hidden);$('#nclose').onclick=()=>notesOpen(false);
+$('#npanel').onkeydown=e=>{if(e.key==='Escape')notesOpen(false)};
+$('#ncopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(st.notes);b.textContent='Copiado ✓'}catch(_){$('#qnotes').select();b.textContent='Pulsa Ctrl/Cmd + C'}setTimeout(()=>b.textContent='Copiar',2000)};
 const tip=$('#tip');function showTip(b){tip.textContent=b.dataset.tip;tip.hidden=false;const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+'px';tip.style.top=(r.top>50?r.top-tip.offsetHeight-6:r.bottom+6)+'px'}
 document.addEventListener('mouseover',e=>{const b=e.target.closest('.w');b?showTip(b):tip.hidden=true});document.addEventListener('focusin',e=>{const b=e.target.closest('.w');b?showTip(b):tip.hidden=true});addEventListener('scroll',()=>tip.hidden=true,{passive:true});
 let iv=0;function timer(){const c=$('#clock'),g=$('#go');if(iv){clearInterval(iv);iv=0;c.textContent='1:00';g.textContent='Empezar';return}const t=Date.now()+60000;g.textContent='Parar';iv=setInterval(()=>{const s=Math.max(0,Math.ceil((t-Date.now())/1000));c.textContent=s===60?'1:00':'0:'+String(s).padStart(2,'0');if(!s){clearInterval(iv);iv=0;c.textContent='¡Bien!';g.textContent='Otra vez'}},200)}
