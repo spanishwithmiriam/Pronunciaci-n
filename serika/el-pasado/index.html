@@ -279,7 +279,7 @@ function home() {
   setNotes('inicio', 'Notas generales');
   const al = seg.cur(), G = al ? seg.of(al) : {};
   const dados = C.filter(c => G[c.tema]).length;
-  const charlas = window.CHARLAS;
+  const charlas = [];
   const tCharla = c => `<button class="card ${G[c.t] ? 'given' : ''}" data-c="${c.id}"><span class="num">${c.i}</span>${G[c.t] ? '<span class="gv">✓ Lección dada</span>' : ''}<span class="tt">${esc(c.t)}${en(c.en, 'span')}</span><span class="ob">${esc(c.q[0][0])}</span></button>`;
   const tTema = c => `<button class="card ${G[c.tema] ? 'given' : ''}" data-n="${c.n}"><span class="num">${c.icono} Tema ${c.n}</span>${G[c.tema] ? '<span class="gv">✓ Lección dada</span>' : ''}<span class="tt">${esc(c.tema)}${en(c.temaEn, 'span')}</span><span class="ob">${esc(c.objetivo)}</span></button>`;
   const seccion = (t, e, cards) => cards.length ? `<h3>${t}${en(e, 'span')}</h3><div class="grid">${cards.join('')}</div>` : '';
@@ -295,8 +295,7 @@ function home() {
     <span class="cnt">${al ? `Ya hablados con ${esc(al)}: ${C.filter(c => G[c.tema]).length + charlas.filter(c => G[c.t]).length} de ${C.length + charlas.length}` : 'Elige un alumno para ver en gris los temas ya dados'}</span></div>
   <button class="gcard" id="ggo"><span class="gi">📘</span><span><span class="tt">Gramática: los tres pasados</span>${en('Grammar: the three past tenses', 'span')}<span class="ob">Cuándo usar el imperfecto, el indefinido y el pretérito perfecto, cómo se forman los verbos y un entrenador para practicar.</span></span></button>
   <h2 class="bloque">⏪ Seguimos con el pasado${en('Still practising the past', 'span')}</h2>
-  ${GRUPOS.map(g => seccion(g[1], g[2], C.filter(c => c.grupo === g[0]).map(tTema))).join('')}
-  ${seccion('Para hablar del pasado', 'Talk about the past', charlas.map(tCharla))}`;
+  ${GRUPOS.map(g => seccion(g[1], g[2], C.filter(c => c.grupo === g[0]).map(tTema))).join('')}`;
   app.querySelectorAll('.card').forEach(b => b.onclick = () => location.hash = b.dataset.c ? 'charla-' + b.dataset.c : 'clase-' + b.dataset.n);
   $('#ggo').onclick = () => location.hash = 'gramatica';
   $('#salum').onchange = e => { store.set('alumno', e.target.value); home() };
