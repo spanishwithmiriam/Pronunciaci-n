@@ -37,11 +37,31 @@ textarea{width:100%;min-height:100px;font:inherit;border:2px solid var(--line);b
 .bad{color:#b3261e;text-decoration:line-through}.good{color:var(--ok);font-weight:600}
 .hero{background:var(--cream);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 input[type=text]{width:min(100%,320px)}.learn{list-style:none;padding:0}.learn li{margin:8px 0}input[type=checkbox]{min-height:0;padding:0;width:18px;height:18px;vertical-align:middle;accent-color:#B00000}.msg{font-weight:600;color:var(--ok)}
+table.tb{border-collapse:separate;border-spacing:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px;background:#fff}
+.tb th{background:var(--cream);color:var(--red);padding:10px 12px}.tb td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.tb tr:last-child td{border-bottom:0}
+.tb .en{font-size:13px}.tb .rule{line-height:1.55}.tb b{color:var(--red)}
+.ejm{min-height:56px;height:56px;resize:vertical;border-style:dashed}.voc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.voc button{min-height:34px;padding:0 10px;font-size:14px;border-width:1px;line-height:2.1}.mini{min-height:30px;padding:0 10px;font-size:13px}
+.ln{padding:10px 0;border-bottom:1px dashed var(--line);font-size:18px;line-height:2.3}.why{font-size:14px;line-height:1.55;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:10px 14px;margin:6px 0}
+.why.w-ok{border-left-color:var(--ok)}.why.w-no{border-left-color:#b3261e}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:var(--cream);border-radius:99px;padding:4px 14px;font-weight:600;font-size:14px}
+#nbtn{position:fixed;right:16px;bottom:16px;z-index:40;border-radius:99px}#nbtn[hidden]{display:none}
+#np{position:fixed;z-index:50;background:#fff;display:flex;flex-direction:column;border:2px solid var(--gold);box-shadow:0 0 24px rgba(0,0,0,.12)}#np[hidden]{display:none}
+#nh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--cream);color:var(--red);padding:6px 12px;user-select:none;touch-action:none}
+#nh button{font:600 12px Poppins,sans-serif;min-height:30px;padding:2px 8px;border-width:1px;color:var(--red);margin-left:4px}#nh button.act{background:var(--red);color:#fff}
+#np textarea{flex:1;min-height:0;border:0;border-radius:0;resize:none;padding:10px 14px}
+#np.lado{top:0;right:0;bottom:0;width:min(330px,85vw);border-width:0 0 0 3px}
+#np.abajo{left:0;right:0;bottom:0;height:200px;border-width:3px 0 0}
+#np.flot{right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));height:320px;border-radius:14px;overflow:hidden;resize:both}#np.flot #nh{cursor:move}
+@media (max-width:700px){.tb.stack tr{display:block}.tb.stack tr:first-child{display:none}.tb.stack td{display:block;border-bottom:0}.tb.stack tr{border-bottom:2px solid var(--line)}}
 </style></head><body>
 <header><div class="hin"><img src="logo.jpg" alt="Spanish with Miriam" id="home"><div><h1>Gramática para hablar</h1><div>Elige un tema, practica y habla.</div><div class="en">Pick a topic, practise and speak.</div></div>
 <div class="hbtns"><select id="who" aria-label="Estudiante"></select><button id="track">Seguimiento</button><button id="subs" aria-pressed="false">English</button></div></div></header>
 <main id="out"></main>
-<script src="datos.js"></script><script src="datos2.js"></script>
+<button id="nbtn" class="red" hidden>📝 Notas</button>
+<aside id="np" hidden aria-label="Notas de clase"><div id="nh"><b>📝 Notas de clase</b><span><button data-m="lado">◫ Al lado</button><button data-m="abajo">⬓ Abajo</button><button data-m="flot">❐ Encima</button><button id="nx" aria-label="Cerrar notas">✕</button></span></div>
+<textarea id="notes" aria-label="Notas" placeholder="Palabras nuevas, frases, dudas…"></textarea></aside>
+<script src="datos.js"></script><script src="datos2.js"></script><script src="datos3.js"></script>
 <script>
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdnvPAibI4gxWZuql-oTpj89X72jfH_oFEJwG0xkiqEup58ag/formResponse',E_RES='entry.2264872',E_TXT='entry.1040025731';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -74,37 +94,65 @@ function home(){const g=TEMAS.filter(t=>t.sec==='Gramática'),v=TEMAS.filter(t=>
 /* preguntas de elegir: se guardan, no se corrigen hasta después de la lección */
 function questions(t){const a=rec(t.id).pre||[];return t.q.map((q,i)=>`<div class="q"><div class="f">${'abcd'[i]}) ${esc(q[0])}</div>${options(t,i).concat(NS).map(o=>`<button data-t="${t.id}" data-i="${i}" aria-pressed="${a[i]===o}">${esc(o)}</button>`).join('')}</div>`).join('')}
 function bindQ(el,after){$$('.q button',el).forEach(b=>b.onclick=()=>{const t=TEMAS.find(x=>x.id===b.dataset.t),r=rec(t.id);(r.pre??=[])[+b.dataset.i]=b.textContent;r.preDate=today();keep();$$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after()})}
-const TABS=['Antes de clase','Descubre','Texto fácil','Texto reto','Roleplay','Después de clase'];
-function topic(t,tab){
- $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>${t.ic} ${t.t} · ${t.sit}</h2><div class="tabs">${TABS.map((n,i)=>`<button data-tab="${i}" aria-selected="${i===tab}">${n}</button>`).join('')}</div><div id="body"></div>
- <h3>Notas</h3><textarea id="notes" aria-label="Notas"></textarea>`;
+const TABS=['Antes de clase','Explicación','Texto 1','Texto 2','Roleplay','Después de clase'];
+/* panel de notas: una sola nota por tema, visible al lado, abajo o encima */
+let cur=null,nMode=load('swm-gram-nm','lado'),nOpen=load('swm-gram-no',innerWidth>900);
+function setNotes(v,from){if(!cur)return;rec(cur.id).notes=v;keep();$$('#notes,#own').forEach(x=>{if(x!==from)x.value=v})}
+function addNote(x){const v=rec(cur.id).notes||'';if(!v.includes(x))setNotes((v?v.replace(/\n+$/,'')+'\n':'')+x)}
+function lay(){const P=$('#np'),on=!!cur&&nOpen;P.hidden=!on;$('#nbtn').hidden=!cur||nOpen;const md=innerWidth<=900&&nMode==='lado'?'abajo':nMode;P.className=md;P.style.cssText='';$$('[data-m]').forEach(x=>x.classList.toggle('act',x.dataset.m===nMode));
+ document.body.style.paddingRight=on&&md==='lado'?P.offsetWidth+'px':'';document.body.style.paddingBottom=on&&md==='abajo'?P.offsetHeight+'px':''}
+function showNotes(v){nOpen=v;save('swm-gram-no',v);lay()}
+addEventListener('resize',lay);$('#nbtn').onclick=()=>showNotes(true);$('#nx').onclick=()=>showNotes(false);
+$$('[data-m]').forEach(x=>x.onclick=()=>{nMode=x.dataset.m;save('swm-gram-nm',nMode);lay()});
+$('#notes').oninput=e=>setNotes(e.target.value,e.target);
+$('#nh').onpointerdown=e=>{if(nMode!=='flot'||e.target.closest('button'))return;const P=$('#np'),r=P.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+ const mv=ev=>{P.style.left=Math.max(0,Math.min(ev.clientX-dx,innerWidth-r.width))+'px';P.style.top=Math.max(0,Math.min(ev.clientY-dy,innerHeight-50))+'px';P.style.right=P.style.bottom='auto'},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+function topic(t,tab){cur=t;const r=rec(t.id);
+ if(r.own&&!r.ownM){r.notes=[r.notes,r.own].filter(Boolean).join('\n');r.ownM=1;keep()}
+ $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>${t.ic} ${t.t} · ${t.sit}</h2><div class="tabs">${TABS.map((n,i)=>`<button data-tab="${i}" aria-selected="${i===tab}">${n}</button>`).join('')}</div><div id="body"></div>`;
  $('#back').onclick=()=>location.hash='';
  $$('[data-tab]').forEach(b=>b.onclick=()=>topic(t,+b.dataset.tab));
- $('#notes').value=rec(t.id).notes||'';$('#notes').oninput=e=>{rec(t.id).notes=e.target.value;keep()};
+ $('#notes').value=r.notes||'';lay();
  [before,discover,easy,hard,role,after][tab](t,$('#body'))}
 function before(t,el){el.innerHTML=`<p>Elige una opción. Hoy no se corrige: lo miramos juntos después de la lección.</p><div class="en">Choose one option. No correction now: we check it together after the lesson.</div><div class="card">${questions(t)}</div>
  <p><button class="red" id="snd">Enviar mis respuestas</button> <span class="msg" aria-live="polite"></span></p>`;
  bindQ(el);$('#snd',el).onclick=async()=>{$('.msg',el).textContent='Enviando…';const ok=await send('Antes de clase · '+t.t,line(t));$('.msg',el).textContent=ok?'✓ Enviado. ¡Gracias!':'No se ha podido enviar. Revisa tu conexión.'}}
-function after(t,el){const r=rec(t.id),a=r.pre||[],fails=t.q.filter((q,i)=>a[i]!==q[1]);
- el.innerHTML=`<h3>1 · Autocorrección</h3>${a.length?`<p>Tu test de antes de clase${r.preDate?' ('+r.preDate+')':''}: <b>${preScore(t)} de ${t.q.length}</b></p>
- <div class="card">${t.q.map((q,i)=>{const ok=a[i]===q[1],parts=q[0].split('___');return `<div class="q"><div class="f">${ok?'✅':'❌'} ${esc(parts[0])}${ok?'':`<span class="bad">${esc(a[i]||'—')}</span> `}<span class="good">${esc(q[1])}</span>${esc(parts[1]||'')}</div></div>`}).join('')}</div>`:'<p>Todavía no has hecho «Antes de clase».</p>'}
- <h3>2 · Mis fallos</h3>${a.length?(fails.length?`<ul>${fails.map(q=>`<li>${esc(q[0]).replace('___','<b class="good">'+esc(q[1])+'</b>')}</li>`).join('')}</ul><p>Di cada frase en voz alta, ya corregida.</p>`:'<p>¡Sin fallos! 🎉</p>'):''}
- <p>Texto fácil: <b>${r.facil||'—'}</b> · Texto reto: <b>${r.reto||'—'}</b></p>
- <h3>3 · Lo que hemos aprendido</h3><ul class="learn">${t.ap.map((x,i)=>`<li><label><input type="checkbox" data-a="${i}"${(r.ok||[])[i]?' checked':''}> ${esc(x)}</label></li>`).join('')}</ul>
- <h3>Con mis palabras</h3><div class="en">In my own words: what did I learn today?</div><textarea id="own" aria-label="Con mis palabras"></textarea>
+function after(t,el,sel=0){const r=rec(t.id),a=r.pre||[];
+ el.innerHTML=`<div class="pills"><span class="pill">Antes de clase: ${a.length?preScore(t)+'/'+t.q.length:'—'}</span><span class="pill">Texto 1: ${r.facil||'—'}</span><span class="pill">Texto 2: ${r.reto||'—'}</span><span class="pill" id="s0">${t.p[0].t}: ${r.p1||'—'}</span><span class="pill" id="s1">${t.p[1].t}: ${r.p2||'—'}</span></div>
+ <h3 style="margin-top:20px">1 · Tu test, corregido${r.preDate?' · '+r.preDate:''}</h3>${a.length?`<div class="scroll"><table class="tb"><tr><th></th><th>Frase correcta</th><th>Tú elegiste</th></tr>${t.q.map((q,i)=>{const ok=a[i]===q[1],x=q[0].split('___');return `<tr><td>${ok?'✅':'❌'}</td><td>${esc(x[0])}<span class="good">${esc(q[1])}</span>${esc(x[1]||'')}</td><td>${ok?esc(a[i]):`<span class="bad">${esc(a[i]||'—')}</span>`}</td></tr>`}).join('')}</table></div>`:'<p>Todavía no has hecho «Antes de clase».</p>'}
+ <h3 style="margin-top:24px">2 · Completa dos textos</h3><div class="chips">${t.p.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===sel}">${x.t}</button>`).join('')}</div><div id="post"></div>
+ <h3 style="margin-top:24px">3 · Lo que hemos aprendido</h3><table class="tb">${t.ap.map((x,i)=>`<tr><td><input type="checkbox" id="a${i}" data-a="${i}"${(r.ok||[])[i]?' checked':''}></td><td><label for="a${i}">${esc(x)}</label></td></tr>`).join('')}</table>
+ <h3 style="margin-top:24px">📝 Mis dudas y notas</h3><textarea id="own" aria-label="Mis dudas y notas" style="min-height:150px" placeholder="Aquí se guarda lo que apuntas. Escribe también tus dudas."></textarea>
  <p><button id="done" aria-pressed="${!!r.done}">✓ Tema trabajado</button> <button class="red" id="snd">Enviar resumen</button> <span class="msg" aria-live="polite"></span></p>`;
+ post(t,$('#post',el),sel);
+ $$('[data-p]',el).forEach(b=>b.onclick=()=>{$$('[data-p]',el).forEach(x=>x.setAttribute('aria-pressed',x===b));post(t,$('#post',el),+b.dataset.p)});
  $$('[data-a]',el).forEach(c=>c.onchange=()=>{(r.ok??=[])[+c.dataset.a]=c.checked;keep()});
- $('#own',el).value=r.own||'';$('#own',el).oninput=e=>{r.own=e.target.value;keep()};
+ $('#own',el).value=r.notes||'';$('#own',el).oninput=e=>setNotes(e.target.value,e.target);
  $('#done',el).onclick=()=>{r.done=r.done?'':today();keep();topic(t,5)};
- $('#snd',el).onclick=async()=>{$('.msg',el).textContent='Enviando…';const ok=await send('Después de clase · '+t.t,`${line(t)}\nTexto fácil: ${r.facil||'—'} · Texto reto: ${r.reto||'—'}\nEntendido: ${t.ap.filter((x,i)=>(r.ok||[])[i]).length}/${t.ap.length}\nCon mis palabras: ${r.own||'—'}\nNotas: ${r.notes||'—'}`);$('.msg',el).textContent=ok?'✓ Enviado':'No se ha podido enviar.'}}
-function discover(t,el){let c=0,n=0;const draw=()=>{const k=t.c[c],x=k[4][n%k[4].length];
- el.innerHTML=`<p>Toca una ficha.</p><div class="chips">${t.c.map((k,i)=>`<button data-c="${i}" aria-pressed="${i===c}">${k[0]} ${k[1]}</button>`).join('')}</div>
- <div class="stage"><div class="rule">${bold(k[2])}<div class="en">${k[3]}</div></div><div class="ex">${bold(x[0])}</div><div class="en">${x[1]}</div><p><button class="red" id="next">Otro ejemplo →</button> ${n%k[4].length+1} / ${k[4].length}</p></div>
- <h3>Ahora tú: escribe tu ejemplo</h3><textarea id="mine" aria-label="Tu ejemplo"></textarea>`;
- $$('[data-c]',el).forEach(b=>b.onclick=()=>{c=+b.dataset.c;n=0;draw()});$('#next',el).onclick=()=>{n++;draw()};
- const m=$('#mine',el),key='ej'+c;m.value=rec(t.id)[key]||'';m.oninput=()=>{rec(t.id)[key]=m.value;keep()}};draw()}
+ $('#snd',el).onclick=async()=>{$('.msg',el).textContent='Enviando…';const ok=await send('Después de clase · '+t.t,`${line(t)}\nTexto 1: ${r.facil||'—'} · Texto 2: ${r.reto||'—'}\n${t.p[0].t}: ${r.p1||'—'} · ${t.p[1].t}: ${r.p2||'—'}\nEntendido: ${t.ap.filter((x,i)=>(r.ok||[])[i]).length}/${t.ap.length}\nNotas y dudas: ${r.notes||'—'}`);$('.msg',el).textContent=ok?'✓ Enviado':'No se ha podido enviar.'}}
+/* textos de después de clase: cada decisión se corrige y se explica al momento */
+function post(t,el,n){const x=t.p[n],r=rec(t.id),st=((r.post??={})[n]??={});
+ const parse=l=>l[0].match(/^(.*)\[([^|\]]+)\|([^\]]+)\](.*)$/);
+ el.innerHTML=`<div class="card">${x.l.map((l,i)=>{const m=parse(l),o=((i*5+n*3+2)%7)%2?[m[3],m[2]]:[m[2],m[3]];return `<div class="ln">${ruby(m[1])}<span class="opt">(${o.map(v=>`<button data-l="${i}" data-v="${v}">${v}</button>`).join(' / ')})</span>${ruby(m[4])}<div class="en">${l[2]}</div><div data-w="${i}" aria-live="polite"></div></div>`}).join('')}</div><p><button id="rep">Repetir este texto</button></p>`;
+ const paint=i=>{const s=st[i],l=x.l[i],m=parse(l),ok=s.v===m[2],sent=m[1]+m[2]+m[4];
+  $$(`[data-l="${i}"]`,el).forEach(b=>b.className=b.dataset.v===s.v?(ok?'ok':'no'):'');
+  const w=$(`[data-w="${i}"]`,el);w.innerHTML=`<div class="why ${ok?'w-ok':'w-no'}">${ok?'✅ Sí.':'❌ No es «'+esc(s.v)+'».'} ${esc(l[1])} <button class="mini">📝 Apuntar</button></div>`;
+  $('button',w).onclick=e=>{addNote(`• ${sent.replace(/—\s?/g,'')} → ${l[1]}`);e.target.textContent='✓ En notas'}};
+ const score=()=>{const k=Object.keys(st);if(k.length===x.l.length){const v=k.filter(i=>st[i].first).length+'/'+x.l.length;r['p'+(n+1)]=v;keep();$('#s'+n).textContent=x.t+': '+v}};
+ $$('[data-l]',el).forEach(b=>b.onclick=()=>{const i=b.dataset.l,ok=b.dataset.v===parse(x.l[i])[2];st[i]={v:b.dataset.v,first:st[i]?st[i].first:ok};keep();paint(i);score()});
+ Object.keys(st).forEach(paint);
+ $('#rep',el).onclick=()=>{r.post[n]={};keep();post(t,el,n)}}
+function discover(t,el){const n=t.c.map(()=>0);
+ const ex=(i)=>{const x=t.c[i][4][n[i]%t.c[i][4].length];return `<div>${bold(x[0])}</div><div class="en">${x[1]}</div>`};
+ el.innerHTML=`<table class="tb stack"><tr><th style="width:32%">Cómo funciona</th><th style="width:28%">Ejemplo</th><th>Tu ejemplo</th></tr>${t.c.map((k,i)=>`<tr><td><b>${k[0]} ${k[1]}</b><div class="rule">${bold(k[2])}</div><div class="en">${k[3]}</div></td>
+ <td><div data-x="${i}">${ex(i)}</div><button class="mini" data-n="${i}">Otro →</button></td>
+ <td><textarea class="ejm" data-e="${i}" aria-label="Tu ejemplo ${i+1}"></textarea><div class="voc">${(t.v[i]||[]).map(w=>{const [es,en]=w.split('|');return `<button data-e="${i}" data-w="${es}"><ruby>${es}<rt>${en}</rt></ruby></button>`}).join('')}</div></td></tr>`).join('')}</table>`;
+ $$('[data-n]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.n;n[i]++;$(`[data-x="${i}"]`,el).innerHTML=ex(i)});
+ const put=(i,v)=>{rec(t.id)['ej'+i]=v;keep()};
+ $$('textarea[data-e]',el).forEach(m=>{m.value=rec(t.id)['ej'+m.dataset.e]||'';m.oninput=()=>put(m.dataset.e,m.value)});
+ $$('button[data-w]',el).forEach(b=>b.onclick=()=>{const m=$(`textarea[data-e="${b.dataset.e}"]`,el),p=m.selectionStart,q=m.selectionEnd,h=m.value.slice(0,p),w=(h&&!/\s$/.test(h)?' ':'')+b.dataset.w;m.setRangeText(w,p,q,'end');m.focus();put(b.dataset.e,m.value)})}
 function easy(t,el){let total=0;const html=ruby(t.f).replace(/\[([^|\]]+)\|([^\]]+)\]/g,(m,a,b)=>{total++;return `<span class="opt">(${mix([[a,1],[b,0]]).map(o=>`<button data-ok="${o[1]}">${o[0]}</button>`).join(' / ')})</span>`});
- el.innerHTML=`<p>Elige la opción correcta.</p><div class="card txt">${html}</div><p><span class="score"></span></p>`;
+ el.innerHTML=`<div class="card txt">${html}</div><p><span class="score"></span></p>`;
  const first=new Map();
  $$('.opt button',el).forEach(b=>b.onclick=()=>{const g=b.parentElement;if(!first.has(g))first.set(g,b.dataset.ok==='1');b.className=b.dataset.ok==='1'?'ok':'no';
   const s=[...first.values()].filter(Boolean).length;$('.score',el).textContent=`${s} de ${total} a la primera`;if(first.size===total){rec(t.id).facil=s+'/'+total;keep()}})}
@@ -139,9 +187,9 @@ function test(){const g=db.people[db.who]||{};
 function tracking(){const names=Object.keys(db.people).filter(n=>n);
  $('#out').innerHTML=`<button id="back">← Todos los temas</button><h2>Seguimiento</h2><p>Aquí se ve lo que se ha hecho en este navegador. Los tests enviados llegan además a tu formulario de Google.</p>
  <p><input type="text" id="nn" placeholder="Nombre o iniciales" aria-label="Nombre nuevo"> <button id="add">Añadir estudiante</button></p>
- ${names.map(n=>{const p=db.people[n];return `<div class="card scroll" style="margin-bottom:12px"><h3>${esc(n)}</h3><table><tr><th>Tema</th><th>Antes</th><th>Fallos</th><th>Fácil</th><th>Reto</th><th>Trabajado</th><th>Notas</th></tr>${TEMAS.filter(t=>p[t.id]&&Object.values(p[t.id]).some(v=>v&&v.length!==0)).map(t=>{const r=p[t.id],a=r.pre||[];return `<tr><td>${t.t}</td><td>${a.length?t.q.filter((q,i)=>a[i]===q[1]).length+'/'+t.q.length:'—'}</td><td>${a.length?t.q.map((q,i)=>a[i]===q[1]?'':'abcd'[i]+') '+esc(a[i]||'—')+' → '+esc(q[1])).filter(x=>x).join('<br>'):''}</td><td>${r.facil||'—'}</td><td>${r.reto||'—'}</td><td>${r.done||'—'}</td><td>${esc(r.notes||'')}${r.own?'<br><i>'+esc(r.own)+'</i>':''}</td></tr>`}).join('')}</table></div>`}).join('')}`;
+ ${names.map(n=>{const p=db.people[n];return `<div class="card scroll" style="margin-bottom:12px"><h3>${esc(n)}</h3><table><tr><th>Tema</th><th>Antes</th><th>Fallos</th><th>Texto 1</th><th>Texto 2</th><th>Después</th><th>Trabajado</th><th>Notas</th></tr>${TEMAS.filter(t=>p[t.id]&&Object.values(p[t.id]).some(v=>v&&v.length!==0)).map(t=>{const r=p[t.id],a=r.pre||[];return `<tr><td>${t.t}</td><td>${a.length?t.q.filter((q,i)=>a[i]===q[1]).length+'/'+t.q.length:'—'}</td><td>${a.length?t.q.map((q,i)=>a[i]===q[1]?'':'abcd'[i]+') '+esc(a[i]||'—')+' → '+esc(q[1])).filter(x=>x).join('<br>'):''}</td><td>${r.facil||'—'}</td><td>${r.reto||'—'}</td><td>${r.p1||'—'} · ${r.p2||'—'}</td><td>${r.done||'—'}</td><td>${esc(r.notes||'')}${r.own&&!r.ownM?'<br><i>'+esc(r.own)+'</i>':''}</td></tr>`}).join('')}</table></div>`}).join('')}`;
  $('#back').onclick=()=>location.hash='';$('#add').onclick=()=>{setWho($('#nn').value);tracking()}}
-function route(){const h=location.hash.slice(1),t=TEMAS.find(t=>t.id===h);h==='seguimiento'?tracking():h==='test'?test():t?topic(t,preDone(t)?1:0):home();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),t=TEMAS.find(t=>t.id===h);if(!t){cur=null;lay()}h==='seguimiento'?tracking():h==='test'?test():t?topic(t,preDone(t)?1:0):home();scrollTo(0,0)}
 $('#track').onclick=()=>location.hash='seguimiento';$('#home').onclick=()=>location.hash='';
 $('#subs').onclick=e=>{const on=document.body.classList.toggle('subs');e.target.setAttribute('aria-pressed',on)};
 onhashchange=route;people();route();

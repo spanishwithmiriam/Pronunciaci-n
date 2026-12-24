@@ -1,0 +1,197 @@
+/* f: texto 1 · v: vocabulario por fila de la explicación (palabra|inglés)
+   p: textos de después de clase → [frase con [correcta|otra], por qué, inglés] */
+(function(){
+const X={
+articulos:{
+f:"El sábado fui [al|a el] mercado y entré en [una|la] tienda que no conocía. [El|Un] dueño, [un|el] señor muy amable, me ofreció [un|una] queso de su pueblo. Me encanta [el|un] queso, así que compré [un|el] trozo. Pedí [una|la] bolsa y pagué en [la|una] caja de la entrada. {trozo|piece} · {dueño|owner}",
+v:[["cesta|basket","receta|recipe","puesto|stall","sandía|watermelon"],["dependiente|shop assistant","precio|price","cola|queue","cambio|change"],["aceitunas|olives","marisco|seafood","ofertas|deals","miel|honey"],["panadería|bakery","carnicería|butcher's","salida|exit","barrio|neighbourhood"],["enfermera|nurse","cocinero|chef","moto|motorbike","tarjeta|card"],["jabón|soap","flor|flower","estación|station","sistema|system"],["cita|appointment","festivo|holiday","mediodía|midday","feria|fair"]],
+p:[{t:"☕ En la cafetería",l:[
+["Entro en [una|la] cafetería nueva cerca de mi oficina.","«una»: es nueva, la mencionamos por primera vez. «la» sería una cafetería que ya conocemos los dos.","I go into a new café near my office."],
+["[La|Una] cafetería se llama «Nube».","«La»: ya hablamos de ella en la frase anterior. «Una» presentaría otra cafetería distinta.","The café is called «Nube»."],
+["Pido [un|el] cortado y me siento.","«un»: uno cualquiera. «el» sería un café concreto que ya estaba preparado o mencionado.","I order a cortado and sit down."],
+["Me gusta mucho [el|un] café de aquí.","Con «gustar» se usa el/la/los/las. «un» no sirve para hablar de gustos en general.","I really like the coffee here."],
+["El camarero es [—|un] estudiante.","Con «ser» + profesión u ocupación no hay artículo. «un» solo si añadimos algo: «un estudiante muy simpático».","The waiter is a student."],
+["Antes de irme, voy [al|a el] baño.","a + el = «al» siempre. «a el» no existe.","Before leaving, I go to the toilet."],
+["[El|La] agua es gratis.","«agua» es femenina, pero empieza por «a» fuerte y usa «el». «La agua» suena mal y es incorrecto.","The water is free."]]},
+{t:"🏥 En la farmacia",l:[
+["Me duele [la|una] garganta.","Con partes del cuerpo usamos el/la. «una garganta» suena a que tienes varias.","My throat hurts."],
+["Busco [una|la] farmacia abierta.","«una»: me vale cualquiera. «la» sería una farmacia concreta.","I'm looking for an open pharmacy."],
+["Hay [una|la] en la plaza.","Después de «hay» nunca va el/la: solo un, una, números o nada.","There is one in the square."],
+["[La|Una] farmacéutica de esa farmacia es muy atenta.","«La»: sabemos cuál, la de esa farmacia. «Una» sería una entre varias.","The pharmacist there is very attentive."],
+["Me da [unas|las] pastillas para chupar.","«unas»: algunas, todavía no las conocemos. «las» serían unas ya mencionadas.","She gives me some lozenges."],
+["El precio [del|de el] jarabe es barato.","de + el = «del». «de el» no existe.","The price of the syrup is low."],
+["Vuelvo [el|en el] lunes si sigo mal.","Los días van con «el», sin «en». «en el lunes» es un calco del inglés.","I'll come back on Monday if I'm still ill."]]}]},
+preposiciones:{
+f:"Trabajo [en|a] un estudio [de|en] diseño que está [en|a] el centro. Voy [a|en] pie porque vivo [a|en] diez minutos. Los viernes salgo [a|en] las tres y paso [por|para] la biblioteca [para|por] devolver libros. Gracias [por|para] el consejo: ahora salgo antes y voy [sin|con] prisa. {estudio|studio} · {prisa|hurry}",
+v:[["reunión|meeting","dentista|dentist","mediodía|midday","jefe|boss"],["autobús|bus","cajón|drawer","ascensor|lift","verano|summer"],["cuero|leather","vecino|neighbour","cristal|glass","llaves|keys"],["leche|milk","mochila|backpack","hielo|ice","equipaje|luggage"],["regalo|present","túnel|tunnel","salud|health","madrugada|early hours"],["cumpleaños|birthday","otoño|autumn","medianoche|midnight","turno|shift"],["retraso|delay","ayuda|help","huelga|strike","invitación|invitation"]],
+p:[{t:"✈️ En el aeropuerto",l:[
+["Llego [al|en el] aeropuerto muy temprano.","«llegar a» marca destino. «en el aeropuerto» es un error con verbos de movimiento.","I arrive at the airport very early."],
+["Mi vuelo sale [a|en] las ocho.","La hora va con «a». «en» se usa para meses y años.","My flight leaves at eight."],
+["Estoy [en|a] la puerta de embarque.","Lugar donde estás: «en». «a» indica movimiento hacia allí.","I'm at the boarding gate."],
+["Viajo [con|de] una mochila pequeña.","«con»: lo que llevas. «de» indicaría origen o material.","I travel with a small backpack."],
+["He comprado un libro [para|por] el viaje.","«para»: finalidad o destino de algo. «por» sería causa.","I've bought a book for the trip."],
+["Hay retraso [por|para] la niebla.","«por»: causa. «para» sería objetivo, y la niebla no lo es.","There's a delay because of the fog."],
+["Voy [a|en] ver a mis abuelos.","ir + a + infinitivo para planes. «en» nunca va ahí.","I'm going to see my grandparents."]]},
+{t:"🏋️ En el gimnasio",l:[
+["Voy al gimnasio [por|en] la tarde.","Partes del día sin hora: «por la mañana / tarde / noche».","I go to the gym in the afternoon."],
+["Voy [en|a] bicicleta.","Transporte: «en». Excepciones: a pie, a caballo.","I go by bike."],
+["La clase empieza [a|en] las siete.","Hora: siempre «a».","The class starts at seven."],
+["Entreno [con|sin] una amiga; así nos motivamos.","La segunda parte («nos motivamos») muestra que van juntas: «con».","I train with a friend; that way we motivate each other."],
+["Hago ejercicio [para|por] dormir mejor.","«para» + infinitivo = objetivo. «por» explicaría la causa, no la meta.","I exercise to sleep better."],
+["La botella es [de|en] metal.","Material: «de». «en» indica dónde está algo.","The bottle is made of metal."],
+["Después veo [a|en] mi entrenador.","Persona como objeto directo: lleva «a».","Then I see my trainer."]]}]},
+"ser-estar":{
+f:"Mi compañera [es|está] enfermera y [es|está] muy tranquila, pero hoy [está|es] nerviosa. El examen [es|está] en el aula grande y el aula [está|es] al final del pasillo. Las preguntas no [son|están] difíciles, pero yo no [estoy|soy] lista todavía. ¡Este café [está|es] malísimo! {pasillo|corridor} · {aula|classroom}",
+v:[["ingeniera|engineer","generoso|generous","tímida|shy","brasileño|Brazilian"],["agotado|exhausted","contenta|happy","roto|broken","preocupada|worried"],["sótano|basement","cajero|cash machine","playa|beach","estantería|shelf"],["concierto|concert","boda|wedding","reunión|meeting","jueves|Thursday"],["orgulloso|proud","verde|unripe / green","atento|attentive","vivo|alive / sharp"]],
+p:[{t:"🍽️ En el restaurante",l:[
+["El restaurante [está|es] en una calle tranquila.","Dónde está un lugar o cosa: «estar». «ser» no indica ubicación (salvo eventos).","The restaurant is on a quiet street."],
+["El dueño [es|está] peruano.","Origen y nacionalidad: «ser».","The owner is Peruvian."],
+["La mesa [está|es] ocupada.","Estado en este momento: «estar».","The table is taken."],
+["El ceviche [está|es] buenísimo hoy.","Cómo sabe este plato ahora: «estar». «es bueno» hablaría del ceviche en general.","The ceviche is great today."],
+["La cena de empresa [es|está] aquí el viernes.","Un evento ES en un lugar. «está» solo para cosas y personas.","The company dinner is here on Friday."],
+["[Son|Están] las nueve y media.","La hora va con «ser».","It's half past nine."],
+["El camarero [está|es] muy atareado.","Situación pasajera de hoy: «estar».","The waiter is very busy."]]},
+{t:"🧳 Un viaje largo",l:[
+["Mi maleta [es|está] de tela.","Material: «ser + de».","My suitcase is made of fabric."],
+["La maleta [está|es] rota.","Resultado de un cambio: «estar».","The suitcase is broken."],
+["Mi amigo [es|está] muy optimista.","Carácter: «ser».","My friend is very optimistic."],
+["Pero hoy [está|es] de mal humor.","«estar de buen/mal humor» siempre con «estar».","But today he's in a bad mood."],
+["El hostal [es|está] barato.","Característica habitual: «ser». «está barato» sería una rebaja puntual.","The hostel is cheap."],
+["[Estamos|Somos] lejos del centro.","Ubicación: «estar».","We're far from the centre."],
+["La excursión [es|está] a las diez.","Cuándo ocurre un evento: «ser».","The trip is at ten."]]}]},
+"hay-estar":{
+f:"En mi calle [hay|está] una librería preciosa. La librería [está|hay] entre el banco y la floristería. Dentro [hay|está] muchos libros usados y [está|hay] un sofá al fondo. El baño [está|hay] debajo de la escalera. ¿[Hay|Están] enchufes? Sí, los enchufes [están|hay] detrás del sofá. {enchufe|socket} · {al fondo|at the back}",
+v:[["balcón|balcony","fuente|fountain","lavadora|washing machine","vecinos|neighbours"],["buzón|letterbox","cortinas|curtains","garaje|garage","espejo|mirror"],["armario|wardrobe","alfombra|rug","lámpara|lamp","nevera|fridge"],["entrada|entrance","esquina|corner","jardín|garden","parada|bus stop"]],
+p:[{t:"🏨 En el hotel",l:[
+["En la recepción [hay|está] un mapa de la ciudad.","«un mapa»: presentamos algo que existe → «hay».","There's a city map at reception."],
+["El ascensor [está|hay] a la derecha.","«El ascensor» es concreto → «está».","The lift is on the right."],
+["En la habitación [hay|están] dos camas.","Con números: «hay», igual en plural.","There are two beds in the room."],
+["Las toallas [están|hay] en el armario.","«Las toallas» → concretas → «están».","The towels are in the wardrobe."],
+["¿[Hay|Está] secador?","Preguntamos si existe: «hay».","Is there a hairdryer?"],
+["La piscina [está|hay] en la azotea.","Lugar de algo concreto: «está».","The pool is on the rooftop."],
+["Cerca del hotel [hay|están] muchas tiendas.","«muchas» → cantidad → «hay». «Las tiendas» sí llevaría «están».","There are lots of shops near the hotel."]]},
+{t:"🏫 En la universidad",l:[
+["En el campus [hay|está] tres bibliotecas.","Existencia + número: «hay».","There are three libraries on campus."],
+["Mi facultad [está|hay] al lado del río.","Con «mi» es algo concreto: «está».","My faculty is next to the river."],
+["¿Dónde [está|hay] la secretaría?","«la secretaría» → «está». «hay la» no existe.","Where is the office?"],
+["En el pasillo [hay|está] una máquina de café.","«una máquina» → «hay».","There's a coffee machine in the corridor."],
+["La máquina [está|hay] enfrente del aula 2.","Ahora ya la conocemos: «la máquina está».","The machine is opposite room 2."],
+["Hoy no [hay|está] clase.","«no hay» + sustantivo sin artículo.","There's no class today."],
+["Los apuntes [están|hay] encima de la mesa.","«Los apuntes» → concretos → «están».","The notes are on the table."]]}]},
+gustar:{
+f:"A mi compañero y a mí nos [encantan|encanta] las excursiones, pero a él le [gusta|gustan] caminar y a mí me [gustan|gusta] más los pueblos. A sus padres [les|le] molesta el ruido. No me [apetece|apetecen] madrugar mañana y a él [tampoco|también]. ¿A ti [te|tú] interesa venir? {madrugar|to get up early} · {ruido|noise}",
+v:[["teatro|theatre","senderismo|hiking","cocinar|to cook","chocolate|chocolate"],["videojuegos|video games","fresas|strawberries","conciertos|concerts","documentales|documentaries"],["primo|cousin","jefa|boss","abuelos|grandparents","vosotros|you (plural)"],["lluvia|rain","picante|spicy food","madrugar|to get up early","karaoke|karaoke"],["descanso|break","espalda|back","fotografía|photography","humo|smoke"]],
+p:[{t:"🎬 Noche de película",l:[
+["A mí me [gustan|gusta] las comedias.","Lo que gusta es plural (las comedias) → «gustan».","I like comedies."],
+["A Luis le [gusta|gustan] ver terror.","Con verbo en infinitivo siempre singular.","Luis likes watching horror."],
+["A nosotros [nos|les] encanta comer palomitas.","«A nosotros» → «nos».","We love eating popcorn."],
+["A mis amigas [les|le] aburren los documentales.","Dos o más personas → «les».","Documentaries bore my friends."],
+["¿[Te|Tú] apetece algo dulce?","Antes de «apetecer» va el pronombre «te», no «tú».","Do you fancy something sweet?"],
+["No me gusta el final. —A mí [tampoco|también].","Coincidir en una frase negativa: «tampoco».","I don't like the ending. —Me neither."],
+["Me encanta [—|mucho] esta canción.","«encantar» ya es muy intenso: no se dice «me encanta mucho».","I love this song."]]},
+{t:"🧘 Bienestar",l:[
+["Me [duele|duelen] la espalda.","Una sola parte → «duele».","My back hurts."],
+["A Marta le [duelen|duele] los pies.","Sujeto plural (los pies) → «duelen».","Marta's feet hurt."],
+["A mi padre [le|se] relaja pescar.","Verbos como gustar usan «le», no «se».","Fishing relaxes my dad."],
+["Me [molestan|molesta] los móviles en clase.","«los móviles» es plural → «molestan».","Phones in class bother me."],
+["[A mí|Yo] me interesa el yoga.","Para dar énfasis se usa «a mí». «Yo me interesa» es incorrecto.","I'm interested in yoga."],
+["Nos [sienta|sientan] bien pasear y respirar.","Con infinitivos, singular.","Walking and breathing do us good."],
+["No me apetece salir. —A mí [sí|también].","Para contradecir una frase negativa: «a mí sí».","I don't feel like going out. —I do."]]}]},
+presente:{
+f:"Entre semana me levanto y [hago|haco] café. Luego [salgo|salo] de casa, [cojo|cogo] el autobús y [empiezo|empezo] a las nueve. Mi jefa [quiere|quere] los informes pronto, así que no [puedo|podo] distraerme. Nosotros [volvemos|vuelvemos] tarde y [pedimos|pidemos] comida. No [sé|sabo] cocinar bien. {informes|reports} · {distraerme|get distracted}",
+v:[["ensayar|to rehearse","ahorrar|to save money","alquilar|to rent","charlar|to chat"],["aprender|to learn","compartir|to share","correr|to run","subir|to go up / upload"],["siesta|nap","cuenta|bill","película|film","llave|key"],["respuesta|answer","ruido|noise","ciudad|city","regalo|present"],["horario|timetable","turno|shift","idioma|language","vecino|neighbour"]],
+p:[{t:"👩‍🍳 En la cocina",l:[
+["Los domingos yo [hago|haco] paella.","«hacer» es irregular en «yo»: hago.","On Sundays I make paella."],
+["Mi madre [prefiere|prefere] la sopa.","Cambio e→ie (prefiero, prefiere).","My mum prefers soup."],
+["Nosotros [queremos|quieremos] probar algo nuevo.","En «nosotros» no cambia la vocal.","We want to try something new."],
+["Primero [pongo|pono] la mesa.","Irregular en «yo»: pongo.","First I set the table."],
+["Tú [pides|pedes] pan.","Cambio e→i: pido, pides.","You ask for bread."],
+["El arroz [huele|ole] muy bien.","«oler»: o→ue y se añade h: huelo, huele.","The rice smells very good."],
+["Ellos [friegan|fregan] los platos.","«fregar»: e→ie en ellos.","They wash the dishes."]]},
+{t:"💻 En el trabajo",l:[
+["[Empiezo|Empezo] a las nueve.","«empezar»: e→ie.","I start at nine."],
+["No [conozco|conoco] a la nueva directora.","Irregular en «yo»: conozco.","I don't know the new director."],
+["La reunión [dura|dure] una hora.","Verbo en -ar: él/ella termina en -a.","The meeting lasts an hour."],
+["Siempre [traigo|trao] mi portátil.","«traer»: traigo.","I always bring my laptop."],
+["Vosotros [tenéis|tienéis] mucho trabajo.","En «vosotros» no hay cambio de vocal.","You all have a lot of work."],
+["A veces [almuerzo|almorzo] en la oficina.","«almorzar»: o→ue.","Sometimes I have lunch at the office."],
+["[Salgo|Salo] a las seis.","«salir»: salgo en «yo».","I leave at six."]]}]},
+reflexivos:{
+f:"Cuando suena la alarma, [me|se] despierto, pero no [me levanto|levanto] enseguida. Mi hermana [se|me] maquilla mientras yo [me|se] visto. Antes de [irnos|irse] al trabajo, ella [despierta|se despierta] al perro y yo [lavo|me lavo] las tazas. Luego nos [sentamos|sentimos] un momento. {enseguida|straight away} · {tazas|mugs}",
+v:[["peinarse|to do one's hair","afeitarse|to shave","maquillarse|to put on make-up","relajarse|to relax"],["vestirse|to get dressed","quejarse|to complain","prepararse|to get ready","abrigarse|to wrap up warm"],["coche|car","bebé|baby","platos|dishes","perro|dog"],["enseguida|straight away","mientras|while","antes de|before","por fin|finally"]],
+p:[{t:"🏕️ De acampada",l:[
+["En el campo [me|se] despierto con los pájaros.","Sujeto «yo» → «me».","In the countryside I wake up with the birds."],
+["Mi amigo [se|me] queja del frío.","«él» → «se».","My friend complains about the cold."],
+["[Nos|Se] ponemos el abrigo.","«nosotros» → «nos».","We put on our coats."],
+["Yo [me lavo|lavo] la cara en el río.","La acción recae en mí (mi cara): reflexivo.","I wash my face in the river."],
+["Luego [lavo|me lavo] los platos.","Los platos no son parte de mí: sin «me».","Then I wash the dishes."],
+["Quiero [acostarme|acostarse] pronto.","El pronombre del infinitivo concuerda con quien habla: yo → -me.","I want to go to bed early."],
+["¿Vosotros [os|se] bañáis?","«vosotros» → «os».","Are you going for a swim?"]]},
+{t:"🎉 Antes de la fiesta",l:[
+["Laura [se|le] ducha deprisa.","Reflexivo de «ella»: «se». «le» no es reflexivo.","Laura showers quickly."],
+["Yo [me pruebo|pruebo] tres camisetas.","Me las pongo yo: «probarse».","I try on three T-shirts."],
+["Después [pruebo|me pruebo] la salsa.","La comida se prueba sin reflexivo.","Then I taste the sauce."],
+["Mis padres [se van|van se] al cine.","El pronombre va delante del verbo conjugado.","My parents go off to the cinema."],
+["Voy a [peinarme|me peinar].","Con infinitivo, el pronombre va detrás y unido (o antes de «voy»).","I'm going to do my hair."],
+["[Nos|Os] divertimos mucho.","Yo + otros = «nos».","We have a great time."],
+["Al final [me duermo|duermo] en el sofá.","«dormirse» = caer dormido. «duermo» describe cuánto o dónde sueles dormir.","In the end I fall asleep on the sofa."]]}]},
+indefinido:{
+f:"El verano pasado [estuve|estaba] una semana en Oporto. El primer día [perdí|perdo] la mochila, pero un chico la [encontró|encontré] y me [llamó|llamo]. [Tuve|Tení] mucha suerte. Por la noche [fuimos|fuemos] a cenar y él me [dijo|decí] que también [hizo|hació] ese viaje solo. {suerte|luck} · {mochila|backpack}",
+v:[["reservar|to book","aterrizar|to land","estrenar|to premiere","mudarse|to move house"],["perder|to lose","conocer|to meet","subir|to climb","elegir|to choose"],["concierto|concert","excursión|trip","tormenta|storm","sorpresa|surprise"],["multa|fine","cola|queue","avería|breakdown","noticia|news"]],
+p:[{t:"🏔️ La excursión",l:[
+["Ayer [subimos|subemos] a una montaña.","Acción terminada ayer → indefinido: subimos.","Yesterday we climbed a mountain."],
+["Yo [llevé|llevo] los bocadillos.","«llevé» (con tilde) es pasado; «llevo» es presente.","I brought the sandwiches."],
+["Marcos [olvidó|olvido] el agua.","Con tilde = él en pasado. «olvido» = yo ahora.","Marcos forgot the water."],
+["[Hizo|Hació] mucho calor.","«hacer» es irregular: hice, hiciste, hizo.","It was very hot."],
+["[Tuvimos|Tenimos] que parar dos veces.","«tener» → tuve, tuvimos.","We had to stop twice."],
+["Arriba [vimos|vemos] un águila.","«ver» en pasado: vi, viste, vio, vimos.","At the top we saw an eagle."],
+["[Fue|Era] un día inolvidable.","Valoración de un día entero y terminado: «fue».","It was an unforgettable day."]]},
+{t:"📦 La mudanza",l:[
+["El mes pasado me [mudé|mudo] de piso.","«El mes pasado» → tiempo terminado.","Last month I moved flat."],
+["Mis amigos [vinieron|venieron] a ayudar.","«venir» → vine, vino, vinieron.","My friends came to help."],
+["[Puse|Poní] los libros en cajas.","«poner» → puse.","I put the books in boxes."],
+["Ana [trajo|traió] una pizza.","«traer» → traje, trajo.","Ana brought a pizza."],
+["No [pude|podí] dormir esa noche.","«poder» → pude.","I couldn't sleep that night."],
+["El vecino [pidió|pedió] silencio.","«pedir» cambia e→i en él/ellos.","The neighbour asked for quiet."],
+["Al día siguiente [dormí|durmí] hasta tarde.","«dormir» solo cambia en él/ellos (durmió), no en «yo».","The next day I slept late."]]}]},
+perfecto:{
+f:"Esta semana [he tenido|tuve] dos reuniones. Ayer no [pude|he podido] terminar el diseño, pero hoy ya lo [he hecho|he hacido]. Todavía no [he visto|he veído] la respuesta del cliente. Hace un mes [empecé|he empezado] aquí y nunca [he llegado|llegué] tarde hasta ahora. ¿[Has escrito|Has escribido] el correo? {reunión|meeting} · {cliente|client}",
+v:[["entregar|to hand in","descansar|to rest","mejorar|to improve","probar|to try"],["últimamente|lately","nunca|never","este año|this year","ya|already"],["abierto|opened","roto|broken","dicho|said","muerto|died"],["la semana pasada|last week","anoche|last night","hoy|today","esta tarde|this afternoon"]],
+p:[{t:"🌍 Experiencias",l:[
+["¿[Has probado|Probaste] alguna vez el sushi?","«alguna vez» (en toda tu vida) → perfecto. «Probaste» pediría un momento concreto.","Have you ever tried sushi?"],
+["Sí, lo [probé|he probado] en 2023.","«en 2023» es tiempo terminado → indefinido.","Yes, I tried it in 2023."],
+["Nunca [he visto|he veído] la nieve.","Participio irregular de «ver»: visto.","I've never seen snow."],
+["Este año [he viajado|viajé] mucho.","«Este año» aún no ha terminado → perfecto.","This year I've travelled a lot."],
+["Mi hermana ha [vuelto|volvido] de Perú.","Participio irregular: vuelto.","My sister has come back from Peru."],
+["Todavía no [he hecho|hice] mi maleta.","«Todavía no» conecta con ahora → perfecto.","I haven't packed yet."],
+["Anoche [soñé|he soñado] con la playa.","«Anoche» → tiempo terminado.","Last night I dreamt about the beach."]]},
+{t:"🗂️ Día de oficina",l:[
+["Hoy [he llegado|llegué] pronto.","«Hoy» no ha terminado → perfecto.","Today I've arrived early."],
+["Ya he [abierto|abrido] el correo.","Participio irregular: abierto.","I've already opened my email."],
+["El jefe ha [puesto|ponido] una reunión.","Participio irregular: puesto.","The boss has set up a meeting."],
+["El lunes pasado [fui|he ido] a otra.","«El lunes pasado» → indefinido.","Last Monday I went to another one."],
+["Se ha [roto|rompido] la impresora.","Participio irregular: roto.","The printer has broken."],
+["Nosotros [hemos|han] comido tarde.","«nosotros» → hemos.","We've had lunch late."],
+["¿Me has [dicho|decido] la hora?","Participio de «decir»: dicho.","Have you told me the time?"]]}]},
+futuro:{
+f:"Este finde [voy a|voy de] hacer una escapada. El sábado mis primos [van a|van] venir y [vamos a|vamos] alquilar bicis. Si llueve, [vamos a quedarnos|vamos quedarnos] en casa. Yo [voy a acostarme|voy a acostarse] pronto el viernes porque [tengo que|tengo de] conducir. ¿Te [apetece|apeteces] venir? {escapada|getaway} · {bicis|bikes}",
+v:[["mudarse|to move house","ahorrar|to save","apuntarse|to sign up","reservar|to book"],["pasado mañana|the day after tomorrow","dentro de un mes|in a month","este finde|this weekend","luego|later"],["plaza|square","exposición|exhibition","terraza|terrace","mirador|viewpoint"],["plan|plan","entradas|tickets","quizá|maybe","otro día|another day"]],
+p:[{t:"🎂 Una fiesta sorpresa",l:[
+["El sábado [vamos a|vamos] hacer una fiesta.","ir + a + infinitivo: la «a» no se puede quitar.","On Saturday we're going to throw a party."],
+["Yo [voy a comprar|voy a compro] la tarta.","Después de «a» va el infinitivo.","I'm going to buy the cake."],
+["Pablo [va a|voy a] traer música.","«Pablo» = él → va.","Pablo is going to bring music."],
+["¿Vosotros [vais a|van a] decorar?","«vosotros» → vais.","Are you going to decorate?"],
+["Clara no [va a enterarse|va enterarse] de nada.","Falta la «a» en la otra opción.","Clara isn't going to find out anything."],
+["[Tengo que|Tengo de] llamar a su madre.","Obligación: «tener que».","I have to call her mum."],
+["—¿Traigo bebidas? —¡[Vale|De nada]!","«Vale» acepta; «de nada» responde a «gracias».","—Shall I bring drinks? —OK!"]]},
+{t:"🎓 Planes de año nuevo",l:[
+["El año que viene [voy a|voy de] correr más.","«ir a», nunca «ir de» para planes.","Next year I'm going to run more."],
+["Mi pareja [va a|vas a] estudiar italiano.","Tercera persona: va.","My partner is going to study Italian."],
+["[Vamos a ahorrar|Vamos a ahorramos] para viajar.","Infinitivo después de «a».","We're going to save to travel."],
+["Voy a [levantarme|levantarse] antes.","Reflexivo de «yo»: levantarme.","I'm going to get up earlier."],
+["[Pienso|Pienso de] cambiar de trabajo.","«pensar + infinitivo» = tengo la intención; sin «de».","I'm planning to change jobs."],
+["¿Qué [vas|va] a hacer tú?","«tú» → vas.","What are you going to do?"],
+["[Quiero|Quiero a] aprender a surfear.","«querer» + infinitivo, sin «a».","I want to learn to surf."]]}]}
+};
+TEMAS.forEach(t=>Object.assign(t,X[t.id]));
+})();
