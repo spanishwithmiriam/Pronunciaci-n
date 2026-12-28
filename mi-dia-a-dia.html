@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi día a día · Spanish with Miriam</title>
 <style>
+.verbo{cursor:pointer}
+.verbo,.chip{transition:transform .12s}
+.verbo:hover,.chip:hover{transform:translateY(-2px)}
+.verbo:active,.chip:active{transform:scale(.96)}
+.verbo .ico{font-size:36px;display:block;line-height:1.3}
+.pista{font-size:14px;color:#666;margin:-2px 0 8px}
+.resp{border:2px dashed var(--gold);border-radius:14px;padding:12px;margin-top:22px}
+.resp p{font-size:19px;line-height:1.6;margin:8px 0;min-height:30px}
+.btn{border:1px solid #D9C9A8;background:#fff;border-radius:18px;padding:7px 13px;margin:3px 4px 3px 0;font-size:15px}
+.btn.act{background:var(--red);border-color:var(--red);color:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.caja{border-radius:14px;padding:14px;text-align:center;border:1px solid #EADBC0}
+.caja .big{font-size:46px}
+.caja p{margin:6px 0;font-size:18px;font-weight:700}
+.caja i,.bi i{display:block;font-style:italic;color:#666;font-weight:400;font-size:14px}
+.caja.r{background:#FBEDEE;border-color:#F0C9CC}
+.caja em,.bi em,#frase em{font-style:normal;color:var(--red);font-weight:800}
+.bi{background:var(--cream);border-radius:14px;padding:12px 16px;margin:10px 0;line-height:1.5}
+.q{border:1px solid #EADBC0;border-radius:12px;padding:12px;margin-bottom:8px}
+.ok{background:#E3F4E5!important;border-color:#7BC083!important;color:#1d5e27}
+.no{background:#FDE4E4!important;border-color:#e08b8b!important;color:#8f1d1d}
+@media(max-width:420px){.dos{grid-template-columns:1fr}}
+
 :root{--red:#B5121B;--gold:#E8B21E;--bronze:#8f6620;--cream:#FFF8E7;--ink:#2B2B2B}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--ink)}
@@ -52,19 +75,63 @@ td em{font-style:normal;color:var(--red);font-weight:700}
 <div id="notas" hidden><b>Notas de la clase</b><textarea id="tx" placeholder="Escribe aquí..."></textarea></div>
 <script>
 const S=[{"t": "Por la mañana ☀️", "te": "In the morning", "q": ["¿Cómo es tu mañana?", "What is your morning like?"], "r": [["despertarse", "to wake up", "me despierto"], ["levantarse", "to get up", "me levanto"], ["ducharse", "to shower", "me ducho"], ["lavarse los dientes", "to brush your teeth", "me lavo los dientes"], ["peinarse", "to brush your hair", "me peino"], ["vestirse", "to get dressed", "me visto"]], "v": [["desayunar", "to have breakfast"], ["tomar un café", "to have a coffee"], ["salir de casa", "to leave home"], ["ir al trabajo", "to go to work"], ["temprano", "early"], ["tarde", "late"]], "ej": ["Primero me despierto a las siete y después me ducho.", "First I wake up at seven and then I shower."]}, {"t": "Por la tarde 🌤️", "te": "In the afternoon", "q": ["¿Qué haces por la tarde?", "What do you do in the afternoon?"], "r": [["sentarse", "to sit down", "me siento"], ["concentrarse", "to concentrate", "me concentro"], ["reunirse", "to meet up", "me reúno"], ["relajarse", "to relax", "me relajo"], ["divertirse", "to have fun", "me divierto"], ["cambiarse de ropa", "to change clothes", "me cambio de ropa"]], "v": [["comer", "to have lunch"], ["trabajar", "to work"], ["estudiar", "to study"], ["hacer deporte", "to do sport"], ["hacer la compra", "to do the food shopping"], ["el tiempo libre", "free time"]], "ej": ["Como a las dos y luego me relajo un poco.", "I have lunch at two and then I relax a bit."]}, {"t": "Por la noche 🌙", "te": "In the evening", "q": ["¿Qué haces antes de dormir?", "What do you do before going to sleep?"], "r": [["quitarse la ropa", "to take off your clothes", "me quito la ropa"], ["ponerse el pijama", "to put on your pyjamas", "me pongo el pijama"], ["bañarse", "to take a bath", "me baño"], ["desmaquillarse", "to remove your make-up", "me desmaquillo"], ["acostarse", "to go to bed", "me acuesto"], ["dormirse", "to fall asleep", "me duermo"]], "v": [["volver a casa", "to get home"], ["preparar la cena", "to make dinner"], ["cenar", "to have dinner"], ["ver una serie", "to watch a series"], ["leer", "to read"], ["descansar", "to rest"]], "ej": ["Ceno, veo una serie y me acuesto a las once.", "I have dinner, watch a series and go to bed at eleven."]}, {"t": "¡Cuéntame tu día!", "te": "Tell me about your day", "q": ["¿Cómo es un día normal para ti?", "What is a normal day like for you?"], "r": [["despertarse", "to wake up", "me despierto"], ["levantarse", "to get up", "me levanto"], ["ducharse", "to shower", "me ducho"], ["vestirse", "to get dressed", "me visto"], ["relajarse", "to relax", "me relajo"], ["acostarse", "to go to bed", "me acuesto"]], "v": [["primero", "first"], ["después", "after that"], ["luego", "then"], ["más tarde", "later"], ["normalmente", "usually"], ["a veces", "sometimes"], ["antes de", "before"], ["finalmente", "finally"]], "ej": ["Normalmente me levanto temprano, pero a veces me quedo en la cama.", "I usually get up early, but sometimes I stay in bed."]}];
+const E={"despertarse": "⏰", "levantarse": "🛏️", "ducharse": "🚿", "lavarse los dientes": "🪥", "peinarse": "💇", "vestirse": "👕", "sentarse": "🪑", "concentrarse": "🎯", "reunirse": "👯", "relajarse": "😌", "divertirse": "🥳", "cambiarse de ropa": "🔄", "quitarse la ropa": "🧦", "ponerse el pijama": "🩳", "bañarse": "🛁", "desmaquillarse": "🧴", "acostarse": "🛌", "dormirse": "😴", "desayunar": "🥐", "tomar un café": "☕", "salir de casa": "🚪", "ir al trabajo": "💼", "temprano": "🌅", "tarde": "🐢", "comer": "🍽️", "trabajar": "💻", "estudiar": "📚", "hacer deporte": "🏃", "hacer la compra": "🛒", "el tiempo libre": "🎨", "volver a casa": "🏠", "preparar la cena": "🍳", "cenar": "🥗", "ver una serie": "📺", "leer": "📖", "descansar": "🧘", "primero": "1️⃣", "después": "➡️", "luego": "⏭️", "más tarde": "🕓", "normalmente": "🔁", "a veces": "🎲", "antes de": "⏪", "finalmente": "🏁"};
 const $=id=>document.getElementById(id);
 const t=x=>'<small class="t">'+x+'</small>';
-let n=Math.min(Math.max((parseInt(new URLSearchParams(location.search).get('s'))||1)-1,0),S.length-1);
-function pintar(){
- const s=S[n];
- $('nav').innerHTML=S.map((x,i)=>'<button data-i="'+i+'" class="'+(i===n?'act':'')+'">'+x.t+'</button>').join('');
- $('c').innerHTML='<div class="preg">'+t(s.q[1])+'<h2>'+s.q[0]+'</h2></div>'+
- '<h3>Verbos reflexivos'+t('Reflexive verbs')+'</h3><div class="grid">'+s.r.map(v=>'<div class="verbo">'+t(v[1])+'<b>'+v[0]+'</b><span>yo '+v[2]+'</span></div>').join('')+'</div>'+
- '<h3>Vocabulario'+t('Vocabulary')+'</h3><div class="chips">'+s.v.map(v=>'<div class="chip">'+t(v[1])+v[0]+'</div>').join('')+'</div>'+
- '<div class="ej">'+t(s.ej[1])+'<b>Ejemplo:</b> '+s.ej[0]+'</div>'+
- '<h3>¿Cómo se conjuga? · levantarse</h3><table>'+[['yo','me','levanto'],['tú','te','levantas'],['él / ella / usted','se','levanta'],['nosotros/as','nos','levantamos'],['vosotros/as','os','levantáis'],['ellos / ellas / ustedes','se','levantan']].map(f=>'<tr><td>'+f[0]+'</td><td><em>'+f[1]+'</em> '+f[2]+'</td></tr>').join('')+'</table>';
+let n=Math.min(Math.max((parseInt(new URLSearchParams(location.search).get('s'))||0),0),S.length);
+let frase=[];
+const PARES=[
+ {a:['🧼🚗','Lavo el coche.','I wash the car.'],r:['🚿🙋','<em>Me</em> lavo.','I wash <b>myself</b>.']},
+ {a:['⏰👦','Despierto a mi hijo.','I wake my son up.'],r:['⏰🥱','<em>Me</em> despierto.','I wake up.']},
+ {a:['✋','Levanto la mano.','I raise my hand.'],r:['🛏️🧍','<em>Me</em> levanto.','I get up.']},
+ {a:['🐶🚿','Ducho al perro.','I shower the dog.'],r:['🚿😊','<em>Me</em> ducho.','I have a shower.']},
+ {a:['👶👕','Visto al bebé.','I dress the baby.'],r:['🪞👗','<em>Me</em> visto.','I get dressed.']}];
+const PRON=[['yo','me','levanto','I get up'],['tú','te','levantas','you get up'],['él / ella','se','levanta','he / she gets up'],['nosotros','nos','levantamos','we get up'],['vosotros','os','levantáis','you all get up'],['ellos','se','levantan','they get up']];
+const QUIZ=[['🚿','Yo ___ todas las mañanas.','I shower every morning.',['me ducho','ducho'],0],
+ ['🐕','Yo ___ a mi perro los domingos.','I bathe my dog on Sundays.',['me baño','baño'],1],
+ ['🛌','¿A qué hora ___ acuestas?','What time do you go to bed?',['te','se'],0],
+ ['🪥','Me lavo ___ dientes.','I brush my teeth.',['mis','los'],1],
+ ['👧','Ella ___ a las ocho.','She gets up at eight.',['se levanta','me levanto'],0]];
+function explicar(){
+ const bi=(es,en)=>'<div class="bi">'+es+'<i>'+en+'</i></div>';
+ $('c').innerHTML='<div class="preg"><div style="font-size:44px">🪞</div><h2>¿Qué es un verbo reflexivo?</h2><i>What is a reflexive verb?</i></div>'+
+ bi('La acción <em>vuelve a ti</em>, como en un espejo: tú haces la acción y tú la recibes.','The action <b>comes back to you</b>, like a mirror: you do it and you receive it.')+
+ '<h3>👇 Toca y compara · Tap and compare</h3><div>'+PARES.map((p,i)=>'<button class="btn par" data-i="'+i+'">'+p.r[0]+'</button>').join('')+'</div><div class="dos" id="par"></div>'+
+ bi('💡 En inglés muchas veces no dices <b>“myself”</b>: dices <b>get</b> up, <b>get</b> dressed, <b>have</b> a shower. En español sí necesitas <em>me</em>.','💡 English often drops “myself”: you say <b>get</b> up, <b>get</b> dressed, <b>have</b> a shower. Spanish still needs <em>me</em>.')+
+ bi('🪥 Con el cuerpo y la ropa usamos <em>el, la, los, las</em>: me lavo <b>los</b> dientes (no “mis”). El <em>me</em> ya dice que son tuyos.','🪥 With body parts and clothes use <em>el, la, los, las</em>: the <em>me</em> already tells us they are yours.')+
+ '<h3>🧩 ¿Quién? · Who?</h3><div>'+PRON.map((p,i)=>'<button class="btn pr" data-i="'+i+'">'+p[0]+'</button>').join('')+'</div><div class="bi" id="frase" style="font-size:24px;text-align:center"></div>'+
+ '<h3>🎮 Juega · Play</h3>'+QUIZ.map((q,i)=>'<div class="q">'+q[0]+' <b>'+q[1]+'</b> ('+q[3].join(' / ')+')'+t(q[2])+'<div>'+q[3].map((o,j)=>'<button class="btn op" data-q="'+i+'" data-j="'+j+'">'+o+'</button>').join('')+'</div></div>').join('')+'<div class="bi" id="puntos" style="text-align:center">⭐ 0 / '+QUIZ.length+'</div>';
+ const caja=(x,c)=>'<div class="caja '+c+'"><div class="big">'+x[0]+'</div><p>'+x[1]+'</p><i>'+x[2]+'</i></div>';
+ const par=i=>{const p=PARES[i];$('par').innerHTML='<div><b>➡️ A otra persona o cosa</b><i> · to someone else</i>'+caja(p.a,'')+'</div><div><b>🪞 A mí</b><i> · to myself</i>'+caja(p.r,'r')+'</div>';document.querySelectorAll('.par').forEach((b,j)=>b.classList.toggle('act',j===i));};
+ const pr=i=>{const p=PRON[i];$('frase').innerHTML='<em>'+p[1]+'</em> '+p[2]+'<i>'+p[3]+'</i>';document.querySelectorAll('.pr').forEach((b,j)=>b.classList.toggle('act',j===i));};
+ document.querySelectorAll('.par').forEach(b=>b.onclick=()=>par(+b.dataset.i));
+ document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>pr(+b.dataset.i));
+ const bien=new Set();
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,ok=+b.dataset.j===QUIZ[q][4];
+  b.parentNode.querySelectorAll('.op').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+  ok?bien.add(q):bien.delete(q);$('puntos').textContent='⭐ '+bien.size+' / '+QUIZ.length+(bien.size===QUIZ.length?' 🎉 ¡Muy bien!':'');});
+ par(0);pr(0);
 }
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.i;history.replaceState(null,'','?s='+(n+1));pintar();};
+function respuesta(){
+ const con=['Primero','después','luego','más tarde','finalmente'];
+ $('frase').innerHTML=frase.length?frase.map((f,i)=>(i?(i===frase.length-1?' y '+con[Math.min(i,4)]+' ':', '+con[Math.min(i,3)]+' '):con[0]+' ')+f).join('')+'.':'<span style="color:#888">👆 Toca los dibujos · Tap the pictures</span>';
+}
+function pintar(){
+ frase=[];
+ $('nav').innerHTML=['🪞 Reflexivos',...S.map(x=>x.t)].map((x,i)=>'<button data-i="'+i+'" class="'+(i===n?'act':'')+'">'+x+'</button>').join('');
+ if(n===0){explicar();return;}
+ const s=S[n-1];
+ $('c').innerHTML='<div class="preg">'+t(s.q[1])+'<h2>'+s.q[0]+'</h2></div>'+
+ '<h3>🪞 Verbos reflexivos'+t('Reflexive verbs')+'</h3><div class="pista">Toca para construir tu respuesta · Tap to build your answer</div><div class="grid">'+s.r.map(v=>'<div class="verbo" data-f="'+v[2]+'"><span class="ico">'+E[v[0]]+'</span>'+t(v[1])+'<b>'+v[0]+'</b><span>yo '+v[2]+'</span></div>').join('')+'</div>'+
+ '<h3>🧺 Vocabulario'+t('Vocabulary')+'</h3><div class="chips">'+s.v.map(v=>'<div class="chip">'+(E[v[0]]||'✨')+' '+t(v[1])+v[0]+'</div>').join('')+'</div>'+
+ '<div class="resp"><b>🗣️ Mi respuesta · My answer</b><p id="frase"></p><button class="btn" id="atras">↩️ Borrar · Undo</button><button class="btn" id="limpiar">🗑️ Todo · Clear</button></div>'+
+ '<div class="ej">'+t(s.ej[1])+'<b>💬 Ejemplo:</b> '+s.ej[0]+'</div>';
+ document.querySelectorAll('.verbo').forEach(d=>d.onclick=()=>{frase.push(d.dataset.f);respuesta();});
+ $('atras').onclick=()=>{frase.pop();respuesta();};
+ $('limpiar').onclick=()=>{frase=[];respuesta();};
+ respuesta();
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.i;history.replaceState(null,'','?s='+n);pintar();scrollTo(0,0);};
 $('enb').onclick=()=>document.body.classList.toggle('en');
 $('nb').onclick=()=>$('notas').hidden=!$('notas').hidden;
 try{$('tx').value=localStorage.getItem('notas-mi-dia')||'';}catch(e){}
