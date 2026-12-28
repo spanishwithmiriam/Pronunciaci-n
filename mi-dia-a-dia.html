@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi día a día · Spanish with Miriam</title>
 <style>
+#mia{display:block;width:100%;margin:10px 0;padding:12px;font:19px/1.9 inherit;font-family:inherit;border:1px solid #D9C9A8;border-radius:10px;resize:vertical;background:#fff repeating-linear-gradient(transparent,transparent 35px,#EADBC0 36px);background-attachment:local;line-height:36px}
+#mia:focus{outline:2px solid var(--gold)}
+
 .verbo{cursor:pointer}
 .verbo,.chip{transition:transform .12s}
 .verbo:hover,.chip:hover{transform:translateY(-2px)}
@@ -112,9 +115,13 @@ function explicar(){
   ok?bien.add(q):bien.delete(q);$('puntos').textContent='⭐ '+bien.size+' / '+QUIZ.length+(bien.size===QUIZ.length?' 🎉 ¡Muy bien!':'');});
  par(0);pr(0);
 }
-function respuesta(){
- const con=['Primero','después','luego','más tarde','finalmente'];
- $('frase').innerHTML=frase.length?frase.map((f,i)=>(i?(i===frase.length-1?' y '+con[Math.min(i,4)]+' ':', '+con[Math.min(i,3)]+' '):con[0]+' ')+f).join('')+'.':'<span style="color:#888">👆 Toca los dibujos · Tap the pictures</span>';
+const guarda=v=>{try{localStorage.setItem('resp-'+n,v);}catch(e){}};
+function poner(f){
+ const ta=$('mia'),v=ta.value.trimEnd(),con=['después','luego','más tarde','finalmente'];
+ frase.push(ta.value);
+ const k=(v.match(/(después|luego|más tarde|finalmente)/gi)||[]).length;
+ ta.value=v?v.replace(/[.,]$/,'')+', '+con[Math.min(k,3)]+' '+f+'.':'Primero '+f+'.';
+ guarda(ta.value);
 }
 function pintar(){
  frase=[];
@@ -122,14 +129,15 @@ function pintar(){
  if(n===0){explicar();return;}
  const s=S[n-1];
  $('c').innerHTML='<div class="preg">'+t(s.q[1])+'<h2>'+s.q[0]+'</h2></div>'+
- '<h3>🪞 Verbos reflexivos'+t('Reflexive verbs')+'</h3><div class="pista">Toca para construir tu respuesta · Tap to build your answer</div><div class="grid">'+s.r.map(v=>'<div class="verbo" data-f="'+v[2]+'"><span class="ico">'+E[v[0]]+'</span>'+t(v[1])+'<b>'+v[0]+'</b><span>yo '+v[2]+'</span></div>').join('')+'</div>'+
+ '<h3>🪞 Verbos reflexivos'+t('Reflexive verbs')+'</h3><div class="pista">Toca los dibujos o escribe abajo · Tap the pictures or write below</div><div class="grid">'+s.r.map(v=>'<div class="verbo" data-f="'+v[2]+'"><span class="ico">'+E[v[0]]+'</span>'+t(v[1])+'<b>'+v[0]+'</b><span>yo '+v[2]+'</span></div>').join('')+'</div>'+
  '<h3>🧺 Vocabulario'+t('Vocabulary')+'</h3><div class="chips">'+s.v.map(v=>'<div class="chip">'+(E[v[0]]||'✨')+' '+t(v[1])+v[0]+'</div>').join('')+'</div>'+
- '<div class="resp"><b>🗣️ Mi respuesta · My answer</b><p id="frase"></p><button class="btn" id="atras">↩️ Borrar · Undo</button><button class="btn" id="limpiar">🗑️ Todo · Clear</button></div>'+
+ '<div class="resp"><b>🗣️ Mi respuesta · My answer</b><textarea id="mia" rows="4" placeholder="✏️ Escribe aquí tu respuesta o toca los dibujos… · Write your answer here or tap the pictures…"></textarea><br><button class="btn" id="atras">↩️ Borrar · Undo</button><button class="btn" id="limpiar">🗑️ Todo · Clear</button></div>'+
  '<div class="ej">'+t(s.ej[1])+'<b>💬 Ejemplo:</b> '+s.ej[0]+'</div>';
- document.querySelectorAll('.verbo').forEach(d=>d.onclick=()=>{frase.push(d.dataset.f);respuesta();});
- $('atras').onclick=()=>{frase.pop();respuesta();};
- $('limpiar').onclick=()=>{frase=[];respuesta();};
- respuesta();
+ document.querySelectorAll('.verbo').forEach(d=>d.onclick=()=>poner(d.dataset.f));
+ $('atras').onclick=()=>{if(frase.length){$('mia').value=frase.pop();guarda($('mia').value);}};
+ $('limpiar').onclick=()=>{frase.push($('mia').value);$('mia').value='';guarda('');};
+ try{$('mia').value=localStorage.getItem('resp-'+n)||'';}catch(e){}
+ $('mia').oninput=()=>guarda($('mia').value);
 }
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.i;history.replaceState(null,'','?s='+n);pintar();scrollTo(0,0);};
 $('enb').onclick=()=>document.body.classList.toggle('en');
