@@ -61,21 +61,25 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{text-align:center}
 .pad{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.said{background:var(--sunb);border-radius:18px;padding:14px 18px;min-height:90px;font-size:19px;font-weight:600}
 @media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}.words.six{grid-template-columns:repeat(2,minmax(0,1fr))}.map{height:300px}}
 @media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.idea{display:grid;gap:14px}.idea .col{padding:18px 20px 20px}.idea .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.idea .col h3{font-size:46px;margin:0}.idea .hd .en{width:100%}
+.idea dl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.idea dl>div{flex:1 1 150px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;line-height:1.4}.idea dt{font-size:13.5px;margin-bottom:5px}.idea .col.ser dt{color:var(--red)}.idea dd{margin:0;font-size:15.5px}.idea dd .en{color:var(--soft);font-size:13px;margin-top:4px}
+.con{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}.con span{background:var(--sunb);border:1px solid var(--gold);border-radius:99px;padding:2px 12px;font-weight:700;font-size:15px}
+.line u{text-decoration:none;font-weight:700;color:var(--red)}.said u{text-decoration:none;color:var(--red);font-weight:700}
 </style></head><body><header><div class="wrap"><div class="badge"><svg viewBox="-8 -8 216 216" aria-hidden="true"><path d="M100.0 8.0A22 22 0 0 1 139.9 17.1A22 22 0 0 1 171.9 42.6A22 22 0 0 1 189.7 79.5A22 22 0 0 1 189.7 120.5A22 22 0 0 1 171.9 157.4A22 22 0 0 1 139.9 182.9A22 22 0 0 1 100.0 192.0A22 22 0 0 1 60.1 182.9A22 22 0 0 1 28.1 157.4A22 22 0 0 1 10.3 120.5A22 22 0 0 1 10.3 79.5A22 22 0 0 1 28.1 42.6A22 22 0 0 1 60.1 17.1A22 22 0 0 1 100.0 8.0Z" fill="#fff"/></svg><img src="logo.png" alt="Spanish with Miriam"></div><div class="ti"><h1>Ser y estar</h1><p>Pide información y explica cómo llegar.</p><p class="en">Ask for information and give directions.</p><button class="pill" id="subs" aria-pressed="false">English subtitles</button></div></div><svg class="edge" viewBox="0 0 1200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C100 0 200 0 300 18S500 38 600 20S800 0 900 18S1100 38 1200 16V38H0Z" fill="#fff"/></svg></header>
 <div class="wrap">
 <nav id="nav" aria-label="Secciones"></nav>
 <main>
-<section class="step"><h2>La idea</h2><div class="two"><div class="col ser"><h3>Ser</h3><b>Qué es y cómo es</b><span class="en">What something is and what it is like</span><dl>
-<dt>Nombre, origen y profesión</dt><dd>Soy Ana. Soy de Italia. Soy médica.<span class="en">Name, origin and job</span></dd>
-<dt>Descripción y carácter</dt><dd>Mi casa es grande. Pablo es simpático.<span class="en">Description and personality</span></dd>
-<dt>Hora y fecha</dt><dd>Son las tres. Hoy es lunes.<span class="en">Time and date</span></dd>
-<dt>Material</dt><dd>La mesa es de madera.<span class="en">What it is made of</span></dd>
-<dt>Dónde y cuándo es un evento</dt><dd>La fiesta es en mi casa.<span class="en">Where and when an event takes place</span></dd></dl></div>
-<div class="col est"><h3>Estar</h3><b>Dónde está y cómo está ahora</b><span class="en">Where something is and how it is right now</span><dl>
-<dt>Lugar de personas y cosas</dt><dd>Estoy en casa. El baño está allí.<span class="en">Location of people and things</span></dd>
-<dt>Cómo te sientes</dt><dd>Estoy cansada. Estamos contentos.<span class="en">How you feel</span></dd>
-<dt>La comida, cuando la pruebas</dt><dd>La sopa está muy rica.<span class="en">Food, when you taste it</span></dd>
-<dt>El resultado de una acción</dt><dd>La puerta está abierta.<span class="en">The result of an action</span></dd></dl></div></div>
+<section class="step"><h2>La idea</h2><div class="idea"><div class="col ser"><div class="hd"><h3>Ser</h3><b>Qué es y cómo es</b><span class="en">What something is and what it is like</span></div><dl>
+<div><dt>Nombre, origen y profesión</dt><dd>Soy Ana. Soy de Italia. Soy médica.<span class="en">Name, origin and job</span></dd></div>
+<div><dt>Descripción y carácter</dt><dd>Mi casa es grande. Pablo es simpático.<span class="en">Description and personality</span></dd></div>
+<div><dt>Hora y fecha</dt><dd>Son las tres. Hoy es lunes.<span class="en">Time and date</span></dd></div>
+<div><dt>Material</dt><dd>La mesa es de madera.<span class="en">What it is made of</span></dd></div>
+<div><dt>Dónde y cuándo es un evento</dt><dd>La fiesta es en mi casa.<span class="en">Where and when an event takes place</span></dd></div></dl></div>
+<div class="col est"><div class="hd"><h3>Estar</h3><b>Dónde está y cómo está ahora</b><span class="en">Where something is and how it is right now</span></div><dl>
+<div><dt>Lugar de personas y cosas</dt><dd>Estoy en casa. El baño está allí.<span class="en">Location of people and things</span></dd></div>
+<div><dt>Cómo te sientes</dt><dd>Estoy cansada. Estamos contentos.<span class="en">How you feel</span></dd></div>
+<div><dt>La comida, cuando la pruebas</dt><dd>La sopa está muy rica.<span class="en">Food, when you taste it</span></dd></div>
+<div><dt>El resultado de una acción</dt><dd>La puerta está abierta.<span class="en">The result of an action</span></dd></div></dl></div></div>
 <div class="note"><b>Ojo:</b> la fiesta <span class="s">es</span> en el bar (un evento), pero el bar <span class="e">está</span> en el centro (un lugar).<span class="en">Careful: events use ser, but people, things and places use estar.</span></div>
 <h3>Las formas</h3><table><thead><tr><th></th><th class="s">ser</th><th class="e">estar</th></tr></thead><tbody id="forms"></tbody></table>
 <h3>Elige: ¿ser o estar?</h3><div class="qs" data-set="idea"></div></section>
@@ -89,7 +93,7 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{text-align:center}
 <div><h3 style="margin-top:0">¿Verdadero o falso?</h3><div data-set="vf" class="qs" style="grid-template-columns:minmax(0,1fr)"></div></div></div></section>
 
 <section class="step"><h2>¿Cómo llego?</h2><p class="soft">Roleplay: A pregunta y B explica con el mapa.</p><p class="en">Role-play: A asks, B explains using the map.</p>
-<div class="tabs" id="routes"></div><div class="side" id="route"></div>
+<div class="con"><b>Conectores:</b><span>primero</span><span>entonces</span><span>luego</span><span>después</span><span>al final</span></div><div class="tabs" id="routes"></div><div class="side" id="route"></div>
 <h3>Juego: explica el camino</h3><p class="soft">Mueve el punto rojo y lee la explicación en voz alta.</p><p class="en">Move the red dot and read your directions aloud.</p>
 <div class="side"><div class="town" id="town"></div><div id="game"></div></div></section>
 </main>
@@ -194,36 +198,50 @@ if(syn)syn.getVoices();
 const v=(es,e)=>`<span class="v"><small lang="en">${e}</small>${es}</span>`;
 const ROUTES=[
 ['🏛️ Plaza Mayor','Puerta del Sol, Madrid','Plaza Mayor, Madrid','Perdona, ¿dónde <b class="e">está</b> la Plaza Mayor?','Excuse me, where is the Plaza Mayor?',[
-`${v('Toma','take')} la calle Mayor y ${v('sigue recto','go straight on')}.`,
-`${v('Gira a la izquierda','turn left')} en la calle de Felipe III.`,
-`La plaza <b class="e">está</b> ${v('al final','at the end')}. <b class="s">Es</b> muy grande.`]],
+`<u>Primero</u>, tienes que ${v('seguir recto','go straight on')} por la calle Mayor hasta el cruce.`,
+`<u>Entonces</u>, ${v('gira a la izquierda','turn left')} en la calle de Felipe III.`,
+`<u>Al final</u> de la calle, <b class="e">está</b> la plaza. ¡La podrás ver enfrente!`]],
 ['👑 Palacio Real','Plaza Mayor, Madrid','Palacio Real de Madrid','Perdone, ¿cómo llego al Palacio Real?','Excuse me, how do I get to the Royal Palace?',[
-`Sal a la calle Mayor y ${v('gira a la izquierda','turn left')}.`,
-`${v('Sigue recto','go straight on')} hasta la calle de Bailén.`,
-`${v('Gira a la derecha','turn right')}. El palacio <b class="e">está</b> ${v('a la izquierda','on the left')}.`]],
+`<u>Primero</u>, sal a la calle Mayor y ${v('gira a la izquierda','turn left')}.`,
+`<u>Luego</u>, tienes que ${v('seguir recto','go straight on')} hasta el cruce con la calle de Bailén.`,
+`<u>Entonces</u>, ${v('gira a la derecha','turn right')}.`,
+`<u>Al final</u>, lo podrás ver ${v('a la izquierda','on the left')}.`]],
 ['🖼️ Museo del Prado','Puerta del Sol, Madrid','Museo del Prado, Madrid','Hola, ¿el Museo del Prado <b class="e">está</b> lejos?','Hi, is the Prado Museum far?',[
-`No. ${v('Toma','take')} la Carrera de San Jerónimo y ${v('sigue recto','go straight on')}.`,
-`En la fuente de Neptuno, ${v('cruza la plaza','cross the square')}.`,
-`${v('Gira a la derecha','turn right')}. El museo <b class="e">está</b> ${v('a la izquierda','on the left')}.`]]];
+`No, no <b class="e">está</b> lejos. <u>Primero</u>, ${v('toma','take')} la Carrera de San Jerónimo.`,
+`Tienes que ${v('seguir recto','go straight on')} hasta la fuente de Neptuno.`,
+`<u>Entonces</u>, ${v('cruza la plaza','cross the square')} y <u>después</u> ${v('gira a la derecha','turn right')}.`,
+`<u>Al final</u>, lo podrás ver ${v('a la izquierda','on the left')}.`]]];
 function route(show){const r=ROUTES[st.route]||ROUTES[0],u=`https://maps.google.com/maps?saddr=${encodeURIComponent(r[1])}&daddr=${encodeURIComponent(r[2])}&dirflg=w&hl=es`;
  $('#routes').innerHTML=ROUTES.map((x,i)=>`<button class="pill" data-r="${i}" aria-pressed="${i===st.route}">${x[0]}</button>`).join('');
- const chat=`<div class="chat"><p class="line"><b>A:</b> ${r[3]}${en(r[4])}</p><p class="line b"><b>B:</b> ${show?r[5].join(' '):'Explica el camino con el mapa.'}</p><p class="line"><b>A:</b> ¡Muchas gracias!${en('Thank you very much!')}</p><button class="pill" data-show="${show?0:1}">${show?'Ocultar ayuda':'Ver ayuda'}</button></div>`;
+ const chat=`<div class="chat"><p class="line"><b>A:</b> ${r[3]}${en(r[4])}</p><p class="line b"><b>B:</b> ${show?r[5].join(' '):'Explica el camino con el mapa.'}</p><p class="line"><b>A:</b> Vale, entonces sigo las indicaciones. ¡Muchas gracias!${en('OK, so I follow your directions. Thank you very much!')}</p><p class="line b"><b>B:</b> De nada. ¡Que vaya bien!${en('You are welcome. Take care!')}</p><button class="pill" data-show="${show?0:1}">${show?'Ocultar ayuda':'Ver ayuda'}</button></div>`;
  if($('#map')&&$('#map').dataset.r==st.route){$('#chatbox').innerHTML=chat;return}
  $('#route').innerHTML=`<div><iframe id="map" data-r="${st.route}" class="map" title="Mapa: de ${r[1]} a ${r[2]}" src="${u}&output=embed" loading="lazy"></iframe><a class="mapl" href="${u}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div><div id="chatbox">${chat}</div>`}
 // juego: barrio de 5 x 5; las calles son las casillas blancas
 const PL={'0,0':['🏥','hospital','el hospital'],'2,0':['🏫','school','el colegio'],'4,0':['🏛️','museum','el museo'],'0,2':['💊','pharmacy','la farmacia'],'2,2':['⛲','fountain','la fuente'],'4,2':['🛒','market','el mercado'],'0,4':['☕','café','la cafetería'],'4,4':['🏦','bank','el banco'],'2,4':['🏨','hotel','el hotel']};
 const GOALS=['0,2','4,0','0,0','4,2','2,0'],DX=[0,1,0,-1],DY=[-1,0,1,0],ARROW=['▲','▶','▼','◀'];
-let g;function start(){g={x:1,y:4,d:0,said:[],msg:'',won:false};game()}
+let g;function start(){g={x:1,y:4,d:0,path:[],msg:'',won:false};game()}
 function game(){const goal=GOALS[st.goal%GOALS.length];let h='';
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){const k=x+','+y,p=PL[k],block=!!p;h+=`<div class="cell ${block?'b':''} ${k===goal?'goal':''}">${p?p[0]+`<b>${p[2]}</b>`:''}${g.x===x&&g.y===y?`<span class="me" aria-label="Tú">${ARROW[g.d]}</span>`:''}</div>`}
  $('#town').innerHTML=h;
- $('#game').innerHTML=`<p class="big">Perdone, ¿cómo llego ${PL[goal][2].startsWith('el ')?'al '+PL[goal][2].slice(3):'a '+PL[goal][2]}?</p>${en('Excuse me, how do I get to the '+PL[goal][1]+'?')}<div class="pad"><button class="pill" data-g="l">${v('⬅️ Gira a la izquierda','turn left')}</button><button class="pill" data-g="f">${v('⬆️ Sigue recto','go straight on')}</button><button class="pill" data-g="r">${v('➡️ Gira a la derecha','turn right')}</button></div><p class="said" role="status">${g.said.join(' ')||'…'}</p><p class="why" role="status">${g.msg}</p><div class="pad"><button class="pill" data-g="again">Borrar</button><button class="pill main" data-g="next">Otro destino</button></div>`}
+ $('#game').innerHTML=`<p class="big">Perdone, ¿cómo llego ${PL[goal][2].startsWith('el ')?'al '+PL[goal][2].slice(3):'a '+PL[goal][2]}?</p>${en('Excuse me, how do I get to the '+PL[goal][1]+'?')}<div class="pad"><button class="pill" data-g="l">${v('⬅️ Gira a la izquierda','turn left')}</button><button class="pill" data-g="f">${v('⬆️ Sigue recto','go straight on')}</button><button class="pill" data-g="r">${v('➡️ Gira a la derecha','turn right')}</button></div><p class="said" role="status">${tell(g.path,goal,g.won)||'…'}</p><p class="why" role="status">${g.msg}</p><div class="pad"><button class="pill" data-g="again">Borrar</button><button class="pill main" data-g="next">Otro destino</button></div>`}
+// frase del juego con conectores, a partir de los movimientos
+function tell(path,goal,won){const out=[],m=path.slice();let end='';
+ if(won){const name=PL[goal][2],p=name.startsWith('la ')?'la':'lo',last=m[m.length-1];
+  if(last==='r'||last==='l'){m.pop();end=`${p} podrás ver a la ${last==='r'?'derecha':'izquierda'}`}else end=`${p} podrás ver enfrente`;
+  end=`<u>Al final</u>, ${end}. ¡Allí está ${name}!`}
+ const next=['Luego','Después'];let k=0;
+ for(let i=0;i<m.length;i++){const a=m[i];
+  if(a==='f'){while(m[i+1]==='f')i++;const to=m[i+1]?' hasta el cruce':'';
+   out.push(!out.length?`<u>Primero</u>, tienes que seguir recto${to}.`:`<u>${next[k++%2]}</u>, sigue recto${to}.`)}
+  else{const t=`gira a la ${a==='r'?'derecha':'izquierda'}`;
+   out.push(!out.length?`<u>Primero</u>, ${t}.`:m[i-1]==='f'?`<u>Entonces</u>, ${t}.`:`<u>${next[k++%2]}</u>, ${t}.`)}}
+ if(end)out.push(end);return out.join(' ')}
 function move(a){if(a==='again')return start();if(a==='next'){st.goal++;save();return start()}if(g.won)return;const goal=GOALS[st.goal%GOALS.length];g.msg='';
- if(a!=='f'){g.d=(g.d+(a==='r'?1:3))%4;g.said.push(a==='r'?'Gira a la derecha.':'Gira a la izquierda.');return game()}
+ if(a!=='f'){g.d=(g.d+(a==='r'?1:3))%4;const last=g.path[g.path.length-1];if((a==='r'&&last==='l')||(a==='l'&&last==='r'))g.path.pop();else g.path.push(a);return game()}
  const x=g.x+DX[g.d],y=g.y+DY[g.d],k=x+','+y;
- if(k===goal){g.won=true;g.said.push('Sigue recto.',`Allí está ${PL[goal][2]}.`);g.msg='<b>¡Has llegado!</b>';g.x=x;g.y=y}
+ if(k===goal){g.won=true;g.msg='<b>¡Has llegado!</b>';g.x=x;g.y=y}
  else if(x<0||y<0||x>4||y>4||PL[k])g.msg='Por ahí no hay calle. Gira.';
- else{g.x=x;g.y=y;g.said.push('Sigue recto.')}
+ else{g.x=x;g.y=y;g.path.push('f')}
  game()}
 $('#forms').innerHTML=FORMS.map(f=>`<tr><th scope="row">${f[0]}</th><td class="s">${f[1]}</td><td class="e">${f[2]}</td></tr>`).join('');
 $('#vocab').innerHTML=VOC.map(c=>`<div class="grp ${c[2]}"><h3>${c[0]}${en(c[1])}</h3><div class="words six">${c[3].map(w=>`<button class="word" data-say="${w[2].replace(/…/g,'')}"><i aria-hidden="true">${w[0]}</i><small lang="en">${w[1]}</small><b>${w[2]}</b></button>`).join('')}</div></div>`).join('');
