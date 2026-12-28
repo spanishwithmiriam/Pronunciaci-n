@@ -70,22 +70,23 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{text-align:center}
 mark{background:var(--sun);color:var(--ink);font-weight:700;border-radius:6px;padding:0 5px}.col.ser mark{background:var(--red);color:#fff}
 .ojo{border:3px solid var(--gold);border-radius:22px;background:var(--sunb);padding:14px 16px;margin:18px 0;text-align:center}.ojo .t{font-size:24px;color:var(--red)}
 .ojo .vs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ojo .vs>div{flex:1 1 200px;background:#fff;border-radius:16px;padding:10px;border-top:6px solid var(--red)}.ojo .vs>.b{border-top-color:var(--sun)}.ojo i{font-style:normal;font-size:34px}.ojo p{margin:4px 0;font-size:18px}.ojo .a mark{background:var(--red);color:#fff}
+.pi{text-decoration:underline wavy var(--gold);text-decoration-thickness:2.5px;text-underline-offset:5px;font-weight:700}.leg{font-weight:600;margin-bottom:12px}
 </style></head><body><header><div class="wrap"><div class="badge"><svg viewBox="-8 -8 216 216" aria-hidden="true"><path d="M100.0 8.0A22 22 0 0 1 139.9 17.1A22 22 0 0 1 171.9 42.6A22 22 0 0 1 189.7 79.5A22 22 0 0 1 189.7 120.5A22 22 0 0 1 171.9 157.4A22 22 0 0 1 139.9 182.9A22 22 0 0 1 100.0 192.0A22 22 0 0 1 60.1 182.9A22 22 0 0 1 28.1 157.4A22 22 0 0 1 10.3 120.5A22 22 0 0 1 10.3 79.5A22 22 0 0 1 28.1 42.6A22 22 0 0 1 60.1 17.1A22 22 0 0 1 100.0 8.0Z" fill="#fff"/></svg><img src="logo.png" alt="Spanish with Miriam"></div><div class="ti"><h1>Ser y estar</h1><p>Pide información y explica cómo llegar.</p><p class="en">Ask for information and give directions.</p><button class="pill" id="subs" aria-pressed="false">English subtitles</button></div></div><svg class="edge" viewBox="0 0 1200 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C100 0 200 0 300 18S500 38 600 20S800 0 900 18S1100 38 1200 16V38H0Z" fill="#fff"/></svg></header>
 <div class="wrap">
 <nav id="nav" aria-label="Secciones"></nav>
 <main>
-<section class="step"><h2>La idea</h2><div class="idea"><div class="col ser"><div class="hd"><h3>🙋 Ser</h3><b>Qué es y cómo es</b><span class="en">What something is and what it is like</span></div><dl>
-<div><i aria-hidden="true">🪪</i><dt>Nombre, origen y profesión</dt><dd><mark>Soy</mark> Ana. <mark>Soy</mark> de Italia. <mark>Soy</mark> médica.<span class="en">Name, origin and job</span></dd></div>
-<div><i aria-hidden="true">🎨</i><dt>Descripción y carácter</dt><dd>Mi casa <mark>es</mark> grande. Pablo <mark>es</mark> simpático.<span class="en">Description and personality</span></dd></div>
-<div><i aria-hidden="true">🕒</i><dt>Hora y fecha</dt><dd><mark>Son</mark> las tres. Hoy <mark>es</mark> lunes.<span class="en">Time and date</span></dd></div>
-<div><i aria-hidden="true">🪵</i><dt>Material</dt><dd>La mesa <mark>es</mark> de madera.<span class="en">What it is made of</span></dd></div>
-<div><i aria-hidden="true">🎉</i><dt>Dónde y cuándo es un evento</dt><dd>La fiesta <mark>es</mark> en mi casa.<span class="en">Where and when an event takes place</span></dd></div></dl></div>
+<section class="step"><h2>La idea</h2><p class="leg">🔎 La palabra <u class="pi">subrayada</u> es la pista.<span class="en">The underlined word is the clue.</span></p><div class="idea"><div class="col ser"><div class="hd"><h3>🙋 Ser</h3><b>Qué es y cómo es</b><span class="en">What something is and what it is like</span></div><dl>
+<div><i aria-hidden="true">🪪</i><dt>Nombre, origen y profesión</dt><dd><mark>Soy</mark> <u class="pi">Ana</u>. <mark>Soy</mark> <u class="pi">de Italia</u>. <mark>Soy</mark> <u class="pi">médica</u>.<span class="en">Name, origin and job</span></dd></div>
+<div><i aria-hidden="true">🎨</i><dt>Descripción y carácter</dt><dd>Mi casa <mark>es</mark> <u class="pi">grande</u>. Pablo <mark>es</mark> <u class="pi">simpático</u>.<span class="en">Description and personality</span></dd></div>
+<div><i aria-hidden="true">🕒</i><dt>Hora y fecha</dt><dd><mark>Son</mark> <u class="pi">las tres</u>. Hoy <mark>es</mark> <u class="pi">lunes</u>.<span class="en">Time and date</span></dd></div>
+<div><i aria-hidden="true">🪵</i><dt>Material</dt><dd>La mesa <mark>es</mark> <u class="pi">de madera</u>.<span class="en">What it is made of</span></dd></div>
+<div><i aria-hidden="true">🎉</i><dt>Dónde y cuándo es un evento</dt><dd><u class="pi">La fiesta</u> <mark>es</mark> en mi casa.<span class="en">Where and when an event takes place</span></dd></div></dl></div>
 <div class="col est"><div class="hd"><h3>📌 Estar</h3><b>Dónde está y cómo está ahora</b><span class="en">Where something is and how it is right now</span></div><dl>
-<div><i aria-hidden="true">📍</i><dt>Lugar de personas y cosas</dt><dd><mark>Estoy</mark> en casa. El baño <mark>está</mark> allí.<span class="en">Location of people and things</span></dd></div>
-<div><i aria-hidden="true">😊</i><dt>Cómo te sientes</dt><dd><mark>Estoy</mark> cansada. <mark>Estamos</mark> contentos.<span class="en">How you feel</span></dd></div>
-<div><i aria-hidden="true">🍲</i><dt>La comida, cuando la pruebas</dt><dd>La sopa <mark>está</mark> muy rica.<span class="en">Food, when you taste it</span></dd></div>
-<div><i aria-hidden="true">🚪</i><dt>El resultado de una acción</dt><dd>La puerta <mark>está</mark> abierta.<span class="en">The result of an action</span></dd></div></dl></div></div>
-<div class="ojo"><b class="t">⚠️ ¡Ojo!</b><div class="vs"><div class="a"><i aria-hidden="true">🎉🍻</i><p>La fiesta <mark>es</mark> en el bar.</p><small>un evento → <b>ser</b></small></div><div class="b"><i aria-hidden="true">📍🏠</i><p>El bar <mark>está</mark> en el centro.</p><small>un lugar → <b>estar</b></small></div></div><span class="en">Careful: events use ser, but people, things and places use estar.</span></div>
+<div><i aria-hidden="true">📍</i><dt>Lugar de personas y cosas</dt><dd><mark>Estoy</mark> <u class="pi">en casa</u>. El baño <mark>está</mark> <u class="pi">allí</u>.<span class="en">Location of people and things</span></dd></div>
+<div><i aria-hidden="true">😊</i><dt>Cómo te sientes</dt><dd><mark>Estoy</mark> <u class="pi">cansada</u>. <mark>Estamos</mark> <u class="pi">contentos</u>.<span class="en">How you feel</span></dd></div>
+<div><i aria-hidden="true">🍲</i><dt>La comida, cuando la pruebas</dt><dd>La sopa <mark>está</mark> <u class="pi">muy rica</u>.<span class="en">Food, when you taste it</span></dd></div>
+<div><i aria-hidden="true">🚪</i><dt>El resultado de una acción</dt><dd>La puerta <mark>está</mark> <u class="pi">abierta</u>.<span class="en">The result of an action</span></dd></div></dl></div></div>
+<div class="ojo"><b class="t">⚠️ ¡Ojo!</b><div class="vs"><div class="a"><i aria-hidden="true">🎉🍻</i><p><u class="pi">La fiesta</u> <mark>es</mark> en el bar.</p><small>un evento → <b>ser</b></small></div><div class="b"><i aria-hidden="true">📍🏠</i><p>El bar <mark>está</mark> <u class="pi">en el centro</u>.</p><small>un lugar → <b>estar</b></small></div></div><span class="en">Careful: events use ser, but people, things and places use estar.</span></div>
 
 <h3>Las formas</h3><table><thead><tr><th></th><th class="s">ser</th><th class="e">estar</th></tr></thead><tbody id="forms"></tbody></table>
 <h3>Elige: ¿ser o estar?</h3><div class="qs" data-set="idea"></div></section>
@@ -175,7 +176,9 @@ const cls=f=>{const w=f.toLowerCase().split(' ').pop();return SER.includes(w)?'s
 const rich=s=>s.replace(/\{(.+?)\}/g,(_,v)=>`<b class="${cls(v)}">${v}</b>`);
 const why=q=>R[q[4]]?`<b class="${R[q[4]][0]==='ser'?'s':'e'}">${R[q[4]][0]}</b>: ${R[q[4]][1]}.`:q[4]+(/[.!?»]$/.test(q[4])?'':'.');
 const gap=(set,i)=>{const q=Q[set][i],k=set+'-'+i;return st.done[k]?`<span class="ok ${cls(q[1])}">${q[1]}</span>`:`<span class="ch">(${(set==='vf'?['Verdadero','Falso']:i%2?[q[2],q[1]]:[q[1],q[2]]).map(x=>`<button data-k="${k}" data-v="${x}">${x}</button>`).join(' / ')})</span>`};
-function draw(set){$(`[data-set="${set}"]`).innerHTML=Q[set].map((q,i)=>`<div class="q"><p>${q[0]}${gap(set,i)}${q[3]}</p>${en(q[5])}<p class="why" role="status" id="w-${set}-${i}">${st.done[set+'-'+i]?why(q):''}</p></div>`).join('')}
+const PISTA=['en casa','profesor','lunes','abierta','La reunión','en la playa'];
+const pista=(set,i,t)=>set==='idea'?t.replace(PISTA[i],m=>`<u class="pi">${m}</u>`):t;
+function draw(set){$(`[data-set="${set}"]`).innerHTML=Q[set].map((q,i)=>`<div class="q"><p>${pista(set,i,q[0])}${gap(set,i)}${pista(set,i,q[3])}</p>${en(q[5])}<p class="why" role="status" id="w-${set}-${i}">${st.done[set+'-'+i]?why(q):''}</p></div>`).join('')}
 function go(i,top){st.step=Math.max(0,Math.min(4,i));save();$$('.step').forEach((s,j)=>s.classList.toggle('on',j===st.step));
  $('#nav').innerHTML=STEPS.map((s,j)=>`<button data-go="${j}" ${j===st.step?'aria-current="step"':''}>${s}</button>`).join('');
  $('#prev').style.visibility=st.step?'':'hidden';$('#next').style.visibility=st.step<4?'':'hidden';hush();if(top)scrollTo(0,$('main').offsetTop-$('#nav').offsetHeight-12)}
