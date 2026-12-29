@@ -1,0 +1,26 @@
+name: Caducar resúmenes de clase
+on:
+  schedule:
+    - cron: "17 17 * * *"   # 00:17 en Chiang Mai
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  caducar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/caducar.py
+      - name: Publicar los cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Retira resúmenes con más de 3 días"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
