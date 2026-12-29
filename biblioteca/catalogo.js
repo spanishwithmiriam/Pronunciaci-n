@@ -175,4 +175,9 @@ window.CATALOGO = [
     desc: "Futuro regular e irregular, ir a + infinitivo y dónde van los pronombres.", descEn: "Regular and irregular future, ir a + infinitive and where pronouns go.",
     niveles: ["A2", "B1"], temas: ["gramatica", "conversacion"], url: "clases/futuro-y-pronombres/"
   },
+  {
+    icono: "🪞", titulo: "¿Me peino o me preguntas? · Reflexivos y pronominales", en: "Reflexive and pronominal verbs",
+    desc: "Me, te, se: reflexivos, recíprocos, pronominales y me = a mí.", descEn: "Me, te, se: reflexive, reciprocal, pronominal and me = to me.",
+    niveles: ["A2", "B1"], temas: ["gramatica", "conversacion"], url: "clases/reflexivos-y-pronominales/"
+  },
 ];
