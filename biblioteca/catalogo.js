@@ -170,4 +170,9 @@ window.CATALOGO = [
     desc: "Tres tests de diez minutos para hacer en clase y decidir qué trabajar primero.", descEn: "Three ten-minute tests to do in class and decide what to work on first.",
     niveles: ["A2", "B1", "B2"], temas: ["gramatica", "conversacion"], url: "../profesionales/test/"
   },
+  {
+    icono: "🚀", titulo: "Mañana saldré · El futuro y los pronombres", en: "The future and object pronouns",
+    desc: "Futuro regular e irregular, ir a + infinitivo y dónde van los pronombres.", descEn: "Regular and irregular future, ir a + infinitive and where pronouns go.",
+    niveles: ["A2", "B1"], temas: ["gramatica", "conversacion"], url: "clases/futuro-y-pronombres/"
+  },
 ];
