@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Reserva tu clase · Spanish with Miriam">
+<meta property="og:image" content="https://spanishwithmiriam.github.io/Pronunciaci-n/r/icono.png">
+<title>Reserva tu clase · Spanish with Miriam</title>
+<link rel="icon" type="image/png" href="icono.png">
+<style>body{font-family:sans-serif;background:#fff;color:#333;text-align:center;padding:60px 20px}img{width:120px}a{color:#B00000}</style>
+</head>
+<body>
+<img src="icono.png" alt="Spanish with Miriam">
+<p>Abriendo tu calendario… · Opening your calendar…</p>
+<p><a id="ir" href="#">Entrar · Continue</a></p>
+<script>
+var base='https://script.google.com/macros/s/AKfycbyGX3hR_6qBiEjCPdNwgS_MF1Olw472MzBeTizArIoo2ICn7oF6RloQbCkAcZVuyfEOMg/exec';
+var k=location.hash.slice(1);
+var url=/^[0-9a-f]{16}$/.test(k)?base+'?k='+k:base;
+document.getElementById('ir').href=url;
+location.replace(url);
+</script>
+</body>
+</html>
